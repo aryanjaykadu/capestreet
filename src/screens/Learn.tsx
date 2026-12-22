@@ -1,6 +1,6 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { STOPS, type Hue } from "../data/course";
+import { STOPS } from "../data/course";
 import { levelOf, titleFor } from "../data/items";
 import { LEVEL_COUNT, TRACKS, levelTitle, parseLevelId, trackOf, type Track } from "../tracks";
 import { useHero } from "../hero/store";
@@ -10,8 +10,8 @@ import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";
 import { Tilt } from "../components/Fx";
 import { Bar, Btn, hueVars, pop } from "../components/ui";
-import { Book, Bolt, Check, Dumbbell, Hammer, Mask, Spark, Star } from "../components/Icons";
-import { Cast } from "../components/Cast";
+import { Book, Bolt, Check, Star } from "../components/Icons";
+import { Cast, type Who } from "../components/Cast";
 import { Tower } from "./Tower";
 
 type View = { at: "hub" } | { at: "tower" } | { at: "track"; id: string };
@@ -40,7 +40,6 @@ export function Learn() {
 
 function Hub({ go }: { go: (v: View) => void }) {
   const g = useGame(), nav = useNav(), hero = useHero();
-  const hour = new Date().getHours();
   const last = Object.keys(g.done).reverse().map(parseLevelId).find(Boolean);
   const skill = last?.skillId ?? TRACKS[0].skills[0].id, track = trackOf(skill)!;
   const level = nextIn(skill, 20, g.done) ?? 1;
@@ -48,7 +47,7 @@ function Hub({ go }: { go: (v: View) => void }) {
   const stop = nextStop(g.done, g.chests);
   return (
     <>
-      <header className="hi"><div><h1>{hour < 5 ? "Night shift" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"},<br />{hero.name}</h1><p>{titleFor(levelOf(g.xp).level)}. {total ? `${total} of ${LEVEL_COUNT.toLocaleString("en-US")} levels cleared.` : `${LEVEL_COUNT.toLocaleString("en-US")} levels to go.`}</p></div></header>
+      <header className="hi"><div><h1>{hero.name}</h1><p>{titleFor(levelOf(g.xp).level)}. {total ? `${total} of ${LEVEL_COUNT.toLocaleString("en-US")} levels cleared.` : `${LEVEL_COUNT.toLocaleString("en-US")} levels to go.`}</p></div></header>
       <Tilt max={4}>
         <section className="next-up" style={hueVars(track.hue)}>
           <div><small>{last ? "Pick up where you left off" : "Start here"}</small><h2>{levelTitle(skill, level)}</h2><Btn tone="white" onClick={() => startLevel(`${skill}:${level}`)}>{last ? "Continue" : "Suit up"} <span className="price"><Bolt size={18} />+15</span></Btn></div>
@@ -69,11 +68,13 @@ function Hub({ go }: { go: (v: View) => void }) {
         </div>
       </section>
 
-      <Feature hue="lilac" icon={<Mask size={34} />} title="LARP Room" line="Bluff your way through a pitch, an interview or an earnings call. Find out what you really know." onClick={() => nav.go("larp")} />
-      <Feature hue="mint" icon={<Cast who="grizz" size={64} />} title="The Tower" line={stop === -1 ? "You reached the top. Fight any boss again." : `The story mode. Climb seven floors and beat Grizz. Stop ${stop + 1} of ${STOPS.length}.`} onClick={() => go({ at: "tower" })} />
-      <Feature hue="pink" icon={<Dumbbell size={34} />} title="Practice drill" line={g.mistakes.length ? `Six questions built from your last ${g.mistakes.length} mistakes. Earns a heart back.` : "Six mixed questions. Earns a heart back."} onClick={() => { play("whoosh"); nav.start({ mode: "practice" }); }} />
-      <Feature hue="butter" icon={<Spark size={34} />} title="Today's market" line="A short lesson built from real prices, fetched right now." onClick={() => void today()} />
-      <Feature hue="blue" icon={<Hammer size={34} />} title="Find my lesson" line="Say what you want to stop faking, in your own words. The AI on your device finds the level." onClick={() => { nav.open({ forgeTopic: " " }); nav.go("larp"); }} />
+      <section className="card street"><h2>Around the Street</h2>
+        <Stop who="vix" title="LARP Room" line="Bluff your way through a pitch, an interview or an earnings call. Find out what you really know." onClick={() => nav.go("larp")} />
+        <Stop who="grizz" title="The Tower" line={stop === -1 ? "You reached the top. Fight any boss again." : `The story mode. Climb seven floors and beat Grizz. Stop ${stop + 1} of ${STOPS.length}.`} onClick={() => go({ at: "tower" })} />
+        <Stop who="hog" title="Practice drill" line={g.mistakes.length ? `Six questions built from your last ${g.mistakes.length} mistakes. Earns a heart back.` : "Six mixed questions. Earns a heart back."} onClick={() => { play("whoosh"); nav.start({ mode: "practice" }); }} />
+        <Stop who="duck" title="Today's market" line="A short lesson built from real prices, fetched right now." onClick={() => void today()} />
+        <Stop who="sigma" title="Find my lesson" line="Say what you want to stop faking, in your own words. The AI on your device finds the level." onClick={() => { nav.open({ forgeTopic: " " }); nav.go("larp"); }} />
+      </section>
     </>
   );
 }
@@ -94,8 +95,8 @@ async function today() {
   fetching = false;
 }
 
-function Feature({ hue, icon, title, line, onClick }: { hue: Hue; icon: ReactNode; title: string; line: string; onClick: () => void }) {
-  return <motion.button className="card feature" style={hueVars(hue)} whileTap={{ scale: 0.97 }} whileHover={{ y: -3 }} transition={pop} onClick={() => { play("tap"); buzz(); onClick(); }}><span className="glyphbox">{icon}</span><div><h2>{title}</h2><p>{line}</p></div></motion.button>;
+function Stop({ who, title, line, onClick }: { who: Who; title: string; line: string; onClick: () => void }) {
+  return <motion.button className="street-row" whileTap={{ scale: 0.98 }} transition={pop} onClick={() => { play("tap"); buzz(); onClick(); }}><Cast who={who} size={58} /><div><h3>{title}</h3><p>{line}</p></div></motion.button>;
 }
 
 function TrackPage({ t, back }: { t: Track; back: () => void }) {

@@ -112,7 +112,7 @@ interface Step { beat: Beat; ask: string; text: string; j: Judged; }
 /** Replays the scene from the top, so the coach needs no memory of its own. */
 function replay(scene: string, turns: Turns) {
   const script = SCRIPTS[scene], open = SCENES.find((s) => s.id === scene)?.open ?? "";
-  if (!script) throw new Error("This scene needs Claude.");
+  if (!script) throw new Error("This scene has no script yet.");
   const mine = turns.filter((t) => t.who === "user"), said = mine.map((t) => t.text), steps: Step[] = [];
   let next: Beat = script.rounds[0][0];
   for (let i = 0, easy = false; i < said.length; i++) {

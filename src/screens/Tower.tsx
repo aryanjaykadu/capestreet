@@ -86,7 +86,7 @@ function Node({ s, i, now, top, open, setOpen }: { s: Stop; i: number; now: numb
   const name = s.kind === "lesson" ? s.lesson.title : s.kind === "chest" ? "Cheddar chest" : "Grizz boss fight";
   return (
     <div className="stop" style={{ top, left: `calc(50% + ${x}px)`, zIndex: open ? 9 : here ? 3 : 1 }}>
-      {here && <motion.div className="start-tag" animate={{ y: [0, -7, 0] }} transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}>{s.kind === "chest" ? "Open" : s.kind === "boss" ? "Fight" : "Start"}</motion.div>}
+      {here && <motion.div className="start-tag" animate={{ y: [0, -7, 0] }} transition={{ repeat: 2, duration: 1.1, ease: "easeInOut" }}>{s.kind === "chest" ? "Open" : s.kind === "boss" ? "Fight" : "Start"}</motion.div>}
       {here && <span className="halo" />}
       <button className={`node node-${s.kind} ${isDone ? "done" : here ? "here" : "locked"}`} aria-label={`${name}${isDone ? ", done" : locked ? ", locked" : ""}`} aria-expanded={open} onClick={click}>
         {s.kind === "boss" ? <Cast who="grizz" size={78} /> : s.kind === "chest" ? <Chest size={38} /> : isDone ? (best === 1 ? <Star size={36} /> : <Check size={36} />) : here ? <Star size={36} /> : <Lock size={28} />}

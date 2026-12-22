@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useGame } from "../store";
 import { BADGES, levelOf, titleFor } from "../data/items";
 import { buzz, play } from "../lib/juice";
-import { Send, Star, Spark } from "../components/Icons";
+import { Bolt, Send, Star } from "../components/Icons";
 import { Btn, IconBtn, Sheet, pop, usd } from "../components/ui";
 import { useTrade } from "../trade/store";
 import { short } from "../trade/symbols";
@@ -30,7 +30,7 @@ export function useShareables(): ShareCard[] {
   }, [acct, badges, xp]);
 }
 export const RichCard = ({ c }: { c: ShareCard }) => (
-  <div className={`sq-rich ${c.type} ${c.tone}`}><span>{c.type === "trade" ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c.tone === "down" ? <path d="m4 7 6 6 4-4 6 8M20 11v6h-6" /> : <path d="m4 17 6-6 4 4 6-8M20 13V7h-6" />}</svg> : c.type === "badge" ? <Star size={22} /> : <Spark size={22} />}</span><div><b>{c.title}</b><small>{c.line}</small></div></div>
+  <div className={`sq-rich ${c.type} ${c.tone}`}><span>{c.type === "trade" ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c.tone === "down" ? <path d="m4 7 6 6 4-4 6 8M20 11v6h-6" /> : <path d="m4 17 6-6 4 4 6-8M20 13V7h-6" />}</svg> : c.type === "badge" ? <Star size={22} /> : <Bolt size={22} />}</span><div><b>{c.title}</b><small>{c.line}</small></div></div>
 );
 
 export function ChatLayer() {

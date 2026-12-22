@@ -2,7 +2,7 @@ import { N0, N1, N2, N3, PCT, PCT1, PCT2, USD, USD2, ask, bd, m, nn, pc, pk, sli
 import { bayes, choose, kelly, mean, sharpe, variance } from "./math";
 
 export const quant: TrackDef = {
-  id: "quant", name: "Quant", line: "Maths that pays rent.", hue: "lilac", icon: "sigma",
+  id: "quant", name: "Quant", line: "Math that pays rent.", hue: "lilac", icon: "sigma",
   skills: [
     {
       id: "quant.ev", name: "Expected value", line: "What a bet is worth on average.", real: "Quant interviews are famous for quick expected value questions.",
@@ -106,7 +106,7 @@ export const quant: TrackDef = {
       ],
       terms: [["Correlation", "Shared movement on a scale from −1 to 1"], ["Covariance", "Shared movement in raw units"], ["Slope", "How much y changes when x rises by one"], ["R-squared", "The share of variation a line explains"], ["Residual", "The gap between the data and the line"], ["Regression", "Fitting the best straight line"]],
       myths: [["Correlation of 0.9 proves one thing causes the other.", 0, "A third factor or plain luck can do it."], ["In a one-variable regression, R-squared is the correlation squared.", 1, "A correlation of 0.7 explains about 49% of the variance."], ["A correlation of zero means there's no relationship at all.", 0, "It means no straight-line relationship. A U-shape can give zero."], ["Correlations between assets often rise in a crisis.", 1, "Everyone sells everything at once."]],
-      facts: [bd("Build beta from regression.", "Beta =", ["Cov(stock, market)", "÷", "Var(market)"], ["×", "Mean return"], "The slope of the stock against the market."), slides.diversify, pk("Ice cream sales and drownings rise together. Why?", "Summer drives both", ["Ice cream causes drowning", "Drowning sells ice cream", "It's a maths error"], "A hidden third factor explains it.")],
+      facts: [bd("Build beta from regression.", "Beta =", ["Cov(stock, market)", "÷", "Var(market)"], ["×", "Mean return"], "The slope of the stock against the market."), slides.diversify, pk("Ice cream sales and drownings rise together. Why?", "Summer drives both", ["Ice cream causes drowning", "Drowning sells ice cream", "It's a math error"], "A hidden third factor explains it.")],
       gens: [
         (r, l) => { const c = r.int(2, 9) / 10; return ask(r, l, `The correlation between a stock and the market is ${c}. In a simple regression, what's the R-squared?`, c * c, [c, 1 - c * c, c / 2], N2, `${c}² = ${nn(c * c)}. The market explains ${pc(c * c * 100, 0)} of the variance.`); },
         (r, l) => { const c = r.int(1, 9) / 10, s = r.int(20, 60, 5), k = r.int(10, 20, 5), a = (c * s) / k; return ask(r, l, `Correlation with the market ${c}, stock volatility ${s}%, market volatility ${k}%. What's the stock's beta?`, a, [c, s / k, (c * k) / s], N2, `${c} × ${s} ÷ ${k} = ${nn(a)}.`); },

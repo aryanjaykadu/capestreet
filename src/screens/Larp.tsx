@@ -27,7 +27,7 @@ type Live = { scene: Scene; custom: string };
 
 function ModeLine() {
   const chat = useBrain((b) => b.chat);
-  return <p className="lr-mode"><i />Coach: on this device{chat === "ready" && <span>. Characters improvise with {CHAT_MODEL.name} on this device</span>}</p>;
+  return <p className="lr-mode">The coach runs on this device{chat === "ready" && <>, and characters improvise with {CHAT_MODEL.name}</>}.</p>;
 }
 
 export function Larp() {
@@ -36,7 +36,7 @@ export function Larp() {
   const [live, setLive] = useState<Live | null>(null);
   return (
     <div className="page">
-      <header className="page-head"><div><h1>LARP Room</h1><p>Every hero has a day job. Talk your way through one, and find out where you're bluffing.</p></div></header>
+      <header className="page-head"><div><h1>LARP Room</h1><p>Talk your way through a finance job and find out where you're bluffing.</p></div></header>
       <ModeLine />
       <Segments id="larp" value={view} onChange={setView} options={[{ id: "rooms", label: "Scenes" }, { id: "find", label: "Find my lesson" }]} />
       {view === "rooms" ? <Rooms onPlay={setLive} /> : <Find />}

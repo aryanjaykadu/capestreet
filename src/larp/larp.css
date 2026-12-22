@@ -1,4 +1,4 @@
-.lr-mode { display: flex; align-items: center; gap: 8px; margin: -6px 0 14px; font-size: 15px; font-weight: 650; color: var(--mute); } .lr-mode i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #5BAF90; box-shadow: 0 0 0 4px rgba(91,175,144,.2); } .lr-mode span { margin-left: -8px; }
+.lr-mode { margin: -6px 0 14px; font-size: 15px; font-weight: 650; color: var(--mute); }
 
 /* Posters */
 .lr-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -9,6 +9,8 @@
 .lr-bill { display: grid; gap: 5px; align-content: start; padding: 13px 16px 18px; min-width: 0; } .lr-bill small { font-weight: 650; font-size: 14px; } .lr-bill > b { font: 400 21px/1.12 var(--display); letter-spacing: -.02em; } .lr-bill em { font-style: normal; font-size: 15.5px; line-height: 1.35; }
 .lr-best { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-style: normal; font-weight: 750; font-size: 14px; color: #2C2150; background: #fff; border-radius: 999px; padding: 4px 12px; box-shadow: 0 6px 14px -6px rgba(44,33,80,.5); white-space: nowrap; }
 .lr-own { grid-column: 1 / -1; cursor: default; } .lr-own .lr-poster { height: 108px; } .lr-own .write { display: grid; gap: 12px; margin-top: 6px; } .lr-own > .lr-bill { gap: 9px; }
+[data-dark=true] .lr-room { color: var(--hs); background: linear-gradient(175deg, color-mix(in srgb, var(--h) 46%, #221A3A), color-mix(in srgb, var(--hd) 50%, #221A3A) 62%); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.16), 0 24px 40px -28px #000; }
+[data-dark=true] .lr-poster { background: radial-gradient(60% 78% at 50% 100%, rgba(255,255,255,.4), rgba(255,255,255,.13) 60%, transparent 62%); }
 
 /* Theatre */
 .lr-stage.stage { background: radial-gradient(120% 60% at 50% 0, color-mix(in srgb, var(--hd) 55%, #1C1533), #17112B 75%); color: #fff; }

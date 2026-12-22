@@ -5,7 +5,7 @@ import { NEWS, START_CASH, TICKERS, TICK_MS, biggestShare, last, newBook, step, 
 import { useGame } from "../store";
 import { confetti, play } from "../lib/juice";
 import { Cast } from "../components/Cast";
-import { Check, Spark } from "../components/Icons";
+import { Check } from "../components/Icons";
 import { AskPip } from "../components/AskPip";
 import { Btn, Count, Price, Sheet, pct, usd } from "../components/ui";
 
@@ -77,7 +77,7 @@ export function Floor() {
       </section>
 
       <section className="card grizz-review"><Cast who="grizz" size={92} mad={big.share > 0.5} /><div><h2>Get roasted by a professional</h2><p>Grizz reads your actual positions and trades, then tells you which habit will hurt you first.</p>
-        <Btn small disabled={!book.trades.length} onClick={() => setReview(true)}><Spark size={18} /> {book.trades.length ? "Review my trades" : "Make a trade first"}</Btn></div></section>
+        <Btn small disabled={!book.trades.length} onClick={() => setReview(true)}>{book.trades.length ? "Review my trades" : "Make a trade first"}</Btn></div></section>
 
       {book.trades.length > 0 && <section className="card"><h2>Recent trades</h2><ul className="trades">{book.trades.slice(0, 6).map((x) => <li key={x.at}><b className={x.side === "buy" ? "side-buy" : "side-sell"}>{x.side === "buy" ? "Bought" : "Sold"}</b><span>{x.qty.toFixed(2)} {x.sym} at {usd(x.price)}</span>{x.gain !== undefined && <b className={x.gain >= 0 ? "up" : "down"}>{x.gain >= 0 ? "+" : ""}{usd(x.gain)}</b>}</li>)}</ul><Btn small tone="ghost" onClick={() => setReset(true)}>Start over with $10,000</Btn></section>}
 

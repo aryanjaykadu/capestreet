@@ -7,6 +7,8 @@ import { Bolt, Chest, Chip, Shield, Streak } from "./Icons";
 import { Bar, Btn, Price } from "./ui";
 import { rivals } from "../lib/rivals";
 import { Cast } from "./Cast";
+import { Hero } from "../hero/Hero";
+import { useHero } from "../hero/store";
 
 export function Quests() {
   const g = useGame();
@@ -57,10 +59,11 @@ export function SideRail() {
 }
 
 export function Board({ rows }: { rows: ReturnType<typeof rivals> }) {
+  const look = useHero((h) => h.look);
   return (
     <ol className="board">
       {rows.map((r) => (
-        <li key={r.name} className={r.who ? "" : "you"}><b className="num">{r.rank}</b>{r.who ? <Cast who={r.who} size={38} /> : <Pip bust size={42} gaze={false} />}<span>{r.name}</span><em><Bolt size={16} /><span className="num">{r.xp}</span></em></li>
+        <li key={r.name} className={r.who ? "" : "you"}><b className="num">{r.rank}</b>{r.who ? <Cast who={r.who} size={38} /> : <Hero look={look} size={42} bust still />}<span>{r.name}</span><em><Bolt size={16} /><span className="num">{r.xp}</span></em></li>
       ))}
     </ol>
   );

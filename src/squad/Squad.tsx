@@ -34,7 +34,7 @@ export function Squad() {
   };
   return (
     <div className="page sq">
-      <header className="page-head"><div><h1>Squad</h1><p>{friends.length ? `${live} of ${friends.length} online` : "Real friends, real duels."}</p></div>
+      <header className="page-head"><div><h1>Squad</h1><p>{friends.length ? `${live} of ${friends.length} online` : "Chat with friends and duel them on finance questions."}</p></div>
         <span className={`sq-net ${s.net}`} role="status"><i />{s.net === "on" ? "Connected" : s.net === "failed" ? "No connection" : "Connecting"}</span></header>
       {s.net === "failed" && <section className="card sq-row"><p className="sq-grow">Couldn't start the connection. Check your internet and try again.</p><Btn small onClick={() => void start()}>Try again</Btn></section>}
       <Segments id="squad" value={s.tab} onChange={(tab) => useSquad.setState({ tab })} options={[{ id: "friends", label: "Friends" }, { id: "room", label: "Squad room" }]} />

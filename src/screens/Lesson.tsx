@@ -8,7 +8,7 @@ import { ExerciseView, answerText, givenText, grade, isReady, promptOf, shuffle,
 import { Pip, type Mood } from "../components/Pip";
 import { Cast } from "../components/Cast";
 import { Bar, Btn, Count, IconBtn, Sheet, hueVars, pop } from "../components/ui";
-import { Bolt, Cheddar, Close, Heart, Spark, Star, Streak } from "../components/Icons";
+import { Bolt, Cheddar, Close, Heart, Star, Streak } from "../components/Icons";
 import { MarginCall } from "../components/MarginCall";
 import { AskPip } from "../components/AskPip";
 import { buzz, confetti, play } from "../lib/juice";
@@ -184,7 +184,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
                 <h2>{say.current}</h2>
                 {!ok && ex.t !== "match" && <p className="answer">Answer: <b>{answerText(ex)}</b></p>}
                 <p>{ex.why}</p>
-                <button className="asklink" onClick={() => { play("squeak"); setAsking(true); }}><Spark size={18} /> {ok ? "Go deeper with Pip" : "Explain my mistake"}</button>
+                <button className="asklink" onClick={() => { play("squeak"); setAsking(true); }}><Pip bust size={34} gaze={false} /> {ok ? "Go deeper with Pip" : "Explain my mistake"}</button>
               </motion.div>
             )}
           </AnimatePresence>
