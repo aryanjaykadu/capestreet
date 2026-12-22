@@ -1,0 +1,281 @@
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import { FREE_ITEMS, ITEMS, PRICES, itemById, levelOf, questsFor, type QuestKind, type Slot } from "./data/items";
+import { STOPS, type Lesson } from "./data/course";
+import { newBook, newMarket, trade, type Book, type Market } from "./lib/market";
+
+export const MAX_HEARTS = 5;
+export const HEART_MS = 20 * 60_000;
+export const TRIAL_MS = 7 * 86_400_000;
+
+export const dayKey = (t = Date.now()) => {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+export const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
+
+export type PaletteId = "sorbet" | "blueberry" | "magenta" | "pistachio" | "butter";
+export interface LarpRecord { scene: string; title: string; bluff: number; at: number; }
+export interface MistakeRef { lesson: string; i: number; }
+export interface Settings { palette: PaletteId; mode: "auto" | "light" | "dark"; volume: number; haptics: boolean; calm: boolean; goal: number; }
+
+interface Data {
+  onboarded: boolean; fund: string; why: string;
+  xp: number; cheddar: number;
+  hearts: number; heartsAt: number;
+  streak: number; bestStreak: number; lastDay: string; stopLoss: number; boostUntil: number;
+  done: Record<string, number>; chests: Record<string, true>;
+  daily: Record<string, number>;
+  quest: { day: string; got: Partial<Record<QuestKind, number>>; claimed: string[] };
+  chestDay: string;
+  owned: string[]; outfit: Record<Slot, string>; body: { ears: number; horns: number; cheeks: number };
+  settings: Settings;
+  plusUntil: number; plusVia: "" | "trial" | "stripe"; trialUsed: boolean; claimed: string[];
+  badges: Record<string, number>;
+  mistakes: MistakeRef[];
+  book: Book; market: Market; missions: string[];
+  larps: LarpRecord[]; forged: Lesson[];
+  ai: { day: string; larp: number; forge: number };
+}
+
+export interface FinishResult { xp: number; cheddar: number; levelUp: number | null; streakUp: boolean; streak: number; badges: string[]; heart: boolean; }
+export interface FinishInput { id: string; mode: "lesson" | "boss" | "practice" | "forged"; right: number; total: number; bestCombo: number; }
+
+interface Actions {
+  set: (p: Partial<Data>) => void;
+  tune: (p: Partial<Settings>) => void;
+  loseHeart: () => void;
+  finish: (r: FinishInput) => FinishResult;
+  openPathChest: (id: string) => number;
+  openDailyChest: () => number;
+  claimQuest: (id: string) => number;
+  buy: (what: "hearts" | "stopLoss" | "boost") => boolean;
+  buyItem: (id: string) => boolean;
+  wear: (id: string) => void;
+  startTrial: () => boolean;
+  grant: (session: string, kind: string, cheddar: number) => boolean;
+  miss: (m: MistakeRef) => void;
+  fixed: (m: MistakeRef) => void;
+  doTrade: (side: "buy" | "sell", sym: string, qty: number, price: number) => boolean;
+  claimMission: (id: string, pay: number) => void;
+  spendAi: (kind: "larp" | "forge") => boolean;
+  refundAi: (kind: "larp" | "forge", paid: boolean) => void;
+  addLarp: (r: LarpRecord) => string[];
+  addForged: (l: Lesson) => void;
+  reset: () => void;
+}
+
+const fresh = (): Data => ({
+  onboarded: false, fund: "", why: "",
+  xp: 0, cheddar: 50, hearts: MAX_HEARTS, heartsAt: Date.now(),
+  streak: 0, bestStreak: 0, lastDay: "", stopLoss: 1, boostUntil: 0,
+  done: {}, chests: {}, daily: {},
+  quest: { day: "", got: {}, claimed: [] }, chestDay: "",
+  owned: [...FREE_ITEMS], outfit: { head: "horns", eyes: "noeyes", neck: "tie", fur: "sky", back: "office" },
+  body: { ears: 50, horns: 50, cheeks: 50 },
+  settings: { palette: "sorbet", mode: "light", volume: 0.6, haptics: true, calm: false, goal: 30 },
+  plusUntil: 0, plusVia: "", trialUsed: false, claimed: [],
+  badges: {}, mistakes: [],
+  book: newBook(), market: newMarket(), missions: [],
+  larps: [], forged: [], ai: { day: "", larp: 0, forge: 0 },
+});
+
+export const isPlus = (s: Pick<Data, "plusUntil">, now = Date.now()) => s.plusUntil > now;
+
+/** Hearts refill by the clock, so the live number is worked out rather than stored. */
+export function heartsNow(s: Pick<Data, "hearts" | "heartsAt">, now = Date.now()) {
+  if (s.hearts >= MAX_HEARTS) return { hearts: MAX_HEARTS, nextIn: 0 };
+  const gained = Math.max(0, Math.floor((now - s.heartsAt) / HEART_MS));
+  const hearts = Math.min(MAX_HEARTS, s.hearts + gained);
+  return { hearts, nextIn: hearts >= MAX_HEARTS ? 0 : HEART_MS - ((now - s.heartsAt) % HEART_MS) };
+}
+
+/** The streak someone still has today, allowing for missed days and stop-losses. */
+export function streakNow(s: Pick<Data, "streak" | "lastDay" | "stopLoss">, today = dayKey()) {
+  if (!s.lastDay) return 0;
+  const missed = daysBetween(s.lastDay, today) - 1;
+  return missed <= s.stopLoss ? s.streak : 0;
+}
+
+export const nextStop = (done: Record<string, number>, chests: Record<string, true>) =>
+  STOPS.findIndex((s) => (s.kind === "chest" ? !chests[s.id] : !(s.id in done)));
+
+const todayQuest = (q: Data["quest"]) => (q.day === dayKey() ? q : { day: dayKey(), got: {}, claimed: [] });
+const bump = (q: Data["quest"], add: Partial<Record<QuestKind, number>>, best: Partial<Record<QuestKind, number>> = {}) => {
+  const now = todayQuest(q);
+  const got = { ...now.got };
+  for (const [k, v] of Object.entries(add)) got[k as QuestKind] = (got[k as QuestKind] ?? 0) + v;
+  for (const [k, v] of Object.entries(best)) got[k as QuestKind] = Math.max(got[k as QuestKind] ?? 0, v);
+  return { ...now, got };
+};
+
+export const useGame = create<Data & Actions>()(
+  persist(
+    (set, get) => {
+      const award = (ids: string[]) => {
+        const have = get().badges;
+        const fresh = ids.filter((id) => !(id in have));
+        if (fresh.length) set({ badges: { ...have, ...Object.fromEntries(fresh.map((id) => [id, Date.now()])) } });
+        return fresh;
+      };
+      return {
+        ...fresh(),
+        set: (p) => set(p),
+        tune: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
+
+        loseHeart: () => set((s) => {
+          if (isPlus(s)) return s;
+          const now = Date.now();
+          const { hearts } = heartsNow(s, now);
+          // Keep the partial progress towards the next heart when one is already refilling.
+          const heartsAt = hearts >= MAX_HEARTS ? now : now - ((now - s.heartsAt) % HEART_MS);
+          return { hearts: Math.max(0, hearts - 1), heartsAt };
+        }),
+
+        finish: ({ id, mode, right, total, bestCombo }) => {
+          const s = get();
+          const now = Date.now(), today = dayKey(now);
+          const perfect = right === total;
+          const repeat = id in s.done;
+          const base = mode === "boss" ? 30 : mode === "practice" ? 8 : repeat ? 8 : 15;
+          const boosted = s.boostUntil > now;
+          const xp = Math.round((base + (perfect ? 5 : 0) + Math.min(5, Math.floor(bestCombo / 3))) * (boosted ? 2 : 1));
+          const cheddar = (mode === "boss" ? 25 : mode === "practice" ? 6 : repeat ? 4 : 12) + (perfect ? 5 : 0);
+
+          let { streak, stopLoss } = s;
+          const streakUp = s.lastDay !== today;
+          if (streakUp) {
+            const live = streakNow(s, today);
+            if (live && s.lastDay) stopLoss -= Math.max(0, daysBetween(s.lastDay, today) - 1);
+            streak = live + 1;
+          }
+          const before = levelOf(s.xp).level, after = levelOf(s.xp + xp).level;
+          const live = heartsNow(s, now);
+          const heart = mode === "practice" && live.hearts < MAX_HEARTS && !isPlus(s, now);
+          const done = mode === "lesson" || mode === "boss" ? { ...s.done, [id]: Math.max(s.done[id] ?? 0, right / total) } : s.done;
+
+          set({
+            xp: s.xp + xp, cheddar: s.cheddar + cheddar, done, streak, stopLoss,
+            bestStreak: Math.max(s.bestStreak, streak), lastDay: today,
+            daily: { ...s.daily, [today]: (s.daily[today] ?? 0) + xp },
+            quest: bump(s.quest, { xp, lesson: mode === "practice" ? 0 : 1, perfect: perfect ? 1 : 0, practice: mode === "practice" ? 1 : 0 }, { combo: bestCombo }),
+            ...(heart ? { hearts: live.hearts + 1, heartsAt: now - ((now - s.heartsAt) % HEART_MS) } : {}),
+          });
+          const badges = award([
+            "first", ...(perfect ? ["perfect"] : []), ...(streak >= 3 ? ["streak3"] : []), ...(streak >= 7 ? ["streak7"] : []),
+            ...(mode === "boss" ? ["boss"] : []), ...(id === "u7boss" ? ["quant"] : []), ...(s.cheddar + cheddar >= 500 ? ["rich"] : []),
+          ]);
+          return { xp, cheddar, levelUp: after > before ? after : null, streakUp, streak, badges, heart };
+        },
+
+        openPathChest: (id) => {
+          const s = get();
+          if (s.chests[id]) return 0;
+          const pay = 25 + (id.charCodeAt(1) - 48) * 5;
+          set({ chests: { ...s.chests, [id]: true }, cheddar: s.cheddar + pay });
+          return pay;
+        },
+        openDailyChest: () => {
+          const s = get();
+          if (s.chestDay === dayKey()) return 0;
+          const pay = (20 + Math.floor(Math.random() * 21)) * (isPlus(s) ? 2 : 1);
+          set({ chestDay: dayKey(), cheddar: s.cheddar + pay });
+          return pay;
+        },
+        claimQuest: (id) => {
+          const s = get();
+          const q = todayQuest(s.quest);
+          const quest = questsFor(q.day).find((x) => x.id === id);
+          if (!quest || q.claimed.includes(id) || (q.got[quest.kind] ?? 0) < quest.goal) return 0;
+          set({ quest: { ...q, claimed: [...q.claimed, id] }, cheddar: s.cheddar + quest.pay });
+          return quest.pay;
+        },
+
+        buy: (what) => {
+          const s = get();
+          const price = PRICES[what];
+          if (s.cheddar < price) return false;
+          if (what === "hearts" && (heartsNow(s).hearts >= MAX_HEARTS || isPlus(s))) return false;
+          if (what === "stopLoss" && s.stopLoss >= 3) return false;
+          const now = Date.now();
+          set({
+            cheddar: s.cheddar - price,
+            ...(what === "hearts" ? { hearts: MAX_HEARTS, heartsAt: now } : {}),
+            ...(what === "stopLoss" ? { stopLoss: s.stopLoss + 1 } : {}),
+            ...(what === "boost" ? { boostUntil: Math.max(now, s.boostUntil) + 15 * 60_000 } : {}),
+          });
+          return true;
+        },
+        buyItem: (id) => {
+          const s = get(), item = itemById(id);
+          if (s.owned.includes(id) || item.plus || s.cheddar < item.price) return false;
+          const owned = [...s.owned, id];
+          set({ owned, cheddar: s.cheddar - item.price, outfit: { ...s.outfit, [item.slot]: id } });
+          if (owned.filter((o) => ITEMS.some((i) => i.id === o && i.price > 0)).length >= 3) award(["dressed"]);
+          return true;
+        },
+        wear: (id) => set((s) => {
+          const item = itemById(id);
+          return s.owned.includes(id) || (item.plus && isPlus(s)) ? { outfit: { ...s.outfit, [item.slot]: id } } : s;
+        }),
+
+        startTrial: () => {
+          const s = get();
+          if (s.trialUsed || isPlus(s)) return false;
+          set({ trialUsed: true, plusUntil: Date.now() + TRIAL_MS, plusVia: "trial" });
+          return true;
+        },
+        grant: (session, kind, cheddar) => {
+          const s = get();
+          if (s.claimed.includes(session)) return false;
+          set({
+            claimed: [...s.claimed, session], cheddar: s.cheddar + cheddar,
+            ...(kind === "plus" ? { plusUntil: Math.max(Date.now(), s.plusUntil) + 31 * 86_400_000, plusVia: "stripe" as const } : {}),
+          });
+          return true;
+        },
+
+        miss: (m) => set((s) => ({ mistakes: [m, ...s.mistakes.filter((x) => x.lesson !== m.lesson || x.i !== m.i)].slice(0, 40) })),
+        fixed: (m) => set((s) => ({ mistakes: s.mistakes.filter((x) => x.lesson !== m.lesson || x.i !== m.i) })),
+
+        doTrade: (side, sym, qty, price) => {
+          const s = get();
+          const book = trade(s.book, side, sym, qty, price);
+          if (!book) return false;
+          set({ book, quest: bump(s.quest, { trade: 1 }) });
+          if (book.trades.length >= 5) award(["trader"]);
+          return true;
+        },
+        claimMission: (id, pay) => set((s) => (s.missions.includes(id) ? s : { missions: [...s.missions, id], cheddar: s.cheddar + pay })),
+
+        spendAi: (kind) => {
+          const s = get();
+          const ai = s.ai.day === dayKey() ? s.ai : { day: dayKey(), larp: 0, forge: 0 };
+          const free = isPlus(s) || ai[kind] < 1;
+          if (!free && s.cheddar < PRICES[kind]) return false;
+          set({ ai: { ...ai, [kind]: ai[kind] + 1 }, cheddar: free ? s.cheddar : s.cheddar - PRICES[kind] });
+          return true;
+        },
+        refundAi: (kind, paid) => set((s) => ({ ai: { ...s.ai, [kind]: Math.max(0, s.ai[kind] - 1) }, cheddar: s.cheddar + (paid ? PRICES[kind] : 0) })),
+        addLarp: (r) => {
+          const s = get();
+          const today = dayKey();
+          set({
+            larps: [r, ...s.larps].slice(0, 20), xp: s.xp + 25, cheddar: s.cheddar + 15,
+            daily: { ...s.daily, [today]: (s.daily[today] ?? 0) + 25 }, quest: bump(s.quest, { xp: 25, larp: 1 }),
+          });
+          return award(["larp", ...(r.bluff < 25 ? ["legit"] : [])]);
+        },
+        addForged: (l) => { set((s) => ({ forged: [l, ...s.forged].slice(0, 12) })); award(["forge"]); },
+        reset: () => set(fresh()),
+      };
+    },
+    { name: "pipsqueak-v1" },
+  ),
+);
+
+/** What the next AI session costs right now: 0 when it's free. */
+export function aiPrice(s: Pick<Data, "ai" | "plusUntil">, kind: "larp" | "forge") {
+  if (isPlus(s)) return 0;
+  return s.ai.day === dayKey() && s.ai[kind] >= 1 ? PRICES[kind] : 0;
+}

@@ -1,0 +1,49 @@
+import { PACKS, PLUS_USD } from "../src/data/items.js";
+import { HttpError, body, fail, json, limit } from "./_lib/claude.js";
+
+const ITEMS: Record<string, { name: string; usd: number; kind: "plus" | "pack"; cheddar: number }> = {
+  plus: { name: "Blue Chip, one month", usd: PLUS_USD, kind: "plus", cheddar: 0 },
+  ...Object.fromEntries(PACKS.map((p) => [p.id, { name: `${p.name} of ${p.cheddar} cheddar`, usd: p.usd, kind: "pack" as const, cheddar: p.cheddar }])),
+};
+
+async function stripe(path: string, form?: Record<string, string>) {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) throw new HttpError(503, "Payments aren't switched on for this server.", "no_pay");
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: form ? "POST" : "GET",
+    headers: { authorization: `Bearer ${key}`, ...(form ? { "content-type": "application/x-www-form-urlencoded" } : {}) },
+    body: form && new URLSearchParams(form),
+  });
+  const data = await res.json();
+  if (!res.ok) { console.error("stripe", res.status, data?.error?.message); throw new HttpError(502, "Stripe couldn't open that checkout. Nothing was charged."); }
+  return data;
+}
+
+export async function POST(req: Request) {
+  try {
+    limit(req, "checkout", 20);
+    const id = String((await body(req)).item);
+    const item = Object.hasOwn(ITEMS, id) ? ITEMS[id] : undefined;
+    if (!item) throw new HttpError(400, "That item isn't in the shop.");
+    const origin = new URL(req.url).origin;
+    const s = await stripe("checkout/sessions", {
+      mode: "payment", success_url: `${origin}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${origin}/?checkout=cancelled`,
+      "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "usd",
+      "line_items[0][price_data][unit_amount]": String(Math.round(item.usd * 100)), "line_items[0][price_data][product_data][name]": item.name,
+      "metadata[item]": id,
+    });
+    return json({ url: s.url });
+  } catch (e) { return fail(e); }
+}
+
+/** The price and the reward both come from this file, never from the browser. */
+export async function GET(req: Request) {
+  try {
+    limit(req, "confirm", 40);
+    const id = new URL(req.url).searchParams.get("session_id") ?? "";
+    if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) throw new HttpError(400, "That isn't a checkout session.");
+    const s = await stripe(`checkout/sessions/${id}`);
+    const item = ITEMS[s.metadata?.item];
+    return json({ paid: s.payment_status === "paid" && !!item, kind: item?.kind ?? "", cheddar: item?.cheddar ?? 0 });
+  } catch (e) { return fail(e); }
+}

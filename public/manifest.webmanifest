@@ -1,0 +1,10 @@
+{
+  "name": "Pipsqueak Capital",
+  "short_name": "Pipsqueak",
+  "description": "Learn money, markets and quant like a game.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7E3EC",
+  "theme_color": "#F7E3EC",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

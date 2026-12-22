@@ -1,0 +1,242 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { LESSONS, UNITS, findLesson, questionsOf, unitOf, type Exercise, type Hue } from "../data/course";
+import { BADGES, titleFor } from "../data/items";
+import { heartsNow, isPlus, useGame, type FinishResult, type MistakeRef } from "../store";
+import { ExerciseView, answerText, givenText, grade, isReady, promptOf, shuffle, type Answer } from "../components/Exercises";
+import { Pip, type Mood } from "../components/Pip";
+import { Cast } from "../components/Cast";
+import { Bar, Btn, Count, IconBtn, Sheet, hueVars, pop } from "../components/ui";
+import { Bolt, Cheddar, Close, Heart, Spark, Star, Streak } from "../components/Icons";
+import { MarginCall } from "../components/MarginCall";
+import { AskPip } from "../components/AskPip";
+import { buzz, confetti, play } from "../lib/juice";
+import { useNav } from "../nav";
+
+export type Run =
+  | { mode: "lesson"; id: string } | { mode: "boss"; id: string; skip?: boolean }
+  | { mode: "practice" } | { mode: "forged"; id: string };
+interface Card { ex: Exercise; key: number; ref?: MistakeRef; retry?: boolean; }
+
+function deal(run: Run): { title: string; hue: Hue; cards: Card[] } {
+  const g = useGame.getState();
+  const card = (ex: Exercise, i: number, ref?: MistakeRef): Card => ({ ex, key: i, ref });
+  if (run.mode === "lesson") {
+    const l = findLesson(run.id)!;
+    return { title: l.title, hue: unitOf(run.id).hue, cards: l.ex.map((ex, i) => card(ex, i, { lesson: l.id, i })) };
+  }
+  if (run.mode === "forged") {
+    const l = g.forged.find((f) => f.id === run.id)!;
+    return { title: l.title, hue: "magenta", cards: l.ex.map((ex, i) => card(ex, i)) };
+  }
+  const pool = (ids: string[]) => ids.flatMap((id) => (findLesson(id)?.ex ?? []).map((ex, i) => ({ ex, ref: { lesson: id, i } }))).filter((c) => c.ex.t !== "teach");
+  if (run.mode === "boss") {
+    const u = UNITS.find((x) => run.id.startsWith(x.id))!;
+    return { title: `Grizz: ${u.title}`, hue: u.hue, cards: shuffle(pool(u.lessons.map((l) => l.id))).slice(0, 10).map((c, i) => card(c.ex, i, c.ref)) };
+  }
+  const old = g.mistakes.slice(0, 6).flatMap((m) => { const ex = findLesson(m.lesson)?.ex[m.i]; return ex ? [{ ex, ref: m }] : []; });
+  const seen = Object.keys(g.done).filter((id) => findLesson(id));
+  const rest = shuffle(pool(seen.length ? seen : [LESSONS[0].id])).filter((c) => !old.some((o) => o.ex === c.ex));
+  return { title: "Practice drill", hue: "mint", cards: [...old, ...rest].slice(0, 6).map((c, i) => card(c.ex, i, c.ref)) };
+}
+
+const YAY = ["Nice fill!", "Green candle!", "That's alpha.", "Textbook.", "Clean entry.", "Sharp."];
+const NAY = ["Not quite.", "Red candle.", "Slipped.", "Close, but no."];
+
+export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () => void; onPaywall: () => void }) {
+  const { title, hue, cards } = useMemo(() => deal(run), []);
+  const total = useMemo(() => questionsOf(cards.map((c) => c.ex)).length, [cards]);
+  const [queue, setQueue] = useState(cards);
+  const [at, setAt] = useState(0);
+  const [value, setValue] = useState<Answer>(null);
+  const [ok, setOk] = useState<boolean | null>(null);
+  const [cleared, setCleared] = useState(0);
+  const [combo, setCombo] = useState(0);
+  const [hp, setHp] = useState(100);
+  const [hit, setHit] = useState<{ n: number; dmg: number; crit: boolean } | null>(null);
+  const [result, setResult] = useState<FinishResult | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  const [broke, setBroke] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const stat = useRef({ right: 0, best: 0, asked: 0 });
+  const say = useRef("");
+
+  const game = useGame();
+  const ai = useNav((n) => n.status?.ai);
+  const plus = isPlus(game);
+  const hearts = heartsNow(game).hearts;
+  const risky = run.mode === "lesson" || run.mode === "boss";
+  const boss = run.mode === "boss";
+  const card = queue[at];
+  const ex = card?.ex;
+
+  const submit = useCallback((v: Answer) => {
+    if (!ex || ex.t === "teach") return;
+    const good = grade(ex, v);
+    setOk(good);
+    if (!card.retry) stat.current.asked++;
+    if (good) {
+      const c = combo + 1;
+      setCombo(c); setCleared((n) => n + 1);
+      stat.current.best = Math.max(stat.current.best, c);
+      if (!card.retry) stat.current.right++;
+      if (card.ref) game.fixed(card.ref);
+      if (boss) { const crit = c >= 3; const dmg = crit ? 20 : 13; setHp((h) => Math.max(0, h - dmg)); setHit({ n: Date.now(), dmg, crit }); }
+      say.current = YAY[Math.floor(Math.random() * YAY.length)];
+      play("right"); buzz(14);
+    } else {
+      setCombo(0);
+      if (card.ref) game.miss(card.ref);
+      if (risky) game.loseHeart();
+      setQueue((q) => [...q, { ...card, key: q.length + 100, retry: true }]);
+      say.current = NAY[Math.floor(Math.random() * NAY.length)];
+      play(boss ? "growl" : "wrong"); buzz([30, 50, 30]);
+    }
+  }, [ex, card, combo, boss, risky, game]);
+
+  const finish = () => {
+    const { right, asked, best } = stat.current;
+    const id = run.mode === "practice" ? "practice" : run.id;
+    if (run.mode === "boss" && run.skip) {
+      // Jumping ahead clears everything below this boss.
+      const done = { ...game.done }, chests = { ...game.chests };
+      for (const u of UNITS.slice(0, UNITS.findIndex((x) => run.id.startsWith(x.id)) + 1)) { u.lessons.forEach((l) => { done[l.id] ??= 0; }); chests[`${u.id}chest`] = true; if (!run.id.startsWith(u.id)) done[`${u.id}boss`] ??= 0; }
+      game.set({ done, chests });
+    }
+    setResult(useGame.getState().finish({ id, mode: run.mode, right, total: Math.max(1, asked), bestCombo: best }));
+  };
+
+  const next = useCallback(() => {
+    if (!ex) return;
+    if (ok === false && risky && !plus && heartsNow(useGame.getState()).hearts <= 0) { setBroke(true); play("growl"); return; }
+    if ((boss && hp <= 0) || at + 1 >= queue.length) return finish();
+    setAt(at + 1); setValue(null); setOk(null); setHit(null);
+  }, [ex, ok, at, queue, hp, plus]);
+
+  const ready = !!ex && isReady(ex, ex.t === "slide" && value === null ? ex.start : value) && !(ex.t === "slide" && value === null);
+  const primary = () => {
+    if (!ex) return;
+    if (ex.t === "teach" || ok !== null) { if (ex.t === "teach") play("tap"); next(); }
+    else if (ready) submit(value);
+  };
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" || result || broke || leaving || asking) return;
+      e.preventDefault(); primary();
+    };
+    addEventListener("keydown", k); return () => removeEventListener("keydown", k);
+  });
+  useEffect(() => { document.body.classList.add("locked"); return () => document.body.classList.remove("locked"); }, []);
+
+  if (result) return <Results result={result} run={run} title={title} right={stat.current.right} asked={stat.current.asked} hue={hue} onDone={onExit} />;
+  if (!ex) return null;
+
+  const auto = ex.t === "swipe" || ex.t === "match";
+  const mood: Mood = ok === null ? (combo >= 3 ? "smug" : "think") : ok ? "happy" : "shock";
+  return (
+    <motion.div className="lesson" style={hueVars(hue)} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 260, damping: 30 }}>
+      <header className="lesson-top">
+        <IconBtn label="Leave lesson" onClick={() => (cleared || at ? setLeaving(true) : onExit())}><Close size={20} /></IconBtn>
+        {boss
+          ? <div className="boss-hp"><span>Grizz</span><Bar big value={hp / 100} color="#B5527F" label="Grizz's health" /></div>
+          : <Bar big value={(cleared + queue.slice(0, at).filter((c) => c.ex.t === "teach").length) / Math.max(1, total + cards.filter((c) => c.ex.t === "teach").length)} color="var(--h)" label="Lesson progress" />}
+        {risky && <motion.span key={hearts} className="hearts" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={pop}><Heart size={26} /><b className="num">{plus ? "∞" : hearts}</b></motion.span>}
+      </header>
+
+      <main className="lesson-main">
+        <AnimatePresence mode="wait">
+          <motion.section key={card.key} className={`ex ex-${ex.t}`} initial={{ x: 70, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -70, opacity: 0 }} transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}>
+            {ex.t === "teach" ? (
+              <div className="teach">
+                <Pip mood="idle" size={150} />
+                <motion.div className="teach-card" initial={{ scale: 0.92, y: 18 }} animate={{ scale: 1, y: 0 }} transition={pop}>
+                  {ex.big && <strong>{ex.big}</strong>}
+                  <h1>{ex.title}</h1><p>{ex.body}</p>
+                </motion.div>
+              </div>
+            ) : (
+              <>
+                <div className="ask">
+                  {boss
+                    ? <motion.div className="boss-face" key={hit?.n ?? "b"} animate={hit ? { x: [0, -12, 12, -7, 7, 0], rotate: [0, -6, 6, 0] } : ok === false ? { scale: [1, 1.2, 1] } : {}} transition={{ duration: 0.45 }}><Cast who="grizz" size={96} mad={ok === false} />{hit && <motion.b className={hit.crit ? "crit" : ""} initial={{ y: 0, opacity: 1, scale: 0.6 }} animate={{ y: -46, opacity: 0, scale: 1.3 }} transition={{ duration: 1 }}>{hit.crit ? "Crit " : ""}−{hit.dmg}</motion.b>}</motion.div>
+                    : <Pip bust size={104} mood={mood} />}
+                  <h1>{card.retry && <em>Second try</em>}{ex.t === "swipe" ? (ex.l === "Myth" ? "Myth or legit?" : "Swipe your answer") : ex.t === "match" ? "Match the pairs" : ex.q}</h1>
+                </div>
+                <ExerciseView ex={ex} value={value} ok={ok} locked={ok !== null} set={(v, go) => { setValue(v); if (go) submit(v); }} />
+              </>
+            )}
+          </motion.section>
+        </AnimatePresence>
+      </main>
+
+      <footer className={`lesson-foot ${ok === null ? "" : ok ? "is-right" : "is-wrong"}`}>
+        <AnimatePresence>{combo >= 3 && ok && <motion.div className="combo" key={combo} initial={{ scale: 0, rotate: -14 }} animate={{ scale: 1, rotate: -5 }} exit={{ scale: 0 }} transition={pop}>{combo} in a row</motion.div>}</AnimatePresence>
+        <div className="lesson-foot-in">
+          <AnimatePresence initial={false}>
+            {ok !== null && ex.t !== "teach" && (
+              <motion.div className="feedback" aria-live="polite" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} transition={{ type: "spring", stiffness: 380, damping: 32 }}>
+                <h2>{say.current}</h2>
+                {!ok && ex.t !== "match" && <p className="answer">Answer: <b>{answerText(ex)}</b></p>}
+                <p>{ex.why}</p>
+                {ai && <button className="asklink" onClick={() => { play("squeak"); setAsking(true); }}><Spark size={18} /> {ok ? "Go deeper with Pip" : "Explain my mistake"}</button>}
+              </motion.div>
+            )}
+          </AnimatePresence>
+          {(ok !== null || !auto) && (
+            <Btn full quiet tone={ok === null ? "hue" : ok ? "good" : "bad"} disabled={ok === null && ex.t !== "teach" && !ready} onClick={primary}>
+              {ex.t === "teach" ? "Got it" : ok === null ? "Check" : boss && hp <= 0 ? "Finish him" : "Continue"}
+            </Btn>
+          )}
+          {auto && ok === null && <p className="foot-hint">{ex.t === "swipe" ? "Drag the card, or use the buttons" : "Tap one on each side"}</p>}
+        </div>
+      </footer>
+
+      <Sheet open={leaving} onClose={() => setLeaving(false)}>
+        <div className="center-sheet"><Pip mood="sad" size={130} /><h2>Leave this one?</h2><p>You'll lose your progress in “{title}”.</p><Btn full onClick={() => setLeaving(false)}>Keep going</Btn><Btn full tone="ghost" onClick={onExit}>Leave</Btn></div>
+      </Sheet>
+      <MarginCall open={broke} inLesson onClose={onExit} onPaywall={onPaywall} onFixed={() => { setBroke(false); setAt((a) => a + 1); setValue(null); setOk(null); setHit(null); }} />
+      <AskPip open={asking} onClose={() => setAsking(false)} kind="why"
+        context={JSON.stringify({ topic: title, question: promptOf(ex), options: ex.t === "pick" ? ex.opts : undefined, learner_answer: givenText(ex, value), correct_answer: answerText(ex) || "(matching)", learner_was_right: ok, textbook_explanation: ex.t === "teach" ? "" : ex.why, recent_mistakes: game.mistakes.slice(0, 5).flatMap((m) => { const e = findLesson(m.lesson)?.ex[m.i]; return e ? [promptOf(e)] : []; }) })}
+        opener={ok ? "Take me one level deeper on this." : "Why was my answer wrong?"} />
+    </motion.div>
+  );
+}
+
+function Results({ result: r, run, title, right, asked, hue, onDone }: { result: FinishResult; run: Run; title: string; right: number; asked: number; hue: Hue; onDone: () => void }) {
+  const [page, setPage] = useState<"score" | "level">("score");
+  const perfect = right === asked;
+  useEffect(() => { play("win"); buzz([20, 40, 20, 40, 60]); confetti(perfect ? 1.3 : 0.8); const t = setTimeout(() => play("coin"), 900); return () => clearTimeout(t); }, []);
+  const go = () => { if (page === "score" && r.levelUp) { setPage("level"); play("level"); confetti(1.4); } else onDone(); };
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); go(); } }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); });
+  const badges = BADGES.filter((b) => r.badges.includes(b.id));
+  return (
+    <motion.div className="results" style={hueVars(hue)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ y: "100%" }}>
+      <AnimatePresence mode="wait">
+        {page === "score" ? (
+          <motion.div key="s" className="results-in" exit={{ opacity: 0, scale: 0.9 }}>
+            <motion.div className="results-pip" initial={{ y: 80, scale: 0.6 }} animate={{ y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 240, damping: 13 }}><Pip mood="happy" size={200} /></motion.div>
+            <h1>{run.mode === "boss" ? "Grizz is out of excuses" : perfect ? "Not a single slip" : run.mode === "practice" ? "Sharper already" : "Lesson closed"}</h1>
+            <p>{run.mode === "boss" ? "You just argued a bear off his own trading floor." : title}</p>
+            <div className="results-stats">
+              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...pop, delay: 0.25 }}><small>XP</small><b><Bolt size={26} /><Count to={r.xp} pre="+" /></b></motion.div>
+              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...pop, delay: 0.37 }}><small>Cheddar</small><b><Cheddar size={26} /><Count to={r.cheddar} pre="+" /></b></motion.div>
+              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...pop, delay: 0.49 }}><small>First try</small><b><Star size={24} color="#DDA93F" /><Count to={Math.round((right / Math.max(1, asked)) * 100)} post="%" /></b></motion.div>
+            </div>
+            <div className="results-extra">
+              {r.streakUp && <motion.span initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}><Streak size={26} /> {r.streak}-day streak</motion.span>}
+              {r.heart && <motion.span initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}><Heart size={24} /> You earned a heart back</motion.span>}
+              {badges.map((b, i) => <motion.span key={b.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 + i * 0.1 }}><Star size={22} color="#B5527F" /> New badge: {b.name}</motion.span>)}
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div key="l" className="results-in level-up" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={pop}>
+            <div className="rays" aria-hidden="true" />
+            <Pip mood="smug" size={220} />
+            <h1>Level {r.levelUp}</h1><p>Your card now says</p><strong className="titlecard">{titleFor(r.levelUp!)}</strong>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <div className="results-foot"><Btn full tone="hue" onClick={go}>Continue</Btn></div>
+    </motion.div>
+  );
+}
