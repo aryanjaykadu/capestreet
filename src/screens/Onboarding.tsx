@@ -1,47 +1,67 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Slider from "@mui/material/Slider";
 import { AnimatePresence, motion } from "motion/react";
 import { useGame } from "../store";
-import { useNav } from "../nav";
-import { Pip, type Mood } from "../components/Pip";
-import { Bar, Btn, pop } from "../components/ui";
-import { confetti, play } from "../lib/juice";
+import { useNav, type Tab } from "../nav";
+import { Bar, Btn, hueVars, pop } from "../components/ui";
+import { Mark } from "../components/Logo";
+import { Tilt } from "../components/Fx";
+import { burst } from "../components/Fx";
+import { buzz, confetti, play } from "../lib/juice";
 import { Bolt } from "../components/Icons";
+import { Hero } from "../hero/Hero";
+import { useHero } from "../hero/store";
+import { DEFAULT_LOOK, randomLook } from "../hero/types";
+import { LEVEL_COUNT, TRACKS } from "../tracks";
+import { Glyph } from "./Learn";
 
-const WHY = [
-  { id: "nod", text: "I nod when people say “yield curve”", hint: "We'll start at street level." },
-  { id: "pay", text: "I want to invest my first paycheck", hint: "Good instinct. Basics first." },
-  { id: "quant", text: "I want to break into quant", hint: "The penthouse is on floor 7. You can jump ahead." },
-  { id: "fun", text: "I just like the mouse", hint: "Pip likes you too." },
-];
 const PACE = ["Sleepy", "Casual", "Serious", "Feral"];
 
 export function Onboarding() {
-  const g = useGame();
+  const g = useGame(), hero = useHero();
   const [step, setStep] = useState(0);
-  const [why, setWhy] = useState("");
-  const [fund, setFund] = useState("");
+  const [roll, setRoll] = useState(0);
+  const [track, setTrack] = useState("stocks");
   const [goal, setGoal] = useState(30);
   const pace = goal < 20 ? 0 : goal < 45 ? 1 : goal < 75 ? 2 : 3;
-  const moods: Mood[][] = [["idle"], [why ? "happy" : "think"], ["smug"], [["sleep", "idle", "smug", "shock"][pace] as Mood]];
-  const next = () => {
-    if (step < 3) return setStep(step + 1);
-    g.set({ onboarded: true, why, fund: fund.trim() || "Pipsqueak" });
-    g.tune({ goal });
-    play("bell"); confetti(1.2);
-    useNav.getState().open({ toast: "The market is open. Good luck in there." });
+  const looks = useMemo(() => [roll ? randomLook() : DEFAULT_LOOK, ...Array.from({ length: 5 }, () => randomLook())], [roll]);
+
+  const finish = (tab: Tab) => {
+    const first = TRACKS.find((t) => t.id === track)?.skills[0].id ?? TRACKS[0].skills[0].id;
+    if (!hero.name.trim()) hero.rename("Captain Compound");
+    g.set({ onboarded: true, why: track, fund: hero.name.slice(0, 16) }); g.tune({ goal });
+    play("bell"); confetti(1.2); burst(innerWidth / 2, innerHeight / 2, "SUIT UP!", 2);
+    const nav = useNav.getState();
+    nav.go(tab);
+    if (tab === "learn") setTimeout(() => nav.start({ mode: "lesson", id: `${first}:1` }), 500);
   };
+  const next = () => { play("whoosh"); if (step < 2) setStep(step + 1); else finish("learn"); };
+
   return (
     <div className="onboard">
-      <div className="onboard-bar"><Bar value={(step + 1) / 4} label="Setup progress" color="var(--accent)" /></div>
-      <motion.div className="onboard-pip" key={step === 3 ? `p${pace}` : step} initial={{ y: 40, scale: 0.8 }} animate={{ y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 14 }} onClick={() => play("squeak")}><Pip size={step ? 190 : 260} mood={moods[step][0]} /></motion.div>
+      {step > 0 && <div className="onboard-bar"><Bar value={(step + 1) / 3} label="Setup progress" color="var(--accent)" /></div>}
       <AnimatePresence mode="wait">
-        <motion.form key={step} className="onboard-step" onSubmit={(e) => { e.preventDefault(); if (step !== 1 || why) { play("tap"); next(); } }} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.2 }}>
-          {step === 0 && <><h1>Hi, I'm Pip. I'm a bull.</h1><p>Okay, I'm a mouse in cardboard horns. I faked my way into a hedge fund, and now I have to learn finance before anyone notices. Come with me?</p></>}
-          {step === 1 && <><h1>What brings you to the tower?</h1><div className="ex-stack">{WHY.map((w, i) => <motion.button type="button" key={w.id} className={`opt ${why === w.id ? "on" : ""}`} aria-pressed={why === w.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...pop, delay: i * 0.05 }} onClick={() => { play("tick"); setWhy(w.id); }}><span>{w.text}{why === w.id && <small>{w.hint}</small>}</span></motion.button>)}</div></>}
-          {step === 2 && <><h1>Name your fund</h1><p>Every serious fund is one confident noun followed by “Capital”.</p><label className="fund-input"><input autoFocus value={fund} maxLength={16} placeholder="Pipsqueak" aria-label="Fund name" onChange={(e) => setFund(e.target.value.replace(/[^\p{L}\p{N} '&-]/gu, ""))} /><b>Capital</b></label></>}
-          {step === 3 && <><h1>How hard do you want to go?</h1><div className="pace"><strong>{PACE[pace]}</strong><span className="price"><Bolt size={22} /><span className="num">{goal}</span> XP a day</span></div><Slider aria-label="Daily XP goal" value={goal} min={10} max={100} step={5} onChange={(_, v) => { play("tick"); setGoal(v as number); }} /><p>About {Math.max(1, Math.round(goal / 18))} {Math.round(goal / 18) > 1 ? "lessons" : "lesson"} a day. You can change it any time.</p></>}
-          <Btn full type="submit" quiet disabled={step === 1 && !why}>{["Let's fake it", "That's me", "Print the cards", "Ring the bell"][step]}</Btn>
+        <motion.form key={step} className="onboard-step" onSubmit={(e) => { e.preventDefault(); next(); }} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ type: "spring", stiffness: 420, damping: 36 }}>
+          {step === 0 && <div className="splash">
+            <div className="splash-fan">{[looks[1], looks[0], looks[2]].map((l, i) => <motion.div key={i} className="splash-card" style={{ background: `linear-gradient(170deg, ${l.bg}, #fff)`, zIndex: i === 1 ? 2 : 1 }} initial={{ y: 180, rotate: 0, x: 0, opacity: 0 }} animate={{ y: i === 1 ? 0 : 26, x: (i - 1) * 104, rotate: (i - 1) * 11, opacity: 1 }} transition={{ type: "spring", stiffness: 170, damping: 15, delay: 0.12 + i * 0.09 }}><Tilt max={12} foil><div className="splash-in"><Hero look={l} size={196} mood={i === 1 ? "happy" : "smug"} /></div></Tilt></motion.div>)}</div>
+            <div className="splash-brand"><Mark size={58} /><h1>Cape Street</h1></div>
+            <p>Everyone in finance is wearing a costume. Earn yours. Learn the real thing, trade live prices with practice money, and find out where you're bluffing.</p>
+          </div>}
+          {step === 1 && <>
+            <h1>Pick your hero</h1>
+            <div className="starter">{looks.map((l, i) => { const on = JSON.stringify(l) === JSON.stringify(hero.look); return <motion.button type="button" key={`${roll}${i}`} aria-label={`Starter hero ${i + 1}`} aria-pressed={on} className={on ? "on" : ""} style={{ background: l.bg }} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} whileTap={{ scale: 0.9 }} transition={{ ...pop, delay: i * 0.03 }} onClick={() => { play("coin"); hero.set(l); }}><Hero look={l} size={108} mood={on ? "happy" : "idle"} /></motion.button>; })}</div>
+            <div className="two"><Btn tone="white" quiet type="button" onClick={() => { play("whoosh"); setRoll(roll + 1); }}>Shuffle</Btn><Btn tone="white" quiet type="button" onClick={() => finish("hero")}>Use my photo</Btn></div>
+            <label className="fund-input"><input value={hero.name} maxLength={22} placeholder="Captain Compound" aria-label="Hero name" onChange={(e) => hero.rename(e.target.value)} /></label>
+          </>}
+          {step === 2 && <>
+            <h1>Where do you want to start?</h1>
+            <div className="starter-tracks">{TRACKS.map((t) => <motion.button type="button" key={t.id} whileTap={{ scale: 0.94 }} style={hueVars(t.hue)} aria-pressed={track === t.id} className={track === t.id ? "on" : ""} onClick={() => { play("tick"); setTrack(t.id); }}><Glyph id={t.id} size={34} /><b>{t.name}</b></motion.button>)}</div>
+            <div className="pace"><strong>{PACE[pace]}</strong><span className="price"><Bolt size={22} /><span className="num">{goal}</span> XP a day</span></div>
+            <Slider aria-label="Daily XP goal" value={goal} min={10} max={100} step={5} onChange={(_, v) => { if (v !== goal) { play("tick"); buzz(5); } setGoal(v as number); }} />
+            <p>{LEVEL_COUNT.toLocaleString("en-US")} levels across six tracks. You can switch any time.</p>
+          </>}
+          <Btn full type="submit" quiet>{["Suit up", "This is me", "Start level 1"][step]}</Btn>
+          {step === 0 && <p className="muted">Practice money only. It teaches ideas and isn't financial advice.</p>}
         </motion.form>
       </AnimatePresence>
     </div>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { LESSONS, UNITS, findLesson, questionsOf, unitOf, type Exercise, type Hue } from "../data/course";
+import { LESSONS, UNITS, findLesson as inTower, questionsOf, unitOf, type Exercise, type Hue, type Lesson } from "../data/course";
+import { buildLevel, parseLevelId, trackOf } from "../tracks";
 import { BADGES, titleFor } from "../data/items";
 import { heartsNow, isPlus, useGame, type FinishResult, type MistakeRef } from "../store";
 import { ExerciseView, answerText, givenText, grade, isReady, promptOf, shuffle, type Answer } from "../components/Exercises";
@@ -11,11 +12,17 @@ import { Bolt, Cheddar, Close, Heart, Spark, Star, Streak } from "../components/
 import { MarginCall } from "../components/MarginCall";
 import { AskPip } from "../components/AskPip";
 import { buzz, confetti, play } from "../lib/juice";
-import { useNav } from "../nav";
+import { burst, shake } from "../components/Fx";
+import { Hero } from "../hero/Hero";
+import { useHero } from "../hero/store";
 
 export type Run =
   | { mode: "lesson"; id: string } | { mode: "boss"; id: string; skip?: boolean }
   | { mode: "practice" } | { mode: "forged"; id: string };
+
+/** Tower lessons are written by hand. Track levels are built on demand, the same way every time. */
+const findLesson = (id: string): Lesson | undefined => { const p = parseLevelId(id); return p ? buildLevel(p.skillId, p.level) : inTower(id); };
+const hueOf = (id: string): Hue => { const p = parseLevelId(id); return p ? trackOf(p.skillId)!.hue : unitOf(id).hue; };
 interface Card { ex: Exercise; key: number; ref?: MistakeRef; retry?: boolean; }
 
 function deal(run: Run): { title: string; hue: Hue; cards: Card[] } {
@@ -23,7 +30,7 @@ function deal(run: Run): { title: string; hue: Hue; cards: Card[] } {
   const card = (ex: Exercise, i: number, ref?: MistakeRef): Card => ({ ex, key: i, ref });
   if (run.mode === "lesson") {
     const l = findLesson(run.id)!;
-    return { title: l.title, hue: unitOf(run.id).hue, cards: l.ex.map((ex, i) => card(ex, i, { lesson: l.id, i })) };
+    return { title: l.title, hue: hueOf(run.id), cards: l.ex.map((ex, i) => card(ex, i, { lesson: l.id, i })) };
   }
   if (run.mode === "forged") {
     const l = g.forged.find((f) => f.id === run.id)!;
@@ -61,8 +68,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
   const stat = useRef({ right: 0, best: 0, asked: 0 });
   const say = useRef("");
 
-  const game = useGame();
-  const ai = useNav((n) => n.status?.ai);
+  const game = useGame(), look = useHero((h) => h.look);
   const plus = isPlus(game);
   const hearts = heartsNow(game).hearts;
   const risky = run.mode === "lesson" || run.mode === "boss";
@@ -83,14 +89,14 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
       if (card.ref) game.fixed(card.ref);
       if (boss) { const crit = c >= 3; const dmg = crit ? 20 : 13; setHp((h) => Math.max(0, h - dmg)); setHit({ n: Date.now(), dmg, crit }); }
       say.current = YAY[Math.floor(Math.random() * YAY.length)];
-      play("right"); buzz(14);
+      play(c >= 3 ? "pow" : "right"); burst(innerWidth / 2, innerHeight * 0.42, c >= 5 ? "UNSTOPPABLE!" : c === 4 ? "KA-CHING!" : c === 3 ? "POW!" : c === 2 ? "ZAP!" : "", c >= 3 ? 1.7 : 1);
     } else {
       setCombo(0);
       if (card.ref) game.miss(card.ref);
       if (risky) game.loseHeart();
       setQueue((q) => [...q, { ...card, key: q.length + 100, retry: true }]);
       say.current = NAY[Math.floor(Math.random() * NAY.length)];
-      play(boss ? "growl" : "wrong"); buzz([30, 50, 30]);
+      play(boss ? "growl" : "wrong"); shake();
     }
   }, [ex, card, combo, boss, risky, game]);
 
@@ -159,7 +165,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
                 <div className="ask">
                   {boss
                     ? <motion.div className="boss-face" key={hit?.n ?? "b"} animate={hit ? { x: [0, -12, 12, -7, 7, 0], rotate: [0, -6, 6, 0] } : ok === false ? { scale: [1, 1.2, 1] } : {}} transition={{ duration: 0.45 }}><Cast who="grizz" size={96} mad={ok === false} />{hit && <motion.b className={hit.crit ? "crit" : ""} initial={{ y: 0, opacity: 1, scale: 0.6 }} animate={{ y: -46, opacity: 0, scale: 1.3 }} transition={{ duration: 1 }}>{hit.crit ? "Crit " : ""}−{hit.dmg}</motion.b>}</motion.div>
-                    : <Pip bust size={104} mood={mood} />}
+                    : <div className="ask-hero"><Hero look={look} size={112} bust mood={mood} /></div>}
                   <h1>{card.retry && <em>Second try</em>}{ex.t === "swipe" ? (ex.l === "Myth" ? "Myth or legit?" : "Swipe your answer") : ex.t === "match" ? "Match the pairs" : ex.q}</h1>
                 </div>
                 <ExerciseView ex={ex} value={value} ok={ok} locked={ok !== null} set={(v, go) => { setValue(v); if (go) submit(v); }} />
@@ -178,7 +184,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
                 <h2>{say.current}</h2>
                 {!ok && ex.t !== "match" && <p className="answer">Answer: <b>{answerText(ex)}</b></p>}
                 <p>{ex.why}</p>
-                {ai && <button className="asklink" onClick={() => { play("squeak"); setAsking(true); }}><Spark size={18} /> {ok ? "Go deeper with Pip" : "Explain my mistake"}</button>}
+                <button className="asklink" onClick={() => { play("squeak"); setAsking(true); }}><Spark size={18} /> {ok ? "Go deeper with Pip" : "Explain my mistake"}</button>
               </motion.div>
             )}
           </AnimatePresence>
@@ -203,9 +209,9 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
 }
 
 function Results({ result: r, run, title, right, asked, hue, onDone }: { result: FinishResult; run: Run; title: string; right: number; asked: number; hue: Hue; onDone: () => void }) {
-  const [page, setPage] = useState<"score" | "level">("score");
+  const [page, setPage] = useState<"score" | "level">("score"), look = useHero((h) => h.look);
   const perfect = right === asked;
-  useEffect(() => { play("win"); buzz([20, 40, 20, 40, 60]); confetti(perfect ? 1.3 : 0.8); const t = setTimeout(() => play("coin"), 900); return () => clearTimeout(t); }, []);
+  useEffect(() => { play("win"); buzz([20, 40, 20, 40, 60]); confetti(perfect ? 1.3 : 0.8); burst(innerWidth / 2, innerHeight * 0.3, perfect ? "FLAWLESS!" : "CLEARED!", 2); const t = setTimeout(() => play("coin"), 900); return () => clearTimeout(t); }, []);
   const go = () => { if (page === "score" && r.levelUp) { setPage("level"); play("level"); confetti(1.4); } else onDone(); };
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); go(); } }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); });
   const badges = BADGES.filter((b) => r.badges.includes(b.id));
@@ -214,7 +220,7 @@ function Results({ result: r, run, title, right, asked, hue, onDone }: { result:
       <AnimatePresence mode="wait">
         {page === "score" ? (
           <motion.div key="s" className="results-in" exit={{ opacity: 0, scale: 0.9 }}>
-            <motion.div className="results-pip" initial={{ y: 80, scale: 0.6 }} animate={{ y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 240, damping: 13 }}><Pip mood="happy" size={200} /></motion.div>
+            <motion.div className="results-pip" initial={{ y: 80, scale: 0.6 }} animate={{ y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 240, damping: 13 }}><div className="rays" aria-hidden="true" /><Hero look={look} mood="happy" size={230} /></motion.div>
             <h1>{run.mode === "boss" ? "Grizz is out of excuses" : perfect ? "Not a single slip" : run.mode === "practice" ? "Sharper already" : "Lesson closed"}</h1>
             <p>{run.mode === "boss" ? "You just argued a bear off his own trading floor." : title}</p>
             <div className="results-stats">
@@ -231,7 +237,7 @@ function Results({ result: r, run, title, right, asked, hue, onDone }: { result:
         ) : (
           <motion.div key="l" className="results-in level-up" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={pop}>
             <div className="rays" aria-hidden="true" />
-            <Pip mood="smug" size={220} />
+            <Hero look={look} mood="smug" size={240} />
             <h1>Level {r.levelUp}</h1><p>Your card now says</p><strong className="titlecard">{titleFor(r.levelUp!)}</strong>
           </motion.div>
         )}

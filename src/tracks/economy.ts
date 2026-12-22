@@ -1,0 +1,190 @@
+import { BPS, N1, N2, PCT, PCT1, PCT2, USD, USD2, YRS1, ask, bd, m, nn, pc, pk, slides, type TrackDef } from "./kit";
+import { bondPrice, macaulay, presentValue } from "./math";
+
+export const economy: TrackDef = {
+  id: "economy", name: "Economy and bonds", line: "The tides under every price.", hue: "mint", icon: "bank",
+  skills: [
+    {
+      id: "economy.bonds", name: "Bond basics", line: "A loan you can sell.", real: "The US Treasury market is the largest government bond market in the world.",
+      teach: [
+        ["You're the lender", "Coupon + face value", "Buy a bond and you've lent money. You get interest, called the coupon, and your money back at maturity."],
+        ["Price and yield seesaw", "Yields up, prices down", "If new bonds pay 6%, nobody pays full price for your old 4% one. Its price falls until the deal is fair."],
+        ["Par, premium, discount", "Coupon vs yield", "A bond costs face value when its coupon equals the market yield. A bigger coupon sells above par, a smaller one below."],
+        ["Adding it all up", "Σ coupon ÷ (1 + y)^t + face ÷ (1 + y)^n", "A bond's price is every future payment, discounted at the yield. It's a DCF where the cash flows are written down."],
+      ],
+      terms: [["Coupon", "The interest a bond pays"], ["Face value", "The amount repaid at the end"], ["Maturity", "The date a bond is repaid"], ["Yield to maturity", "The return if you hold a bond to the end"], ["Zero-coupon bond", "A bond with no interest, sold at a discount"], ["Par", "When the price equals the face value"]],
+      myths: [["When interest rates rise, existing bond prices fall.", 1, "Old bonds must get cheaper to compete with new ones."], ["You can't lose money on government bonds.", 0, "Hold to maturity and you get paid. Sell early after rates rise and you can lose."], ["A bond with a coupon above the market yield trades above face value.", 1, "People pay extra for the richer payments."], ["A bond's coupon goes up when market rates go up.", 0, "On a normal fixed-rate bond the coupon never changes. The price does."]],
+      facts: [bd("Build the current yield.", "Current yield =", ["Yearly coupon", "÷", "Price"], ["×", "Face value"], "The income you get for what you pay now."), slides.bond, pk("A bond pays 4% and similar new bonds yield 5%. Where does it trade?", "Below face value", ["Above face value", "Exactly at face value", "It can't be sold"], "Buyers need a discount to make up for the smaller coupon.")],
+      gens: [
+        (r, l) => { const f = r.of([1000, 5000, 10000]), c = r.of([2, 2.5, 3, 4, 5, 6]); return ask(r, l, `A bond has a ${m(f)} face value and a ${c}% yearly coupon. How much interest does it pay each year?`, (f * c) / 100, [(f * c) / 200, (f * c) / 1000, f + (f * c) / 100], USD, `${m(f)} × ${c}% = ${m((f * c) / 100)}. Many bonds pay it in two halves.`); },
+        (r, l) => { const c = r.int(2, 8), p = r.int(70, 125); return ask(r, l, `A bond with $100 face value pays $${c} a year and costs $${p}. What's the current yield?`, (100 * c) / p, [c, (100 * c) / (200 - p), p / c / 10], PCT2, `$${c} ÷ $${p} = ${pc((100 * c) / p)}.`); },
+        (r, l) => { const y = r.int(2, 9), n = r.int(1, 20); return ask(r, l, `A zero-coupon bond pays $1,000 in ${n} ${n === 1 ? "year" : "years"}. The yield is ${y}%. What's it worth today?`, presentValue(1000, y, n), [1000 * (1 - Math.min(0.95, (y * n) / 100)), 1000 - y, 1000 / (1 + y / 100) ** (n + 1)], USD2, `$1,000 ÷ ${nn(1 + y / 100)}^${n} = ${m(presentValue(1000, y, n))}.`); },
+        (r, l) => { const c = r.int(2, 9), y = r.int(2, 9), n = r.int(2, 3), a = bondPrice(100, c, y, n); return ask(r, l, `A ${n}-year bond pays a ${c}% yearly coupon on $100. The yield is ${y}%. What's its price?`, a, [100, bondPrice(100, y, c, n), 100 + c * n], USD2, `Discount each $${c} coupon and the final $100 at ${y}%: ${m(a)}. ${c === y ? "Coupon equals yield, so it's at par." : c > y ? "The coupon beats the yield, so it's above par." : "The coupon lags the yield, so it's below par."}`); },
+      ],
+    },
+    {
+      id: "economy.duration", name: "Duration", line: "How hard rates hit a bond.",
+      teach: [
+        ["The sensitivity number", "Duration 7 → −7% per +1%", "Duration tells you roughly how much a bond's price falls when yields rise by one percentage point."],
+        ["Longer means jumpier", "30-year ≫ 2-year", "The further away the payments, the more a rate change bites. Long bonds can swing as much as stocks."],
+        ["Macaulay and modified", "Modified = Macaulay ÷ (1 + y)", "Macaulay duration is the average wait for your money, in years. Divide by one plus the yield to get price sensitivity."],
+        ["Convexity", "The curve helps you", "The price-yield line is curved. For a normal bond, prices rise a bit more than duration says when yields fall and drop a bit less when they rise."],
+      ],
+      terms: [["Duration", "How sensitive a bond's price is to yields"], ["Basis point", "One hundredth of one percent"], ["Convexity", "The curve in the price and yield relationship"], ["DV01", "Dollar change for a one basis point move in yield"], ["Interest rate risk", "The danger that rates move against you"], ["Immunize", "Match duration so rate moves cancel out"]],
+      myths: [["A 30-year bond moves more than a 2-year bond when yields change.", 1, "Its payments are further away, so its duration is longer."], ["A zero-coupon bond's Macaulay duration equals its maturity.", 1, "All the money comes on the last day."], ["Duration of 5 means the bond is repaid in 5 years.", 0, "It's a sensitivity measure. The final payment can come later."], ["25 basis points is 2.5%.", 0, "It's 0.25%. One hundred basis points make 1%."]],
+      facts: [bd("Build the price change from duration.", "Price change ≈", ["−", "Duration", "×", "Yield change"], ["÷"], "The minus sign is the seesaw."), slides.bond, pk("You expect interest rates to fall a lot. Which bond gains most?", "A 30-year zero-coupon bond", ["A 3-month bill", "A 2-year note", "A savings account"], "It has the longest duration of the four.")],
+      gens: [
+        (r, l) => { const b = r.int(5, 300, 5); return ask(r, l, `The yield moves by ${b} basis points. What's that in percent?`, b / 100, [b / 10, b / 1000, b], PCT2, `100 bps = 1%, so ${b} bps = ${pc(b / 100)}.`); },
+        (r, l) => { const a = r.int(100, 550, 5) / 100, k = r.int(5, 75, 5); return ask(r, l, `A yield goes from ${pc(a)} to ${pc(a + k / 100)}. How many basis points is that?`, k, [k / 10, k * 10, k + 100], BPS, `The change is ${pc(k / 100)}. × 100 = ${k} bps.`); },
+        (r, l) => { const d = r.int(2, 20), k = r.of([-100, -50, -25, 25, 50, 75, 100]); return ask(r, l, `A bond has a duration of ${d}. Yields ${k > 0 ? "rise" : "fall"} ${Math.abs(k)} bps. About how much does the price change?`, (-d * k) / 100, [(d * k) / 100, (-d * k) / 1000, -d], PCT2, `−${d} × ${pc(k / 100)} = ${pc((-d * k) / 100)}.`, "pick"); },
+        (r, l) => { const v = r.int(1, 50) * 100000, d = r.int(2, 18), a = (v * d) / 10000; return ask(r, l, `You hold ${m(v)} of bonds with a modified duration of ${d}. What's the DV01, the dollar move per basis point?`, a, [(v * d) / 100, a / 10, v / 10000], USD, `${m(v)} × ${d} × 0.0001 = ${m(a)}.`); },
+        (r, l) => { const c = r.int(2, 9), y = r.int(2, 9), n = r.int(2, 4), a = macaulay(c, y, n); return ask(r, l, `A ${n}-year bond pays a ${c}% yearly coupon. Its yield is ${y}%. What's the Macaulay duration?`, a, [n, n / 2, a / (1 + y / 100) - 0.15], { post: "years", d: 2 }, `Weight each payment's year by its share of today's price: ${nn(a)} years. It's a bit under ${n} because coupons arrive early.`); },
+        (r, l) => { const d = r.int(3, 18), y = r.int(3, 10); return ask(r, l, `A bond's Macaulay duration is ${d} years and its yield is ${y}%, paid yearly. What's the modified duration?`, d / (1 + y / 100), [d, d * (1 + y / 100), d - y / 10], N2, `${d} ÷ ${nn(1 + y / 100)} = ${nn(d / (1 + y / 100))}.`); },
+      ],
+    },
+    {
+      id: "economy.curve", name: "The yield curve", line: "One line the whole Street watches.", real: "The US 2-year yield sat above the 10-year from mid 2022 into 2024.",
+      teach: [
+        ["Yields by maturity", "Short on the left, long on the right", "Plot government bond yields from 3 months to 30 years. The line usually slopes up, because lending longer deserves more pay."],
+        ["Inverted", "Short above long", "When short yields beat long ones, investors expect rates to be cut. US recessions have often followed, though not on a fixed schedule."],
+        ["The 2s10s", "10-year − 2-year", "Traders quote the slope in basis points. Minus 50 means the 10-year yields half a percent less than the 2-year."],
+        ["Forward rates", "The curve hides forecasts", "If one year pays 4% and two years pay 5% a year, the market is implying about 6% for the second year."],
+      ],
+      terms: [["Yield curve", "Yields lined up by maturity"], ["Inversion", "When short yields are above long ones"], ["Steepening", "The gap between long and short yields growing"], ["Term premium", "Extra yield for lending longer"], ["Forward rate", "A future rate implied by today's curve"], ["Treasury bill", "US government debt of one year or less"]],
+      myths: [["A normal yield curve slopes upward.", 1, "Longer loans usually pay more."], ["An inverted curve means a recession starts next month.", 0, "It has often come first, but by many months, and with false alarms."], ["If the market expects rate cuts, long yields can sit below short yields.", 1, "Long yields average the lower rates to come."], ["The Fed directly sets the 30-year mortgage rate.", 0, "It sets a very short rate. Mortgages follow long bond yields."]],
+      facts: [bd("Build the 2s10s slope.", "2s10s =", ["10-year yield", "−", "2-year yield"], ["+", "30-year yield"], "Below zero means inverted."), pk("Long yields rise while short yields stay put. What's the curve doing?", "Steepening", ["Flattening", "Inverting", "Settling"], "The gap between the ends got bigger."), pk("Banks borrow short and lend long. Which curve do they like?", "A steep one", ["An inverted one", "A flat one", "They don't care"], "They earn the gap between the two.")],
+      gens: [
+        (r, l) => { const a = r.int(150, 550, 5), b = r.int(150, 550, 5), k = b - a; return ask(r, l, `The 2-year yields ${pc(a / 100)} and the 10-year yields ${pc(b / 100)}. What's the 2s10s spread?`, k, [-k, (a + b) / 10, k / 10], BPS, `${pc(b / 100)} − ${pc(a / 100)} = ${pc(k / 100)}, or ${nn(k)} bps. ${k < 0 ? "Inverted." : k > 0 ? "Upward sloping." : "Flat."}`, "pick"); },
+        (r, l) => { const a = r.int(2, 6), b = a + r.of([-1, -0.5, 0.5, 1, 1.5]), f = ((1 + b / 100) ** 2 / (1 + a / 100) - 1) * 100; return ask(r, l, `One-year bonds yield ${a}% and two-year zero-coupon bonds yield ${b}% a year. What rate is implied for the second year?`, f, [b, (a + b) / 2, a], PCT2, `${nn(1 + b / 100, 3)}² ÷ ${nn(1 + a / 100)} − 1 = ${pc(f)}.`); },
+        (r, l) => { const t = r.int(200, 500, 10), s = r.int(50, 700, 10); return ask(r, l, `Treasuries yield ${pc(t / 100)}. A company's bond yields ${s} bps more. What does it yield?`, (t + s) / 100, [t / 100 + s / 1000, (t - s) / 100, s / 100], PCT2, `${pc(t / 100)} + ${pc(s / 100)} = ${pc((t + s) / 100)}.`); },
+      ],
+    },
+    {
+      id: "economy.central", name: "Central banks", line: "The most watched meetings on Earth.", real: "The Fed's committee, the FOMC, has eight scheduled meetings a year.",
+      teach: [
+        ["Two jobs", "Stable prices, healthy jobs", "The US Federal Reserve is asked by law to aim for both. Many other central banks put inflation first."],
+        ["The lever", "The policy rate", "Raising it makes borrowing dearer, cools spending and tends to slow inflation. Cutting does the opposite."],
+        ["Quantitative easing", "Buying bonds to push yields down", "When short rates are near zero, a central bank can buy long bonds with newly created money. Selling or letting them run off is called tightening."],
+        ["Words move markets", "It's the surprise that counts", "Prices already include what traders expect. A hike everyone saw coming can leave stocks flat, or even higher."],
+      ],
+      terms: [["Policy rate", "The short-term rate a central bank steers"], ["Hawkish", "Leaning toward higher rates"], ["Dovish", "Leaning toward lower rates"], ["Quantitative easing", "Central banks buying bonds to lower long yields"], ["Dual mandate", "The Fed's two goals of stable prices and full employment"], ["Forward guidance", "Hints about future policy"]],
+      myths: [["A rate hike always makes stocks fall that day.", 0, "If it was expected, it's already in the price."], ["Higher policy rates tend to slow borrowing and spending.", 1, "Loans cost more, so people and firms do less of both."], ["The Fed is told what rate to set by the President.", 0, "Its rate decisions are made by its own committee, the FOMC."], ["Hawkish means more worried about inflation.", 1, "Hawks lean toward higher rates."]],
+      facts: [bd("Build the real policy rate.", "Real rate ≈", ["Policy rate", "−", "Inflation"], ["×", "GDP"], "Below zero, money is cheap even if the rate looks high."), pk("Traders expect a 0.25% hike. The central bank hikes 0.50%. What's the likely first move in short-term yields?", "Up", ["Down", "No change", "To zero"], "It was a hawkish surprise."), pk("In March 2020 the Fed cut rates to near zero. What was it trying to do?", "Cushion the economy", ["Slow inflation", "Strengthen the dollar", "Raise taxes"], "Cheaper money supports spending in a shock.")],
+      gens: [
+        (r, l) => { const a = r.int(4, 21) * 25, n = r.int(1, 6), k = r.of([25, 50]); return ask(r, l, `The policy rate is ${pc(a / 100)}. The bank hikes ${k} bps at each of the next ${n} ${n === 1 ? "meeting" : "meetings"}. Where does it end?`, (a + n * k) / 100, [(a + k) / 100 + (n === 1 ? 0.25 : 0), (a - n * k) / 100, a / 100 + n], PCT2, `${pc(a / 100)} + ${n} × ${pc(k / 100)} = ${pc((a + n * k) / 100)}.`, "pick"); },
+        (r, l) => { const a = r.int(0, 22) * 25, i = r.int(5, 90) / 10; return ask(r, l, `The policy rate is ${pc(a / 100)} and inflation is ${pc(i)}. What's the real policy rate, roughly?`, a / 100 - i, [i - a / 100, a / 100 + i, a / 100], PCT2, `${pc(a / 100)} − ${pc(i)} = ${pc(a / 100 - i)}.`, "pick"); },
+        (r, l) => { const p = r.int(5, 95, 5), k = r.of([25, 50]); return ask(r, l, `Markets price a ${p}% chance of a ${k} bps cut and otherwise no change. How many basis points of cuts are priced in?`, (p * k) / 100, [k, ((100 - p) * k) / 100, p], { post: "bps", d: 2 }, `${p}% × ${k} = ${nn((p * k) / 100)} bps.`); },
+        (r, l) => { const i = r.int(2, 9), g = r.of([-2, -1, 0, 1, 2]), a = 2 + i + 0.5 * (i - 2) + 0.5 * g; return ask(r, l, `The Taylor rule: rate = 2 + inflation + 0.5 × (inflation − 2) + 0.5 × output gap. Inflation is ${i}%, the gap is ${pc(g)}. What rate does it suggest?`, a, [2 + i, i + 0.5 * (i - 2), a - 2 - 0.5], PCT1, `2 + ${i} + 0.5 × ${i - 2} + 0.5 × ${nn(g)} = ${pc(a, 1)}.`); },
+      ],
+    },
+    {
+      id: "economy.cpi", name: "Measuring inflation", line: "What's in the basket?", real: "US CPI comes out monthly, at 8:30 AM New York time.",
+      teach: [
+        ["A giant shopping basket", "CPI", "The Consumer Price Index tracks what a typical household buys. Its change over a year is the inflation rate you hear on the news."],
+        ["Headline and core", "Core skips food and energy", "Petrol and vegetables jump around. Core inflation leaves them out to show the trend, not because they don't matter."],
+        ["Weights matter", "Housing is the giant", "Each item counts by its share of spending. In US CPI, shelter is about a third of the basket."],
+        ["Base effects", "It depends on last year too", "Yearly inflation compares with prices 12 months ago. If those were unusually high, the rate drops even if prices keep rising."],
+      ],
+      terms: [["CPI", "The price of a typical household's basket"], ["Core inflation", "Inflation without food and energy"], ["PCE", "The inflation gauge the Fed targets"], ["PPI", "Prices received by producers"], ["Disinflation", "Inflation slowing down"], ["Stagflation", "High inflation with weak growth"]],
+      myths: [["Disinflation means prices are falling.", 0, "Prices still rise, just more slowly. Falling prices are deflation."], ["The Fed's 2% target is based on PCE, not CPI.", 1, "PCE covers more spending and shifts as people switch products."], ["Core inflation leaves out food and energy.", 1, "They swing so much they can hide the trend."], ["If CPI is 320, prices rose 320% this year.", 0, "It's an index level. You need two readings to get a rate."]],
+      facts: [bd("Build the inflation rate.", "Inflation =", ["CPI now", "÷", "CPI a year ago", "−", "1"], ["×"], "It's a percent change like any other."), slides.inflation, pk("Inflation was 9%, now it's 4%. What happened to prices this year?", "They rose 4%", ["They fell 5%", "They fell 4%", "They didn't change"], "Slower inflation still means higher prices.")],
+      gens: [
+        (r, l) => { const a = r.int(200, 320, 5), k = r.int(1, 9), b = a * (1 + k / 100); return ask(r, l, `CPI went from ${a} to ${nn(b)} in a year. What's the inflation rate?`, k, [b - a, k / 2, k + 2], PCT1, `${nn(b)} ÷ ${a} − 1 = ${k}%.`); },
+        (r, l) => { const w = r.int(5, 40, 5), k = r.int(-10, 25); return ask(r, l, `An item is ${w}% of the basket and its price moves ${pc(k)}. How much does it add to overall inflation?`, (w * k) / 100, [k, (-w * k) / 100, w / 10], PCT2, `${w}% × ${pc(k)} = ${pc((w * k) / 100)}.`, "pick"); },
+        (r, l) => { const k = r.int(1, 8) / 10, a = 100 * ((1 + k / 100) ** 12 - 1); return ask(r, l, `Prices rose ${k}% this month. If that kept up for a year, what would yearly inflation be?`, a, [k, k * 4, k * 6], PCT1, `${nn(1 + k / 100, 3)}^12 − 1 = ${pc(a, 1)}.`); },
+        (r, l) => { const s = r.int(30, 90, 5) * 1000, k = r.int(2, 9), g = r.int(0, 7), a = s * (1 + g / 100) / (1 + k / 100) - s; return ask(r, l, `You earn ${m(s)}. You get a ${g}% raise and prices rise ${k}%. How did your pay change in last year's money?`, a, [(s * g) / 100, -a, (-s * k) / 100], USD, `${m(s * (1 + g / 100))} ÷ ${nn(1 + k / 100)} − ${m(s)} = ${m(a, 0)}.`, "pick"); },
+      ],
+    },
+    {
+      id: "economy.gdp", name: "Growth and jobs", line: "Taking the economy's pulse.",
+      teach: [
+        ["GDP", "C + I + G + (X − M)", "Everything produced in a country: consumer spending, investment, government spending, and exports minus imports."],
+        ["Real growth", "Strip out the price rises", "If GDP grew 6% and prices rose 4%, the country really made about 2% more stuff."],
+        ["Unemployment", "Looking for work, not just out of it", "The unemployment rate counts people without a job who are actively looking. Someone who has given up isn't in it."],
+        ["Leading and lagging", "Some data looks backward", "Unemployment usually peaks after a recession ends. Building permits and new orders tend to turn first."],
+      ],
+      terms: [["GDP", "The value of everything a country produces"], ["Recession", "A broad, lasting drop in economic activity"], ["Unemployment rate", "The share of the labour force looking for work"], ["Nonfarm payrolls", "The monthly count of US jobs outside farming"], ["Productivity", "Output for each hour worked"], ["Leading indicator", "Data that tends to turn before the economy"]],
+      myths: [["Nominal GDP can grow while the country produces less.", 1, "Prices can rise faster than output falls."], ["Someone who stopped looking for work counts as unemployed.", 0, "They're outside the labour force in the official rate."], ["The stock market and the economy always move together.", 0, "Markets look ahead. They often turn months before the data does."], ["In the US, a group of economists at the NBER dates recessions.", 1, "They look at many measures, not just two quarters of GDP."]],
+      facts: [bd("Build GDP.", "GDP = C + I + G +", ["Exports", "−", "Imports"], ["×", "Inflation"], "Imports come off because they were made elsewhere."), pk("Jobs growth comes in far above forecasts while inflation is high. Why might stocks fall?", "Traders fear higher rates", ["Companies hate customers", "Jobs lower GDP", "Payrolls are a tax"], "Good news for workers can mean a tighter central bank."), pk("Which of these usually turns last?", "The unemployment rate", ["Stock prices", "Building permits", "New factory orders"], "It's a lagging indicator.")],
+      gens: [
+        (r, l) => { const n = r.int(2, 12), i = r.int(1, 9); return ask(r, l, `Nominal GDP grew ${n}% and prices rose ${i}%. About how much did real GDP grow?`, n - i, [n + i, n, i - n], PCT, `${n}% − ${i}% = ${pc(n - i)}.`, "pick"); },
+        (r, l) => { const e = r.int(80, 160), u = r.int(3, 14), a = (100 * u) / (e + u); return ask(r, l, `${e} million people work and ${u} million are looking for work. What's the unemployment rate?`, a, [(100 * u) / e, 100 - a, u], PCT1, `${u} ÷ (${e} + ${u}) = ${pc(a, 1)}. The labour force includes both groups.`); },
+        (r, l) => { const c = r.int(50, 90), i = r.int(10, 30), g = r.int(10, 30), x = r.int(5, 25), k = r.int(5, 25); return ask(r, l, `Consumption ${c}, investment ${i}, government ${g}, exports ${x}, imports ${k} (all in billions). What's GDP, in billions?`, c + i + g + x - k, [c + i + g + x + k, c + i + g, c + i + g - x + k], USD, `${c} + ${i} + ${g} + ${x} − ${k} = ${c + i + g + x - k}.`, x === k ? "num" : undefined); },
+        (r, l) => { const d = r.int(20, 140, 5), g = r.int(1, 30) * 0.1 + 1, t = g * 1000; return ask(r, l, `A country's GDP is ${m(t)} billion and its government owes ${m((t * d) / 100)} billion. What's the debt-to-GDP ratio?`, d, [10000 / d, d / 2, d + 20], PCT, `${m((t * d) / 100)} ÷ ${m(t)} = ${d}%.`); },
+      ],
+    },
+    {
+      id: "economy.fx", name: "Currencies", line: "Money priced in other money.", real: "Foreign exchange is the biggest market of all, with trillions of dollars traded a day.",
+      teach: [
+        ["Read the pair", "EUR/USD 1.10", "The first currency is what you're pricing, the second is the price. EUR/USD at 1.10 means one euro costs $1.10."],
+        ["Who gains?", "Weak home currency helps exporters", "If your currency falls, your exports look cheaper abroad and your holidays get dearer."],
+        ["Carry", "Borrow cheap, lend dear", "Traders borrow a low-rate currency to hold a high-rate one. It pays steadily until the exchange rate snaps back."],
+        ["Parity", "Forward = spot × (1 + r₂) ÷ (1 + r₁)", "Forward rates offset interest gaps. If they didn't, you could borrow one currency, lend the other and lock in free money."],
+      ],
+      terms: [["Spot rate", "The exchange rate right now"], ["Pip", "A tiny standard step in a currency price"], ["Carry trade", "Borrowing a low-rate currency to hold a high-rate one"], ["Appreciate", "To rise in value against another currency"], ["Peg", "A currency tied to another at a set rate"], ["Hedged fund share", "A foreign investment with currency moves removed"]],
+      myths: [["If USD/JPY rises, the dollar got stronger against the yen.", 1, "One dollar buys more yen."], ["A foreign stock can rise 10% and still lose you money.", 1, "If its currency falls more than that against yours."], ["A strong home currency is good for everyone in the country.", 0, "Travellers cheer. Exporters don't."], ["The carry trade is free money.", 0, "A sudden currency move can wipe out years of interest."]],
+      facts: [bd("Build a foreign stock's return in your own currency.", "1 + total return =", ["(1 + stock return)", "×", "(1 + currency return)"], ["−", "(1 + inflation)"], "The two multiply."), pk("EUR/USD goes from 1.10 to 1.20. What happened?", "The euro got stronger", ["The dollar got stronger", "Both got stronger", "Neither moved"], "A euro now costs more dollars."), pk("You live in the US and plan a holiday in Japan. Which do you hope for?", "USD/JPY going up", ["USD/JPY going down", "A stronger yen", "Higher US inflation"], "Each dollar buys more yen.")],
+      gens: [
+        (r, l) => { const e = r.int(100, 130) / 100, k = r.int(1, 30) * 100; return ask(r, l, `EUR/USD is ${e.toFixed(2)}. How many dollars is €${nn(k)}?`, k * e, [k / e, k + e, k], USD, `€${nn(k)} × ${e.toFixed(2)} = ${m(k * e)}.`, e === 1 ? "pick" : undefined); },
+        (r, l) => { const e = r.int(105, 130) / 100, k = r.int(1, 30) * 100; return ask(r, l, `EUR/USD is ${e.toFixed(2)}. You change ${m(k)} into euros. How many do you get?`, k / e, [k * e, k, k - e * 100], { pre: "€", d: 2 }, `${m(k)} ÷ ${e.toFixed(2)} = €${nn(k / e)}.`); },
+        (r, l) => { const s = r.int(-10, 25), f = r.of([-15, -10, -5, 5, 10, 15]), a = 100 * ((1 + s / 100) * (1 + f / 100) - 1); return ask(r, l, `A foreign stock returns ${pc(s)} and its currency moves ${pc(f)} against yours. What's your return?`, a, [s + f, s, s - f], PCT2, `${nn(1 + s / 100)} × ${nn(1 + f / 100)} − 1 = ${pc(a)}.`, "pick"); },
+        (r, l) => { const s = r.int(105, 130) / 100, u = r.int(2, 6), e = r.int(0, 5), a = (s * (1 + u / 100)) / (1 + e / 100); return ask(r, l, `EUR/USD spot is ${s.toFixed(2)}. One-year rates are ${u}% in dollars and ${e}% in euros. What's the one-year forward?`, a, [(s * (1 + e / 100)) / (1 + u / 100), s * (1 + u / 100) * (1 + e / 100), s + 0.1], { d: 4 }, `${s.toFixed(2)} × ${nn(1 + u / 100)} ÷ ${nn(1 + e / 100)} = ${a.toFixed(4)}.`, "pick"); },
+      ],
+    },
+    {
+      id: "economy.credit", name: "Credit and defaults", line: "Will they pay you back?",
+      teach: [
+        ["Ratings", "AAA at the top, D for default", "Agencies grade borrowers. BBB− and above is investment grade. Below that is high yield, also called junk."],
+        ["The spread is the pay", "Corporate − Treasury", "The extra yield over a government bond pays you for the chance of not being repaid, and for the trouble of selling."],
+        ["Expected loss", "P(default) × share lost", "If 4% of bonds default and you recover 40% of each, you lose about 2.4% a year on average."],
+        ["Who gets paid first", "Senior before junior before shares", "In a bankruptcy, secured lenders come first and shareholders last. That's why shares are riskier than bonds in the same firm."],
+      ],
+      terms: [["Credit spread", "Extra yield over a safe government bond"], ["Default", "Failing to pay a debt as promised"], ["Recovery rate", "The share you get back after a default"], ["Investment grade", "Rated BBB− or better"], ["High yield", "Rated below investment grade"], ["CDS", "Insurance against a borrower defaulting"]],
+      myths: [["Credit spreads usually widen when investors get scared.", 1, "They want more pay for the same risk."], ["A bond yielding 14% is simply a better deal than one yielding 5%.", 0, "The market is pricing in a real chance you don't get paid."], ["In bankruptcy, shareholders are paid before bondholders.", 0, "Shareholders are last in the queue and often get nothing."], ["A default usually means you lose every cent.", 0, "Lenders often recover part of it."]],
+      facts: [bd("Build the expected loss.", "Expected loss =", ["Chance of default", "×", "(1 − recovery rate)"], ["+", "Coupon"], "Only the part you don't get back counts."), pk("Lehman Brothers filed for bankruptcy in September 2008. What did credit spreads do?", "Widened sharply", ["Narrowed", "Stayed flat", "Went to zero"], "Everyone suddenly doubted everyone else's debts."), pk("Which of these is investment grade?", "BBB", ["BB", "B", "CCC"], "The line sits between BBB− and BB+.")],
+      gens: [
+        (r, l) => { const t = r.int(200, 500, 5), s = r.int(50, 900, 5); return ask(r, l, `A company's bond yields ${pc((t + s) / 100)}. The matching Treasury yields ${pc(t / 100)}. What's the credit spread?`, s, [s / 10, t + s, t], BPS, `${pc((t + s) / 100)} − ${pc(t / 100)} = ${pc(s / 100)}, or ${s} bps.`); },
+        (r, l) => { const p = r.int(1, 12), k = r.int(20, 70, 10); return ask(r, l, `A bond has a ${p}% yearly chance of default and a ${k}% recovery rate. What's the expected loss per year?`, (p * (100 - k)) / 100, [(p * k) / 100, p, 100 - k], PCT2, `${p}% × (1 − ${k}%) = ${pc((p * (100 - k)) / 100)}.`); },
+        (r, l) => { const s = r.int(100, 600, 10), k = r.of([20, 30, 40, 50]), a = s / 100 / (1 - k / 100); return ask(r, l, `A bond's spread is ${s} bps and recovery is ${k}%. Roughly what yearly default chance is the market pricing?`, a, [s / 100, (s / 100) * (1 - k / 100), (s / 100) / (k / 100)], PCT2, `${pc(s / 100)} ÷ (1 − ${k}%) = ${pc(a)}.`); },
+        (r, l) => { const p = r.int(2, 10), y = r.int(3, 10), a = 100 * (1 - (1 - p / 100) ** y); return ask(r, l, `A borrower has a ${p}% chance of default each year. What's the chance it defaults within ${y} years?`, a, [p * y, p, 100 - a], PCT1, `1 − ${nn(1 - p / 100)}^${y} = ${pc(a, 1)}.`); },
+      ],
+    },
+    {
+      id: "economy.crises", name: "Bubbles and crashes", line: "History's most expensive lessons.", real: "The Dow didn't get back to its 1929 peak until 1954.",
+      teach: [
+        ["1929", "The Dow lost about 89%", "Between September 1929 and July 1932 the Dow fell roughly 89%. Shares bought with heavy borrowing made it worse."],
+        ["1987", "−22.6% in one day", "On Black Monday, 19 October 1987, the Dow had its biggest one-day percentage fall. Automatic selling fed on itself."],
+        ["2000", "The dot-com bust", "The Nasdaq Composite fell about 78% from its March 2000 peak to its October 2002 low, and took until 2015 to get back."],
+        ["2008 and 2020", "Slow fire, fast fire", "The S&P 500 fell about 57% over 17 months from 2007 to 2009. In 2020 it fell about 34% in five weeks, then recovered within months."],
+      ],
+      terms: [["Bubble", "Prices far above what the asset can justify"], ["Bank run", "Everyone rushing to withdraw at once"], ["Circuit breaker", "An automatic pause when markets fall too far"], ["Contagion", "Trouble spreading from one place to another"], ["Bailout", "A rescue with public money"], ["Capitulation", "The last holders giving up and selling"]],
+      myths: [["The Dow fell 22.6% on a single day in 1987.", 1, "19 October 1987. It's still the record."], ["After a 50% crash, you need a 50% gain to recover.", 0, "You need 100%. $100 to $50, then $50 to $100."], ["US markets pause for 15 minutes if the S&P 500 falls 7% before 3:25 PM.", 1, "It happened four times in March 2020."], ["The Nasdaq bounced back from the dot-com crash within a year.", 0, "It took about 15 years to close above its 2000 peak."]],
+      facts: [slides.drawdown, pk("Which crash had the biggest one-day percentage fall in the Dow?", "October 1987", ["October 1929", "September 2008", "March 2020"], "22.6% in one session."), pk("What played a big part in the 2008 crisis?", "Risky home loans packed into bonds", ["Overpriced tulips", "A ban on short selling", "High gold prices"], "Losses on mortgage bonds spread through banks that had borrowed heavily."), bd("Build the gain needed to recover from a loss.", "Gain needed =", ["Loss", "÷", "(1 − loss)"], ["×", "(1 + loss)"], "The hole gets steeper the deeper you go.")],
+      gens: [
+        (r, l) => { const d = r.int(10, 85, 5); return ask(r, l, `Your portfolio falls ${d}%. What gain gets you back to even?`, (100 * d) / (100 - d), [d, 100 - d, d * 1.1 + 1], PCT1, `${nn(d / 100)} ÷ ${nn(1 - d / 100)} = ${pc((100 * d) / (100 - d), 1)}.`); },
+        (r, l) => { const p = r.int(10, 60) * 100, d = r.int(5, 60); return ask(r, l, `An index peaks at ${nn(p)} and falls ${d}%. Where does it bottom?`, p * (1 - d / 100), [(p * d) / 100, p - d, p / (1 + d / 100)], { d: 0 }, `${nn(p)} × ${nn(1 - d / 100)} = ${nn(p * (1 - d / 100))}.`); },
+        (r, l) => { const d = r.of([20, 30, 40, 50, 60]), k = r.int(6, 15), a = Math.log(1 / (1 - d / 100)) / Math.log(1 + k / 100); return ask(r, l, `A market falls ${d}% then grows ${k}% a year. How many years until it's back at the peak?`, a, [d / k, a / 2, 100 / k], YRS1, `ln(1 ÷ ${nn(1 - d / 100)}) ÷ ln(${nn(1 + k / 100)}) = ${nn(a, 1)} years.`); },
+        (r, l) => { const e = r.int(1, 9) * 1000, k = r.int(2, 10), d = r.int(5, 40, 5), a = Math.max(0, e * (1 - (k * d) / 100)); return ask(r, l, `In 1929 some traders used heavy borrowing. You put up ${m(e)} at ${k}x leverage and the market falls ${d}%. What's left of your money?`, a, [e * (1 - d / 100), a === 0 ? e * 0.1 : 0, (e * k * d) / 100], USD, `Loss: ${m(e)} × ${k} × ${d}% = ${m((e * k * d) / 100)}. ${a === 0 ? "That's all of it, and maybe more." : `Left: ${m(a)}.`}`, "pick"); },
+      ],
+    },
+    {
+      id: "economy.commod", name: "Gold, oil and futures", line: "Stuff you can drop on your foot.", real: "One standard WTI crude futures contract covers 1,000 barrels.",
+      teach: [
+        ["A price for later", "Agree now, deliver later", "A futures contract fixes a price today for something delivered on a set date. Farmers use it for safety, traders for bets."],
+        ["Contract sizes", "Small move × big contract", "A gold futures contract covers 100 ounces. If gold moves $10, the contract moves $1,000."],
+        ["Contango and backwardation", "Later dearer, or later cheaper", "In contango, later contracts cost more than today's price. Funds that keep rolling them can bleed slowly."],
+        ["Below zero", "Oil at −$37.63", "On 20 April 2020 the expiring US crude contract settled at minus $37.63. Holders had nowhere to store it, so they paid to get out."],
+      ],
+      terms: [["Futures contract", "A deal to trade later at a price set today"], ["Contango", "Later delivery costs more than now"], ["Backwardation", "Later delivery costs less than now"], ["Initial margin", "The deposit needed to open a futures position"], ["Mark to market", "Settling gains and losses every day"], ["Roll", "Swapping an expiring contract for a later one"]],
+      myths: [["Oil futures once settled below zero.", 1, "20 April 2020, at minus $37.63 a barrel."], ["Gold pays a steady dividend.", 0, "Gold pays nothing. You only gain if the price rises."], ["Futures gains and losses are settled every day.", 1, "That's called marking to market."], ["Most futures traders end up with barrels at the door.", 0, "Most close or roll before delivery."]],
+      facts: [bd("Build a futures profit.", "Profit =", ["Price change", "×", "Contract size", "×", "Contracts"], ["÷"], "Big contracts make small moves matter."), pk("A wheat farmer fears falling prices before harvest. What's the hedge?", "Sell wheat futures", ["Buy wheat futures", "Buy more seeds", "Sell the farm"], "If prices drop, the futures gain makes up for it."), pk("A fund holds oil futures in steep contango and rolls each month. What tends to happen?", "It loses a bit on each roll", ["It gains on each roll", "Nothing", "It gets oil delivered"], "It keeps selling the cheaper one and buying the dearer one.")],
+      gens: [
+        (r, l) => { const k = r.of([-40, -25, -15, -5, 5, 10, 20, 35]), n = r.int(1, 6); return ask(r, l, `Gold futures cover 100 ounces. You're long ${n} and gold moves ${m(k)} an ounce. What's your profit or loss?`, k * 100 * n, [k * n, -k * 100 * n, k * 10 * n], USD, `${m(k)} × 100 × ${n} = ${m(k * 100 * n)}.`, "pick"); },
+        (r, l) => { const p = r.int(50, 110), n = r.int(1, 8); return ask(r, l, `A crude contract covers 1,000 barrels. Oil is at $${p}. What's the notional value of ${n} ${n === 1 ? "contract" : "contracts"}?`, p * 1000 * n, [p * 100 * n, p * n, p * 1000 * n + 1000], USD, `$${p} × 1,000 × ${n} = ${m(p * 1000 * n)}.`); },
+        (r, l) => { const p = r.int(50, 110), g = r.int(4, 12) * 1000; return ask(r, l, `Oil is at $${p}. One contract covers 1,000 barrels and needs ${m(g)} of margin. What's your leverage?`, (p * 1000) / g, [g / (p * 10), p / 10, (p * 100) / g], { post: "x", d: 1 }, `${m(p * 1000)} ÷ ${m(g)} = ${nn((p * 1000) / g, 1)}x.`); },
+        (r, l) => { const s = r.int(20, 90) * 10, i = r.int(2, 6), c = r.int(0, 3), t = r.of([1, 2]), a = s * (1 + ((i + c) * t) / 100); return ask(r, l, `A metal costs $${s} now. Interest is ${i}% a year and storage ${c}% a year. What's a fair ${t}-year forward price, using simple interest?`, a, [s, s * (1 - ((i + c) * t) / 100), s * (1 + ((i - c) * t) / 100)], USD2, `$${s} × (1 + ${i + c}% × ${t}) = ${m(a)}.`); },
+      ],
+    },
+  ],
+};
+void N1;

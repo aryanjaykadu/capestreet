@@ -62,6 +62,8 @@ interface Actions {
   refundAi: (kind: "larp" | "forge", paid: boolean) => void;
   addLarp: (r: LarpRecord) => string[];
   addForged: (l: Lesson) => void;
+  /** Pay out XP and cheddar from any part of the app. `quest` bumps a daily quest. */
+  reward: (r: { xp?: number; cheddar?: number; quest?: QuestKind; badge?: string }) => void;
   reset: () => void;
 }
 
@@ -267,10 +269,15 @@ export const useGame = create<Data & Actions>()(
           return award(["larp", ...(r.bluff < 25 ? ["legit"] : [])]);
         },
         addForged: (l) => { set((s) => ({ forged: [l, ...s.forged].slice(0, 12) })); award(["forge"]); },
+        reward: ({ xp = 0, cheddar = 0, quest, badge }) => {
+          const s = get(), today = dayKey();
+          set({ xp: s.xp + xp, cheddar: Math.max(0, s.cheddar + cheddar), daily: { ...s.daily, [today]: (s.daily[today] ?? 0) + xp }, quest: bump(s.quest, { ...(xp ? { xp } : {}), ...(quest ? { [quest]: 1 } : {}) }) });
+          if (badge) award([badge]);
+        },
         reset: () => set(fresh()),
       };
     },
-    { name: "pipsqueak-v1" },
+    { name: "capestreet-v1" },
   ),
 );
 

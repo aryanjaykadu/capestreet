@@ -5,7 +5,7 @@ import { Readable } from "node:stream";
 /** Runs the Vercel functions in /api inside the Vite dev server, so `npm run dev` is the whole app. */
 function apiDev(): Plugin {
   return {
-    name: "pipsqueak-api-dev",
+    name: "capestreet-api-dev",
     apply: "serve",
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
@@ -41,6 +41,6 @@ function apiDev(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  Object.assign(process.env, loadEnv(mode, process.cwd(), ["ANTHROPIC_", "CLAUDE_", "STRIPE_"]));
+  Object.assign(process.env, loadEnv(mode, process.cwd(), ["STRIPE_"]));
   return { plugins: [react(), apiDev()], server: { port: 5173 } };
 });

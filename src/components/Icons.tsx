@@ -28,3 +28,7 @@ export const Target = (p: P) => <S {...p}><circle cx="12" cy="12" r="9" {...line
 export const Dumbbell = (p: P) => <S {...p}><path d="M8.5 12h7M6.5 6.500v11M17.5 6.500v11M3 9.500v5M21 9.500v5" {...line} strokeWidth="3" /></S>;
 export const Hammer = (p: P) => <S {...p}><path d="m13 9-8.5 8.700a1.9 1.9 0 0 0 2.7 2.700L16 12" {...line} /><path d="m10.5 6.5 4-4 7 7-3 3-2-1-1.5 1.5-4-4 .5-1.500Z" fill="currentColor" /></S>;
 export const Book = (p: P) => <S {...p}><path d="M12 6.500C10 4.8 7 4.2 3.5 4.500v14c3.5-.3 6.5.3 8.5 2 2-1.7 5-2.3 8.5-2v-14C17 4.2 14 4.8 12 6.500Zm0 0v14" {...line} /></S>;
+export const Lab = (p: P) => <S {...p}><path d="M9 3h6M10 3v6.5L4.6 18.2A1.9 1.9 0 0 0 6.200 21h11.600a1.9 1.9 0 0 0 1.6-2.800L14 9.500V3" {...line} /><path d="M7.8 15h8.4l2.3 4.200H5.500Z" fill="currentColor" opacity=".5" /></S>;
+export const People = (p: P) => <S {...p}><circle cx="9" cy="8" r="3.8" {...line} /><path d="M2.500 20c.4-4 3-6 6.500-6s6.100 2 6.500 6M15.500 4.600a3.800 3.800 0 0 1 0 6.800M18 14.500c2 .8 3.200 2.600 3.500 5.500" {...line} /></S>;
+export const Cape = (p: P) => <S {...p}><circle cx="12" cy="6" r="3.600" {...line} /><path d="M8.500 11.500h7l1.600 9.500H6.900Z" {...line} /><path d="M8.500 11.500C5.500 13.500 3.600 17 2.800 21l4.100-1M15.500 11.500c3 2 4.900 5.500 5.700 9.500l-4.100-1" {...line} fill="currentColor" fillOpacity=".35" /></S>;
+export const Stats = (p: P) => <S {...p}><path d="M5 20v-7M12 20V5M19 20v-10" {...line} strokeWidth="4" /></S>;

@@ -1,3 +1,4 @@
+import { useHero } from "../hero/store";
 import { CAST, type Who } from "../components/Cast";
 import { dayKey } from "../store";
 
@@ -21,6 +22,6 @@ export function rivals(g: { daily: Record<string, number>; fund: string }) {
     const wobble = 0.8 + (((seed * 7 + i * 13) % 10) / 10) * 0.45;
     return { name: CAST[who].name, who, xp: Math.round(PACE[who] * wobble * elapsed), rank: 0 };
   });
-  rows.push({ name: `${g.fund || "Pip"} (you)`, who: null, xp: weekDays().reduce((n, d) => n + (g.daily[d] ?? 0), 0), rank: 0 });
+  rows.push({ name: `${useHero.getState().name || "You"} (you)`, who: null, xp: weekDays().reduce((n, d) => n + (g.daily[d] ?? 0), 0), rank: 0 });
   return rows.sort((a, b) => b.xp - a.xp).map((r, i) => ({ ...r, rank: i + 1 }));
 }

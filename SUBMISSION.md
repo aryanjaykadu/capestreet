@@ -1,36 +1,36 @@
 # Devpost submission (paste-ready)
 
-## Tagline
-The more you LARP, the less you LARP. Learn finance from a mouse pretending to be a bull.
+## Name
+Cape Street
 
-## Write-up
-Everyone in finance is faking it a little. Pipsqueak Capital turns that into the lesson.
+## Elevator pitch
+The more you LARP, the less you LARP. Turn your photo into a finance superhero, learn it, trade live prices with practice money, then bluff until you stop needing to.
 
-Pip is a mouse in cardboard bull horns who bluffed into a hedge fund. You climb the tower together through 21 lessons and 7 boss fights, from inflation to the Kelly bet. You drag live curves, swipe myths and tap candles instead of only picking A, B or C.
+## About
+### Inspiration
+Everyone in finance is wearing a costume. People nod at "yield curve" and hope nobody asks. We wanted an app that hands you the costume on purpose, then makes you earn it.
 
-Then you get tested for real. In the LARP Room you play a finance pro: pitch a stock to a bear, or survive a quant interview with a frog. Claude plays the other side, quotes your shaky lines back to you and moves a bluff meter. At the end it names your biggest gap and forges a lesson to close it.
+### What it does
+- **Hero studio:** drop in a photo and an on-device face model builds a matching comic hero. The photo never leaves your browser.
+- **Learn:** six tracks and over a thousand levels, from budgeting to Greeks and the Kelly bet, plus a hand-written story mode with seven bosses.
+- **Trade:** practice money you choose, against live crypto prices and recent stock prices.
+- **Lab:** options payoffs with Greeks, Monte Carlo runs, backtests on real history, a bet sizer, a market-making game and a portfolio optimiser.
+- **LARP Room:** play a finance pro. A coach quotes your weak line back to you, moves a bluff meter, and sends you to the exact level that fixes it.
+- **Squad:** add friends by code, chat as your heroes and fight quiz duels, browser to browser.
 
-AI-written quizzes are often wrong, so the forge doesn't trust itself. One Claude call writes the lesson. A second call sits the test without the answer key. Any question they disagree on is thrown out before you see it.
+### How we built it
+Claude Code, running Claude Opus 5.6, planned the app and split it across parallel agents, one each for avatars, lessons, trading, the quant lab, friends, the LARP coach and this video. The app is React, TypeScript, Vite, Material UI, Motion and a WebGL backdrop. MediaPipe reads faces on the device. Trystero connects friends directly. Vercel Functions fetch market data and call Claude.
 
-**AI used:** Claude Opus 5.6 through the Anthropic API, with structured outputs, streaming, a two-pass author and blind-solver pipeline, and checks in code that every quote is something you typed.
+AI quizzes are often wrong, so ours don't trust themselves. Track answers are worked out in code. In the lesson forge, one Claude call writes the lesson and a second sits it without the answers. Any question they disagree on is thrown away.
 
-**Built with:** Claude Code, which wrote the code, lessons and artwork from our brief during the event.
+### Challenges
+Getting a face to look like a face in flat vector art. Keeping the LARP coach fair, so a good answer scores well and confident nonsense doesn't. Generating thousands of questions with maths that is always right.
 
-**Stack:** React, TypeScript, Vite, Material UI, Motion, Zustand, Vercel Functions, Stripe Checkout.
+### What we learned
+Asking someone to bluff shows what they don't know faster than any quiz.
 
-## Links to fill in
-- Live app:
-- Public repo:
-- Demo video (60 to 90 seconds):
+### What's next
+Accounts, tournaments between squads and more markets.
 
-## 90-second demo script
-| Time | Show | Say |
-| --- | --- | --- |
-| 0:00 | Onboarding, Pip on screen | "This is Pip. Pip is a mouse pretending to be a bull. Most of us talk about money the same way." |
-| 0:10 | A lesson: drag the inflation curve, swipe a myth | "You learn by doing. Drag the curve and watch $100 melt." |
-| 0:25 | Boss fight, critical hit | "Each floor ends with Grizz. Three right in a row is a critical hit." |
-| 0:35 | LARP Room: give Grizz a vague pitch | "Now the real test. I'll bluff." Pause on the bluff meter and the quoted line. |
-| 0:55 | Verdict, then "Forge a lesson on this" | "It found what I was faking, and it's building me a lesson." |
-| 1:05 | Forge steps, "questions binned" | "One AI writes it. A second sits the test blind. If they disagree, the question is gone." |
-| 1:18 | Trading floor, dressing room ear slider | "Practice trades, streaks, and very large ears." |
-| 1:26 | Logo and domain | "Pipsqueak Capital. The more you LARP, the less you LARP." |
+## Built with
+claude, claude-code, anthropic-api, react, typescript, vite, material-ui, motion, zustand, webgl, mediapipe, trystero, webrtc, lightweight-charts, coinbase, vercel, stripe, playwright, ffmpeg, kokoro-tts

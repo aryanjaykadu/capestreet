@@ -4,3 +4,8 @@ dist
 .env.local
 .vercel
 *.log
+video
+# worker scratch pages
+src/**/_*
+src/trade/dev.*
+tests/zz_*

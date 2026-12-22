@@ -3,7 +3,6 @@ import Slider from "@mui/material/Slider";
 import { AnimatePresence, motion } from "motion/react";
 import { NEWS, START_CASH, TICKERS, TICK_MS, biggestShare, last, newBook, step, worth, type Market } from "../lib/market";
 import { useGame } from "../store";
-import { useNav } from "../nav";
 import { confetti, play } from "../lib/juice";
 import { Cast } from "../components/Cast";
 import { Check, Spark } from "../components/Icons";
@@ -20,7 +19,6 @@ type G = ReturnType<typeof useGame.getState>;
 
 export function Floor() {
   const g = useGame();
-  const ai = useNav((n) => n.status?.ai);
   const { market: m, book } = g;
   const [sym, setSym] = useState("NEST");
   const [ticket, setTicket] = useState<"buy" | "sell" | null>(null);
@@ -78,8 +76,8 @@ export function Floor() {
           <div key={x.id} className={`quest ${paid ? "paid" : ""}`}><div><b>{x.name}</b></div>{paid ? <Check size={22} color="#5BAF90" /> : ok ? <Btn small tone="good" onClick={() => { g.claimMission(x.id, x.pay); play("coin"); confetti(0.35); }}>Claim <Price n={x.pay} /></Btn> : <Price n={x.pay} />}</div>); })}
       </section>
 
-      <section className="card grizz-review"><Cast who="grizz" size={92} mad={big.share > 0.5} /><div><h2>Get roasted by a professional</h2><p>AI reads your actual positions and trades, then tells you which habit will hurt you first.</p>
-        <Btn small disabled={!book.trades.length || !ai} onClick={() => setReview(true)}><Spark size={18} /> {!ai ? "AI not connected" : book.trades.length ? "Review my trades" : "Make a trade first"}</Btn></div></section>
+      <section className="card grizz-review"><Cast who="grizz" size={92} mad={big.share > 0.5} /><div><h2>Get roasted by a professional</h2><p>Grizz reads your actual positions and trades, then tells you which habit will hurt you first.</p>
+        <Btn small disabled={!book.trades.length} onClick={() => setReview(true)}><Spark size={18} /> {book.trades.length ? "Review my trades" : "Make a trade first"}</Btn></div></section>
 
       {book.trades.length > 0 && <section className="card"><h2>Recent trades</h2><ul className="trades">{book.trades.slice(0, 6).map((x) => <li key={x.at}><b className={x.side === "buy" ? "side-buy" : "side-sell"}>{x.side === "buy" ? "Bought" : "Sold"}</b><span>{x.qty.toFixed(2)} {x.sym} at {usd(x.price)}</span>{x.gain !== undefined && <b className={x.gain >= 0 ? "up" : "down"}>{x.gain >= 0 ? "+" : ""}{usd(x.gain)}</b>}</li>)}</ul><Btn small tone="ghost" onClick={() => setReset(true)}>Start over with $10,000</Btn></section>}
 

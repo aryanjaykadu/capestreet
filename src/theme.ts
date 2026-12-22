@@ -12,20 +12,20 @@ export const HUES: Record<Hue, { base: string; edge: string; soft: string; deep:
   navy: { base: "#5468A8", edge: "#3C4D83", soft: "#DFE4F4", deep: "#34447A" },
 };
 
-interface Look { name: string; bg: string; accent: string; edge: string; soft: string; sky: string[]; }
+interface Look { name: string; bg: string; accent: string; edge: string; soft: string; sky: string[]; aurora: string[]; }
 /** `sky` runs from street level to the penthouse. */
 export const PALETTES: Record<PaletteId, Look> = {
-  sorbet: { name: "Sorbet", bg: "#F3F4FA", accent: "#B5527F", edge: "#8A395E", soft: "#F8E1EB", sky: ["#FBE1EA", "#DCE9F8", "#FBEBCB", "#F2CFDF", "#D3EDE3", "#D9CFF1", "#8D9BCB"] },
-  blueberry: { name: "Blueberry", bg: "#EFF4FB", accent: "#4B79AF", edge: "#335A89", soft: "#DCE9F7", sky: ["#E6F0FB", "#D3E5F7", "#DDE3F8", "#C9DAF1", "#CFE8EE", "#CBCDEE", "#7F93C6"] },
-  magenta: { name: "Magenta hour", bg: "#FAF1F5", accent: "#9E3F6C", edge: "#752A4E", soft: "#F6D9E5", sky: ["#FBE3EC", "#F7CFDF", "#F9DCD3", "#EBB9D0", "#E3CDEC", "#C6A5D2", "#87649F"] },
-  pistachio: { name: "Pistachio", bg: "#F1F7F3", accent: "#3F8A6F", edge: "#2B6450", soft: "#D8EFE5", sky: ["#E9F6EE", "#D3EDE1", "#F6F1CF", "#CDE8DC", "#C9E6EA", "#CFD5EE", "#7FA3B5"] },
-  butter: { name: "Butter", bg: "#F8F5EC", accent: "#A8731B", edge: "#7E5511", soft: "#F9EBC8", sky: ["#FCF1D2", "#FBE3CB", "#F9EBC0", "#F6CFCB", "#E9E3C9", "#E0C8DB", "#A08BB4"] },
+  sorbet: { name: "Sorbet", bg: "#F3F4FA", accent: "#B5527F", edge: "#8A395E", soft: "#F8E1EB", sky: ["#FBE1EA", "#DCE9F8", "#FBEBCB", "#F2CFDF", "#D3EDE3", "#D9CFF1", "#8D9BCB"], aurora: ["#F8D3E0", "#CFE1F6", "#E9D9F6", "#FBE7C6"] },
+  blueberry: { name: "Blueberry", bg: "#EFF4FB", accent: "#4B79AF", edge: "#335A89", soft: "#DCE9F7", sky: ["#E6F0FB", "#D3E5F7", "#DDE3F8", "#C9DAF1", "#CFE8EE", "#CBCDEE", "#7F93C6"], aurora: ["#CFE2F8", "#DDD8F6", "#C6E9EE", "#F3DCE9"] },
+  magenta: { name: "Magenta hour", bg: "#FAF1F5", accent: "#9E3F6C", edge: "#752A4E", soft: "#F6D9E5", sky: ["#FBE3EC", "#F7CFDF", "#F9DCD3", "#EBB9D0", "#E3CDEC", "#C6A5D2", "#87649F"], aurora: ["#F3C1D6", "#E2CBF0", "#FBD8CF", "#CFDCF6"] },
+  pistachio: { name: "Pistachio", bg: "#F1F7F3", accent: "#3F8A6F", edge: "#2B6450", soft: "#D8EFE5", sky: ["#E9F6EE", "#D3EDE1", "#F6F1CF", "#CDE8DC", "#C9E6EA", "#CFD5EE", "#7FA3B5"], aurora: ["#CDEBDD", "#E9F0C9", "#C8E3F0", "#F6DCE4"] },
+  butter: { name: "Butter", bg: "#F8F5EC", accent: "#A8731B", edge: "#7E5511", soft: "#F9EBC8", sky: ["#FCF1D2", "#FBE3CB", "#F9EBC0", "#F6CFCB", "#E9E3C9", "#E0C8DB", "#A08BB4"], aurora: ["#FAE3B5", "#F9CFC8", "#E6DCF2", "#D3E8E0"] },
 };
 
 export function applyLook(palette: PaletteId, dark: boolean) {
   const p = PALETTES[palette];
   const v: Record<string, string> = dark
-    ? { bg: "#201A2B", card: "#2C2439", card2: "#372D47", line: "#46395A", ink: "#F5EEF8", mute: "#B7A9C6", soft: `color-mix(in srgb, ${p.accent} 32%, #2C2439)`, onsoft: "#FBE9F2" }
+    ? { bg: "#17122A", card: "#2A2142", card2: "#352A52", line: "#46396A", ink: "#F5EEF8", mute: "#B7A9C6", soft: `color-mix(in srgb, ${p.accent} 32%, #2C2439)`, onsoft: "#FBE9F2" }
     : { bg: p.bg, card: "#FFFFFF", card2: "#F7F6FB", line: "#E3E1EE", ink: "#36283F", mute: "#766983", soft: p.soft, onsoft: p.edge };
   const root = document.documentElement;
   for (const [k, val] of Object.entries(v)) root.style.setProperty(`--${k}`, val);
@@ -48,7 +48,7 @@ export function muiTheme(palette: PaletteId, dark: boolean) {
       background: { default: dark ? "#201A2B" : p.bg, paper: dark ? "#2C2439" : "#FFFFFF" },
     },
     shape: { borderRadius: 18 },
-    typography: { fontFamily: '"Gabarito Variable", system-ui, sans-serif' },
+    typography: { fontFamily: '"Onest Variable", system-ui, sans-serif' },
     components: {
       MuiSwitch: {
         defaultProps: { disableRipple: true },

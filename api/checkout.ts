@@ -1,5 +1,5 @@
 import { PACKS, PLUS_USD } from "../src/data/items.js";
-import { HttpError, body, fail, json, limit } from "./_lib/claude.js";
+import { HttpError, body, fail, json, limit } from "./_lib/http.js";
 
 const ITEMS: Record<string, { name: string; usd: number; kind: "plus" | "pack"; cheddar: number }> = {
   plus: { name: "Blue Chip, one month", usd: PLUS_USD, kind: "plus", cheddar: 0 },

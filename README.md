@@ -1,56 +1,55 @@
-# Pipsqueak Capital
+# Cape Street
 
 **The more you LARP, the less you LARP.**
 
-Pip is a mouse in cardboard bull horns who faked their way into a hedge fund. Now Pip has to learn finance before anyone notices, and so do you. It's a game that takes you from "what is inflation" to expected value, Sharpe ratios and the Kelly bet.
+Everyone in finance is wearing a costume. Cape Street hands you one, then makes you earn it. Turn a photo into a comic-book hero, learn money, stocks, options and quant, trade live prices with practice money, and bluff your way through scenes that show you exactly what you don't know yet.
 
-Built from a blank repo during LARPATHON, December 22, 2026.
+Built from a blank repo during LARPATHON on December 22, 2026.
 
 ## What's in it
 
-- **The climb.** 7 floors, 21 lessons, 105 questions and 7 boss fights on a path shaped like a price line. Seven ways to answer: drag a live curve, swipe myths, tap candles, build formulas, match pairs, type numbers, pick options.
-- **LARP Room.** Pitch a stock to a bear, sit a quant interview with a frog, or write your own scene. AI plays the other side, quotes your weak lines back to you and moves a bluff meter. Then it names your biggest gap.
-- **Lesson forge.** Turn that gap, or any finance topic, into a playable lesson.
-- **Trading floor.** $10,000 of practice money in a simulated market with invented companies. Grizz the bear can review your real trades.
-- **Ask Pip.** Get a mistake wrong and Pip explains the misunderstanding behind your exact answer.
-- **The game around it.** Hearts, cheddar, streaks, stop-losses, quests, chests, levels, badges, a dressing room with sliders for ear size, five colour themes and dark mode.
-- **Blue Chip.** The premium tier, with a 7-day trial that needs no card and Stripe Checkout for a paid month.
+- **Hero studio.** Drop in a photo and a face model running in your browser builds a matching hero. The photo is never uploaded. Then change the hair, eyes, glasses, suit, cape, emblem and more.
+- **Learn.** Six tracks (money, stocks, options, quant, economy, risk) with over a thousand levels. Questions are generated from hand-written templates and the answers are worked out in code, not by a language model. The Tower is a hand-written story mode with seven bosses.
+- **Trade.** Practice money against live crypto prices from Coinbase and recent stock prices from Yahoo Finance. You choose the starting cash. Free accounts get 10 orders a day.
+- **Lab.** An options strategy builder with Greeks, Monte Carlo runs, backtests on real price history, a Kelly bet sizer, a market-making game and a portfolio optimiser.
+- **LARP Room.** Pitch a stock to a bear, survive a quant interview or defend a trade to the risk desk. A coach quotes your weak line back to you, moves the bluff meter and sends you to the level that fixes it.
+- **Squad.** Add a friend with a code. Your heroes chat, share trades and fight quiz duels, browser to browser.
+- **Blue Chip.** The premium tier, with a 7-day trial that needs no card, and Stripe Checkout once a key is set.
 
-## How the AI works
+## Where the AI is
 
-Every call runs server-side on Claude (`claude-opus-5-6`).
-
-| Feature | What happens |
+| Feature | What runs |
 | --- | --- |
-| Lesson forge | Call 1 writes a lesson as structured output. Call 2 gets the questions **without the answers** and solves them. Only questions where both agree reach the player. Fewer than four survivors and the lesson is thrown away. |
-| LARP Room | Each reply returns a line, a mood, a bluff score and a note. The meter is a running average worked out in code. Quotes are checked against what you typed, so the AI can't put words in your mouth. |
-| Ask Pip | Gets your exact answer, the right answer and your recent mistakes, then streams a short explanation. |
-| Trade review | Reads your actual positions and trades and names one habit to fix. |
+| Photo to hero | MediaPipe face landmarks and segmentation, on your device. |
+| LARP coach | A rule-based coach on your device. With a Claude key, `claude-opus-5-6` plays the scene instead, and quotes are checked against what you typed. |
+| Lesson forge | Claude writes a lesson. A second call gets the questions **without the answers** and solves them. Only questions where both agree reach you. |
+| Ask Pip | Claude explains the misunderstanding behind your exact wrong answer. |
 
-The core lessons are hand-written and don't call an AI. Tests check their maths.
+The app says which coach is running, and it never calls the rule-based one AI.
 
 ## Run it
 
 ```bash
 npm install
-cp .env.example .env   # then add ANTHROPIC_API_KEY
+cp .env.example .env   # optional: add ANTHROPIC_API_KEY
 npm run dev            # app and API on http://localhost:5173
 npm test
 ```
 
-Without keys, the lessons, trading floor, shop and trial all work. AI and payment buttons switch themselves off.
+Everything except the lesson forge, Ask Pip and custom scenes works without a key.
 
 ## Deploy
 
-Import the repo into [Vercel](https://vercel.com/new) and add `ANTHROPIC_API_KEY`. Add a Stripe test key as `STRIPE_SECRET_KEY` to switch on checkout. Redeploy after changing either key.
+Import the repo into [Vercel](https://vercel.com/new). Add `ANTHROPIC_API_KEY` to switch on Claude and a Stripe test key as `STRIPE_SECRET_KEY` to switch on checkout. Redeploy after changing either.
 
 ## Honest limits
 
-- Progress and membership are saved in the browser. There are no accounts yet, so clearing site data clears your progress, and a determined player could edit their own save.
+- Progress, heroes and chats are saved in the browser. There are no accounts, so clearing site data clears your progress.
+- Squad connects browsers directly, so friends you accept can see your network address. Messages wait until both of you are online.
+- Stock prices come from an unofficial Yahoo Finance endpoint and can be delayed. Crypto is live.
 - The weekly board is made of game characters, not other people.
-- The per-visitor AI limit lives in server memory. Set a spend limit in the Claude Console too.
-- It teaches ideas. It isn't financial advice.
+- It teaches ideas with practice money. It isn't financial advice.
 
 ## Stack
 
-React, TypeScript, Vite, Material UI, Motion, Zustand, the Anthropic SDK and Vercel Functions. All characters, icons and sounds are made in code. Built with Claude Code.
+React, TypeScript, Vite, Material UI, Motion, Zustand, WebGL, MediaPipe, Lightweight Charts, Trystero, the Anthropic SDK and Vercel Functions. All characters, icons, sounds and music are made in code. Built with Claude Code running Claude Opus 5.6 with parallel agents.

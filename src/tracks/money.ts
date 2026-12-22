@@ -1,0 +1,193 @@
+import { MO, N1, PCT, PCT1, PCT2, USD, USD2, YRS1, ask, bd, m, nn, pc, pk, slides, type TrackDef } from "./kit";
+import { compound, futureOfSaving, loanPayment } from "./math";
+
+export const money: TrackDef = {
+  id: "money", name: "Money", line: "Your own cash, sorted.", hue: "pink", icon: "wallet",
+  skills: [
+    {
+      id: "money.inflation", name: "Inflation", line: "Why the same $20 buys less.", real: "The US Federal Reserve aims for 2% inflation a year.",
+      teach: [
+        ["Prices creep up", "$100 → $95", "At 5% inflation, a $100 bill in a drawer still says $100 next year. It just buys about $95 worth of stuff."],
+        ["Real beats nominal", "Real ≈ nominal − inflation", "The nominal return is the number on your statement. The real return is what's left after prices rise. Real is the one you can spend."],
+        ["Inflation compounds", "3% for 24 years halves it", "Small rates stack up. Divide 72 by the inflation rate to see roughly how many years it takes for cash to lose half its buying power."],
+        ["The exact version", "(1 + n) ÷ (1 + i) − 1", "Subtracting is a shortcut. The exact real return divides growth by inflation. The gap gets bigger as rates get bigger."],
+      ],
+      terms: [["Nominal return", "The return before inflation"], ["Real return", "The return after inflation"], ["Buying power", "How much stuff your money can get"], ["Deflation", "Prices falling across the economy"], ["Cost of living", "What everyday life costs you"], ["Hyperinflation", "Prices rising so fast that money stops working"]],
+      myths: [["Cash in a drawer has no risk.", 0, "Its number never changes, but inflation slowly eats what it buys."], ["If your pay rises 3% and prices rise 5%, you got poorer.", 1, "You have more dollars and less buying power. That's a real pay cut of about 2%."], ["When inflation falls from 6% to 3%, prices go down.", 0, "Prices still rise, only slower. They'd need negative inflation to fall."], ["Borrowers with fixed-rate loans can gain from surprise inflation.", 1, "They repay a fixed amount with dollars that are worth less."]],
+      facts: [bd("Build the quick shortcut.", "Real return ≈", ["Nominal return", "−", "Inflation"], ["+", "Share price"], "Take inflation off the headline number."), pk("Your savings pay 4% and inflation is 4%. What happened to your buying power?", "It stayed about the same", ["It grew 4%", "It grew 8%", "It fell 4%"], "4% − 4% = 0%. You kept up and no more."), slides.inflation],
+      gens: [
+        (r, l) => { const n = r.int(2, 11), i = r.int(1, 9); return ask(r, Math.min(l, 1), `Your account paid ${n}%. Inflation was ${i}%. About what was your real return?`, n - i, [n + i, n, i - n], PCT, `${n}% − ${i}% = ${pc(n - i)}.`, "pick"); },
+        (r, l) => { const p = r.int(20, 400, 10), i = r.int(2, 9); return ask(r, l, `A weekly shop costs ${m(p)}. Prices rise ${i}%. What does it cost now?`, p * (1 + i / 100), [p + i, p * (1 - i / 100), (p * i) / 100], USD2, `${m(p)} × ${nn(1 + i / 100)} = ${m(p * (1 + i / 100))}.`); },
+        (r, l) => { const i = r.of([2, 3, 4, 6, 8, 9]); return ask(r, l, `Prices rise ${i}% a year. By the rule of 72, about how many years until cash loses half its buying power?`, 72 / i, [100 / i, 50 / i, 72 - i], YRS1, `72 ÷ ${i} = ${nn(72 / i, 1)} years.`); },
+        (r, l) => { const p = r.int(100, 2000, 100), i = r.int(2, 8), y = r.int(5, 25, 5); return ask(r, l, `You hide ${m(p)} for ${y} years while prices rise ${i}% a year. What is it worth in today's money?`, p / (1 + i / 100) ** y, [p, p * (1 - (i * y) / 100), p * (1 + i / 100) ** y], USD, `${m(p)} ÷ ${nn(1 + i / 100)}^${y} = ${m(p / (1 + i / 100) ** y, 0)}.`); },
+        (r, l) => { const n = r.int(8, 20), i = r.int(4, 12), a = ((1 + n / 100) / (1 + i / 100) - 1) * 100; return ask(r, l, `Exactly, not the shortcut: you earn ${n}% and inflation is ${i}%. What's the real return?`, a, [n - i, n + i, i - n], PCT2, `${nn(1 + n / 100)} ÷ ${nn(1 + i / 100)} − 1 = ${pc(a)}. The shortcut said ${n - i}%.`); },
+      ],
+    },
+    {
+      id: "money.compound", name: "Compound growth", line: "Growth that grows.", real: "At 7% a year, money doubles in roughly ten years.",
+      teach: [
+        ["Returns earn returns", "10% then 10% is 21%", "In year two you earn on last year's gain as well. That small extra is the whole trick, and time makes it huge."],
+        ["The rule of 72", "72 ÷ rate = years", "Divide 72 by the yearly return to estimate how long money takes to double. It works best between about 4% and 12%."],
+        ["Averages can fool you", "+50% then −50% is −25%", "Returns multiply, they don't add. The average of +50% and −50% is zero, yet $100 ends up as $75."],
+        ["Regular saving", "Start early, stay boring", "Adding the same amount every year lets each deposit compound for the years it has left. The first deposits do the heaviest lifting."],
+      ],
+      terms: [["Principal", "The amount you start with"], ["Compounding", "Earning returns on past returns"], ["Simple interest", "Interest paid only on the starting amount"], ["CAGR", "The steady yearly rate that links start to finish"], ["APY", "A yearly rate that includes compounding"], ["Rule of 72", "A shortcut for doubling time"]],
+      myths: [["A 10% gain two years running makes 20%.", 0, "1.10 × 1.10 = 1.21, so it's 21%."], ["Starting ten years earlier can beat saving twice as much.", 1, "At 8%, ten years multiplies money by about 2.16. That's more than double."], ["Losing 50% then gaining 50% puts you back where you started.", 0, "$100 falls to $50, then rises to $75."], ["More frequent compounding at the same stated rate pays slightly more.", 1, "Interest starts earning interest sooner."]],
+      facts: [bd("Build the compound growth formula.", "Final amount =", ["Principal", "×", "(1 + rate)^years"], ["+", "(1 + rate) × years"], "Each year multiplies the last."), slides.compound, pk("Two friends earn 8% a year. One starts at 20, one at 30, with the same single deposit. At 60, who has more?", "The one who started at 20, by about 2.2 times", ["The one who started at 30", "They have the same", "The one who started at 20, by 10%"], "1.08^10 is about 2.16, and those are the extra ten years.")],
+      gens: [
+        (r, l) => { const k = r.of([3, 4, 6, 8, 9, 12]); return ask(r, l, `By the rule of 72, how many years does money take to double at ${k}% a year?`, 72 / k, [100 / k, 72 - k, 200 / k], { post: "years", d: 0 }, `72 ÷ ${k} = ${72 / k}.`); },
+        (r, l) => { const p = r.int(100, 2000, 100), k = r.int(4, 15), y = 2; return ask(r, l, `${m(p)} grows ${k}% a year for ${y} years. What do you have?`, compound(p, k, y), [p * (1 + (k * y) / 100), p * (1 + k / 100), p + k * y], USD2, `${m(p)} × ${nn(1 + k / 100)}^${y} = ${m(compound(p, k, y))}.`); },
+        (r, l) => { const a = r.int(10, 60, 5), b = r.int(10, 60, 5), e = 100 * (1 + a / 100) * (1 - b / 100); return ask(r, l, `$100 rises ${a}%, then falls ${b}%. What's left?`, e, [100 + a - b, 100 - b, 100 + a], USD2, `$100 × ${nn(1 + a / 100)} × ${nn(1 - b / 100)} = ${m(e)}.`); },
+        (r, l) => { const p = r.int(1000, 9000, 500), k = r.int(4, 11), y = r.int(10, 35, 5); return ask(r, l, `${m(p)} grows ${k}% a year for ${y} years. What does it become?`, compound(p, k, y), [p * (1 + (k * y) / 100), compound(p, k, y - 5), compound(p, k, y) - p], USD, `${m(p)} × ${nn(1 + k / 100)}^${y} = ${m(compound(p, k, y), 0)}.`); },
+        (r, l) => { const s = r.int(1000, 6000, 500), k = r.int(5, 10), y = r.int(10, 30, 5), v = futureOfSaving(s, k, y); return ask(r, l, `You add ${m(s)} at the end of every year and earn ${k}%. How much after ${y} years?`, v, [s * y, compound(s * y, k, 1), compound(s, k, y)], USD, `You put in ${m(s * y)}. With growth it's ${m(s)} × (${nn(1 + k / 100)}^${y} − 1) ÷ ${nn(k / 100)} = ${m(v, 0)}.`); },
+        (r, l) => { const p = r.int(1000, 5000, 500), y = r.int(3, 10), g = r.of([1.5, 2, 2.5, 3]), a = (g ** (1 / y) - 1) * 100; return ask(r, l, `${m(p)} became ${m(p * g)} in ${y} years. What yearly rate (CAGR) is that?`, a, [((g - 1) * 100) / y, (g - 1) * 100, a / 2], PCT1, `(${m(p * g)} ÷ ${m(p)})^(1 ÷ ${y}) − 1 = ${pc(a, 1)}.`); },
+      ],
+    },
+    {
+      id: "money.debt", name: "Debt and cards", line: "Interest, but aimed at you.", real: "US card rates have topped 20% on average in recent years.",
+      teach: [
+        ["Debt compounds too", "APR ÷ 12 a month", "A card with a 24% APR adds about 2% a month to anything you don't pay off. That's compounding working against you."],
+        ["Clear costly debt first", "20% debt beats 8% stocks", "Paying off a 20% card is like earning a sure 20%. Almost no investment promises that."],
+        ["Avalanche or snowball", "Highest rate or smallest debt", "Avalanche pays the highest rate first and costs least. Snowball clears the smallest balance first and can keep you motivated."],
+        ["Minimums are a trap", "Interest eats the payment", "If a $5,000 balance costs $100 a month in interest and you pay $125, only $25 shrinks the debt."],
+      ],
+      terms: [["APR", "The yearly cost of borrowing"], ["Minimum payment", "The least you can pay without a penalty"], ["Grace period", "Days when new card purchases cost no interest if you pay in full"], ["Avalanche", "Paying the highest interest rate first"], ["Snowball", "Paying the smallest balance first"], ["Credit utilization", "How much of your card limit you're using"]],
+      myths: [["Paying the minimum keeps you free of interest.", 0, "It only avoids a late fee. Interest still builds on the rest."], ["Paying your card in full each month usually means no interest on purchases.", 1, "That's the grace period doing its job."], ["You need to carry a balance to build good credit.", 0, "Paying on time and in full builds credit. Carrying a balance just costs you."], ["Paying off a 22% card is like a guaranteed 22% return.", 1, "Every dollar repaid stops 22% a year from leaving your pocket."]],
+      facts: [pk("You have a $2,000 card at 24% and a $9,000 student loan at 5%. Extra cash goes where first?", "The 24% card", ["The $9,000 loan", "Split it evenly", "A stock fund"], "The card costs almost five times as much per dollar owed."), bd("Build the monthly interest on a card.", "Interest ≈", ["Balance", "×", "APR", "÷", "12"], ["365", "+"], "A yearly rate spread over twelve months."), pk("Which plan costs the least interest overall?", "Avalanche", ["Snowball", "Minimum payments", "Pausing payments"], "Killing the highest rate first saves the most.")],
+      gens: [
+        (r, l) => { const b = r.int(500, 8000, 250), a = r.of([12, 18, 24, 30]); return ask(r, l, `You carry ${m(b)} on a card at ${a}% APR. About how much interest is one month?`, (b * a) / 1200, [(b * a) / 100, (b * a) / 36500, b / 12], USD2, `${m(b)} × ${a}% ÷ 12 = ${m((b * a) / 1200)}.`); },
+        (r, l) => { const b = r.int(1000, 9000, 500), a = r.of([12, 18, 24]), i = (b * a) / 1200, p = Math.ceil(i / 10) * 10 + r.int(20, 200, 10); return ask(r, l, `You owe ${m(b)} at ${a}% APR and pay ${m(p)} this month. How much of it shrinks the debt?`, p - i, [p, i, p + i], USD2, `Interest is ${m(b)} × ${a}% ÷ 12 = ${m(i)}. So ${m(p)} − ${m(i)} = ${m(p - i)}.`); },
+        (r, l) => { const lim = r.int(2000, 12000, 1000), u = r.int(5, 90, 5); return ask(r, l, `Your card limit is ${m(lim)} and you owe ${m((lim * u) / 100)}. What's your utilization?`, u, [100 - u, u / 2, u + 100], PCT, `${m((lim * u) / 100)} ÷ ${m(lim)} = ${u}%. Under 30% is a common rule of thumb.`); },
+        (r, l) => { const b = r.int(1000, 6000, 500), a = r.of([12, 18, 24]), n = r.int(6, 24, 6), v = b * (1 + a / 1200) ** n; return ask(r, l, `You owe ${m(b)} at ${a}% APR, compounded monthly, and pay nothing for ${n} months. What do you owe, ignoring fees?`, v, [b * (1 + a / 100), b, b * (1 + (a * n) / 100)], USD, `${m(b)} × ${nn(1 + a / 1200, 4)}^${n} = ${m(v, 0)}.`); },
+      ],
+    },
+    {
+      id: "money.budget", name: "Budgets", line: "Tell money where to go.",
+      teach: [
+        ["Pay yourself first", "Save, then spend", "Move savings out the day you're paid. Saving what's left at the end of the month usually means saving nothing."],
+        ["A simple split", "50 / 30 / 20", "A common starting point: 50% of take-home pay on needs, 30% on wants, 20% on saving and extra debt payments. Bend it to fit your life."],
+        ["Your buffer", "3 to 6 months of needs", "An emergency fund covers rent, food and bills if income stops. It's insurance, so keep it somewhere safe and easy to reach."],
+        ["Savings rate rules", "It moves two numbers", "Saving more grows your pile and shrinks the amount you need to live on. That's why it matters more than picking clever investments early on."],
+      ],
+      terms: [["Take-home pay", "What lands in your account after tax"], ["Fixed cost", "A bill that's the same every month"], ["Emergency fund", "Cash kept for nasty surprises"], ["Savings rate", "The share of income you keep"], ["Net worth", "What you own minus what you owe"], ["Sinking fund", "Money set aside for a known future cost"]],
+      myths: [["An emergency fund belongs in stocks so it grows.", 0, "Stocks can be down 30% in the very month you need the cash."], ["Net worth can be negative.", 1, "Owe more than you own and it goes below zero. Many graduates start there."], ["A raise always makes you richer.", 0, "Not if spending rises with it. That's lifestyle creep."], ["Saving 20% of a small income builds a stronger habit than saving 0% of a big one.", 1, "The rate is what you control first."]],
+      facts: [bd("Build net worth.", "Net worth =", ["What you own", "−", "What you owe"], ["+", "Salary"], "Assets minus debts. Salary isn't in it."), pk("Which of these is a need in a 50/30/20 budget?", "Rent", ["Concert tickets", "A second streaming plan", "Extra retirement savings"], "Needs are the bills you can't skip."), pk("Where should an emergency fund live?", "An easy-access savings account", ["A single hot stock", "A five-year locked bond", "Crypto"], "It has to be there, in full, on a bad day.")],
+      gens: [
+        (r, l) => { const p = r.int(1500, 7000, 100), w = r.of([["needs", 50], ["wants", 30], ["savings", 20]] as const); return ask(r, l, `You take home ${m(p)} a month. On a 50/30/20 plan, how much goes to ${w[0]}?`, (p * w[1]) / 100, [50, 30, 20].filter((x) => x !== w[1]).map((x) => (p * x) / 100).concat(p / 3), USD, `${m(p)} × ${w[1]}% = ${m((p * w[1]) / 100)}.`); },
+        (r, l) => { const c = r.int(900, 4000, 100), k = r.int(3, 6); return ask(r, l, `Your needs cost ${m(c)} a month. How big is a ${k}-month emergency fund?`, c * k, [c * 12, c * (k - 1), c + k * 100], USD, `${m(c)} × ${k} = ${m(c * k)}.`); },
+        (r, l) => { const inc = r.int(2000, 8000, 100), s = r.int(5, 45), sp = inc - Math.round((inc * s) / 100); return ask(r, l, `You take home ${m(inc)} and spend ${m(sp)}. What's your savings rate?`, (100 * (inc - sp)) / inc, [(100 * sp) / inc, (100 * (inc - sp)) / sp, s / 2], PCT1, `(${m(inc)} − ${m(sp)}) ÷ ${m(inc)} = ${pc((100 * (inc - sp)) / inc, 1)}.`); },
+        (r, l) => { const h = r.int(150, 400, 10) * 1000, d = r.int(60, 95) * 0.01 * h, c = r.int(2, 30) * 1000, k = r.int(1, 12) * 1000; return ask(r, l, `You own a ${m(h)} home with a ${m(d)} mortgage, ${m(c)} in cash and a ${m(k)} card debt. What's your net worth?`, h - d + c - k, [h + c, h - d + c, h - d + c + k], USD, `${m(h)} + ${m(c)} − ${m(d)} − ${m(k)} = ${m(h - d + c - k)}.`); },
+        (r, l) => { const g = r.int(1200, 9600, 300), s = r.int(100, 600, 50); return ask(r, l, `You want ${m(g)} and can save ${m(s)} a month. How many months will it take?`, Math.ceil(g / s), [Math.floor(g / s) - 1, Math.ceil(g / s) + 3, Math.ceil(g / 12 / 10)], MO, `${m(g)} ÷ ${m(s)} = ${nn(g / s)}, so ${Math.ceil(g / s)} months.`); },
+      ],
+    },
+    {
+      id: "money.index", name: "Index investing", line: "Own the whole street.", real: "John Bogle's Vanguard launched the first index fund for ordinary investors in 1976.",
+      teach: [
+        ["Buy the haystack", "One fund, hundreds of firms", "An index fund holds every company on a list, such as the S&P 500. You stop hunting for the winner because you already own it."],
+        ["Weighted by size", "Bigger firm, bigger slice", "Most big indexes weight companies by market value. If one company is 6% of the index, a 10% move in it shifts the index by 0.6%."],
+        ["Drip in or dive in", "Same amount, every month", "Dollar-cost averaging buys more shares when prices are low and fewer when they're high. It also stops you waiting for the perfect day."],
+        ["Hard to beat", "Low cost wins quietly", "Over long periods, most active funds have trailed their index after fees. The index has no genius to pay."],
+      ],
+      terms: [["Index", "A list of assets with rules for who's on it"], ["Index fund", "A fund that copies a list instead of picking"], ["ETF", "A fund that trades on an exchange like a share"], ["Tracking error", "How far a fund strays from its index"], ["Dollar-cost averaging", "Investing the same amount on a schedule"], ["Rebalancing", "Moving back to your target mix"]],
+      myths: [["An S&P 500 fund can't lose money.", 0, "It fell about 57% from its 2007 peak to its 2009 low. It spreads risk. It doesn't remove it."], ["Most active funds trail their index over long periods.", 1, "Fees and trading costs are hard to outrun every year."], ["An ETF can hold hundreds of companies.", 1, "One share of a broad ETF gives you a sliver of all of them."], ["Dollar-cost averaging guarantees a profit.", 0, "It smooths your buying price. The market can still fall."]],
+      facts: [pk("The S&P 500 is a list of what?", "About 500 large US companies", ["The 500 oldest companies", "500 government bonds", "The 500 best funds"], "Big US firms, weighted by market value."), bd("Build one company's push on a size-weighted index.", "Index move ≈", ["Company weight", "×", "Company move"], ["÷", "Share price"], "A share price alone says nothing about weight."), pk("Your target is 70% stocks. After a rally you're at 80%. Rebalancing means what?", "Selling some stocks and buying the rest of your mix", ["Buying more stocks", "Selling everything", "Changing the target to 80%"], "It trims what grew and tops up what lagged.")],
+      gens: [
+        (r, l) => { const w = r.int(2, 8), k = r.of([-20, -10, -5, 5, 10, 20]); return ask(r, l, `A company is ${w}% of an index. It moves ${pc(k)} and nothing else changes. How much does the index move?`, (w * k) / 100, [k, w, (-w * k) / 100], PCT2, `${w}% × ${pc(k)} = ${pc((w * k) / 100)}.`, "pick"); },
+        (r, l) => { const a = r.of([100, 200, 300, 600]), x = r.of([10, 20, 25]), y = r.of([5, 40, 50]), n = a / x + a / y; return ask(r, l, `You invest ${m(a)} when a fund costs $${x} and ${m(a)} when it costs $${y}. What's your average cost per share?`, (2 * a) / n, [(x + y) / 2, x, y], USD2, `${m(a)} ÷ $${x} + ${m(a)} ÷ $${y} = ${nn(n)} shares. ${m(2 * a)} ÷ ${nn(n)} = ${m((2 * a) / n)}. That's below the plain average of ${m((x + y) / 2)}.`); },
+        (r, l) => { const a = r.int(20, 90, 5) * 100, b = r.int(10, 60, 5) * 100, t = r.of([50, 60, 70, 80]), sell = a - ((a + b) * t) / 100; return ask(r, l, `You hold ${m(a)} in stocks and ${m(b)} in bonds. Your target is ${t}% stocks. How much stock do you ${sell >= 0 ? "sell" : "buy"}?`, Math.abs(sell), [Math.abs(a - b), a, ((a + b) * t) / 100], USD, `Target: ${m(a + b)} × ${t}% = ${m(((a + b) * t) / 100)}. You hold ${m(a)}, so the gap is ${m(Math.abs(sell))}.`); },
+        (r, l) => { const s = r.int(60, 90, 5), x = r.int(4, 14), y = r.int(1, 5); return ask(r, l, `Your mix is ${s}% stocks and ${100 - s}% bonds. Stocks return ${x}% and bonds ${y}%. What does your portfolio return?`, (s * x + (100 - s) * y) / 100, [(x + y) / 2, x, x + y], PCT1, `${s}% × ${x}% + ${100 - s}% × ${y}% = ${pc((s * x + (100 - s) * y) / 100, 2)}.`); },
+      ],
+    },
+    {
+      id: "money.fees", name: "Fees", line: "Small percent, big bite.", real: "Broad US index ETFs now charge as little as 0.03% a year.",
+      teach: [
+        ["Fees come out quietly", "1% of $10,000 is $100", "A fund's expense ratio is taken a little each day. No bill arrives, so it's easy to miss."],
+        ["Fees compound", "1% for 30 years ≈ 25% gone", "Losing 1% a year for 30 years leaves you with roughly a quarter less than the same fund without the fee."],
+        ["Two and twenty", "2% of assets, 20% of gains", "The classic hedge fund deal. A 10% gain on $100 becomes about $6.40 for you after both fees, if the 20% is charged after the 2%."],
+        ["Costs you can't see", "Spread, tax and turnover", "Trading a lot pays the spread again and again, and can bring tax bills forward. The expense ratio isn't the whole story."],
+      ],
+      terms: [["Expense ratio", "A fund's yearly fee as a share of assets"], ["Load", "A sales charge for buying or selling a fund"], ["Performance fee", "A cut of the profits"], ["Turnover", "How much of a fund is traded in a year"], ["Commission", "A charge for placing a trade"], ["Hurdle rate", "The return a fund must beat before it takes a profit cut"]],
+      myths: [["A 1% fee is tiny, so it doesn't matter.", 0, "Over 30 years it takes around a quarter of the final pot."], ["Zero-commission trading can still cost you money.", 1, "You still cross the bid and ask spread every time."], ["Expensive funds perform better because you get what you pay for.", 0, "Fees are one of the more reliable signs of lower future returns."], ["The expense ratio is charged even in years the fund loses money.", 1, "It's a cut of assets, not profits."]],
+      facts: [pk("Fund A costs 0.05% a year, fund B costs 1.05%. They hold the same stocks. What happens?", "A ends up ahead every year by about 1%", ["B wins because it's premium", "They finish level", "It depends on the share price"], "Same holdings, lower cost, higher result."), bd("Build your net return.", "Net return ≈", ["Gross return", "−", "Fees"], ["×", "Turnover"], "What the fund made, minus what it kept."), pk("Which fee is charged only when a fund makes money?", "Performance fee", ["Expense ratio", "Management fee", "Front load"], "It's a share of the gain.")],
+      gens: [
+        (r, l) => { const b = r.int(2000, 90000, 1000), f = r.of([0.03, 0.1, 0.25, 0.5, 0.75, 1, 1.5]); return ask(r, l, `You have ${m(b)} in a fund with a ${f}% expense ratio. About what does it cost a year?`, (b * f) / 100, [(b * f) / 10, b * f, (b * f) / 1000], USD2, `${m(b)} × ${f}% = ${m((b * f) / 100)}.`); },
+        (r, l) => { const g = r.int(5, 10), f = r.of([0.5, 1, 1.5, 2]), y = r.int(20, 35, 5), a = compound(10000, g, y) - compound(10000, g - f, y); return ask(r, l, `$10,000 earns ${g}% a year for ${y} years. How much does a ${f}% yearly fee cost you by the end?`, a, [(10000 * f * y) / 100, (compound(10000, g, y) * f) / 100, a / 2], USD, `At ${g}%: ${m(compound(10000, g, y), 0)}. At ${nn(g - f)}%: ${m(compound(10000, g - f, y), 0)}. The gap is ${m(a, 0)}.`); },
+        (r, l) => { const f = r.of([0.5, 1, 1.5, 2]), y = r.int(10, 40, 5), a = 100 * (1 - (1 - f / 100) ** y); return ask(r, l, `A fund takes ${f}% of your money each year for ${y} years. Growth aside, what share of the pot is gone?`, a, [f * y, f, 100 - a], PCT1, `1 − ${nn(1 - f / 100, 3)}^${y} = ${pc(a, 1)}.`); },
+        (r, l) => { const a = r.int(1, 20) * 100000, g = r.int(6, 30, 2), mgmt = a * 0.02, gain = a * (g / 100) - mgmt, perf = gain * 0.2; return ask(r, l, `A hedge fund holds ${m(a)} for you and gains ${g}%. It charges 2% of the starting assets, then 20% of what's left of the gain. Total fees?`, mgmt + perf, [mgmt, a * (g / 100) * 0.2, a * 0.22], USD, `2% is ${m(mgmt)}. The gain left is ${m(gain)}, and 20% of that is ${m(perf)}. Together ${m(mgmt + perf)}.`); },
+      ],
+    },
+    {
+      id: "money.tax", name: "Taxes on investing", line: "Keep more of what you make.", real: "In the US, gains on assets held longer than a year are usually taxed at lower rates.",
+      teach: [
+        ["Only realized gains", "Sell, then settle up", "In many countries you owe capital gains tax when you sell for a profit, not while the price is only up on paper."],
+        ["Marginal, not total", "Brackets stack", "Moving into a higher bracket taxes only the extra income at the higher rate. A raise doesn't shrink your take-home pay by itself."],
+        ["Losses can help", "Gains − losses", "Selling a loser can offset a gain. The US blocks the deduction if you buy the same thing back within 30 days. That's the wash sale rule."],
+        ["Tax now or later", "Traditional vs Roth", "US traditional accounts skip tax going in and pay it coming out. Roth accounts pay tax first, then qualified withdrawals come out tax-free. Rules differ by country."],
+      ],
+      terms: [["Capital gain", "Profit from selling an asset"], ["Cost basis", "What you paid for an asset, for tax purposes"], ["Realized", "Locked in by selling"], ["Marginal rate", "The tax rate on your next dollar"], ["Tax-loss harvesting", "Selling losers to offset gains"], ["Tax deferral", "Paying the tax later so more can grow now"]],
+      myths: [["Moving into a higher bracket can cut your take-home pay on its own.", 0, "Only the income above the line is taxed at the higher rate."], ["In the US, holding a stock for more than a year usually lowers the tax on a gain.", 1, "Long-term rates are 0%, 15% or 20% depending on income."], ["A stock that has doubled but not been sold is usually an unrealized gain.", 1, "Nothing is locked in until you sell."], ["Losses are useless for taxes.", 0, "They can offset gains, within your country's rules."]],
+      facts: [bd("Build a taxable gain.", "Gain =", ["Sale price", "−", "Cost basis"], ["+", "Market cap"], "You're taxed on the profit, not the whole sale."), pk("You sell a US stock at a loss and buy it back a week later. What applies?", "The wash sale rule", ["The rule of 72", "A margin call", "The dividend tax"], "Buying it back within 30 days disallows the loss for now."), pk("Your marginal rate is 22% and your average rate is 14%. You earn $100 more. How much tax on it?", "$22", ["$14", "$36", "$8"], "The next dollar meets the marginal rate.")],
+      gens: [
+        (r, l) => { const n = r.int(5, 60, 5), b = r.int(20, 90), s = b + r.int(5, 60), t = r.of([10, 15, 20]); return ask(r, l, `You buy ${n} shares at $${b} and sell at $${s}. Gains are taxed at ${t}%. What tax is due?`, (n * (s - b) * t) / 100, [(n * s * t) / 100, n * (s - b), ((s - b) * t) / 100], USD2, `Gain: ${n} × ($${s} − $${b}) = ${m(n * (s - b))}. Tax: × ${t}% = ${m((n * (s - b) * t) / 100)}.`); },
+        (r, l) => { const g = r.int(10, 90, 5) * 100, x = r.int(2, 9) * 100, t = r.of([15, 20, 25]); return ask(r, l, `You have ${m(g)} of gains and ${m(x)} of losses. The rate is ${t}%. What tax is due?`, ((g - x) * t) / 100, [(g * t) / 100, ((g + x) * t) / 100, g - x], USD2, `(${m(g)} − ${m(x)}) × ${t}% = ${m(((g - x) * t) / 100)}.`); },
+        (r, l) => { const c = r.int(10, 40, 5) * 1000, i = c + r.int(5, 40, 5) * 1000, a = r.of([10, 12]), b = r.of([22, 30]); return ask(r, l, `Income up to ${m(c)} is taxed at ${a}%, anything above at ${b}%. You earn ${m(i)}. What's the tax?`, (c * a + (i - c) * b) / 100, [(i * b) / 100, (i * a) / 100, ((i - c) * b) / 100], USD, `${m(c)} × ${a}% + ${m(i - c)} × ${b}% = ${m((c * a + (i - c) * b) / 100)}.`); },
+        (r, l) => { const g = r.int(6, 14), t = r.of([15, 20, 30]); return ask(r, l, `An investment returns ${g}% and the whole return is taxed at ${t}%. What's your after-tax return?`, g * (1 - t / 100), [g - t / 10, g, (g * t) / 100], PCT2, `${g}% × (1 − ${t}%) = ${pc(g * (1 - t / 100))}.`); },
+      ],
+    },
+    {
+      id: "money.retire", name: "Retirement math", line: "Freedom has a number.", real: "The 4% rule comes from William Bengen's 1994 study of US market history.",
+      teach: [
+        ["The number", "Yearly spending × 25", "Need $40,000 a year from investments? The 4% rule of thumb points to about $1,000,000. It's a guide, not a promise."],
+        ["Take the match", "Free money first", "If your employer matches 50% of what you put in, that's an instant 50% return. Little else comes close."],
+        ["Order matters", "Bad years early hurt most", "Two people with the same average return can end up far apart if one hits a crash just after retiring. This is sequence risk."],
+        ["Risk and time", "Longer runway, bumpier road", "Money you need in 30 years can ride out crashes. Money you need in 3 usually can't."],
+      ],
+      terms: [["4% rule", "A guide to how much a retiree can withdraw each year"], ["Employer match", "Money your company adds when you save"], ["Sequence risk", "The danger of bad returns early in retirement"], ["Vesting", "When employer money becomes yours to keep"], ["Annuity", "A contract that pays a steady income"], ["Target-date fund", "A fund that gets safer as your date nears"]],
+      myths: [["The 4% rule is a guarantee.", 0, "It's based on past US data. The future can be kinder or crueler."], ["Skipping an employer match is like turning down pay.", 1, "The money was yours for the taking."], ["Two retirees with the same average return always end with the same amount.", 0, "Once you're withdrawing, the order of returns matters."], ["You should hold only cash once you retire.", 0, "Retirement can last 30 years. Cash alone tends to lose to inflation."]],
+      facts: [bd("Build the 4% rule target.", "Target ≈", ["Yearly spending", "÷", "4%"], ["×", "72"], "Dividing by 4% is the same as multiplying by 25."), pk("Your boss matches 100% up to 4% of pay. You save 3%. What are you leaving behind?", "1% of your pay", ["Nothing", "3% of your pay", "4% of your pay"], "They'd match one more percent if you did."), slides.compound],
+      gens: [
+        (r, l) => { const s = r.int(20, 90, 2) * 1000; return ask(r, l, `You plan to spend ${m(s)} a year from investments. What target does the 4% rule suggest?`, s * 25, [s * 4, s * 20, s * 30], USD, `${m(s)} ÷ 4% = ${m(s * 25)}.`); },
+        (r, l) => { const p = r.int(2, 30) * 50000; return ask(r, l, `You retire with ${m(p)}. How much does the 4% rule let you withdraw in year one?`, p * 0.04, [p / 40, p * 0.4, p * 0.04 / 12], USD, `${m(p)} × 4% = ${m(p * 0.04)}.`); },
+        (r, l) => { const s = r.int(30, 120, 5) * 1000, c = r.int(3, 6), h = r.of([50, 100]); return ask(r, l, `You earn ${m(s)}. Your employer matches ${h}% of what you save, up to ${c}% of pay. You save ${c}%. What do they add?`, (s * c * h) / 10000, [(s * c) / 100 * 2, (s * h) / 100, (s * c * h) / 20000], USD, `${m(s)} × ${c}% = ${m((s * c) / 100)}. They add ${h}% of that: ${m((s * c * h) / 10000)}.`); },
+        (r, l) => { const s = r.int(4, 24, 2) * 1000, k = r.int(5, 8), y = r.int(20, 40, 5), v = futureOfSaving(s, k, y); return ask(r, l, `You invest ${m(s)} at the end of each year for ${y} years at ${k}%. How big is the pot?`, v, [s * y, compound(s, k, y), s * y * (1 + k / 100)], USD, `${m(s)} × (${nn(1 + k / 100)}^${y} − 1) ÷ ${nn(k / 100)} = ${m(v, 0)}. You only put in ${m(s * y)}.`); },
+      ],
+    },
+    {
+      id: "money.loans", name: "Loans and homes", line: "Reading the big contract.", real: "On a 30-year loan, most of the early payments go to interest.",
+      teach: [
+        ["Each payment splits", "Interest first, then principal", "Interest is charged on what you still owe. Early on you owe a lot, so most of the payment is interest."],
+        ["Length vs cost", "Lower monthly, higher total", "Stretching a loan makes each payment smaller and the total interest bigger."],
+        ["Loan to value", "Loan ÷ home price", "Borrow $160,000 on a $200,000 home and your LTV is 80%. In the US, going above 80% often means paying for mortgage insurance."],
+        ["Refinancing", "Upfront cost ÷ monthly saving", "A lower rate only pays if you stay long enough. Divide the closing costs by the monthly saving to find the break-even month."],
+      ],
+      terms: [["Amortization", "Paying a loan down with regular payments"], ["Down payment", "The cash you put in upfront"], ["LTV", "The loan as a share of the home's value"], ["Fixed rate", "A rate that never changes"], ["Collateral", "What the lender can take if you don't pay"], ["Equity", "The part of the home you really own"]],
+      myths: [["Your first mortgage payments are mostly interest.", 1, "On long loans at typical rates the balance is biggest at the start, so interest is too."], ["A longer loan is cheaper because the payments are smaller.", 0, "Smaller payments, but many more of them. Total interest rises."], ["Paying extra principal early cuts total interest.", 1, "Every dollar repaid stops generating interest for the rest of the loan."], ["Renting is always throwing money away.", 0, "Owners pay interest, tax, repairs and insurance. The better deal depends on prices and how long you stay."]],
+      facts: [bd("Build loan to value.", "LTV =", ["Loan", "÷", "Home value"], ["×", "Salary"], "It shows how much of the home is the bank's."), pk("Which change usually cuts total interest the most on a 30-year loan?", "Switching to a 15-year loan", ["Paying on the 5th instead of the 1st", "A nicer lender logo", "Extending to 40 years"], "Half the time, and usually a lower rate too."), pk("The home price falls below what you owe. What are you?", "Underwater", ["Amortized", "Vested", "Hedged"], "Negative equity: selling wouldn't clear the loan.")],
+      gens: [
+        (r, l) => { const v = r.int(12, 60) * 10000, d = r.int(5, 40, 5); return ask(r, l, `A ${m(v)} home, ${d}% down. How big is the loan?`, v * (1 - d / 100), [(v * d) / 100, v, v * (1 + d / 100)], USD, `${m(v)} × ${100 - d}% = ${m(v * (1 - d / 100))}.`); },
+        (r, l) => { const b = r.int(10, 50) * 10000, a = r.of([3, 4.5, 6, 7.5]); return ask(r, l, `You owe ${m(b)} at ${a}% a year. How much interest is in this month's payment?`, (b * a) / 1200, [(b * a) / 100, b / 360, (b * a) / 36500], USD, `${m(b)} × ${a}% ÷ 12 = ${m((b * a) / 1200)}.`); },
+        (r, l) => { const c = r.int(2, 9) * 600, s = r.of([50, 75, 100, 120, 150]); return ask(r, l, `Refinancing costs ${m(c)} and saves ${m(s)} a month. After how many months do you break even?`, c / s, [c / s / 12, c / s / 2, c / s + 12], N1, `${m(c)} ÷ ${m(s)} = ${nn(c / s, 1)} months.`); },
+        (r, l) => { const p = r.int(5, 40, 5) * 1000, a = r.int(4, 12), y = r.int(3, 6), v = loanPayment(p, a, y * 12); return ask(r, l, `You borrow ${m(p)} at ${a}% a year for ${y} years, paid monthly. What's each payment?`, v, [p / (y * 12), (p * (1 + a / 100)) / 12, (p * a) / 1200], USD2, `P × r ÷ (1 − (1 + r)^−n) with r = ${a}% ÷ 12 and n = ${y * 12} gives ${m(v)}.`); },
+        (r, l) => { const p = r.int(10, 40, 5) * 10000, a = r.of([4, 5, 6, 7]), v = loanPayment(p, a, 360), t = v * 360 - p; return ask(r, l, `A ${m(p)} mortgage at ${a}% runs 30 years, with payments of ${m(v)} a month. How much interest is paid in total?`, t, [(p * a) / 100, (p * a * 30) / 100, v * 360], USD, `${m(v)} × 360 = ${m(v * 360, 0)}. Take off the ${m(p)} borrowed: ${m(t, 0)}.`, "pick"); },
+      ],
+    },
+    {
+      id: "money.behave", name: "Money psychology", line: "The enemy in the mirror.", real: "Daniel Kahneman won the 2002 economics Nobel for work on how people really decide.",
+      teach: [
+        ["Losses sting more", "−$100 hurts about 2×", "Experiments suggest losses feel roughly twice as strong as equal gains. It makes us sell winners too soon and cling to losers."],
+        ["Anchors stick", "What you paid is history", "The price you bought at has no effect on what a stock does next. Ask if you'd buy it today."],
+        ["Sunk costs", "Gone is gone", "Money already spent can't be won back by spending more. Judge the next dollar on its own."],
+        ["Set rules while calm", "Decide before the storm", "Write down what you'll do in a 20% drop before it happens. The version of you in a panic is a poor trader."],
+      ],
+      terms: [["Loss aversion", "Feeling losses more than equal gains"], ["Anchoring", "Clinging to the first number you saw"], ["FOMO", "Buying because everyone else seems to be winning"], ["Confirmation bias", "Noticing only what agrees with you"], ["Sunk cost", "Money already spent and gone"], ["Overconfidence", "Trusting your own judgement too much"]],
+      myths: [["Holding a loser until it gets back to what you paid is a sound rule.", 0, "The stock doesn't know your price. That's anchoring."], ["Checking your portfolio more often can make you take worse decisions.", 1, "You see more small losses, and losses push people to act."], ["Smart people don't fall for these biases.", 0, "Knowing them helps a little. Rules help more."], ["Automating your investing protects you from yourself.", 1, "No decision, no panic."]],
+      facts: [pk("A coin has landed heads five times. You feel tails is due. What is this?", "The gambler's fallacy", ["Loss aversion", "Diversification", "The rule of 72"], "The coin has no memory. It's still 50/50."), pk("You keep paying for a gym you never use because you already paid the joining fee. Which bias?", "Sunk cost", ["Anchoring", "FOMO", "Overconfidence"], "The fee is gone either way."), pk("You only read posts from people who own your stock. Which bias?", "Confirmation bias", ["Sunk cost", "Loss aversion", "Rebalancing"], "Go and find the best case against you.")],
+      gens: [
+        (r, l) => { const p = r.int(5, 40, 5), w = r.int(2, 9) * 50, x = r.int(1, 6) * 10, ev = (p / 100) * w - (1 - p / 100) * x; return ask(r, l, `A bet wins ${m(w)} with a ${p}% chance and loses ${m(x)} the rest of the time. What's it worth on average?`, ev, [w - x, (p / 100) * w, -ev], USD2, `${p}% × ${m(w)} − ${100 - p}% × ${m(x)} = ${m(ev)}.`, "pick"); },
+        (r, l) => { const paid = r.int(40, 120, 5), now = paid - r.int(5, 30, 5), fair = now + r.of([-10, -5, 5, 10]); return ask(r, l, `You paid $${paid}. The stock is at $${now} and you now think it's worth $${fair}. How much per share do you expect to gain by holding?`, fair - now, [fair - paid, now - paid, now - fair], USD, `$${fair} − $${now} = ${m(fair - now)}. The $${paid} you paid isn't in the sum.`, "pick"); },
+        (r, l) => { const d = r.int(3, 15), y = r.of([5, 10, 20]), c = d * 365; return ask(r, l, `A ${m(d)} daily habit. How much does it cost over ${y} years, ignoring leap days?`, c * y, [d * 52 * y, d * 12 * 30, c], USD, `${m(d)} × 365 × ${y} = ${m(c * y)}. Worth it is up to you. Now you know the price.`); },
+      ],
+    },
+  ],
+};
+void N1; void PCT1;

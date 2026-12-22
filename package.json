@@ -1,9 +1,9 @@
 {
-  "name": "pipsqueak-capital",
+  "name": "capestreet",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A tiny mouse in cardboard bull horns teaches you finance until neither of you is faking it.",
+  "description": "Suit up for Wall Street. Learn finance, trade live markets with practice money, and stop bluffing.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -14,11 +14,17 @@
     "@anthropic-ai/sdk": "^1.24.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@huggingface/transformers": "^4.3.2",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "@mlc-ai/web-llm": "^0.2.89",
     "@mui/material": "^9.6.0",
+    "lightweight-charts": "^5.4.0",
     "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "trystero": "^0.27.0",
     "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },
@@ -27,6 +33,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.66.1",
     "typescript": "~5.9.3",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"

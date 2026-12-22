@@ -1,115 +1,131 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { STOPS, UNITS, questionsOf, stopsFor, type Stop, type Unit } from "../data/course";
+import { STOPS, type Hue } from "../data/course";
+import { levelOf, titleFor } from "../data/items";
+import { LEVEL_COUNT, TRACKS, levelTitle, parseLevelId, trackOf, type Track } from "../tracks";
+import { useHero } from "../hero/store";
+import { Hero } from "../hero/Hero";
 import { heartsNow, isPlus, nextStop, useGame } from "../store";
 import { useNav } from "../nav";
-import { PALETTES } from "../theme";
-import { confetti, play } from "../lib/juice";
-import { Pip, Skyline } from "../components/Pip";
+import { buzz, play } from "../lib/juice";
+import { Tilt } from "../components/Fx";
+import { Bar, Btn, hueVars, pop } from "../components/ui";
+import { Book, Bolt, Check, Dumbbell, Hammer, Mask, Spark, Star } from "../components/Icons";
 import { Cast } from "../components/Cast";
-import { Bolt, Book, Check, Chest, Lock, Star } from "../components/Icons";
-import { Btn, Sheet, hueVars, pop } from "../components/ui";
+import { Tower } from "./Tower";
 
-const STEP = 124, HEAD = 128, TOP = 330, FOOT = 170;
-const BLOCK = 5 * STEP + HEAD;
-/** Sideways offsets, so the path climbs like a price line: up, pullback, up. */
-const WAVE = [-52, 40, 92, 28, -34, -88, -24, 58, 96, 14, -66, -96, -18, 50, 84];
-const xOf = (i: number) => WAVE[i % WAVE.length];
-const HEIGHT = TOP + UNITS.length * BLOCK + FOOT;
-const yOf = (i: number) => { const u = Math.floor(i / 5), j = i % 5; return HEIGHT - FOOT - u * BLOCK - HEAD - j * STEP - STEP / 2; };
+type View = { at: "hub" } | { at: "tower" } | { at: "track"; id: string };
+let kept: View = { at: "hub" };
+
+export function startLevel(id: string) {
+  const g = useGame.getState(), nav = useNav.getState();
+  if (!isPlus(g) && heartsNow(g).hearts <= 0) { play("growl"); nav.open({ hearts: true }); } else { play("whoosh"); nav.start({ mode: "lesson", id }); }
+}
+const doneIn = (t: Track, done: Record<string, number>) => t.skills.reduce((n, s) => n + Array.from({ length: s.levels }, (_, i) => `${s.id}:${i + 1}` in done).filter(Boolean).length, 0);
+const totalIn = (t: Track) => t.skills.reduce((n, s) => n + s.levels, 0);
+const nextIn = (skillId: string, levels: number, done: Record<string, number>) => { for (let i = 1; i <= levels; i++) if (!(`${skillId}:${i}` in done)) return i; return null; };
 
 export function Learn() {
-  const done = useGame((g) => g.done), chests = useGame((g) => g.chests);
-  const palette = useGame((g) => g.settings.palette);
-  const next = nextStop(done, chests);
-  const now = next === -1 ? STOPS.length : next;
-  const [open, setOpen] = useState<string | null>(null);
-  const [guide, setGuide] = useState<Unit | null>(null);
-  const root = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const y = root.current!.getBoundingClientRect().top + scrollY + yOf(Math.min(now, STOPS.length - 1));
-    scrollTo(0, y - innerHeight * 0.52);
-  }, []);
-
-  const line = useMemo(() => {
-    const p = STOPS.map((_, i) => [200 + xOf(i), yOf(i)]);
-    const path = (n: number) => `M200 ${HEIGHT - 40}` + p.slice(0, n).map(([x, y]) => `L${x} ${y}`).join("");
-    return { all: path(p.length) + `L200 ${TOP - 90}`, done: path(Math.min(p.length, now + 1)) + (now >= p.length ? `L200 ${TOP - 90}` : "") };
-  }, [now]);
-
+  const [view, set] = useState<View>(kept);
+  const go = (v: View) => { kept = v; play("whoosh"); buzz(); set(v); scrollTo(0, 0); };
+  if (view.at === "tower") return <><button className="back tower-back" onClick={() => go({ at: "hub" })}>← All tracks</button><Tower /></>;
   return (
-    <div className="climb" ref={root} style={{ height: HEIGHT }} onClick={(e) => { if (!(e.target as Element).closest(".stop")) setOpen(null); }}>
-      <div className="sky" aria-hidden="true" style={{ backgroundImage: `linear-gradient(to top, ${PALETTES[palette].sky.join(", ")})` }}>
-        <div className="stars" />
-        {Array.from({ length: 13 }, (_, i) => <Cloud key={i} i={i} />)}
-        <div className="skyline">{[0, 1, 2, 3, 4].map((i) => <svg key={i} viewBox="0 0 400 260"><Skyline tone="soft" /></svg>)}</div>
-      </div>
-      <svg className="priceline" viewBox={`0 0 400 ${HEIGHT}`} height={HEIGHT} width="400" aria-hidden="true">
-        <path d={line.all} stroke="#fff" strokeWidth="18" opacity=".85" /><path d={line.all} stroke="var(--ink)" strokeWidth="4" strokeDasharray="1 14" opacity=".28" />
-        <motion.path d={line.done} stroke="var(--accent)" strokeWidth="9" initial={{ pathLength: 0.6 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: "easeOut" }} />
-      </svg>
-      <div className="summit"><Cast who="sigma" size={110} /><div><b>The top of the tower</b><p>{now >= STOPS.length ? "You made it. Nobody up here is faking it, you included." : "Get here and you can stop pretending."}</p></div></div>
-      {[...UNITS].reverse().map((u) => {
-        const ui = UNITS.indexOf(u);
-        return (
-          <section key={u.id} className="unit" style={{ ...hueVars(u.hue), top: TOP + (UNITS.length - 1 - ui) * BLOCK, height: BLOCK, zIndex: open?.startsWith(u.id) ? 5 : 1 }} aria-label={u.title}>
-            {stopsFor(u).map((s, j) => <Node key={s.id} s={s} i={ui * 5 + j} now={now} top={yOf(ui * 5 + j) - TOP - (UNITS.length - 1 - ui) * BLOCK} open={open === s.id} setOpen={setOpen} />)}
-            <header className="unit-head"><div><small>Floor {ui + 1}</small><h2>{u.title}</h2><p>{u.line}</p></div>
-              {ui * 5 > now ? <Btn small tone="white" onClick={() => jump(ui)}>Jump here</Btn> : <Btn small tone="white" label={`Cheat sheet for ${u.title}`} onClick={() => setGuide(u)}><Book size={22} /></Btn>}
-            </header>
-          </section>
-        );
-      })}
-      <Sheet open={!!guide} onClose={() => setGuide(null)} title={guide ? `Cheat sheet: ${guide.title}` : ""}>
-        {guide && <div className="guide" style={hueVars(guide.hue)}><Pip bust size={120} mood="smug" />{guide.key.map((k) => <p key={k}>{k}</p>)}</div>}
-      </Sheet>
-    </div>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div key={view.at === "track" ? view.id : "hub"} className="page" initial={{ opacity: 0, y: 26, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -14 }} transition={{ type: "spring", stiffness: 420, damping: 36 }}>
+        {view.at === "track" ? <TrackPage t={TRACKS.find((t) => t.id === view.id)!} back={() => go({ at: "hub" })} /> : <Hub go={go} />}
+      </motion.div>
+    </AnimatePresence>
   );
 }
 
-function begin(run: Parameters<ReturnType<typeof useNav.getState>["start"]>[0]) {
-  const g = useGame.getState(), nav = useNav.getState();
-  if (!isPlus(g) && heartsNow(g).hearts <= 0) { play("growl"); nav.open({ hearts: true }); } else nav.start(run);
-}
-const jump = (unit: number) => { play("growl"); begin({ mode: "boss", id: `${UNITS[unit - 1].id}boss`, skip: true }); };
+function Hub({ go }: { go: (v: View) => void }) {
+  const g = useGame(), nav = useNav(), hero = useHero();
+  const hour = new Date().getHours();
+  const last = Object.keys(g.done).reverse().map(parseLevelId).find(Boolean);
+  const skill = last?.skillId ?? TRACKS[0].skills[0].id, track = trackOf(skill)!;
+  const level = nextIn(skill, 20, g.done) ?? 1;
+  const total = Object.keys(g.done).filter((id) => parseLevelId(id)).length;
+  const stop = nextStop(g.done, g.chests);
+  return (
+    <>
+      <header className="hi"><div><h1>{hour < 5 ? "Night shift" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"},<br />{hero.name}</h1><p>{titleFor(levelOf(g.xp).level)}. {total ? `${total} of ${LEVEL_COUNT.toLocaleString("en-US")} levels cleared.` : `${LEVEL_COUNT.toLocaleString("en-US")} levels to go.`}</p></div></header>
+      <Tilt max={4}>
+        <section className="next-up" style={hueVars(track.hue)}>
+          <div><small>{last ? "Pick up where you left off" : "Start here"}</small><h2>{levelTitle(skill, level)}</h2><Btn tone="white" onClick={() => startLevel(`${skill}:${level}`)}>{last ? "Continue" : "Suit up"} <span className="price"><Bolt size={18} />+15</span></Btn></div>
+          <div className="hero-slot"><Hero look={hero.look} size={188} mood="happy" /></div>
+        </section>
+      </Tilt>
 
-function Node({ s, i, now, top, open, setOpen }: { s: Stop; i: number; now: number; top: number; open: boolean; setOpen: (id: string | null) => void }) {
-  const best = useGame((g) => g.done[s.id]);
-  const openChest = useGame((g) => g.openPathChest);
-  const isDone = i < now, here = i === now, locked = i > now;
-  const x = xOf(i);
-  const click = () => {
-    if (s.kind === "chest" && here) { const n = openChest(s.id); if (n) { play("coin"); confetti(0.7); useNav.getState().open({ toast: `You found ${n} cheddar.` }); } return; }
-    play(locked ? "tap" : "tick"); setOpen(open ? null : s.id);
+      <section className="page" style={{ padding: 0 }}>
+        <h2>Choose your track</h2>
+        <div className="covers">{TRACKS.map((t, i) => { const d = doneIn(t, g.done), n = totalIn(t); return (
+          <motion.div key={t.id} initial={{ opacity: 0, y: 34, rotate: i % 2 ? 2.5 : -2.5 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ ...pop, delay: 0.04 * i }}>
+            <Tilt max={11} foil><button className="cover" style={hueVars(t.hue)} onClick={() => go({ at: "track", id: t.id })}>
+              <span className="cover-top"><span>No. {i + 1}</span><span className="num">{n} levels</span></span>
+              <span className="glyph"><Glyph id={t.id} size={92} /></span>
+              <span><h3>{t.name}</h3><p>{t.line}</p><Bar value={d / n} color="#fff" label={`${t.name} progress`} /></span>
+            </button></Tilt>
+          </motion.div>); })}
+        </div>
+      </section>
+
+      <Feature hue="lilac" icon={<Mask size={34} />} title="LARP Room" line="Bluff your way through a pitch, an interview or an earnings call. Find out what you really know." onClick={() => nav.go("larp")} />
+      <Feature hue="mint" icon={<Cast who="grizz" size={64} />} title="The Tower" line={stop === -1 ? "You reached the top. Fight any boss again." : `The story mode. Climb seven floors and beat Grizz. Stop ${stop + 1} of ${STOPS.length}.`} onClick={() => go({ at: "tower" })} />
+      <Feature hue="pink" icon={<Dumbbell size={34} />} title="Practice drill" line={g.mistakes.length ? `Six questions built from your last ${g.mistakes.length} mistakes. Earns a heart back.` : "Six mixed questions. Earns a heart back."} onClick={() => { play("whoosh"); nav.start({ mode: "practice" }); }} />
+      <Feature hue="butter" icon={<Spark size={34} />} title="Today's market" line="A short lesson built from real prices, fetched right now." onClick={() => void today()} />
+      <Feature hue="blue" icon={<Hammer size={34} />} title="Lesson forge" line="Name a topic and get a lesson on it." onClick={() => { nav.open({ forgeTopic: " " }); nav.go("larp"); }} />
+    </>
+  );
+}
+
+let fetching = false;
+async function today() {
+  const nav = useNav.getState();
+  if (fetching) return;
+  fetching = true; nav.open({ toast: "Fetching real prices" });
+  try {
+    const [{ getQuotes }, { liveLevel }] = await Promise.all([import("../trade/feed"), import("../tracks")]);
+    const quotes = await getQuotes(["AAPL", "NVDA", "TSLA", "MSFT", "SPY", "RELIANCE.NS", "BTC-USD", "ETH-USD"]);
+    if (quotes.filter((q) => q.price > 0).length < 3) throw new Error("none");
+    const l = liveLevel(quotes);
+    useGame.setState((s) => ({ forged: [{ ...l, id: "today" }, ...s.forged.filter((f) => f.id !== "today")].slice(0, 12) }));
+    nav.open({ toast: "" }); nav.start({ mode: "forged", id: "today" });
+  } catch { nav.open({ toast: "Couldn't reach the market just now. Try again in a minute." }); }
+  fetching = false;
+}
+
+function Feature({ hue, icon, title, line, onClick }: { hue: Hue; icon: ReactNode; title: string; line: string; onClick: () => void }) {
+  return <motion.button className="card feature" style={hueVars(hue)} whileTap={{ scale: 0.97 }} whileHover={{ y: -3 }} transition={pop} onClick={() => { play("tap"); buzz(); onClick(); }}><span className="glyphbox">{icon}</span><div><h2>{title}</h2><p>{line}</p></div></motion.button>;
+}
+
+function TrackPage({ t, back }: { t: Track; back: () => void }) {
+  const done = useGame((g) => g.done);
+  const d = doneIn(t, done), n = totalIn(t);
+  const jump = useMemo(() => t.skills.find((s) => nextIn(s.id, s.levels, done) !== null), [t, done]);
+  return (
+    <>
+      <button className="back" onClick={back}>← All tracks</button>
+      <section className="track-hero" style={hueVars(t.hue)}><span className="glyph"><Glyph id={t.id} size={128} /></span><h1>{t.name}</h1><p>{t.line}</p><Bar value={d / n} color="#fff" label="Track progress" /><p style={{ margin: "9px 0 0" }}><b className="num">{d}</b> of <b className="num">{n}</b> levels cleared</p></section>
+      {t.skills.map((s, k) => { const now = nextIn(s.id, s.levels, done); return (
+        <motion.section key={s.id} className="card skill" style={hueVars(t.hue)} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ ...pop, delay: Math.min(0.3, k * 0.04) }}>
+          <header><div><h2>{s.name}</h2><p>{s.line}</p></div>{now && <Btn small tone={jump?.id === s.id ? "hue" : "white"} onClick={() => startLevel(`${s.id}:${now}`)}>{now === 1 ? "Start" : `Level ${now}`}</Btn>}</header>
+          <div className="levels">{Array.from({ length: s.levels }, (_, i) => { const id = `${s.id}:${i + 1}`, best = done[id], open = best !== undefined || i + 1 === now; return <button key={id} disabled={!open} aria-label={`${s.name} level ${i + 1}${best !== undefined ? ", done" : open ? "" : ", locked"}`} className={best === 1 ? "ok perfect" : best !== undefined ? "ok" : i + 1 === now ? "now" : ""} onClick={() => startLevel(id)}>{best === 1 ? <Star size={15} /> : best !== undefined ? <Check size={15} /> : <span className="num">{i + 1}</span>}</button>; })}</div>
+          {s.real && <p className="muted"><Book size={16} style={{ display: "inline", verticalAlign: -3, marginRight: 6 } as CSSProperties} />{s.real}</p>}
+        </motion.section>); })}
+    </>
+  );
+}
+
+/** Big flat emblems for the comic covers. */
+export function Glyph({ id, size = 100 }: { id: string; size?: number }) {
+  const w = { stroke: "#fff", strokeWidth: 7, strokeLinecap: "round", strokeLinejoin: "round", fill: "none" } as const, soft = "rgba(255,255,255,.42)";
+  const art: Record<string, ReactNode> = {
+    money: <><ellipse cx="50" cy="74" rx="32" ry="13" fill={soft} /><path d="M18 74V62M82 74V62" {...w} /><ellipse cx="50" cy="60" rx="32" ry="13" fill="#fff" /><ellipse cx="50" cy="44" rx="32" ry="13" fill={soft} /><ellipse cx="50" cy="30" rx="32" ry="13" fill="#fff" /></>,
+    stocks: <><path d="M28 14v72M52 26v62M76 8v66" {...w} strokeWidth="5" /><rect x="19" y="34" width="18" height="36" rx="5" fill="#fff" /><rect x="43" y="42" width="18" height="30" rx="5" fill={soft} /><rect x="67" y="20" width="18" height="36" rx="5" fill="#fff" /></>,
+    options: <><path d="M10 88h80" {...w} strokeWidth="4" opacity=".6" /><path d="M10 70h34l40-50" {...w} strokeWidth="9" /><path d="M10 24l34 46" {...w} opacity=".5" strokeDasharray="2 13" /><circle cx="44" cy="70" r="9" fill="#fff" /></>,
+    quant: <><path d="M6 84C30 84 32 18 50 18s20 66 44 66Z" fill={soft} /><path d="M6 84C30 84 32 18 50 18s20 66 44 66" {...w} /><path d="M50 18v66M32 60v24M68 60v24" {...w} strokeWidth="4" /></>,
+    economy: <><path d="M50 10 88 32H12Z" fill="#fff" /><path d="M22 42v32M41 42v32M59 42v32M78 42v32" {...w} strokeWidth="9" /><path d="M12 86h76" {...w} strokeWidth="9" /></>,
+    risk: <><path d="M50 8 84 20v28c0 22-14 36-34 44C30 84 16 70 16 48V20Z" fill={soft} /><path d="M50 8 84 20v28c0 22-14 36-34 44C30 84 16 70 16 48V20Z" {...w} /><path d="m30 44 12 14 10-10 18 20" {...w} /></>,
   };
-  const name = s.kind === "lesson" ? s.lesson.title : s.kind === "chest" ? "Cheddar chest" : "Grizz boss fight";
-  return (
-    <div className="stop" style={{ top, left: `calc(50% + ${x}px)`, zIndex: open ? 9 : here ? 3 : 1 }}>
-      {here && <motion.div className="start-tag" animate={{ y: [0, -7, 0] }} transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}>{s.kind === "chest" ? "Open" : s.kind === "boss" ? "Fight" : "Start"}</motion.div>}
-      {here && <span className="halo" />}
-      <button className={`node node-${s.kind} ${isDone ? "done" : here ? "here" : "locked"}`} aria-label={`${name}${isDone ? ", done" : locked ? ", locked" : ""}`} aria-expanded={open} onClick={click}>
-        {s.kind === "boss" ? <Cast who="grizz" size={78} /> : s.kind === "chest" ? <Chest size={38} /> : isDone ? (best === 1 ? <Star size={36} /> : <Check size={36} />) : here ? <Star size={36} /> : <Lock size={28} />}
-      </button>
-      {here && <div className={`path-pip ${x > 0 ? "at-left" : "at-right"}`}><Pip size={112} mood={s.kind === "boss" ? "shock" : "idle"} /></div>}
-      <AnimatePresence>
-        {open && (
-          <motion.div className="stop-card" style={{ marginLeft: -x * 0.72 }} initial={{ scale: 0.7, opacity: 0, y: -10 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.8, opacity: 0 }} transition={pop}>
-            <h3>{name}</h3>
-            {s.kind === "lesson" && <p>{questionsOf(s.lesson.ex).length} questions, about 2 minutes</p>}
-            {s.kind === "boss" && <p>Knock out Grizz with right answers. Three in a row lands a critical hit.</p>}
-            {s.kind === "chest" && <p>{isDone ? "Already emptied." : "Climb to it to open it."}</p>}
-            {s.kind !== "chest" && (locked
-              ? <Btn full small disabled><Lock size={18} /> Finish the stops below</Btn>
-              : <Btn full tone="hue" onClick={() => { setOpen(null); begin(s.kind === "boss" ? { mode: "boss", id: s.id } : { mode: "lesson", id: s.id }); }}>{isDone ? "Play again" : s.kind === "boss" ? "Fight" : "Start"} <span className="price"><Bolt size={18} />+{s.kind === "boss" ? 30 : isDone ? 8 : 15}</span></Btn>)}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function Cloud({ i }: { i: number }) {
-  const w = 110 + ((i * 47) % 90);
-  return <svg className="cloud" viewBox="0 0 120 50" width={w} style={{ top: `${9 + i * 6.4}%`, left: `${(i * 37) % 92}%`, animationDelay: `${-i * 5}s`, animationDuration: `${26 + (i % 5) * 7}s` }}><path d="M22 46a17 17 0 0 1-2-34A26 26 0 0 1 68 9a20 20 0 0 1 32 14 12 12 0 0 1 0 23Z" fill="#fff" /></svg>;
+  return <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">{art[id] ?? art.stocks}</svg>;
 }

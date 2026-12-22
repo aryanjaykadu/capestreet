@@ -1,10 +1,10 @@
 {
-  "name": "Pipsqueak Capital",
-  "short_name": "Pipsqueak",
+  "name": "Cape Street",
+  "short_name": "Cape Street",
   "description": "Learn money, markets and quant like a game.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F7E3EC",
-  "theme_color": "#F7E3EC",
+  "background_color": "#F3E9F2",
+  "theme_color": "#F3E9F2",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }

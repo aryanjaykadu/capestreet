@@ -30,10 +30,15 @@ const SOUNDS = {
   win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.3, "triangle", 0.16)),
   level: () => [392, 523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.34, "triangle", 0.18)),
   bell: () => [0, 0.22, 0.44].forEach((d) => { tone(1568, d, 0.5, "sine", 0.12); tone(2350, d, 0.35, "sine", 0.05); }),
+  whoosh: () => { tone(240, 0, 0.16, "sine", 0.09, 760); tone(480, 0.03, 0.14, "triangle", 0.04, 1100); },
+  pow: () => { tone(150, 0, 0.16, "square", 0.09, 60); tone(700, 0, 0.07, "triangle", 0.14, 1500); tone(1180, 0.06, 0.16, "triangle", 0.1); },
   growl: () => { tone(90, 0, 0.4, "sawtooth", 0.12, 60); tone(130, 0.05, 0.3, "square", 0.04, 70); },
 };
 export type Sound = keyof typeof SOUNDS;
+/** What each sound feels like in the hand. */
+const FEEL: Partial<Record<Sound, number | number[]>> = { tap: 9, tick: 5, right: [14, 40, 22], wrong: [42, 45, 42], coin: [8, 24, 8, 24, 14], win: [22, 46, 22, 46, 22, 46, 64], level: [16, 30, 16, 30, 16, 30, 16, 30, 90], bell: [30, 90, 30], growl: [70, 30, 70], whoosh: 12, pow: [10, 18, 46] };
 export function play(name: Sound) {
+  if (FEEL[name]) buzz(FEEL[name]);
   if (volume <= 0) return;
   try {
     ctx ??= new AudioContext();
@@ -41,7 +46,14 @@ export function play(name: Sound) {
     SOUNDS[name]();
   } catch { /* no audio device */ }
 }
-export function buzz(pattern: number | number[] = 8) { if (haptics) navigator.userActivation?.hasBeenActive !== false && navigator.vibrate?.(pattern); }
+let taptic: HTMLLabelElement | null = null;
+/** Android vibrates through the Vibration API. iPhones have none, but toggling a native switch gives a real taptic tick. */
+export function buzz(pattern: number | number[] = 8) {
+  if (!haptics || navigator.userActivation?.hasBeenActive === false) return;
+  if ("vibrate" in navigator) { navigator.vibrate(pattern); return; }
+  if (!taptic) { taptic = document.createElement("label"); taptic.style.display = "none"; taptic.innerHTML = '<input type="checkbox" switch>'; taptic.setAttribute("aria-hidden", "true"); document.head.append(taptic); }
+  taptic.click();
+}
 
 const COLORS = ["#E58FAE", "#6B9BD1", "#B5527F", "#E0B04C", "#62B597", "#9A86CF"];
 export function confetti(power = 1) {

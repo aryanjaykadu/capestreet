@@ -51,7 +51,7 @@ export function SideRail() {
     <aside className="rail">
       <section className="card"><h2>Today</h2><Quests /></section>
       <section className="card"><h2>The desk</h2><p className="muted">Weekly XP against Pip's coworkers</p><Board rows={board} /></section>
-      {!isPlus(g) && <section className="card promo"><Pip bust size={88} gaze={false} look={{ outfit: { ...g.outfit, head: "crown" }, body: g.body }} mood="smug" /><div><h2>Blue Chip</h2><p>Unlimited hearts and AI sessions.</p><Btn small tone="blue" onClick={() => nav.open({ paywall: true })}><Chip size={20} /> See plans</Btn></div></section>}
+      {!isPlus(g) && <section className="card promo"><Pip bust size={88} gaze={false} look={{ outfit: { ...g.outfit, head: "crown" }, body: g.body }} mood="smug" /><div><h2>Blue Chip</h2><p>Unlimited hearts and live orders.</p><Btn small tone="blue" onClick={() => nav.open({ paywall: true })}><Chip size={20} /> See plans</Btn></div></section>}
     </aside>
   );
 }
