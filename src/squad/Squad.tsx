@@ -14,7 +14,6 @@ import { Copy, Face, MyFace, Plus, Share, Swords, Tilt, inviteLink } from "./bit
 import { Bot } from "./Duel";
 import { ChatLayer, RichCard } from "./Chat";
 import { RoomTab } from "./Room";
-import { SquadService } from "./SquadService";
 import "./squad.css";
 
 export { SquadService } from "./SquadService";
@@ -25,7 +24,6 @@ const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60_000); re
 
 export function Squad() {
   const s = useSquad();
-  const [hosted] = useState(() => !useSquad.getState().service);
   const [blocked, setBlocked] = useState(false);
   useEffect(() => { void start(); }, []);
   const friends = Object.values(s.friends).sort((a, b) => Number(!!s.online[b.card.code]) - Number(!!s.online[a.card.code]) || b.seen - a.seen);
@@ -40,7 +38,7 @@ export function Squad() {
         <span className={`sq-net ${s.net}`} role="status"><i />{s.net === "on" ? "Connected" : s.net === "failed" ? "No connection" : "Connecting"}</span></header>
       {s.net === "failed" && <section className="card sq-row"><p className="sq-grow">Couldn't start the connection. Check your internet and try again.</p><Btn small onClick={() => void start()}>Try again</Btn></section>}
       <Segments id="squad" value={s.tab} onChange={(tab) => useSquad.setState({ tab })} options={[{ id: "friends", label: "Friends" }, { id: "room", label: "Squad room" }]} />
-      {s.tab === "room" ? <RoomTab /> : <div className={`sq-cols ${friends.length ? "" : "empty"}`}>
+      {s.tab === "room" ? <RoomTab /> : <div className={`sq-cols ${friends.length || Object.keys(s.incoming).length ? "" : "empty"}`}>
         <div className="sq-col">
           <AnimatePresence>{s.share && <motion.section key="share" className="card sq-sharing" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}><h2>Pick a friend to send this to</h2><RichCard c={s.share} /><Btn small tone="ghost" onClick={() => useSquad.setState({ share: null })}>Don't send it</Btn></motion.section>}</AnimatePresence>
           <Requests />
@@ -56,7 +54,6 @@ export function Squad() {
       </div>}
       <ChatLayer />
       <Sheet open={blocked} onClose={() => setBlocked(false)} title="Blocked players">{Object.entries(s.blocked).map(([code, name]) => <div className="sq-row" key={code}><b className="sq-grow">{name}</b><Btn small tone="white" onClick={() => unblock(code)}>Unblock</Btn></div>)}{!Object.keys(s.blocked).length && <p className="muted">Nobody is blocked.</p>}</Sheet>
-      {hosted && <SquadService />}
     </div>
   );
 }

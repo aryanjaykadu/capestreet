@@ -1,5 +1,5 @@
-.lab { --lab-blue: #7F9FD6; --lab-pink: #DE8FB4; --lab-lilac: #A594D8; --lab-mint: #72B79B; --lab-butter: #D9AE56; --lab-navy: #6476A8; --lab-up: #6DBB9A; --lab-down: #DC8494; }
-[data-dark=true] .lab { --lab-blue: #9DB9EA; --lab-pink: #EDA6C6; --lab-lilac: #BFB0EC; --lab-mint: #8FD0B5; --lab-butter: #EBC778; --lab-navy: #93A4D6; --lab-up: #85D0B0; --lab-down: #EE9DAB; }
+.lab { --lab-line: var(--accent); --lab-blue: #7F9FD6; --lab-pink: #DE8FB4; --lab-lilac: #A594D8; --lab-mint: #72B79B; --lab-butter: #D9AE56; --lab-navy: #6476A8; --lab-up: #6DBB9A; --lab-down: #DC8494; }
+[data-dark=true] .lab { --lab-line: color-mix(in srgb, var(--accent) 55%, #FFD3E6); --lab-blue: #9DB9EA; --lab-pink: #EDA6C6; --lab-lilac: #BFB0EC; --lab-mint: #8FD0B5; --lab-butter: #EBC778; --lab-navy: #93A4D6; --lab-up: #85D0B0; --lab-down: #EE9DAB; }
 .lab h2 { font-size: 20px; }
 .lab-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .lab-link { color: var(--accent); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; } [data-dark=true] .lab-link { color: var(--lab-pink); }

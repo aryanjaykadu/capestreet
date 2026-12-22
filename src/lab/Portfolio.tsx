@@ -63,7 +63,7 @@ function Mix({ d, w, setW, rf }: { d: Data; w: number[]; setW: (w: number[]) => 
         <div className="lab-chart" ref={ref}><svg width={W} height={H} role="img" aria-label="Risk and return of your mix and the best possible mixes">
           {ticks(rlo, rhi, 4).map((t) => <g key={t}><path d={`M${L} ${Y(t)}H${W}`} stroke="var(--line)" strokeWidth="1.5" /><text x="0" y={Y(t) + 4}>{perc(t, 0)}</text></g>)}{ticks(vmin, vmax, 4).map((t) => <text key={t} x={X(t)} y={H - 4} textAnchor="middle">{perc(t, 0)}</text>)}
           {dots.map(([a, b], i) => <circle key={i} cx={X(a)} cy={Y(b)} r="2" fill="var(--lab-lilac)" opacity=".45" />)}
-          <path d={line(fr.map((f) => [X(f.v), Y(f.r)]))} fill="none" stroke="var(--accent)" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={line(fr.map((f) => [X(f.v), Y(f.r)]))} fill="none" stroke="var(--lab-line)" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
           {d.mu.map((m, i) => { const x = X(vols[i]), end = x > W - 60; return <g key={i}><circle cx={x} cy={Y(m)} r="6" fill={COLS[i]} stroke="var(--card)" strokeWidth="2" /><text className="strong" x={end ? x - 10 : x + 10} y={Y(m) + 4} textAnchor={end ? "end" : "start"}>{nice(d.syms[i])}</text></g>; })}
           <rect x={ax - 5} y={ay - 5} width="10" height="10" rx="2" fill="var(--card)" stroke="var(--lab-blue)" strokeWidth="3" /><rect x={bx - 5} y={by - 5} width="10" height="10" rx="2" fill="var(--card)" stroke="var(--lab-butter)" strokeWidth="3" transform={`rotate(45 ${bx} ${by})`} />
           <circle cx={X(v)} cy={Y(r)} r="9" fill="var(--ink)" stroke="var(--card)" strokeWidth="3" /></svg>

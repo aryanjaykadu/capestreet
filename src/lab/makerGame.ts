@@ -1,7 +1,7 @@
 import { gauss, makerFill, makerMove, type Maker } from "./math";
 
 export const LIMIT = 12, STEPS = 600;
-export const MARKET = { wiggle: 0.016, jump: 0.45, jumpOdds: 0.01, catchUp: 0.09, smart: 0.16, crowd: 0.46, reach: 0.13 };
+export const MARKET = { wiggle: 0.024, jump: 0.6, jumpOdds: 0.01, catchUp: 0.06, smart: 0.4, crowd: 0.46, reach: 0.13 };
 export interface Print { px: number; side: 1 | -1; smart: boolean; }
 export const cents = (v: number) => Math.round(v * 100) / 100;
 export const quote = (seen: number, half: number, lean: number) => { const bid = cents(seen - half + lean); return { bid, ask: cents(Math.max(bid + 0.01, seen + half + lean)) }; };

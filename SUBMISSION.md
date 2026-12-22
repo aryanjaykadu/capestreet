@@ -18,19 +18,29 @@ Everyone in finance is wearing a costume. People nod at "yield curve" and hope n
 - **LARP Room:** play a finance pro. A coach quotes your weak line back to you, moves a bluff meter, and sends you to the exact level that fixes it.
 - **Squad:** add friends by code, chat as your heroes and fight quiz duels, browser to browser.
 
-### How we built it
-Claude Code, running Claude Opus 5.6, planned the app and split it across parallel agents, one each for avatars, lessons, trading, the quant lab, friends, the LARP coach and this video. The app is React, TypeScript, Vite, Material UI, Motion and a WebGL backdrop. MediaPipe reads faces on the device. Trystero connects friends directly. Vercel Functions fetch market data and call Claude.
+### AI with no API key
+Every model is open source and runs inside your browser. It downloads once, then works offline.
+- **MediaPipe** face landmarks and segmentation turn a photo into a hero.
+- **MiniLM** (23 MB) understands the meaning of what you type, for the LARP coach and lesson search.
+- **Qwen2.5 1.5B** runs on your graphics chip through WebLLM. It voices the LARP characters and explains your mistakes.
 
-AI quizzes are often wrong, so ours don't trust themselves. Track answers are worked out in code. In the lesson forge, one Claude call writes the lesson and a second sits it without the answers. Any question they disagree on is thrown away.
+A small model can sound sure and be wrong, which is exactly what this app is about. So the language model never keeps score. Code sets the bluff score, picks the quotes and works out every lesson answer. The model only gets to do the talking.
+
+### How we built it
+Claude Code, running Claude Opus 5.6, planned the app and split it across parallel agents: avatars, lessons, trading, the quant lab, friends, the LARP coach, the on-device AI and this video. The app is React, TypeScript, Vite, Material UI, Motion and a WebGL backdrop. Friends connect directly with WebRTC. The only server code fetches market prices. The video's voice is Kokoro, an open-source speech model run locally.
 
 ### Challenges
-Getting a face to look like a face in flat vector art. Keeping the LARP coach fair, so a good answer scores well and confident nonsense doesn't. Generating thousands of questions with maths that is always right.
+Getting a face to look like a face in flat vector art. Keeping the LARP coach fair, so a good answer scores well and confident nonsense doesn't. Generating thousands of questions whose maths is always right. Fitting a useful language model into a browser tab.
 
 ### What we learned
-Asking someone to bluff shows what they don't know faster than any quiz.
+Asking someone to bluff shows what they don't know faster than any quiz. And a small model is far more useful once you stop trusting it with the score.
 
 ### What's next
 Accounts, tournaments between squads and more markets.
 
 ## Built with
-claude, claude-code, anthropic-api, react, typescript, vite, material-ui, motion, zustand, webgl, mediapipe, trystero, webrtc, lightweight-charts, coinbase, vercel, stripe, playwright, ffmpeg, kokoro-tts
+claude, claude-code, react, typescript, vite, material-ui, motion, zustand, webgl, webgpu, webllm, qwen, transformers.js, mediapipe, webrtc, trystero, lightweight-charts, coinbase, vercel, playwright, ffmpeg, kokoro-tts
+
+## Links
+- Live app: https://capestreet.vercel.app
+- Public repo: https://github.com/aryanjaykadu/capestreet (created December 22, 2026, 2:34 PM IST, first named pipsqueak-capital)

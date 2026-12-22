@@ -14,7 +14,7 @@
 .hero-card-room { max-width: 100%; perspective: 900px; cursor: pointer; touch-action: pan-y; }
 .hero-card { --rx: 0deg; --ry: 0deg; --px: 50%; --py: 50%; --dx: 0px; --dy: 0px; aspect-ratio: 5 / 7; padding: 7px; border-radius: 28px; background: conic-gradient(from calc(var(--ry) * 5) at 50% 50%, #F4B9D3, #C7B4F2, #A6D5F2, #C4EFD9, #F8E0AE, #F4B9D3); box-shadow: 0 2px 0 #fff8 inset, 0 26px 44px -18px color-mix(in srgb, var(--bgd) 60%, #2b1d3a80), 0 5px 14px -4px #2b1d3a38; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s var(--out); will-change: transform; }
 .hero-card.hero-lean { transition: transform .08s linear; }
-.hero-card-in { position: relative; height: 100%; overflow: hidden; border-radius: 22px; color: var(--cink); background: radial-gradient(circle at 50% 42%, var(--bgl), var(--bgc) 48%, var(--bgd) 108%); display: grid; grid-template-rows: auto 1fr auto; }
+.hero-card-in { position: relative; height: 100%; overflow: hidden; border-radius: 22px; color: var(--cink); background: radial-gradient(circle at 50% 42%, var(--bgl), var(--bgc) 48%, var(--bgd) 108%); display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
 .hero-card-in > i { position: absolute; inset: 0; pointer-events: none; }
 .hero-rays { background: repeating-conic-gradient(from calc(var(--ry) * .5) at 50% 46%, #ffffff5c 0 6deg, transparent 6deg 20deg); mask: radial-gradient(circle at 50% 46%, #000 20%, transparent 78%); }
 .hero-foil { background: linear-gradient(115deg, transparent 18%, #ff9ecb 30%, #c7a4ff 40%, #8fd8ff 50%, #a8f3cf 60%, #ffe49a 70%, transparent 82%); background-size: 260% 260%; background-position: var(--px) var(--py); mix-blend-mode: soft-light; opacity: .95; }
@@ -22,7 +22,7 @@
 .hero-card header { position: relative; display: flex; justify-content: space-between; padding: 13px 17px 0; font-size: 14px; font-weight: 800; } .hero-card header b { padding: 1px 9px; border-radius: 9px; background: color-mix(in srgb, var(--cink) 12%, transparent); }
 .hero-card-art { position: relative; display: grid; place-items: center; transform: translate(var(--dx), var(--dy)); }
 .hero-card-art svg { max-width: 100%; }
-.hero-card footer { position: relative; display: grid; justify-items: center; gap: 2px; padding: 0 14px 17px; text-align: center; } .hero-card footer strong { font-family: var(--display, inherit); font-weight: 800; line-height: 1.1; white-space: nowrap; } .hero-card footer span { font-size: 13px; font-weight: 600; opacity: .78; }
+.hero-card footer { position: relative; display: grid; justify-items: center; gap: 2px; padding: 0 14px 17px; text-align: center; } .hero-card footer strong { font-family: var(--display, inherit); font-weight: 800; line-height: 1.15; white-space: nowrap; width: max-content; } .hero-card footer span { font-size: 13px; font-weight: 600; opacity: .78; }
 
 .hero-panel { display: grid; gap: 18px; min-width: 0; align-content: start; }
 .hero-name { display: grid; gap: 6px; font-weight: 700; } .hero-name input { width: 100%; min-height: 52px; padding: 8px 16px; border: 2px solid var(--line); border-radius: 17px; background: color-mix(in srgb, var(--line) 28%, var(--card)); font-size: 20px; font-weight: 750; outline: 0; transition: border-color .2s; } .hero-name input:focus { border-color: var(--accent); }

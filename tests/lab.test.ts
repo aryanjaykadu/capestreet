@@ -134,7 +134,6 @@ describe("market maker game", () => {
   };
   it("rewards sensible quotes, and punishes ones that are too tight or too wide", async () => {
     const [tight, fair, lean, wide] = await Promise.all([play(0.02, 0), play(0.12, 0), play(0.12, 0.012), play(0.45, 0)]);
-    if (process.env.SHOW) for (const [h, l] of [[0.02, 0], [0.05, 0], [0.08, 0], [0.12, 0], [0.12, 0.006], [0.12, 0.012], [0.12, 0.025], [0.18, 0], [0.18, 0.012], [0.25, 0.012], [0.45, 0]]) { const x = await play(h, l); console.log(h, l, x.avg.toFixed(1), x.sd.toFixed(1), x.won.toFixed(2)); }
     expect(tight.avg).toBeLessThan(0); expect(fair.avg).toBeGreaterThan(tight.avg); expect(lean.avg / lean.sd).toBeGreaterThan(fair.avg / fair.sd); expect(lean.won).toBeGreaterThan(0.75); expect(lean.avg).toBeGreaterThan(wide.avg);
   });
 });

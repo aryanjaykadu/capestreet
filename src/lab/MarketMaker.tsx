@@ -52,16 +52,16 @@ export function MarketMaker() {
         <Tape s={s} half={half} lean={lean} over={over} />
         <div className="lab-quotes"><div><span>You buy at</span><b className="num">{usd(bid)}</b></div><div><span>You sell at</span><b className="num">{usd(ask)}</b></div></div>
         <div className="lab-inv"><span>Shares held <b className="num">{m.inv > 0 ? "+" : ""}{m.inv}</b></span><div role="meter" aria-label="Shares held" aria-valuenow={m.inv} aria-valuemin={-LIMIT} aria-valuemax={LIMIT}><i className={Math.abs(m.inv) > 8 ? "hot" : ""} style={m.inv >= 0 ? { left: "50%", width: `${(m.inv / LIMIT) * 50}%` } : { right: "50%", width: `${(-m.inv / LIMIT) * 50}%` }} /></div></div>
-        {!on && <Btn full tone="blue" onClick={start}>{over ? "Trade another minute" : "Open for business"}</Btn>}
+        <Btn full tone="blue" disabled={on} onClick={start}>{on ? "You're open" : over ? "Trade another minute" : "Open for business"}</Btn>
         {!on && !over && <p className="muted">Quote a price to buy and a price to sell for 60 seconds. Earn the gap, but watch what you're left holding. You can hold up to {LIMIT} shares either way.</p>}
         <Dial label="Distance from middle" value={half} min={0.01} max={0.5} step={0.01} fmt={(v) => `${Math.round(v * 100)}¢`} onChange={setHalf} />
         <Dial label="Lean both prices" value={lean} min={-0.3} max={0.3} step={0.01} fmt={(v) => (Math.abs(v) < 0.005 ? "Centred" : `${Math.round(Math.abs(v) * 100)}¢ ${v > 0 ? "up, buy more" : "down, sell more"}`)} onChange={setLean} />
       </section>
       </div><div className="lab-col">
-      <AnimatePresence>{over && <motion.section className="card lab-stack" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }}><h2>{pnl > 25 ? "The floor knows your name" : pnl > 8 ? "A solid minute" : pnl > 0 ? "You kept the lights on" : "The smart money ate you"}</h2>
+      <AnimatePresence>{over && <motion.section className="card lab-stack" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }}><h2>{pnl > 15 ? "The floor knows your name" : pnl > 6 ? "A solid minute" : pnl > 0 ? "You kept the lights on" : m.adverse < m.drift ? "The smart money ate you" : "Your leftovers sank you"}</h2>
         <div className="lab-stats"><Stat k="Earned from the gap" v={usd(m.edge)} tone="up" /><Stat k="Lost to informed traders" v={usd(m.adverse)} tone={m.adverse < 0 ? "down" : "up"} /><Stat k="Price moves on shares held" v={usd(m.drift)} tone={m.drift < 0 ? "down" : "up"} /><Stat k="Trades" v={m.fills} sub={`${s.fills.filter((f) => f.smart).length} knew more than you`} /></div>
-        <p>{m.adverse < -m.edge * 0.6 ? "Informed traders took most of your gap. A wider quote makes them pay more." : s.peak >= 10 ? `You held up to ${s.peak} shares at once. Lean your prices sooner to get back to zero.` : m.fills < 25 ? "You traded very little. A tighter quote brings in more customers." : "Good balance. You kept your holdings small and got paid for the risk."} The blue line shows the true value you couldn't see.</p>
-        <p className="muted">{old.current === undefined || pnl > old.current ? "That's your best minute yet." : `Your best is ${usd(old.current)}.`}</p></motion.section>}</AnimatePresence>
+        <p>{m.adverse < -m.edge * 0.8 ? "Informed traders took most of your gap. A wider quote makes them pay more." : s.peak >= 10 ? `You held up to ${s.peak} shares at once. Lean your prices sooner to get back to zero.` : m.fills < 40 ? "You traded very little. A tighter quote brings in more customers." : "Good balance. You kept your holdings small and got paid for the risk."} The blue line shows the true value you couldn't see.</p>
+        <p className="muted">{old.current === undefined ? "That's your first score to beat." : pnl > old.current ? "That's your best minute yet." : `Your best is ${usd(old.current)}.`}</p></motion.section>}</AnimatePresence>
       <Notes teach="Market makers earn the gap between buying and selling. Their enemies are traders who know more, and stock they can't get rid of." lie="Real markets have rivals, queues and fees, and orders arrive in bursts. Here you're the only quote in town." />
       </div></div>
     </>
@@ -73,9 +73,9 @@ function Tape({ s, half, lean, over }: { s: Sim; half: number; lean: number; ove
   const X = (i: number) => (i / (n - 1)) * (W - 14) + 4, Y = (v: number) => H * (1 - (v - mid + span) / (2 * span)), draw = (v: number[]) => line(v.map((y, i) => [X(i), Y(y)]));
   const b = s.bids.slice(a), k = s.asks.slice(a);
   return <div className="lab-chart" ref={ref}><svg width={W} height={H} role="img" aria-label="Price with your quotes">
-    {b.length > 1 && <path d={`${draw(b)}L${[...k].reverse().map((y, i) => `${X(k.length - 1 - i).toFixed(1)} ${Y(y).toFixed(1)}`).join("L")}Z`} fill="var(--accent)" opacity=".16" />}
+    {b.length > 1 && <path d={`${draw(b)}L${[...k].reverse().map((y, i) => `${X(k.length - 1 - i).toFixed(1)} ${Y(y).toFixed(1)}`).join("L")}Z`} fill="var(--lab-line)" opacity=".16" />}
     {over && <path d={draw(tr)} fill="none" stroke="var(--lab-blue)" strokeWidth="2" opacity=".9" />}<path d={draw(view)} fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinejoin="round" />
     {s.fills.filter((f) => f.i >= a).map((f, i) => <circle key={i} cx={X(f.i - a)} cy={Y(f.px)} r={over ? 3 : 5} fill={f.side > 0 ? "var(--lab-up)" : "var(--lab-pink)"} stroke="var(--card)" strokeWidth={over ? 1 : 2} />)}
-    {!over && <><path d={`M${X(view.length - 1)} ${Y(now - half + lean)}H${W}M${X(view.length - 1)} ${Y(now + half + lean)}H${W}`} stroke="var(--accent)" strokeWidth="2.5" /><circle cx={X(view.length - 1)} cy={Y(now)} r="6" fill="var(--ink)" stroke="var(--card)" strokeWidth="3" /></>}
+    {!over && <><path d={`M${X(view.length - 1)} ${Y(now - half + lean)}H${W}M${X(view.length - 1)} ${Y(now + half + lean)}H${W}`} stroke="var(--lab-line)" strokeWidth="2.5" /><circle cx={X(view.length - 1)} cy={Y(now)} r="6" fill="var(--ink)" stroke="var(--card)" strokeWidth="3" /></>}
   </svg><div className="lab-key"><span><i style={{ background: "var(--lab-up)" }} />You bought</span><span><i style={{ background: "var(--lab-pink)" }} />You sold</span><span className="lab-at">Middle <b className="num">{usd(now)}</b></span></div></div>;
 }

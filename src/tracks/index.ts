@@ -1,6 +1,6 @@
 import type { Exercise, Hue } from "../data/course";
 import type { Quote } from "../trade/feed";
-import { PCT2, USD, USD2, ask, m, nn, pc, rng, show, type Gen, type Rng, type SkillDef, type TrackDef } from "./kit";
+import { PCT2, USD2, ask, m, nn, pc, rng, show, type Gen, type Rng, type SkillDef, type TrackDef } from "./kit";
 import { money } from "./money";
 import { stocks } from "./stocks";
 import { options } from "./options";
@@ -81,7 +81,7 @@ export function liveLevel(quotes: Quote[], seed = 0): Level {
   const why = (q: (typeof good)[number]) => `${money2(q.price)} ÷ ${money2(q.prevClose)} − 1 = ${pc(q.ch)}.`;
   for (const q of usd.slice(0, 2)) ex.push(ask(r, 1, `${q.symbol} last closed at ${money2(q.prevClose)}. Now it's ${money2(q.price)}. What's the percent change?`, q.ch, [-q.ch, q.price - q.prevClose, q.ch / 10, (1 - q.prevClose / q.price) * 100 + 0.5], PCT2, why(q), "pick"));
   const byMove = [...good].sort((a, b) => Math.abs(b.ch) - Math.abs(a.ch)).slice(0, 4);
-  if (byMove.length >= 3 && Math.abs(byMove[0].ch) - Math.abs(byMove[1].ch) > 0.02) {
+  if (byMove.length === 4 && Math.abs(byMove[0].ch) - Math.abs(byMove[1].ch) > 0.02) {
     const opts = r.mix(byMove.map((q) => q.symbol));
     ex.push({ t: "pick", q: "Which of these has moved the most today, up or down?", opts, a: opts.indexOf(byMove[0].symbol), why: `${byMove[0].symbol} is at ${pc(byMove[0].ch)}. ${byMove[1].symbol} comes next at ${pc(byMove[1].ch)}. Direction doesn't matter when you measure size.` });
   }
@@ -96,4 +96,3 @@ export function liveLevel(quotes: Quote[], seed = 0): Level {
   if (good.length >= 3) { const n = good.filter((q) => q.ch > 0).length, share = (100 * n) / good.length; ex.push(ask(r, 1, `${n} of the ${good.length} tickers on this board are up. What share is that?`, share, [100 - share, n, (100 * n) / (good.length + 5)], { post: "%", d: 0 }, `${n} ÷ ${good.length} = ${pc(share, 0)}. Traders call this breadth.`, "pick")); }
   return { id, title, ex };
 }
-void USD;

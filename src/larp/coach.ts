@@ -100,7 +100,7 @@ export function judge(script: Script, beat: Beat, ask: string, text: string, bef
   if (jargon && cover < 1) return out({ verdict: "shaky", bluff: Math.max(46, bluff), kind: "jargon", term: jargon[0], quote: quoteAt(text, jargon.index, jargon[0].length), fix: `"${jargon[0]}" means nothing to most people. ${beat.why}` });
   if (cover >= 0.85 && bluff < 42) {
     const spare = missing.filter((c) => c.w >= 0.5)[0];
-    return out({ verdict: "solid", bluff, kind: "good", fix: `You covered ${list(hit.map((c) => c.name))}.${spare ? ` Next time add ${spare.name}.` : ""}` });
+    return out({ verdict: "solid", bluff, kind: "good", fix: beat.checks.length < 2 ? `Right. ${beat.why}` : `You covered ${list(hit.map((c) => c.name))}.${spare ? ` Next time add ${spare.name}.` : ""}` });
   }
   if (buzz.length && cover < 0.6) return out({ verdict: "shaky", bluff: Math.max(72, bluff), kind: "buzz", term: buzz[0][0], quote: quoteAt(text, buzz[0].index, buzz[0][0].length), fix: `"${buzz[0][0]}" isn't evidence. ${beat.why}` });
   const got = hit.length ? `You got ${list(hit.slice(0, 2).map((c) => c.name))}. ` : "";

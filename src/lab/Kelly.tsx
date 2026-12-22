@@ -40,8 +40,8 @@ export function KellyLab() {
         <div className="lab-coinrow"><motion.div key={n} className={`lab-coin ${g.last === null ? "" : g.last ? "win" : "lose"}`} initial={n ? { rotateY: 0, y: 0 } : false} animate={{ rotateY: 720, y: [0, -26, 0] }} transition={{ duration: 0.32 }}>{g.last === null ? "?" : g.last ? "Win" : "Lose"}</motion.div>
           <div><span className="muted">Your bankroll</span><strong className="num">{usd(bank)}</strong><small>Flip {n} of {FLIPS}. Pays {pays}, and you win {Math.round(p * 100)}% of the time.</small></div></div>
         <Bank g={g} peek={peek} />
-        {!over && <><Dial label="Bet this much of your bankroll" value={f} min={0} max={1} step={0.01} fmt={(v) => `${Math.round(v * 100)}%, ${usd(v * bank)}`} onChange={setF} />
-          <div className="two"><Btn full tone="blue" disabled={busy} onClick={() => void flip(1)}>Flip</Btn><Btn full tone="white" disabled={busy} onClick={() => void flip(10)}>Flip 10 times</Btn></div></>}
+        {!over && <><Dial label="Your bet" value={f} min={0} max={1} step={0.01} fmt={(v) => `${Math.round(v * 100)}% of it, ${usd(v * bank)}`} onChange={setF} />
+          <div className="two"><Btn full tone="blue" disabled={busy} onClick={() => void flip(1)}>Flip</Btn><Btn full tone="white" disabled={busy} onClick={() => void flip(10)}>Flip 10</Btn></div></>}
         {over && <><p>{bust ? `You went bust on flip ${n}. The odds were on your side, but the bets were too big to survive a bad run.` : bank > g.full[n] ? "You beat full Kelly this time. Over many games that takes luck." : `You finished with ${usd(bank)}. Full Kelly made ${usd(g.full[n])} on the very same flips.`} Your average bet was {perc(avg, 0)}. Kelly says {perc(k, 0)}.</p><Btn full onClick={() => restart()}>Play again</Btn></>}
         <div className="lab-stats"><Stat k="Full Kelly bot" v={peek ? money(g.full[n]) : "Hidden"} /><Stat k="Half Kelly bot" v={peek ? money(g.half[n]) : "Hidden"} /><Stat k="Your best finish" v={best === undefined ? "None yet" : money(best)} />{!peek ? <button className="lab-peek" onClick={() => { play("tap"); setPeek(true); }}>Show the bots</button> : <Stat k="Kelly bet" v={perc(k, 1)} />}</div>
       </section>
@@ -60,15 +60,15 @@ function Bank({ g, peek }: { g: Game; peek: boolean }) {
   return <div className="lab-chart" ref={ref}><svg width={W} height={H} role="img" aria-label="Bankroll by flip">
     {marks.filter((v, i) => marks.length < 6 || i % 2 === 0).map((v) => <g key={v}><path d={`M0 ${Y(v)}H${W}`} stroke="var(--line)" strokeWidth={v === 100 ? 2.5 : 1.5} /><text x="2" y={Y(v) - 4}>{money(v)}</text></g>)}
     {peek && <><path d={draw(g.full)} fill="none" stroke="var(--lab-blue)" strokeWidth="2.5" /><path d={draw(g.half)} fill="none" stroke="var(--lab-mint)" strokeWidth="2.5" /></>}
-    <path d={draw(g.you)} fill="none" stroke="var(--accent)" strokeWidth="3.5" strokeLinejoin="round" /><circle cx={X(end)} cy={Y(g.you[end])} r="6" fill="var(--accent)" stroke="var(--card)" strokeWidth="3" /></svg>
-    <div className="lab-key"><span><i style={{ background: "var(--accent)" }} />You</span>{peek && <><span><i style={{ background: "var(--lab-blue)" }} />Full Kelly</span><span><i style={{ background: "var(--lab-mint)" }} />Half Kelly</span></>}<span className="lab-at">Log scale</span></div></div>;
+    <path d={draw(g.you)} fill="none" stroke="var(--lab-line)" strokeWidth="3.5" strokeLinejoin="round" /><circle cx={X(end)} cy={Y(g.you[end])} r="6" fill="var(--lab-line)" stroke="var(--card)" strokeWidth="3" /></svg>
+    <div className="lab-key"><span><i style={{ background: "var(--lab-line)" }} />You</span>{peek && <><span><i style={{ background: "var(--lab-blue)" }} />Full Kelly</span><span><i style={{ background: "var(--lab-mint)" }} />Half Kelly</span></>}<span className="lab-at">Log scale</span></div></div>;
 }
 function Curve({ p, b, f, k }: { p: number; b: number; f: number; k: number }) {
   const [ref, W] = useWidth(), H = 180, B = 20, xs = Array.from({ length: 100 }, (_, i) => i / 100), top = growth(k, p, b), hi = top * 1.35, lo = -top * 2.2;
   const X = (x: number) => x * W, Y = (y: number) => Math.min(H - B, Math.max(0, (H - B) * (1 - (y - lo) / (hi - lo)))), v = growth(Math.min(f, 0.999), p, b);
   return <section className="card lab-stack"><h2>Growth for each bet size</h2><div className="lab-chart" ref={ref}><svg width={W} height={H} role="img" aria-label="Long-run growth by bet size">
     <path d={`M0 ${Y(0)}H${W}`} stroke="var(--mute)" strokeWidth="1.5" opacity=".6" /><path d={line(xs.filter((x) => growth(x, p, b) > lo).map((x) => [X(x), Y(growth(x, p, b))]))} fill="none" stroke="var(--lab-lilac)" strokeWidth="4" strokeLinejoin="round" />
-    <path d={`M${X(k)} ${Y(top)}V${H - B}`} stroke="var(--lab-blue)" strokeWidth="2" strokeDasharray="4 5" /><circle cx={X(k)} cy={Y(top)} r="6" fill="var(--lab-blue)" stroke="var(--card)" strokeWidth="3" /><circle cx={Math.min(W - 9, Math.max(9, X(f)))} cy={Y(v)} r="8" fill="var(--accent)" stroke="var(--card)" strokeWidth="3" />
+    <path d={`M${X(k)} ${Y(top)}V${H - B}`} stroke="var(--lab-blue)" strokeWidth="2" strokeDasharray="4 5" /><circle cx={X(k)} cy={Y(top)} r="6" fill="var(--lab-blue)" stroke="var(--card)" strokeWidth="3" /><circle cx={Math.min(W - 9, Math.max(9, X(f)))} cy={Y(v)} r="8" fill="var(--lab-line)" stroke="var(--card)" strokeWidth="3" />
     {ticks(0, 1, 4).map((x) => <text key={x} x={Math.min(W - 18, Math.max(10, X(x)))} y={H - 4} textAnchor="middle">{perc(x, 0)}</text>)}</svg></div>
     <p>{v > 0 ? `Betting ${perc(f, 0)} grows your money about ${perc(Math.exp(v) - 1, 2)} per flip in the long run.` : f > 0 ? `Betting ${perc(f, 0)} shrinks your money over time, even though every flip favours you.` : "Betting nothing grows nothing."} The peak is at {perc(k, 1)}.</p></section>;
 }

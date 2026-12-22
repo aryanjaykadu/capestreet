@@ -31,7 +31,14 @@ export interface Fmt { pre?: string; post?: string; d: number; }
 export const USD: Fmt = { pre: "$", d: 0 }, USD2: Fmt = { pre: "$", d: 2 }, PCT: Fmt = { post: "%", d: 0 }, PCT1: Fmt = { post: "%", d: 1 }, PCT2: Fmt = { post: "%", d: 2 },
   X1: Fmt = { post: "x", d: 1 }, X2: Fmt = { post: "x", d: 2 }, N0: Fmt = { d: 0 }, N1: Fmt = { d: 1 }, N2: Fmt = { d: 2 }, N3: Fmt = { d: 3 },
   YRS: Fmt = { post: "years", d: 0 }, YRS1: Fmt = { post: "years", d: 1 }, SH: Fmt = { post: "shares", d: 0 }, BPS: Fmt = { post: "bps", d: 0 }, MO: Fmt = { post: "months", d: 0 };
-const commas = (v: number, d: number, fixed: boolean) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: fixed ? d : 0, maximumFractionDigits: d });
+/** Formatters are kept: calling toLocaleString each time builds a new one and dominated the time to make a level. */
+const formats = new Map<string, Intl.NumberFormat>();
+const commas = (v: number, d: number, fixed: boolean) => {
+  const key = `${d}${fixed}`;
+  let f = formats.get(key);
+  if (!f) formats.set(key, (f = new Intl.NumberFormat("en-US", { minimumFractionDigits: fixed ? d : 0, maximumFractionDigits: d })));
+  return f.format(Math.abs(v));
+};
 export const show = (v: number, f: Fmt) => { const x = +v.toFixed(f.d); return `${x < 0 ? "−" : ""}${f.pre ?? ""}${commas(x, f.d, true)}${f.post ? (f.post.length > 1 ? " " : "") + f.post : ""}`; };
 /** Plain number for explanations: rounds to d places and drops trailing zeros. */
 export const nn = (v: number, d = 2) => { const x = +v.toFixed(d); return `${x < 0 ? "−" : ""}${commas(x, d, false)}`; };

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useHero } from "../hero/store";
 import { buzz, play } from "../lib/juice";
 import { Send } from "../components/Icons";
-import { Btn, pop } from "../components/ui";
+import { Btn, IconBtn, pop } from "../components/ui";
 import { EMOJI, readWord } from "./protocol";
 import { emote, joinSquadRoom, leaveSquadRoom, sayInRoom } from "./net";
 import { useSquad } from "./store";
@@ -39,7 +39,7 @@ function Scene() {
   const desk = innerWidth >= 900, size = Math.round((all.length > 6 ? 84 : all.length > 3 ? 104 : 132) * (desk ? 1.5 : 1));
   return (
     <section className="sq-room card">
-      <header><div className="sq-grow"><h2>{room.word}</h2></div><Btn small tone="white" onClick={() => { void navigator.clipboard?.writeText(room.word).then(() => useNav.getState().open({ toast: "Room word copied." }), () => useNav.getState().open({ toast: `The word is ${room.word}` })); }}><Copy size={17} /> Copy</Btn><Btn small tone="ghost" onClick={leaveSquadRoom}>Leave</Btn></header>
+      <header><div className="sq-grow"><h2>{room.word}</h2></div><IconBtn label="Copy the room word" onClick={() => { void navigator.clipboard?.writeText(room.word).then(() => useNav.getState().open({ toast: "Room word copied." }), () => useNav.getState().open({ toast: `The word is ${room.word}` })); }}><Copy size={19} /></IconBtn><Btn small tone="ghost" onClick={leaveSquadRoom}>Leave</Btn></header>
       <div className="sq-scene"><div className="sq-sky" aria-hidden="true"><i /><i /><i /></div>
         <ul>{all.map((h) => <motion.li key={h.code} layout initial={{ y: -120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={pop}>
           <AnimatePresence>{h.say && h.at && now - h.at < 6000 && <motion.p className="sq-say" initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.7, opacity: 0 }}>{h.say.slice(0, 70)}</motion.p>}</AnimatePresence>

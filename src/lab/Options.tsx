@@ -156,7 +156,7 @@ function Payoff({ legs, cost, S, T, left, r, iv, be, entry, path }: { legs: Leg[
         <path d={`M0 ${Z}H${W}`} stroke="var(--mute)" strokeWidth="1.5" opacity=".6" />
         <g clipPath="url(#lab-box)"><path d={line(pts(end))} fill="none" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" /><path d={line(pts(now))} fill="none" stroke="var(--lab-blue)" strokeWidth="3" strokeDasharray="2 6" strokeLinecap="round" /></g>
         {be.filter((b) => b > lo && b < hi).map((b) => <circle key={b} cx={X(b)} cy={Z} r="5" fill="var(--card)" stroke="var(--ink)" strokeWidth="2.5" />)}
-        <path d={`M${X(cur)} 0V${H - B}`} stroke="var(--accent)" strokeWidth="2" opacity=".55" /><circle cx={X(cur)} cy={clamp(Y(py), 6, H - B - 6)} r="8" fill="var(--accent)" stroke="var(--card)" strokeWidth="3" />
+        <path d={`M${X(cur)} 0V${H - B}`} stroke="var(--lab-line)" strokeWidth="2" opacity=".55" /><circle cx={X(cur)} cy={clamp(Y(py), 6, H - B - 6)} r="8" fill="var(--lab-line)" stroke="var(--card)" strokeWidth="3" />
         {ticks(lo, hi, W > 480 ? 6 : 4).map((v) => <text key={v} x={clamp(X(v), 20, W - 20)} y={H - 5} textAnchor="middle">{money(v)}</text>)}
         <text x="4" y="14">{money(y1 - pad)}</text>{y0 + pad < 0 && <text x="4" y={H - B - 6}>{money(y0 + pad)}</text>}
       </svg>

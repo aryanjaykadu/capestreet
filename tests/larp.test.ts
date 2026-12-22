@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { coachTurn, coachVerdict, judge, swing, type Turns } from "../src/larp/coach";
+import { cleanLine } from "../src/larp/improv";
 import { SCRIPTS, type Beat } from "../src/larp/script";
 import { SCENES, SCENE_TURNS } from "../src/data/scenes";
 import { MODELS } from "../src/larp/models";
 import { TRACKS, parseLevelId } from "../src/tracks";
-import { realQuote } from "../api/_lib/checks";
+import { realQuote } from "../src/ai/quotes";
 
 /** [round, 0 main or 1 easier, answer] */
 type Said = [number, 0 | 1, string];
@@ -190,6 +191,16 @@ describe.each(Object.keys(BANK))("%s", (id) => {
   });
 });
 
+describe("lines written by the language model", () => {
+  it("keeps a clean reaction", () => expect(cleanLine('Grizz: "Membership fees, you say. I nearly smiled."', "solid", "membership fees")).toBe("Membership fees, you say. I nearly smiled."));
+  it("drops questions, invented numbers and praise for a wrong answer", () => {
+    expect(cleanLine("Vibes are not a plan, my friend. So what is it worth?", "shaky", "vibes")).toBe("Vibes are not a plan, my friend.");
+    expect(cleanLine("That business earns 45% margins every year.", "shaky", "it's a great business")).toBeNull();
+    expect(cleanLine("Exactly right, well done you clever thing.", "wrong", "six dollars")).toBeNull();
+    expect(cleanLine("That is wrong and you know it.", "solid", "3.50")).toBeNull();
+  });
+});
+
 describe("fair play", () => {
   it("covers every scene", () => expect(Object.keys(SCRIPTS).sort()).toEqual(SCENES.map((s) => s.id).sort()));
   it("treats an honest I don't know better than a bluff, and worse than an answer", () => {
@@ -209,7 +220,7 @@ describe("fair play", () => {
   it("uses meaning as a nudge, never as a pass for a wrong number", () => {
     const said = "People reckon it's finished, but it keeps getting paid by the same shops year after year.", b = beatOf("pitch", 0, 0), run = (near?: { good: number; poor: number }) => judge(SCRIPTS.pitch, b, "", said, [], near).bluff;
     expect(run({ good: 0.75, poor: 0.4 })).toBeLessThan(run()); expect(run({ good: 0.45, poor: 0.7 })).toBeGreaterThanOrEqual(run());
-    const die = judge(SCRIPTS.quant, beatOf("quant", 0, 0), "", "Four dollars, because that's the average of all the faces, so 4.", [], { good: 0.95, poor: 0.2 });
+    const die = judge(SCRIPTS.quant, beatOf("quant", 0, 0), "", "4.50, because that's the average of all the faces.", [], { good: 0.95, poor: 0.2 });
     expect(die.verdict).toBe("wrong"); expect(die.bluff).toBeGreaterThan(55);
   });
   it("asks something easier after a poor answer", () => {

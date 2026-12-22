@@ -93,7 +93,6 @@ function befriend(card: Profile, secret: string, uid?: string, peer?: string) {
   set((s) => ({ friends: { ...s.friends, [card.code]: { won: old?.won ?? 0, lost: old?.lost ?? 0, since: old?.since ?? Date.now(), secret: pick, uid: old?.uid ?? uid, card, seen: Date.now() } }, incoming: omit(s.incoming, card.code), outgoing: omit(s.outgoing, card.code) }));
   if (peer) send(inbox, { t: "ok", card: myProfile(), secret: pick }, peer);
   openPair(card.code);
-  setTimeout(() => drop(asks, card.code), 6000);
   if (!old) { play("win"); toast(`${card.name} is in your squad.`); }
 }
 
@@ -114,7 +113,7 @@ function ask(code: string) {
     join: (peer) => send(link, { t: "req", card: myProfile() }, peer),
     wire: (w, peer, uid) => {
       // Other people asking the same person can be in this room too. Only the owner of the code can answer.
-      if (w.t === "ok" && w.card.code === code && get().outgoing[code]) { befriend(w.card, w.secret, uid); setTimeout(() => drop(asks, code), 1500); }
+      if (w.t === "ok" && w.card.code === code && get().outgoing[code]) befriend(w.card, w.secret, uid);
       else if (w.t === "ok" && w.card.code === code && get().friends[code]?.uid === uid) befriend(w.card, w.secret, uid);
       else if (w.t === "no" && link.peers.has(peer)) { drop(asks, code); set((s) => ({ outgoing: omit(s.outgoing, code) })); toast("They said no this time."); }
     },
@@ -170,6 +169,8 @@ function openPair(code: string) {
 function onPair(code: string, link: Link, w: Wire, peer: string) {
   if (w.t === "hello") {
     if (w.card.code !== code) return;
+    // Leaving the request room any earlier can cut the connection the private room is still setting up.
+    if (asks.has(code)) setTimeout(() => drop(asks, code), 2000);
     if (!get().online[code]) play("squeak");
     set((s) => ({ online: { ...s.online, [code]: true }, friends: { ...s.friends, [code]: { ...s.friends[code], card: w.card, seen: Date.now() } } }));
   } else if (w.t === "msg") {

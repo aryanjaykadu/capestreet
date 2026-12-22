@@ -277,7 +277,7 @@ export const useGame = create<Data & Actions>()(
         reset: () => set(fresh()),
       };
     },
-    { name: "capestreet-v1" },
+    { name: "capestreet-v1", merge: (saved, now) => { const v = (saved ?? {}) as Partial<typeof now>; return { ...now, ...v, settings: { ...now.settings, ...v.settings } }; } },
   ),
 );
 

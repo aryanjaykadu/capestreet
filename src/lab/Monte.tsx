@@ -44,7 +44,7 @@ export function MonteCarlo() {
       if (k < PATHS) { raf.current = requestAnimationFrame(frame); return; }
       const N = 48, at = Array.from({ length: N + 1 }, (_, i) => Math.round((i / N) * months)), qs = [0.05, 0.25, 0.5, 0.75, 0.95];
       const fan = at.map((i) => { const col = Float64Array.from(all, (a) => a[i]).sort(); return qs.map((q) => quantile(col, q)); });
-      const band = (a: number, b: number, alpha: number) => { g.beginPath(); fan.forEach((f, i) => g.lineTo(X(at[i]), Y(f[b]))); for (let i = N; i >= 0; i--) g.lineTo(X(at[i]), Y(fan[i][a])); g.closePath(); g.globalAlpha = alpha; g.fillStyle = css("--accent"); g.fill(); };
+      const band = (a: number, b: number, alpha: number) => { g.beginPath(); fan.forEach((f, i) => g.lineTo(X(at[i]), Y(f[b]))); for (let i = N; i >= 0; i--) g.lineTo(X(at[i]), Y(fan[i][a])); g.closePath(); g.globalAlpha = alpha; g.fillStyle = css("--lab-line"); g.fill(); };
       band(0, 4, 0.13); band(1, 3, 0.2);
       g.globalAlpha = 1; g.lineWidth = 3; g.lineJoin = "round"; g.strokeStyle = ink; g.beginPath(); fan.forEach((f, i) => g.lineTo(X(at[i]), Y(f[2]))); g.stroke();
       g.setLineDash([7, 6]); g.lineWidth = 2; g.strokeStyle = css("--lab-butter"); g.beginPath(); g.moveTo(0, Y(goal)); g.lineTo(W, Y(goal)); g.stroke(); g.setLineDash([]);

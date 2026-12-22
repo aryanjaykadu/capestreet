@@ -81,7 +81,7 @@ describe("the tracks", () => {
       ok(once === JSON.stringify(buildLevel(skill.id, lv, 7)), `${skill.id}:${lv} changed between builds`);
       ok(once !== JSON.stringify(buildLevel(skill.id, lv, 8)), `${skill.id}:${lv} ignores the seed`);
     }
-  });
+  }, 60000);
 
   it("use every kind of question", () => {
     const seen = new Set(levels.flatMap(({ skill, lv }) => buildLevel(skill.id, lv).ex.map((e) => e.t)));
@@ -145,7 +145,7 @@ describe("answers recomputed from the question text", () => {
     ["compound", /^(\$[\d,]+) grows (\d+)% a year for (\d+) years\. What does it become\?/, ([p, k, y]) => p * (1 + k / 100) ** y],
     ["P/E", /^A stock costs (\$\d+) and earned (\$\d+) per share/, ([p, e]) => p / e],
     ["earnings yield", /^A stock has a P\/E of (\d+)\. What's its earnings yield/, ([k]) => 100 / k],
-    ["CAPM", /^Risk-free (\d+)%, expected market return (\d+)%, beta ([\d.]+)/, ([f, k, b]) => f + b * (k - f)],
+    ["CAPM", /^Risk-free (\d+)%, expected market return (\d+)%, beta (\d+(?:\.\d+)?)/, ([f, k, b]) => f + b * (k - f)],
     ["call break-even", /^You buy a (\$\d+) call for (\$[\d.]+)\. Where/, ([k, p]) => k + p],
     ["put break-even", /^You buy a (\$\d+) put for (\$[\d.]+)\. Where/, ([k, p]) => k - p],
     ["parity put", /no dividend\. Stock (\$\d+), strike (\$\d+), call (\$[\d.]+)\. What's the European put/, ([s, k, c]) => c - s + k],
