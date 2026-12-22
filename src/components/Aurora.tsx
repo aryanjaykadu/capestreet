@@ -11,7 +11,8 @@ void main(){
   vec2 q = vec2(fbm(p + t*.035), fbm(p + vec2(4.2, 1.7) - t*.028));
   float k = fbm(p + 1.7*q + (m-.5)*.35 + t*.02), l = fbm(p*1.3 - q*1.4 + 9.);
   vec3 col = mix(a, b, smoothstep(.22, .72, k)); col = mix(col, c, smoothstep(.4, .82, l)*.85); col = mix(col, d, smoothstep(.55, .95, q.x + u.y*.25)*.6);
-  col = mix(col, mix(vec3(.105,.082,.165), col*.42, .5), dark);
+  vec3 rich = clamp(mix(vec3(dot(col, vec3(.333))), col, 2.8), 0., 1.2);
+  col = mix(col, mix(vec3(.085,.062,.16), rich*.4, .46), dark);
   // Comic-book halftone that thickens towards the corners.
   vec2 g = mat2(.866,-.5,.5,.866) * gl_FragCoord.xy / (r.y/ 92.); float dots = length(fract(g)-.5);
   float edge = smoothstep(.35, 1.05, distance(u, vec2(.5,.55))) * .42 + smoothstep(.62,.9,k)*.12;

@@ -25,7 +25,7 @@ export function MarginCall({ open, onClose, onFixed, onPaywall, inLesson }: { op
           <>
             <Btn full disabled={g.cheddar < PRICES.hearts} onClick={() => { if (g.buy("hearts")) { play("coin"); onFixed(); } }}><Heart size={22} /> Refill all <Price n={PRICES.hearts} /></Btn>
             {g.cheddar < PRICES.hearts && <p className="muted">You have {g.cheddar} cheddar. Quests and the daily chest pay more.</p>}
-            <Btn full tone="white" onClick={() => { onClose(); practise({ mode: "practice" }); }}><Dumbbell size={22} /> Practise for a heart</Btn>
+            <Btn full tone="white" onClick={() => { onClose(); practise({ mode: "practice" }); }}><Dumbbell size={22} /> Practice for a heart</Btn>
             <Btn full tone="blue" onClick={onPaywall}><Chip size={24} /> Unlimited with Blue Chip</Btn>
             {hearts > 0 && inLesson ? <Btn full tone="ghost" onClick={onFixed}>Continue with {hearts}</Btn> : <Btn full tone="ghost" onClick={onClose}>{inLesson ? "End lesson" : "Not now"}</Btn>}
           </>

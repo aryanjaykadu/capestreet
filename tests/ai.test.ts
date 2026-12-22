@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { progressNote, similar } from "../src/ai";
+import { sound, vetted } from "../src/ai/guard";
 import { assetsIn } from "../src/ai/offline";
 import { pipMessages, readBook, slip, tidy, written } from "../src/ai/pip";
 import { realQuote } from "../src/ai/quotes";
@@ -40,6 +41,29 @@ describe("Ask Pip", () => {
     expect(tidy("<think>hmm</think>\n\n**You** divided \\( \\frac{60}{4} \\)", true)).toBe("You divided  60 / 4");
     expect(tidy("Pip: You multiplied the price by the earnings instead. Then you", true)).toBe("You multiplied the price by the earnings instead.");
     expect(tidy("<think>still thinking")).toBe("");
+  });
+});
+
+describe("number guard", () => {
+  const eps = { correct: "$3.14", learner: "$450", known: "Net income is $660 million and there are 210 million shares. What's EPS? $3.14 $450 $660 ÷ 210 = $3.14 a share." };
+  it("stops the backwards division a real run produced", () => {
+    expect(sound("Your answer was wrong because you divided 660 by 210, but you should divide 210 by 660.", eps)).toBe(false);
+    expect(sound("You should divide 660 by 210.", eps)).toBe(true);
+    expect(sound("You took 210 away from 660.", eps)).toBe(true);
+  });
+  it("stops a false guess about the mistake, as another real run produced", () => {
+    expect(sound("Your answer was too big because you multiplied instead of dividing.", eps)).toBe(false);
+    expect(sound("Dividing net income by shares gives the profit per share.", eps)).toBe(true);
+  });
+  it("checks sums, answers and invented numbers", () => {
+    expect(sound("660 / 210 = 3.14.", eps)).toBe(true); expect(sound("660 / 210 = 4.14.", eps)).toBe(false);
+    expect(sound("The correct answer is $450.", eps)).toBe(false); expect(sound("About 37 people own it.", eps)).toBe(false);
+    expect(sound("Say 100 cups at $0.50 each, so 100 x 0.50 = 50.", { ...eps, free: true })).toBe(true);
+    expect(sound("Say 100 cups, so 100 x 0.50 = 500.", { ...eps, free: true })).toBe(false);
+  });
+  it("keeps what passed and drops the rest", () => {
+    expect(vetted("EPS is each share's slice of profit. You should divide 210 by 660. Done.", eps)).toEqual({ ok: "EPS is each share's slice of profit.", bad: true });
+    expect(vetted("It costs $3.14 a share. Half a sente", eps)).toEqual({ ok: "It costs $3.14 a share.", bad: false });
   });
 });
 

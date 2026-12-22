@@ -36,7 +36,7 @@ const PAN = /\b(wrong|incorrect|not (right|correct|quite)|mistake|nonsense|terri
 
 /** Tidies a small model's line and drops it if it asks questions, invents numbers or contradicts the coach. */
 export function cleanLine(raw: string, verdict: Verdict, known: string): string | null {
-  const t = raw.replace(/[*_#`]/g, "").replace(/^\s*["“]|["”]\s*$/g, "").replace(/^[A-Z][\w. ]{1,18}:\s*/, "").replace(/\([^)]*\)/g, "").replace(/\s*[—–]\s*/g, ", ").replace(/\p{Extended_Pictographic}/gu, "").replace(/\s+/g, " ").trim();
+  const t = raw.replace(/[*_#`]/g, "").replace(/^\s*["“]?[A-Z][\w. ]{1,18}:\s*/, "").replace(/^\s*["“]|["”]\s*$/g, "").replace(/\([^)]*\)/g, "").replace(/\s*[—–]\s*/g, ", ").replace(/\p{Extended_Pictographic}/gu, "").replace(/\s+/g, " ").trim();
   const kept = (t.match(/[^.!?]+[.!?]+/g) ?? []).map((s) => s.trim()).filter((s) => !s.endsWith("?")).slice(0, 2).join(" ");
   const facts = new Set(known.match(/\d+(\.\d+)?/g) ?? []);
   if (kept.length < 12 || kept.split(" ").length > 45) return null;

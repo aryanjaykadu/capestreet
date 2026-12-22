@@ -100,20 +100,20 @@ export function Studio() {
                     <span>{s.name}</span>{on ? <em className="hero-tag"><Check size={14} /></em> : ok ? null : s.plus ? <em className="hero-tag"><Chip size={18} /></em> : <em className="hero-tag"><Price n={s.price} size={15} /></em>}
                   </button>); })}
               </div></div>
-              <Swatches label="Suit colour" value={look.suitColor} list={FABRICS} onPick={(suitColor) => pick({ suitColor })} />
+              <Swatches label="Suit color" value={look.suitColor} list={FABRICS} onPick={(suitColor) => pick({ suitColor })} />
               <Swatches label="Trim" value={look.trim} list={[...METALS, "#F3D27A", "#FFFFFF"]} onPick={(trim) => pick({ trim })} />
               <div className="hero-field"><h3>Emblem</h3><div className="hero-emblems" role="group" aria-label="Emblem">{EMBLEMS.map((x) => <button key={x.id} aria-label={x.name} title={x.name} aria-pressed={look.emblem === x.id} onClick={() => { pick({ emblem: x.id }); play("tap"); buzz(8); }}><svg width="30" height="30" viewBox="-20 -20 40 40" aria-hidden><path d={EMBLEM[x.id]} fillRule="evenodd" fill="currentColor" /></svg></button>)}</div></div>
             </>}
             {tab === "hair" && <>
               <Thumbs label="Style" list={HAIR_STYLES} value={look.hairStyle} draw={(hairStyle) => bust({ hairStyle, extra: "none" })} onPick={(hairStyle) => pick({ hairStyle })} />
-              <Swatches label={look.hairStyle === "hijab" ? "Fabric" : "Hair colour"} value={look.hair} list={HAIR_COLORS} onPick={(hair) => pick({ hair })} />
+              <Swatches label={look.hairStyle === "hijab" ? "Fabric" : "Hair color"} value={look.hair} list={HAIR_COLORS} onPick={(hair) => pick({ hair })} />
               <Slide label="Volume" value={look.volume ?? 0.5} onChange={(volume) => pick({ volume })} />
               <Thumbs label="Facial hair" list={FACIAL} value={look.facial} draw={(facial) => bust({ facial })} onPick={(facial) => pick({ facial })} />
             </>}
             {tab === "face" && <>
               <Swatches label="Skin" value={look.skin} list={SKINS} onPick={(skin) => pick({ skin })} />
               <Thumbs label="Eyes" list={EYES} value={look.eyes} draw={(eyes) => bust({ eyes, glasses: "none" })} onPick={(eyes) => pick({ eyes })} />
-              <Swatches label="Eye colour" value={look.eyeColor ?? EYE_COLORS[0]} list={EYE_COLORS} onPick={(eyeColor) => pick({ eyeColor, ...(["bright", "focus", "wide"].includes(look.eyes) ? {} : { eyes: "bright" }) })} />
+              <Swatches label="Eye color" value={look.eyeColor ?? EYE_COLORS[0]} list={EYE_COLORS} onPick={(eyeColor) => pick({ eyeColor, ...(["bright", "focus", "wide"].includes(look.eyes) ? {} : { eyes: "bright" }) })} />
               <Thumbs label="Mouth" list={MOUTHS} value={look.mouth} draw={(mouth) => bust({ mouth })} onPick={(mouth) => pick({ mouth })} />
               <Thumbs label="Brows" list={BROWS} value={look.brows} draw={(brows) => bust({ brows, glasses: "none" })} onPick={(brows) => pick({ brows })} />
               <Slide label="Head width" value={look.headW} onChange={(headW) => pick({ headW })} />
@@ -122,12 +122,12 @@ export function Studio() {
             </>}
             {tab === "gear" && <>
               <Thumbs label="Glasses" list={GLASSES} value={look.glasses} draw={(glasses) => bust({ glasses })} onPick={(glasses) => pick({ glasses })} />
-              {!["none", "mask"].includes(look.glasses) && <Swatches label="Frame colour" value={look.glassesColor} list={METALS} onPick={(glassesColor) => pick({ glassesColor })} />}
+              {!["none", "mask"].includes(look.glasses) && <Swatches label="Frame color" value={look.glassesColor} list={METALS} onPick={(glassesColor) => pick({ glassesColor })} />}
               <Thumbs label="Extras" list={EXTRAS} value={look.extra} draw={(extra) => bust({ extra })} onPick={(extra) => pick({ extra })} />
               <Thumbs label="Cape" list={CAPES} value={look.cape} draw={(cape) => <Hero look={{ ...look, cape }} size={72} still />} onPick={(cape) => pick({ cape })} />
-              <Swatches label="Cape colour" value={look.capeColor} list={FABRICS} onPick={(capeColor) => pick({ capeColor })} />
+              <Swatches label="Cape color" value={look.capeColor} list={FABRICS} onPick={(capeColor) => pick({ capeColor })} />
               <Thumbs label="Pose" list={POSES} value={look.pose ?? "stand"} draw={(pose) => <Hero look={{ ...look, pose }} size={72} still />} onPick={(pose) => pick({ pose })} />
-              <Swatches label="Card colour" value={look.bg} list={BACKGROUNDS} onPick={(bg) => pick({ bg })} />
+              <Swatches label="Card color" value={look.bg} list={BACKGROUNDS} onPick={(bg) => pick({ bg })} />
             </>}
           </motion.div>
         </section>

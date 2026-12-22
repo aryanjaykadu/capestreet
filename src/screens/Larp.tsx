@@ -15,7 +15,7 @@ import { useHero } from "../hero/store";
 import { useBrain } from "../ai";
 import { BrainCard } from "../ai/BrainCard";
 import { CHAT_MODEL } from "../ai/models";
-import { findLessons, type Found } from "../ai/search";
+import { byWords, findLessons, type Found } from "../ai/search";
 import { parseLevelId, trackOf } from "../tracks";
 import { coachTurn, coachVerdict, swing, type CoachTurn, type CoachVerdict, type Mood, type Near } from "../larp/coach";
 import { customTurn, customVerdict, improvise, nearness, warmUp } from "../larp/improv";
@@ -111,7 +111,7 @@ function Stage({ scene, custom, onClose }: Live & { onClose: () => void }) {
   const [sure, setSure] = useState(false);
   const [mic, setMic] = useState(false);
   const [curtain, setCurtain] = useState(!isCalm());
-  const end = useRef<HTMLDivElement>(null), review = useRef<HTMLElement>(null), box = useRef<HTMLTextAreaElement>(null), set = useRef<HTMLDivElement>(null), alive = useRef(true), stopMic = useRef<(() => void) | null>(null);
+  const end = useRef<HTMLDivElement>(null), review = useRef<HTMLDivElement>(null), box = useRef<HTMLTextAreaElement>(null), set = useRef<HTMLDivElement>(null), alive = useRef(true), stopMic = useRef<(() => void) | null>(null);
   const said = lines.filter((l) => l.who === "user").length, judged = lines.filter((l) => l.note).length, last = [...lines].reverse().find((l) => l.note)?.note?.verdict;
 
   const cue = (r: CoachTurn) => {
@@ -195,8 +195,9 @@ function Stage({ scene, custom, onClose }: Live & { onClose: () => void }) {
         ))}
         {busy && <div className="lr-line"><p className="lr-say"><span className="dots" aria-label="Thinking"><i /><i /><i /></span></p></div>}
         {error && <div className="note-bad"><p>{error}</p><button onClick={() => void run(lines)}>Try again</button></div>}
+        {verdict && <div ref={review} className="lr-mark" />}
         {verdict && (
-          <motion.section ref={review} className="card verdict lr-verdict" initial={{ scale: 0.8, opacity: 0, rotateX: 40 }} animate={{ scale: 1, opacity: 1, rotateX: 0 }} transition={pop}>
+          <motion.section className="card verdict lr-verdict" initial={{ scale: 0.8, opacity: 0, rotateX: 40 }} animate={{ scale: 1, opacity: 1, rotateX: 0 }} transition={pop}>
             <small>Review by {CAST[scene.who].name}</small><h2>{bluff}% bluff</h2><p className="verdict-head">“{verdict.headline}”</p>
             <div className="results-extra"><span><Bolt size={22} /> +25 XP</span><span><Cheddar size={22} /> +15</span></div>
             {verdict.nailed.length > 0 && <><h3>You really know</h3><ul>{verdict.nailed.map((n) => <li key={n}><Check size={20} color="#5BAF90" /> {n}</li>)}</ul></>}
@@ -214,7 +215,7 @@ function Stage({ scene, custom, onClose }: Live & { onClose: () => void }) {
         <IconBtn label="Send" submit><Send size={22} /></IconBtn></form>}
       <AnimatePresence>{curtain && <motion.div key="c" className="lr-curtains" exit={{ opacity: 1 }} transition={{ duration: 1 }} aria-hidden>
         <motion.i exit={{ x: "-102%", skewX: 4 }} transition={{ duration: 0.95, ease: [0.7, 0, 0.2, 1] }} /><motion.i exit={{ x: "102%", skewX: -4 }} transition={{ duration: 0.95, ease: [0.7, 0, 0.2, 1] }} />
-        <motion.span initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 1.25, opacity: 0 }} transition={{ duration: 0.35 }}><small>{scene.you}</small><b>{scene.title}</b></motion.span></motion.div>}</AnimatePresence>
+        <motion.span initial={{ scale: 0.8 }} animate={{ scale: 1 }} exit={{ scale: 1.25, opacity: 0 }} transition={{ duration: 0.35 }}><small>{scene.you}</small><b>{scene.title}</b></motion.span></motion.div>}</AnimatePresence>
       <Sheet open={sure} onClose={() => setSure(false)}><div className="center-sheet"><h2>Walk off mid-scene?</h2><p>You won't get a review or any XP.</p><Btn full onClick={() => setSure(false)}>Stay in character</Btn><Btn full tone="ghost" onClick={onClose}>Walk off</Btn></div></Sheet>
     </motion.div>
   );
@@ -231,6 +232,8 @@ function Find() {
   const go = async (t: string) => {
     if (t.trim().length < 2) return;
     const n = ++turn.current; setBusy(true); play("tick");
+    // Word matches show at once. Matches by meaning replace them when the model answers.
+    setFound(byWords(t));
     const r = await findLessons(t.trim()).catch(() => [] as Found[]);
     if (n !== turn.current) return;
     setFound(r); setBusy(false);
@@ -244,7 +247,7 @@ function Find() {
         <div><h2>What do you want to stop faking?</h2><p className="muted">Say it however you like. You'll get the closest levels.</p></div>
         <div className="lr-ask-row"><input value={topic} onChange={(e) => setTopic(e.target.value)} maxLength={160} placeholder="Losing money while I sleep" aria-label="Topic" /><Btn type="submit" disabled={topic.trim().length < 2 || busy}><Target size={20} /> Find</Btn></div>
         <div className="chips">{IDEAS.map((t) => <button type="button" key={t} onClick={() => { setTopic(t); void go(t); }}>{t}</button>)}</div>
-        {busy && sense !== "ready" && <p className="muted" role="status">Loading the meaning model. Only the first search is slow.</p>}
+        {busy && sense !== "ready" && <p className="muted" role="status">Loading the meaning model to look deeper. Only the first search is slow.</p>}
       </form>
       {found?.length === 0 && !busy && <p className="muted center">Nothing close to that. Try naming a product, a feeling or a number.</p>}
       <div className="lr-hits">{found?.slice(0, 5).map((f, i) => {

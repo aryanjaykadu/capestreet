@@ -28,7 +28,7 @@ export const FABRICS = ["#8FB8DE", "#E79AB8", "#B5527F", "#9A86CF", "#6FB59A", "
 export interface Suit extends Opt { base: string; trim: string; cape: string; price: number; plus?: boolean; line: string; }
 export const SUITS: Suit[] = [
   { id: "classic", name: "Sky", base: "#8FB8DE", trim: "#F3D27A", cape: "#B5527F", price: 0, line: "The suit everyone starts in." },
-  { id: "rose", name: "Rose", base: "#E79AB8", trim: "#F1CF85", cape: "#D77FA3", price: 0, line: "Soft colour. Hard returns." },
+  { id: "rose", name: "Rose", base: "#E79AB8", trim: "#F1CF85", cape: "#D77FA3", price: 0, line: "Soft color. Hard returns." },
   { id: "street", name: "Street", base: "#3C4668", trim: "#D9C6A0", cape: "#7F2F50", price: 0, line: "Pinstripes with a cape." },
   { id: "leaf", name: "Leaf", base: "#8A6B47", trim: "#7DB36A", cape: "#5D8E54", price: 0, line: "Grows slowly. Never stops." },
   { id: "tide", name: "Tide", base: "#5FB3AE", trim: "#F0A08C", cape: "#3E8A93", price: 80, line: "In when others are out." },

@@ -1,5 +1,6 @@
 import { chat, useBrain } from "../ai";
-import { pipMessages, tidy, type Kind, type Turn } from "../ai/pip";
+import { vetted } from "../ai/guard";
+import { factsOf, pipMessages, tidy, type Kind, type Turn } from "../ai/pip";
 export type { Turn } from "../ai/pip";
 
 /** `ai` is always true now: the coach, search and explanations run on this device and need no server. */
@@ -8,13 +9,17 @@ export class AiError extends Error { constructor(message: string, public code = 
 
 export const getStatus = (): Promise<Status> => fetch("/api/status").then((r) => r.json()).then((s) => ({ ai: true, pay: s.pay ?? "off" })).catch(() => ({ ai: true, pay: "off" }));
 
-/** Pip or Grizz answers from the lesson's own answer key, using the model on this device. */
+/** Pip or Grizz answers on this device. Sentences appear only after their sums pass the checks in guard.ts; a bad one is thrown away and tried again. */
 export async function askPip(body: { kind: Kind; context: string; turns: Turn[] }, onText: (t: string) => void, signal?: AbortSignal) {
   if (useBrain.getState().chat !== "ready") throw new AiError("The brain is still asleep.", "asleep");
-  const all = await chat(pipMessages(body.kind, body.context, body.turns), { maxTokens: 170, temperature: 0.3, signal, onText: (t) => onText(tidy(t)) });
-  const text = tidy(all, true);
-  if (!text) throw new AiError("Pip lost their train of thought. Try again.");
-  return text;
+  const facts = factsOf(body.kind, body.context, body.turns.length === 1), messages = pipMessages(body.kind, body.context, body.turns);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const all = await chat(messages, { maxTokens: 150, temperature: 0.3 + attempt * 0.25, signal, onText: (t) => { const { ok } = vetted(tidy(t), facts); if (ok) onText(ok); } });
+    const { ok } = vetted(tidy(all, true), facts);
+    if (ok.split(" ").length >= 6) return ok;
+    onText("");
+  }
+  throw new AiError("My sums didn't check out, so I threw that answer away. Trust the one above, or try again.", "unsure");
 }
 
 export type Verdict = "solid" | "shaky" | "wrong" | "dodge";

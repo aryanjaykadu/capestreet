@@ -1,3 +1,4 @@
+import type { Facts } from "./guard";
 import type { Msg } from "./index";
 
 export interface Turn { role: "user" | "assistant"; text: string; }
@@ -55,13 +56,18 @@ const GRIZZ = `You are Grizz, a dry, funny, bearish fund manager reviewing a beg
 export function pipMessages(kind: Kind, context: string, turns: Turn[]): Msg[] {
   const [first, ...rest] = turns.slice(0, 1).concat(turns.slice(1).slice(-6));
   const c = parse<Why>(context);
-  const how = slip(c.question, c.learner_answer, c.correct_answer);
   const facts = kind === "book" ? `Facts about the account: ${written("book", context)}` : [
     `Question: ${c.question ?? ""}`, c.options?.length ? `Options: ${c.options.join(" | ")}` : "", c.learner_answer ? `The learner answered: ${c.learner_answer}` : "",
     `Correct answer: ${c.correct_answer ?? ""}`, c.textbook_explanation ? `Lesson explanation: ${c.textbook_explanation}` : "",
   ].filter(Boolean).join("\n");
-  const task = kind === "book" ? "" : c.learner_was_right ? "\nThey got it right. Give one extra insight that builds on the lesson explanation." : `\n${how ? `Their mistake: they ${how}. Say so in one sentence` : "Don't guess how they got their answer. In one sentence, say why it can't be right"}, then explain the right answer with the numbers from the lesson explanation.`;
+  const task = kind === "book" ? "" : c.learner_was_right ? "\nThey got it right. Give one extra insight that builds on the lesson explanation." : "\nThe learner can already see the correct answer and the lesson explanation. In two or three short sentences, make the idea behind it click: what the right method measures in everyday words, and why that fits this question. Don't repeat the sum, don't guess how they went wrong and don't describe any other calculation.";
   return [{ role: "system", content: kind === "book" ? GRIZZ : PIP }, { role: "user", content: `${facts}${task}\n\n${first?.text ?? ""}` }, ...rest.map((t) => ({ role: t.role, content: t.text }))];
+}
+
+/** What the model's sentences are checked against. */
+export function factsOf(kind: Kind, context: string, first: boolean): Facts {
+  const c = parse<Why>(context);
+  return kind === "book" ? { known: written(kind, context), free: !first } : { correct: c.correct_answer, learner: c.learner_answer, known: `${c.question} ${c.options?.join(" ") ?? ""} ${c.learner_answer} ${c.correct_answer} ${c.textbook_explanation}`, free: !first };
 }
 
 /** Small models sometimes add markup or reasoning tags. Take them out, and drop a sentence that was cut off. */

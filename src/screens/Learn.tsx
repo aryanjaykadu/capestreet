@@ -73,7 +73,7 @@ function Hub({ go }: { go: (v: View) => void }) {
       <Feature hue="mint" icon={<Cast who="grizz" size={64} />} title="The Tower" line={stop === -1 ? "You reached the top. Fight any boss again." : `The story mode. Climb seven floors and beat Grizz. Stop ${stop + 1} of ${STOPS.length}.`} onClick={() => go({ at: "tower" })} />
       <Feature hue="pink" icon={<Dumbbell size={34} />} title="Practice drill" line={g.mistakes.length ? `Six questions built from your last ${g.mistakes.length} mistakes. Earns a heart back.` : "Six mixed questions. Earns a heart back."} onClick={() => { play("whoosh"); nav.start({ mode: "practice" }); }} />
       <Feature hue="butter" icon={<Spark size={34} />} title="Today's market" line="A short lesson built from real prices, fetched right now." onClick={() => void today()} />
-      <Feature hue="blue" icon={<Hammer size={34} />} title="Lesson forge" line="Name a topic and get a lesson on it." onClick={() => { nav.open({ forgeTopic: " " }); nav.go("larp"); }} />
+      <Feature hue="blue" icon={<Hammer size={34} />} title="Find my lesson" line="Say what you want to stop faking, in your own words. The AI on your device finds the level." onClick={() => { nav.open({ forgeTopic: " " }); nav.go("larp"); }} />
     </>
   );
 }

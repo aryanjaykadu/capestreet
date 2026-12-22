@@ -9,7 +9,7 @@ Everyone in finance is wearing a costume. Cape Street hands you one, then makes 
 ## What's in it
 
 - **Hero studio.** Drop in a photo and a face model running in your browser builds a matching hero. The photo is never uploaded. Then change the hair, eyes, glasses, suit, cape, emblem and more.
-- **Learn.** Six tracks (money, stocks, options, quant, economy, risk) with over a thousand levels. Questions are generated from hand-written templates and the answers are worked out in code, not by a language model. The Tower is a hand-written story mode with seven bosses.
+- **Learn.** Six tracks (money, stocks, options, quant, economy, risk) with over a thousand levels. Questions are generated from templates and the answers are worked out in code, not by a language model. The Tower is a story mode with seven bosses.
 - **Trade.** Practice money against live crypto prices from Coinbase and recent stock prices from Yahoo Finance. You choose the starting cash. Free accounts get 10 orders a day.
 - **Lab.** An options strategy builder with Greeks, Monte Carlo runs, backtests on real price history, a Kelly bet sizer, a market-making game and a portfolio optimiser.
 - **LARP Room.** Pitch a stock to a bear, survive a quant interview or defend a trade to the risk desk. A coach on your device quotes your weak line back to you, moves the bluff meter and sends you to the level that fixes it.
@@ -24,7 +24,7 @@ There is no API key and no AI server. Every model is open source and runs inside
 | --- | --- |
 | Photo to hero | MediaPipe face landmarks and segmentation read the photo. It is never uploaded. |
 | Understanding what you said | MiniLM (`all-MiniLM-L6-v2`, 23 MB) turns text into meaning. It helps the LARP coach compare your answer with good and weak ones, and finds lessons for any topic you type. |
-| Talking back | Qwen2.5 1.5B (about 880 MB, optional) runs on your graphics chip through WebLLM. It speaks for the LARP characters and explains your wrong answers as Pip. Needs WebGPU. |
+| Talking back | Qwen3 1.7B (984 MB, optional) runs on your graphics chip through WebLLM. It speaks for the LARP characters and explains your wrong answers as Pip, and code checks its sums before you see them. Needs WebGPU. |
 
 **The language model never keeps score.** A small model can sound sure and be wrong, so a rule-based coach sets the bluff score and picks the quotes, and lesson answers are worked out in code. The model only gets to do the talking. Without it, everything still works with written lines.
 
