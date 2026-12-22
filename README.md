@@ -1,5 +1,7 @@
 # Cape Street
 
+![Cape Street heroes](public/og.png)
+
 **The more you LARP, the less you LARP.**
 
 Everyone in finance is wearing a costume. Cape Street hands you one, then makes you earn it. Turn a photo into a comic-book hero, learn money, stocks, options and quant, trade live prices with practice money, and bluff your way through scenes that show you exactly what you don't know yet.
