@@ -107,7 +107,7 @@ class MarketsWidget : Board() {
 class MoneyWidget : Board() {
     override fun draw(c: Context, w: Int, h: Int): RemoteViews {
         val v = views(c, R.layout.money); val a = Desk.state(c).optJSONObject("account"); v.setOnClickPendingIntent(R.id.root, Refresh.go(c, "trade"))
-        if (a == null) { v.setTextViewText(R.id.value, "Try a trade"); v.setTextViewText(R.id.change, "Practice money, real prices"); return v }
+        if (a == null) { v.setTextViewText(R.id.value, "Try a trade"); v.setTextViewText(R.id.change, "Real prices, no risk"); return v }
         val quotes = Desk.quotes(c); var total = a.getDouble("cash"); var day = 0.0
         for (p in Desk.list(a.optJSONArray("pos"))) { val q = quotes.optJSONObject(p.getString("s")); val rate = p.getDouble("rate"); val n = p.getDouble("q"); if (q != null && rate > 0) { total += n * q.getDouble("price") * rate; day += n * (q.getDouble("price") - q.getDouble("prevClose")) * rate } else total += n * p.getDouble("avg") }
         val sign = a.getString("sign"); val gain = total - a.getDouble("start"); val shown = if (day != 0.0) day else gain; val color = c.getColor(if (abs(shown) < 0.005) R.color.dim else if (shown > 0) R.color.up else R.color.down)
@@ -145,7 +145,10 @@ class QuizWidget : Board() {
 }
 
 class WordWidget : Board() {
-    override fun draw(c: Context, w: Int, h: Int): RemoteViews { val v = views(c, R.layout.word); val x = Desk.word(c); v.setTextViewText(R.id.term, x.getString("term")); v.setTextViewText(R.id.meaning, x.getString("meaning")); v.setTextViewText(R.id.skill, x.optString("skill").ifEmpty { c.getString(R.string.w_word) }); v.setViewVisibility(R.id.skill, if (h >= 100) View.VISIBLE else View.GONE); v.setInt(R.id.meaning, "setMaxLines", if (h < 100) 2 else if (h < 180) 4 else 7); v.setOnClickPendingIntent(R.id.root, Refresh.go(c, "learn")); return v }
+    override fun draw(c: Context, w: Int, h: Int): RemoteViews { val v = views(c, R.layout.word); val x = Desk.word(c); v.setTextViewText(R.id.term, x.getString("term")); v.setTextViewText(R.id.meaning, x.getString("meaning")); v.setTextViewText(R.id.skill, x.optString("skill").ifEmpty { c.getString(R.string.w_word) }); v.setViewVisibility(R.id.skill, if (h >= 100) View.VISIBLE else View.GONE); v.setInt(R.id.meaning, "setMaxLines", if (h < 100) (if (w >= 280) 1 else 2) else if (h < 180) 4 else 7)
+        // The shortest size is one row high, so the space round the words shrinks to let them fit.
+        if (h < 100) { val d = c.resources.displayMetrics.density; v.setViewPadding(R.id.root, (18 * d).toInt(), (6 * d).toInt(), (18 * d).toInt(), (6 * d).toInt()); v.setTextViewTextSize(R.id.term, android.util.TypedValue.COMPLEX_UNIT_SP, 17f); v.setTextViewTextSize(R.id.meaning, android.util.TypedValue.COMPLEX_UNIT_SP, 13f) }
+        v.setOnClickPendingIntent(R.id.root, Refresh.go(c, "learn")); return v }
 }
 
 class PipWidget : Board() {
