@@ -127,7 +127,7 @@ class MainActivity : ComponentActivity() {
         val pad = (28 * resources.displayMetrics.density).toInt()
         offline = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(pad, pad, pad, pad); setBackgroundColor(getColor(R.color.brand))
-            addView(TextView(context).apply { text = "You're offline"; textSize = 26f; typeface = android.graphics.Typeface.create("sans-serif-black", 0); setTextColor(getColor(R.color.ink)); gravity = Gravity.CENTER })
+            addView(TextView(context).apply { text = "You're offline"; textSize = 26f; typeface = android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.NORMAL); setTextColor(getColor(R.color.ink)); gravity = Gravity.CENTER })
             addView(TextView(context).apply { text = "Cape Street needs the internet the first time. After that it opens anywhere."; textSize = 16f; setTextColor(getColor(R.color.ink)); gravity = Gravity.CENTER; setPadding(0, pad / 3, 0, pad) })
             addView(Button(context).apply { text = "Try again"; setOnClickListener { box.removeView(offline); offline = null; web.loadUrl(home) } }, LinearLayout.LayoutParams(-2, -2))
         }.also { box.addView(it, -1, -1) }

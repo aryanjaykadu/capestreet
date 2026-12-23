@@ -3,6 +3,7 @@ package app.capestreet
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.appwidget.AppWidgetProviderInfo
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
@@ -48,7 +49,7 @@ internal object Boards {
     fun draw(c: Context, only: Class<out Board>? = null) { val m = AppWidgetManager.getInstance(c); for (b in ALL) if (only == null || b.javaClass == only) for (id in ids(c, b)) b.paint(c, m, id) }
 
     /** Shows real content in the widget picker on Android 15 and later. */
-    fun preview(c: Context) { if (Build.VERSION.SDK_INT < 35) return; val m = AppWidgetManager.getInstance(c); for (b in ALL) runCatching { m.setWidgetPreview(ComponentName(c, b.javaClass), 1, b.draw(c, if (b is MoneyWidget || b is WordWidget) 170 else 330, if (b is PipWidget) 72 else if (b is QuizWidget) 260 else 170)) } }
+    fun preview(c: Context) { if (Build.VERSION.SDK_INT < 35) return; val m = AppWidgetManager.getInstance(c); for (b in ALL) runCatching { m.setWidgetPreview(ComponentName(c, b.javaClass), AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN, b.draw(c, if (b is MoneyWidget || b is WordWidget) 170 else 330, if (b is PipWidget) 72 else if (b is QuizWidget) 260 else 170)) } }
     fun tap(c: Context, what: String, i: Int = 0): PendingIntent = PendingIntent.getBroadcast(c, what.hashCode() + i, Intent(c, Tap::class.java).setAction(what).putExtra("i", i), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 }
 

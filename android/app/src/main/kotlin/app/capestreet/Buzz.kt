@@ -1,5 +1,6 @@
 package app.capestreet
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Build
 import android.os.VibrationAttributes
@@ -7,6 +8,7 @@ import android.os.VibrationEffect
 import android.os.VibrationEffect.Composition
 import android.os.Vibrator
 import android.os.VibratorManager
+import androidx.annotation.RequiresApi
 import org.json.JSONArray
 import kotlin.math.roundToInt
 
@@ -29,6 +31,8 @@ internal class Buzz(c: Context) {
         motor.cancel(); if (Build.VERSION.SDK_INT >= 33) motor.vibrate(e, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_MEDIA)) else motor.vibrate(e)
     }
 
+    @RequiresApi(31)
+    @SuppressLint("WrongConstant") // Every value comes from the list of real primitives at the bottom.
     private fun compose(t: List<T>): VibrationEffect {
         val out = VibrationEffect.startComposition(); var now = 0
         for (x in t) {
@@ -46,5 +50,6 @@ internal class Buzz(c: Context) {
         return VibrationEffect.createWaveform(LongArray(line.size) { step.toLong() }, IntArray(line.size) { (line[it] * 255).roundToInt().coerceIn(0, 255) }, -1)
     }
 
-    private companion object { const val CLICK = Composition.PRIMITIVE_CLICK; const val TICK = Composition.PRIMITIVE_TICK; const val LOW = 8; const val THUD = 2; const val UP = Composition.PRIMITIVE_QUICK_RISE; const val SLOW = Composition.PRIMITIVE_SLOW_RISE; const val DOWN = Composition.PRIMITIVE_QUICK_FALL }
+    @SuppressLint("InlinedApi") // Only used on phones that have them.
+    private companion object { const val CLICK = Composition.PRIMITIVE_CLICK; const val TICK = Composition.PRIMITIVE_TICK; const val LOW = Composition.PRIMITIVE_LOW_TICK; const val THUD = Composition.PRIMITIVE_THUD; const val UP = Composition.PRIMITIVE_QUICK_RISE; const val SLOW = Composition.PRIMITIVE_SLOW_RISE; const val DOWN = Composition.PRIMITIVE_QUICK_FALL }
 }
