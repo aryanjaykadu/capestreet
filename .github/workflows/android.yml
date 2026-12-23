@@ -12,10 +12,11 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
-      - uses: android-actions/setup-android@v3
       - run: chmod +x android/gradlew
       - name: Build both versions and run Google's checker
-        run: cd android && ./gradlew --no-daemon assembleDebug assembleRelease lintDebug
+        run: |
+          cd android && ./gradlew --no-daemon assembleDebug assembleRelease lintDebug
+          grep -E "^.*(Error|Warning): " app/build/reports/lint-results-debug.txt | sed 's/.*src.main.//' | head -60 || true
       - name: Let the emulator use the machine's own processor
         run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Open the app and every widget, and take pictures

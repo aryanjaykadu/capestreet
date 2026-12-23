@@ -65,16 +65,27 @@ struct MarketsView: View {
     }
 }
 
+/// What an account is worth now, and what today did to it.
+private func worth(_ a: Desk.Account, _ prices: Prices?) -> (total: Double, day: Double) {
+    var total = a.cash, day = 0.0
+    for p in a.pos {
+        guard let q = prices?.quotes[p.s], p.rate > 0 else { total += p.q * p.avg; continue }
+        total += p.q * q.price * p.rate
+        day += p.q * (q.price - q.prevClose) * p.rate
+    }
+    return (total, day)
+}
+
 struct MoneyView: View {
     let now: Moment
     var body: some View {
         if let a = now.desk?.account {
-            let parts = a.pos.map { p -> (Double, Double) in guard let q = now.prices?.quotes[p.s], p.rate > 0 else { return (p.q * p.avg, 0) }; return (p.q * q.price * p.rate, p.q * (q.price - q.prevClose) * p.rate) }
-            let total = a.cash + parts.reduce(0) { $0 + $1.0 }, day = parts.reduce(0) { $0 + $1.1 }, gain = total - a.start, shown = day == 0 ? gain : day
+            let sum = worth(a, now.prices), total = sum.total, day = sum.day, gain = total - a.start, shown = day == 0 ? gain : day
+            let line = (shown > 0 ? "+" : "") + Money.text(shown, a.sign, abs(shown) >= 1000 ? 0 : 2) + (day == 0 ? " so far" : " today")
             VStack(alignment: .leading, spacing: 2) {
                 Text(a.name).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 Text(Money.text(total, a.sign, total >= 100_000 ? 0 : 2)).font(.title2.weight(.heavy).monospacedDigit()).minimumScaleFactor(0.5).lineLimit(1)
-                Text((shown > 0 ? "+" : "") + Money.text(shown, a.sign, abs(shown) >= 1000 ? 0 : 2) + (day == 0 ? " so far" : " today")).font(.footnote.weight(.medium).monospacedDigit()).foregroundStyle(tone(shown)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(line).font(.footnote.weight(.medium).monospacedDigit()).foregroundStyle(tone(shown)).lineLimit(1).minimumScaleFactor(0.7)
                 ZStack { Spark(points: a.curve + [total], closed: true).fill(LinearGradient(colors: [tone(gain).opacity(0.32), .clear], startPoint: .top, endPoint: .bottom)); Spark(points: a.curve + [total]).stroke(tone(gain), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round)) }.padding(.top, 6).accessibilityHidden(true)
             }
             .containerBackground(.background, for: .widget).widgetURL(link("trade"))
@@ -86,11 +97,14 @@ struct TodayView: View {
     @Environment(\.widgetFamily) private var family
     let now: Moment
     var body: some View {
-        let d = now.desk, xp = d?.day == Shelf.today ? d?.xp ?? 0 : 0, goal = max(1, d?.goal ?? 30), streak = d?.streak ?? 0, done = xp >= goal
+        let d = now.desk, due = d?.due ?? 0, streak = d?.streak ?? 0
+        let xp: Double = d?.day == Shelf.today ? (d?.xp ?? 0) : 0, goal: Double = max(1, d?.goal ?? 30), done = xp >= goal
+        let days: String = streak > 0 ? "\(streak) \(streak == 1 ? "day" : "days")" : "Day one"
+        let line: String = !Shelf.met ? "Start with one lesson" : !done ? "\(Int(goal - xp)) XP to today's goal" : due > 0 ? "Goal done. \(due) to review" : "Goal done. See you tomorrow"
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 5) {
-                Label(streak > 0 ? "\(streak) \(streak == 1 ? "day" : "days")" : "Day one", systemImage: "flame.fill").font(.title3.weight(.heavy)).minimumScaleFactor(0.7).lineLimit(1)
-                Text(!Shelf.met ? "Start with one lesson" : done ? ((d?.due ?? 0) > 0 ? "Goal done. \(d?.due ?? 0) to review" : "Goal done. See you tomorrow") : "\(Int(goal - xp)) XP to today's goal").font(.footnote.weight(.medium))
+                Label(days, systemImage: "flame.fill").font(.title3.weight(.heavy)).minimumScaleFactor(0.7).lineLimit(1)
+                Text(line).font(.footnote.weight(.medium))
                 ProgressView(value: min(xp, goal), total: goal).tint(.ink)
                 if family != .systemSmall { Link(destination: link(done ? "review" : "next")) { Text(done ? "Review" : "Play").font(.subheadline.weight(.heavy)).padding(.horizontal, 20).padding(.vertical, 8).background(.white.opacity(0.5), in: .capsule) } }
             }
@@ -139,8 +153,11 @@ struct WordView: View {
     @Environment(\.widgetFamily) private var family
     let now: Moment
     private var word: Desk.Idea {
-        let day = Int(Calendar.current.startOfDay(for: now.date).timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT())) / 86_400, list = now.desk?.ideas ?? []
-        return list.first { $0.day == day } ?? (list.isEmpty ? nil : list[(day * 97) % list.count]) ?? Desk.Idea(day: nil, term: "Diversify", meaning: "Spread your money so one mistake can't sink you", skill: nil)
+        let start = Calendar.current.startOfDay(for: now.date).timeIntervalSince1970, zone = Double(TimeZone.current.secondsFromGMT())
+        let day = Int((start + zone) / 86_400), list = now.desk?.ideas ?? []
+        if let today = list.first(where: { $0.day == day }) { return today }
+        if !list.isEmpty { return list[(day * 97) % list.count] }
+        return Desk.Idea(day: nil, term: "Diversify", meaning: "Spread your money so one mistake can't sink you", skill: nil)
     }
     var body: some View {
         switch family {

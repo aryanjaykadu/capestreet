@@ -13,6 +13,7 @@ android {
         buildConfigField("String", "HOME", "\"https://capestreet.vercel.app\"")
     }
     buildFeatures { buildConfig = true }
+    lint { textReport = true; checkDependencies = false }
     buildTypes {
         release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt")) }
     }
