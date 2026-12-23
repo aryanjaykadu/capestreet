@@ -9,8 +9,8 @@ struct Root: View {
         TabView(selection: Binding(get: { game.place }, set: { game.go($0) })) {
             ForEach(Place.allCases) { place in
                 Tab(place.title, systemImage: place.symbol, value: place) {
-                    Page(game: game, active: game.place == place)
-                        .ignoresSafeArea(edges: .bottom)
+                    Page(game: game, active: game.place == place, bare: game.bare)
+                        .ignoresSafeArea(edges: game.bare ? .all : .bottom)
                         .safeAreaInset(edge: .top, spacing: 0) { if !game.bare { TopBar(game: game, you: $you).transition(.move(edge: .top).combined(with: .opacity)) } }
                         .background(Color(.systemGroupedBackground))
                         .toolbarVisibility(game.bare ? .hidden : .visible, for: .tabBar)
@@ -19,7 +19,7 @@ struct Root: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
-        .tabViewBottomAccessory { if !game.bare { Nudge(game: game) } }
+        .modifier(Strip(game: game))
         .tint(Color.accentColor)
         .overlay { if !game.loaded { Splash().transition(.opacity) } }
         .sheet(isPresented: $you) { You(game: game) }
@@ -34,14 +34,31 @@ extension URL: @retroactive Identifiable { public var id: String { absoluteStrin
 private struct Page: UIViewRepresentable {
     let game: Game
     let active: Bool
+    /// A lesson, a game or the welcome fills the whole screen, clock included. The page leaves room for the clock itself.
+    let bare: Bool
     func makeUIView(context: Context) -> UIView { UIView() }
     func updateUIView(_ box: UIView, context: Context) {
+        if active { game.web.scrollView.contentInsetAdjustmentBehavior = bare ? .never : .always }
         guard active, game.web.superview !== box else { return }
         let web = game.web
         web.removeFromSuperview()
         web.translatesAutoresizingMaskIntoConstraints = false
         box.addSubview(web)
         NSLayoutConstraint.activate([web.topAnchor.constraint(equalTo: box.topAnchor), web.bottomAnchor.constraint(equalTo: box.bottomAnchor), web.leadingAnchor.constraint(equalTo: box.leadingAnchor), web.trailingAnchor.constraint(equalTo: box.trailingAnchor)])
+    }
+}
+
+/// The strip above the menu. It goes away completely while a lesson or a game fills the screen.
+private struct Strip: ViewModifier {
+    let game: Game
+    func body(content: Content) -> some View {
+        if #available(iOS 26.1, *) {
+            content.tabViewBottomAccessory(isEnabled: !game.bare) { Nudge(game: game) }
+        } else if game.bare {
+            content
+        } else {
+            content.tabViewBottomAccessory { Nudge(game: game) }
+        }
     }
 }
 
