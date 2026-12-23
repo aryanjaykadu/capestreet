@@ -2,19 +2,73 @@ import Foundation
 
 /// What the widgets know. The game sends it, and it lives in a folder both the app and the widgets can open.
 struct Desk: Codable {
-    struct Row: Codable, Hashable { var s: String, k: String, n: String }
-    struct Idea: Codable { var day: Int?, term: String, meaning: String, skill: String? }
-    struct Card: Codable { var key: String, skill: String, q: String, opts: [String], a: Int, why: String }
-    struct Position: Codable { var s: String, q: Double, avg: Double, rate: Double }
-    struct Account: Codable { var name: String, sign: String, start: Double, cash: Double, pos: [Position], curve: [Double] }
-    var day: String?, goal: Double?, xp: Double?, streak: Int?, due: Int?
-    var deck: [Card], ideas: [Idea], watch: [Row], account: Account?
+    struct Row: Codable, Hashable {
+        var s: String
+        var k: String
+        var n: String
+    }
+    struct Idea: Codable {
+        var day: Int?
+        var term: String
+        var meaning: String
+        var skill: String?
+    }
+    struct Card: Codable {
+        var key: String
+        var skill: String
+        var q: String
+        var opts: [String]
+        var a: Int
+        var why: String
+    }
+    struct Position: Codable {
+        var s: String
+        var q: Double
+        var avg: Double
+        var rate: Double
+    }
+    struct Account: Codable {
+        var name: String
+        var sign: String
+        var start: Double
+        var cash: Double
+        var pos: [Position]
+        var curve: [Double]
+    }
+    var day: String?
+    var goal: Double?
+    var xp: Double?
+    var streak: Int?
+    var due: Int?
+    var deck: [Card]
+    var ideas: [Idea]
+    var watch: [Row]
+    var account: Account?
 }
 
-struct Quote: Codable { var symbol: String, price: Double, prevClose: Double, changePct: Double, currency: String, spark: [Double]? }
-struct Prices: Codable { var at: Date, quotes: [String: Quote] }
-struct Quiz: Codable { var at = 0, pick = -1, day = "", right = 0, asked = 0 }
-struct Heard: Codable { var key: String, right: Bool }
+struct Quote: Codable {
+    var symbol: String
+    var price: Double
+    var prevClose: Double
+    var changePct: Double
+    var currency: String
+    var spark: [Double]?
+}
+struct Prices: Codable {
+    var at: Date
+    var quotes: [String: Quote]
+}
+struct Quiz: Codable {
+    var at = 0
+    var pick = -1
+    var day = ""
+    var right = 0
+    var asked = 0
+}
+struct Heard: Codable {
+    var key: String
+    var right: Bool
+}
 
 enum Shelf {
     static let group = "group.app.capestreet"
@@ -68,7 +122,9 @@ enum Shelf {
         guard !want.isEmpty else { return old }
         var parts = URLComponents(string: "https://capestreet.vercel.app/api/quotes")!
         parts.queryItems = [URLQueryItem(name: "symbols", value: want.joined(separator: ","))]
-        struct Reply: Decodable { var quotes: [Quote] }
+        struct Reply: Decodable {
+            var quotes: [Quote]
+        }
         guard let url = parts.url, let answer = try? await URLSession.shared.data(for: URLRequest(url: url, timeoutInterval: 12)) else { return old }
         guard let reply = try? JSONDecoder().decode(Reply.self, from: answer.0), !reply.quotes.isEmpty else { return old }
         var all: [String: Quote] = old?.quotes ?? [:]

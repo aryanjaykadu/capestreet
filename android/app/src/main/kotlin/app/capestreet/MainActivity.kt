@@ -7,6 +7,9 @@ import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.content.res.Configuration
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -24,8 +27,8 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
@@ -79,6 +82,7 @@ class MainActivity : ComponentActivity() {
         box.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener { override fun onPreDraw(): Boolean { if (!ready && SystemClock.uptimeMillis() - since < 4000) return false; box.viewTreeObserver.removeOnPreDrawListener(this); return true } })
         box.postDelayed({ box.invalidate() }, 4050)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) { override fun handleOnBackPressed() { web.evaluateJavascript("!!(window.cape&&cape.back())") { if (it != "true") moveTaskToBack(true) } } })
+        runCatching { getSystemService(ConnectivityManager::class.java).registerDefaultNetworkCallback(signal) }
         fullSpeed(); web.loadUrl("$home/${place(intent)}"); box.postDelayed({ voice.wake() }, 2500)
     }
 
@@ -122,14 +126,18 @@ class MainActivity : ComponentActivity() {
         startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType(v.optString("type", "application/octet-stream")).putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData = ClipData.newRawUri(name, uri) }, null))
     }
 
+    private fun again() { offline?.let(box::removeView); offline = null; web.loadUrl(home) }
+    /** Opens the game the moment the phone is back online, without anybody having to tap. */
+    private val signal = object : ConnectivityManager.NetworkCallback() { override fun onCapabilitiesChanged(n: Network, c: NetworkCapabilities) { if (c.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) runOnUiThread { if (offline != null) again() } } }
     private fun noNet() {
-        if (offline != null) return; ready = true
+        if (offline != null) return; ready = true; bars(false)
         val pad = (28 * resources.displayMetrics.density).toInt()
         offline = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(pad, pad, pad, pad); setBackgroundColor(getColor(R.color.brand))
+            addView(ImageView(context).apply { setImageResource(R.drawable.icon_round); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, LinearLayout.LayoutParams(pad * 4, pad * 4).apply { bottomMargin = pad })
             addView(TextView(context).apply { text = "You're offline"; textSize = 26f; typeface = android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.NORMAL); setTextColor(getColor(R.color.ink)); gravity = Gravity.CENTER })
-            addView(TextView(context).apply { text = "Cape Street needs the internet the first time. After that it opens anywhere."; textSize = 16f; setTextColor(getColor(R.color.ink)); gravity = Gravity.CENTER; setPadding(0, pad / 3, 0, pad) })
-            addView(Button(context).apply { text = "Try again"; setOnClickListener { box.removeView(offline); offline = null; web.loadUrl(home) } }, LinearLayout.LayoutParams(-2, -2))
+            addView(TextView(context).apply { text = "Cape Street needs the internet the first time. It will open by itself as soon as you're connected."; textSize = 16f; setTextColor(getColor(R.color.ink)); gravity = Gravity.CENTER; setPadding(0, pad / 3, 0, pad) })
+            addView(TextView(context).apply { text = "Try again"; textSize = 17f; typeface = android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.NORMAL); setTextColor(android.graphics.Color.WHITE); setBackgroundResource(R.drawable.b_ink); setPadding(pad * 3 / 2, pad / 2, pad * 3 / 2, pad / 2); isClickable = true; isFocusable = true; setOnClickListener { again() } }, LinearLayout.LayoutParams(-2, -2))
         }.also { box.addView(it, -1, -1) }
         box.invalidate()
     }
@@ -149,5 +157,5 @@ class MainActivity : ComponentActivity() {
     override fun onConfigurationChanged(n: Configuration) { super.onConfigurationChanged(n); fullSpeed() }
     override fun onStop() { voice.hush(); web.onPause(); super.onStop() }
     override fun onStart() { super.onStart(); web.onResume() }
-    override fun onDestroy() { voice.close(); web.destroy(); super.onDestroy() }
+    override fun onDestroy() { runCatching { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(signal) }; voice.close(); web.destroy(); super.onDestroy() }
 }
