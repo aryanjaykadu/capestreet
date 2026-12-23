@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/row" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/sym" style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" />
+        <TextView android:id="@+id/name" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/dim" android:textSize="12sp" />
+    </LinearLayout>
+    <ImageView android:id="@+id/spark" android:layout_width="68dp" android:layout_height="28dp" android:layout_marginStart="8dp" android:layout_marginEnd="10dp" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="end" android:orientation="vertical">
+        <TextView android:id="@+id/price" style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+        <TextView android:id="@+id/change" style="@style/Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

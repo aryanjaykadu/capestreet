@@ -24,7 +24,7 @@ function SeesawRound({ r, lv, brief, g }: GameProps & { g: Rounds }) {
         <g transform={`translate(${ex} ${Y(at)})`}><rect x="-30" y="-52" width="60" height="42" rx="13" fill="var(--b)" /><text textAnchor="middle" y="-25" className="gm-t" style={{ fill: "var(--bt)", fontSize: 15 }}>${Math.round(at)}</text></g>
         {go && <path d={`M${ex - 22} ${Y(guess)}h44`} stroke="var(--ink)" strokeWidth="3" strokeDasharray="4 4" />}<Grip x={ex} y={Y(guess)} label="Bond price" value={cash(guess)} nudge={(d) => setGuess(clamp(guess + d, 52, 148))} off={go} />
       </svg>
-      {!go && <Dock>{g.pips()}<div className="gm-line"><span>Drag the plank. Longer bonds have longer planks.</span><b className="num">{cash(guess)}</b></div><Btn full tone="hue" onClick={() => { play("whoosh"); setGo(true); }}>Move rates to {q.now}%</Btn></Dock>}
+      {!go && <Dock>{g.pips()}<div className="gm-line"><span>Drag the plank. Longer bonds have longer planks.</span><b className="num">{cash(guess)}</b></div><Btn full tone="hue" onClick={() => { play("go"); setGo(true); }}>Move rates to {q.now}%</Btn></Dock>}
       <After rounds={g} />
     </Board>
   );
@@ -39,7 +39,7 @@ const NEWS = [
 export function Banker({ r, lv, brief, onEnd }: GameProps) {
   const H = useMemo(() => tall(560, brief, 206), []), n = brief ? 6 : 12, news = useMemo(() => r.mix([...NEWS, ...NEWS]).slice(0, n), []), first = useMemo<Econ>(() => ({ inflation: r.of([2.4, 4.5, 6]) + (lv > 10 ? 1 : 0), jobs: 4.4, gap: r.of([0.4, 1, -0.6]), rate: 3 }), []);
   const [log, setLog] = useState<Econ[]>([first]), [rate, setRate] = useState(3), i = log.length - 1, e = log[i], over = i >= n, X = scale(0, n, 14, 330), Y = scale(-1, 11, H - 10, 12), marks = log.slice(1).map(econScore);
-  const meet = () => { const s = quarter(e, rate, news[i]); setLog([...log, s]); play(econScore(s) > 0.7 ? "coin" : "tick"); buzz(10); if (i + 1 >= n) play("bell"); };
+  const meet = () => { const s = quarter(e, rate, news[i]); setLog([...log, s]); play(econScore(s) > 0.7 ? "coin" : "tick"); buzz(10); if (i + 1 >= n) play("time"); };
   const line = (k: "inflation" | "jobs" | "rate", c: string, w: number, dash = "") => <path d={path(log.map((x, a) => [X(a), Y(clamp(x[k], -1, 11))]))} fill="none" stroke={c} strokeWidth={w} strokeDasharray={dash} strokeLinejoin="round" strokeLinecap="round" />;
   const end = () => { const s = mean(marks), hot = e.inflation > 3.5, cold = e.jobs > 6; onEnd(clamp(s * 1.12), `Inflation ended at ${e.inflation.toFixed(1)}% and unemployment at ${e.jobs.toFixed(1)}%. ${hot ? "Prices are still running. Raising earlier costs fewer jobs than raising late." : cold ? "You beat inflation by breaking the job market. Rates bite months after you set them, so it's easy to go too far." : "A soft landing. You moved before the numbers forced you to, which is most of the job."}`); };
   return (

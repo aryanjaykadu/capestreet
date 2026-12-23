@@ -76,7 +76,7 @@ export function Chart({ quote, symbol, lines }: { quote?: Quote; symbol: string;
   useEffect(() => {
     const b = bars.current, last = b[b.length - 1];
     if (!quote || quote.symbol !== symbol || state !== "ready" || !last) return;
-    const at = quote.at / 1000, step = stepOf(range, el.current), slot = quote.live && range !== "5y" ? Math.floor(at / step) * step : last.t;
+    const at = quote.at / 1000, step = stepOf(range, el.current), slot = (quote.live && range !== "5y") || (quote.flow && range === "1d") ? Math.floor(at / step) * step : last.t;
     if (at < last.t) return;
     if (slot > last.t) b.push({ t: slot, o: last.c, h: quote.price, l: quote.price, c: quote.price, v: 0 });
     else { last.c = quote.price; last.h = Math.max(last.h, quote.price); last.l = Math.min(last.l, quote.price); }

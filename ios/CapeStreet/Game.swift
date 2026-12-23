@@ -1,5 +1,6 @@
 import SwiftUI
 import WebKit
+import WidgetKit
 
 /// The five places in the tab bar. The names match the web app's own.
 enum Place: String, CaseIterable, Identifiable {
@@ -65,14 +66,20 @@ final class Game: NSObject {
     }
 
     /// Links like capestreet://mind, used by the widget.
-    func follow(_ url: URL) { if let to = Place(rawValue: url.host() ?? "") { go(to) } }
+    func follow(_ url: URL) {
+        let at = String(url.absoluteString.dropFirst("capestreet://".count)).removingPercentEncoding ?? ""
+        if let to = Place(rawValue: at) { return go(to) }
+        // Only plain places such as "stock=TCS.NS". Anything else is ignored.
+        guard at.wholeMatch(of: /[A-Za-z0-9^.&=-]{1,40}/) != nil else { return }
+        run("cape.follow('\(at)')")
+    }
 
     fileprivate func hear(_ body: Any) {
         guard let message = body as? [String: Any], let kind = message["kind"] as? String else { return }
         switch kind {
         case "haptic":
-            guard let v = message["value"] as? [String: Any], let beats = v["beats"] as? [[Double]] else { return }
-            haptics.play(beats, power: v["power"] as? Double ?? 0.8)
+            guard let v = message["value"] as? [String: Any], let touches = v["touches"] as? [[String: Any]] else { return }
+            haptics.play(touches, power: v["power"] as? Double ?? 0.8)
         case "state":
             guard let v = message["value"], let data = try? JSONSerialization.data(withJSONObject: v), let next = try? JSONDecoder().decode(Snapshot.self, from: data) else { return }
             withAnimation(.smooth(duration: 0.35)) {
@@ -80,6 +87,19 @@ final class Game: NSObject {
                 now = next
                 if let to = Place(rawValue: next.tab) { place = to }
             }
+        case "desk":
+            guard let v = message["value"], let data = try? JSONSerialization.data(withJSONObject: v) else { return }
+            Shelf.save(desk: data)
+            WidgetCenter.shared.reloadAllTimelines()
+        case "hero":
+            guard let text = message["value"] as? String, let png = Data(base64Encoded: text), png.count < 600_000 else { return }
+            try? png.write(to: Shelf.face, options: .atomic)
+            WidgetCenter.shared.reloadTimelines(ofKind: "today")
+        case "back":
+            // Answers given on the widget while the game was closed.
+            let answers = Shelf.answers
+            guard !answers.isEmpty, let data = try? JSONEncoder().encode(["answers": answers]), let json = String(data: data, encoding: .utf8) else { return }
+            web.evaluateJavaScript("!!(window.cape && window.cape.desk(\(json)))") { result, _ in if result as? Bool == true { Shelf.told() } }
         default: break
         }
     }

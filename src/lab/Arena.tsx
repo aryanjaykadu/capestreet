@@ -12,7 +12,7 @@ export function Arena() {
   const [until, setUntil] = useState(0), [q, setQ] = useState<Q | null>(null), [score, setScore] = useState(0), [run, setRun] = useState(0), [seen, setSeen] = useState(0), [flash, setFlash] = useState<{ ok: boolean; why: string } | null>(null), [over, setOver] = useState(false);
   const now = useNow(100), left = Math.max(0, (until - now) / 1000), best = useLab((s) => s.best.arena), live = until > 0 && !over, tally = useRef(0); tally.current = score;
   useEffect(() => { if (live && left <= 0) { setOver(true); const top = record("arena", tally.current); play(tally.current ? "win" : "wrong"); if (top && tally.current) confetti(0.8); if (tally.current >= 5) claim("arena", 15, 10); } }, [live, left]);
-  const start = () => { setScore(0); setRun(0); setSeen(0); setFlash(null); setOver(false); setQ(makeQuestion(0)); setUntil(Date.now() + SECS * 1000); play("bell"); };
+  const start = () => { setScore(0); setRun(0); setSeen(0); setFlash(null); setOver(false); setQ(makeQuestion(0)); setUntil(Date.now() + SECS * 1000); play("go"); };
   const answer = (i: number) => {
     if (!q || !live) return;
     const ok = i === q.a; setFlash({ ok, why: q.why }); setSeen((n) => n + 1); play(ok ? "right" : "wrong"); buzz(ok ? 10 : [20, 30, 20]);

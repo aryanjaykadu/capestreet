@@ -58,7 +58,7 @@ export function OptionsLab() {
     setBase(px); setS(+px.toFixed(2)); setK(k); setW(snap(px * 0.08, s) || s); if (v) setIv(clamp(Math.round(v * 100) / 100, 0.05, 1.5));
     if (tpl === "custom") setMine((ls) => ls.map((l) => ({ ...l, strike: l.kind === "stock" ? 0 : snap((l.strike / S) * px, s) })));
     setLoad({ sym, msg: `${q[0].name} at ${usd(px)} from ${q[0].source}. ${v ? `Volatility set to ${perc(v, 0)}, how much it really moved over six months. Listed options may price in something different.` : "There wasn't enough history to measure its volatility, so that slider didn't move."}` });
-    play("bell");
+    play("go");
   };
   const forward = () => {
     const n = 90, dt = T / n, z = gauss(rng(Date.now())), path = [S];

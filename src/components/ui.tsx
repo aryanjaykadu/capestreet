@@ -29,7 +29,7 @@ export function Btn({ children, onClick, tone = "accent", disabled, full, small,
 }
 
 export function IconBtn({ label, onClick, children, submit, tone = "tonal", pressed }: { label: string; onClick?: () => void; children: ReactNode; submit?: boolean; tone?: "tonal" | "filled" | "standard" | "outlined"; pressed?: boolean }) {
-  return <button type={submit ? "submit" : "button"} className={`icon-btn icon-btn-${tone} icon-btn-sm ripple focus-ring-outer`} aria-label={label} aria-pressed={pressed} onClick={() => { play("tap"); buzz(); onClick?.(); }}>{children}</button>;
+  return <button type={submit ? "submit" : "button"} className={`icon-btn icon-btn-${tone} icon-btn-sm ripple focus-ring-outer`} data-back={/^(Close|Back|Leave)/.test(label) || undefined} aria-label={label} aria-pressed={pressed} onClick={() => { play("tap"); buzz(); onClick?.(); }}>{children}</button>;
 }
 
 /** Google's switch. The handle grows when it's on and swells while you hold it. */

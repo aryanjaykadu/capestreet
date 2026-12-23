@@ -143,7 +143,7 @@ function Ticket({ side, sym, onClose }: { side: "buy" | "sell" | null; sym: stri
         <Slider aria-label={buying ? "Percent of cash to spend" : "Percent of shares to sell"} value={share} min={1} max={100} onChange={(_, v) => { play("tick"); setShare(v as number); }} getAriaValueText={(v) => `${v}%`} />
         <div className="chips">{[10, 25, 50, 100].map((v) => <button key={v} className={share === v ? "on" : ""} onClick={() => { play("tick"); setShare(v); }}>{v === 100 ? "All" : `${v}%`}</button>)}</div>
         <p className="ticket-after">{sym} would be <b className="num">{Math.max(0, Math.round(after * 100))}%</b> of your fund. {buying && hint}</p>
-        <Btn full tone={buying ? "blue" : "accent"} disabled={!(qty * px >= 0.01)} onClick={() => { if (g.doTrade(buying ? "buy" : "sell", sym, buying ? Math.min(qty, g.book.cash / px) : Math.min(qty, held), px)) { play("bell"); onClose(); } }}>{buying ? "Buy" : "Sell"} {sym}</Btn>
+        <Btn full tone={buying ? "blue" : "accent"} disabled={!(qty * px >= 0.01)} onClick={() => { if (g.doTrade(buying ? "buy" : "sell", sym, buying ? Math.min(qty, g.book.cash / px) : Math.min(qty, held), px)) { play(buying ? "buy" : "sell"); onClose(); } }}>{buying ? "Buy" : "Sell"} {sym}</Btn>
       </div>
     </Sheet>
   );

@@ -21,11 +21,14 @@ import { arrive } from "./people/arrive";
 import { edit, me } from "./people/people";
 import { useHero } from "./hero/store";
 import { joinShell } from "./look/shell";
+import { trapBack } from "./nav";
 import { Safe, watchReleases } from "./components/Safe";
 import { registerOffline } from "./ai/offline";
 import { watchInstall } from "./look/install";
 import { installShapes } from "./m3/shapes";
 import { installTouch } from "./m3/touch";
+import { warmUp } from "./lib/juice";
+import { letRest } from "./look/rest";
 import { installTooltips } from "./m3/kit";
 
 watchInstall();
@@ -33,6 +36,9 @@ watchReleases();
 installShapes();
 installTouch();
 installTooltips();
+letRest();
+// Records the sound effects once the first screen has settled.
+setTimeout(() => (window.requestIdleCallback ?? setTimeout)(() => { if (useGame.getState().settings.volume > 0) warmUp(); }), 1800);
 
 /** Comes back from Google or Apple if that's how the page was opened, then loads the language, then draws. */
 async function start() {
@@ -40,7 +46,7 @@ async function start() {
   try { await setLanguage(useGame.getState().settings.lang); } catch { /* English still works */ }
   createRoot(document.getElementById("root")!).render(<StrictMode><Safe><App /></Safe></StrictMode>);
   keepSynced();
-  joinShell();
+  joinShell(); trapBack();
   // The profile card always shows the hero as it is now.
   let wait = 0; useHero.subscribe((h) => { clearTimeout(wait); wait = window.setTimeout(() => { const m = me(); if (m && (m.name !== h.name || m.look !== h.look) && h.name.trim()) edit({ look: h.look, ...(m.name !== h.name ? { name: h.name } : {}) }); }, 700); });
 }

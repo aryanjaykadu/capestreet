@@ -41,7 +41,7 @@ function Dressing() {
         <motion.button className="mirror-pip" aria-label="Poke Pip" onClick={poke} whileTap={{ scaleY: 0.9, scaleX: 1.07 }} key={Object.values(outfit).join()} initial={{ scaleY: 0.93, scaleX: 1.05 }} animate={{ scaleY: 1, scaleX: 1 }} transition={{ type: "spring", stiffness: 500, damping: 12 }} style={{ originY: 1 }}><Pip size={230} mood={mood} look={{ outfit, body: g.body }} /></motion.button>
         {tryOn && <div className="mirror-buy"><div><b>{tryOn.name}</b><p>{tryOn.line}</p></div>
           {tryOn.plus ? <Btn small tone="blue" onClick={() => nav.open({ paywall: true })}><Cape size={20} /> Gold Cape</Btn>
-            : <Btn small tone="good" disabled={g.cheddar < tryOn.price} onClick={() => { if (g.buyItem(tryOn.id)) { play("coin"); confetti(0.6); setTryOn(null); setMood("happy"); setTimeout(() => setMood("idle"), 1400); } }}>{g.cheddar < tryOn.price ? "Need" : "Buy"} <Price n={tryOn.price} /></Btn>}</div>}
+            : <Btn small tone="good" disabled={g.cheddar < tryOn.price} onClick={() => { if (g.buyItem(tryOn.id)) { play("buy"); confetti(0.6); setTryOn(null); setMood("happy"); setTimeout(() => setMood("idle"), 1400); } }}>{g.cheddar < tryOn.price ? "Need" : "Buy"} <Price n={tryOn.price} /></Btn>}</div>}
       </section>
       <section className="card sliders">
         {([["ears", "Ears", ["Discreet", "Satellite dish"]], ["horns", "Horns", ["Stubby", "Fire hazard"]], ["cheeks", "Cheeks", ["Pale", "Very flattered"]]] as const).map(([k, name, [a, b]]) => (
@@ -70,7 +70,7 @@ function Supplies() {
   const now = useNow(1000);
   const plus = isPlus(g, now), { hearts, nextIn } = heartsNow(g, now);
   const [busy, setBusy] = useState("");
-  const buy = (w: "hearts" | "stopLoss" | "boost", msg: string) => { if (g.buy(w)) { play("coin"); confetti(0.35); nav.open({ toast: msg }); } };
+  const buy = (w: "hearts" | "stopLoss" | "boost", msg: string) => { if (g.buy(w)) { play("buy"); confetti(0.35); nav.open({ toast: msg }); } };
   const pay = async (id: string) => { setBusy(id); try { location.assign((await checkout(id)).url); } catch (e) { nav.open({ toast: (e as Error).message }); setBusy(""); } };
   const boosted = g.boostUntil > now;
   const paid = nav.status?.pay && nav.status.pay !== "off";

@@ -6,6 +6,7 @@ import { capeOf, dayKey, useGame } from "../store";
 import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";
 import { getEvents, getHistory, getQuotes, isCrypto, streamCrypto, type Quote } from "./feed";
+import { listenTo } from "./stream";
 import { DEFAULT_WATCH, FOUND, isFx, isIndia, lotOf, short, tradable, type Listing } from "./symbols";
 import { charges, totalOf } from "./fees";
 import { currency, minor, money } from "./format";
@@ -43,8 +44,8 @@ const id = () => `${Date.now().toString(36)}${(seq++).toString(36)}`;
 const paid = (n: number) => { if (n) useGame.getState().reward({ xp: 5 * n, quest: "trade" }); };
 const cheer = (fs: Fill[]) => {
   if (!fs.length) return;
-  play("bell"); buzz([20, 40, 20]);
-  const f = fs[0]; useNav.getState().open({ toast: `${f.side === "buy" ? "Bought" : "Sold"} ${f.qty < 10 ? +f.qty.toFixed(4) : +f.qty.toFixed(2)} ${short(f.sym)}${fs.length > 1 ? ` and ${fs.length - 1} more` : ""}.` });
+  const f = fs[0]; play(f.side === "buy" ? "buy" : "sell");
+  useNav.getState().open({ toast: `${f.side === "buy" ? "Bought" : "Sold"} ${f.qty < 10 ? +f.qty.toFixed(4) : +f.qty.toFixed(2)} ${short(f.sym)}${fs.length > 1 ? ` and ${fs.length - 1} more` : ""}.` });
 };
 
 export const useTrade = create<TradeState>()(persist((set, get) => {
@@ -109,14 +110,14 @@ export function run(symbols: string[], f: Pick<FeedState, "quotes" | "perUsd">, 
     if (acc.plans?.length) { const r = runPlans(acc, marks, now, lotOf, feeOf); acc = r.account; all.push(...r.filled); }
     for (const e of endedDays(acc, marks, now)) if (e.same) { const k = marks[symOf(e.key)]!; acc = closeDay(acc, e.key, k.px, k.at, marks, feeOf); useNav.getState().open({ toast: `Market closed, so your same-day ${short(symOf(e.key))} trade is closed too.` }); }
     const called = marginCall(acc, marks);
-    if (called) { acc = called; useNav.getState().open({ toast: "Margin call. Your shorts were bought back." }); play("growl"); }
+    if (called) { acc = called; useNav.getState().open({ toast: "Margin call. Your shorts were bought back." }); play("thunder"); }
     if (Object.keys(acc.pos).every((p) => marks[symOf(p)])) acc = plot(acc, equity(acc, marks), now, acc === a ? 60_000 : 0);
     if (acc !== a) changed = true;
     return acc;
   });
   const rang = s.alerts.filter((x) => { const q = symbols.includes(x.sym) && f.quotes[x.sym]; return q && (x.up ? q.price >= x.at : q.price <= x.at); });
   if (changed || rang.length) useTrade.setState({ ...(changed ? { accounts } : {}), ...(rang.length ? { alerts: s.alerts.filter((x) => !rang.includes(x)) } : {}) });
-  if (rang.length) { const x = rang[0]; play("bell"); buzz([30, 60, 30]); useNav.getState().open({ toast: `${short(x.sym)} ${x.up ? "rose to" : "fell to"} ${money(x.at, f.quotes[x.sym].currency, x.sym.startsWith("^"))}.` }); }
+  if (rang.length) { const x = rang[0]; play("alert"); useNav.getState().open({ toast: `${short(x.sym)} ${x.up ? "rose to" : "fell to"} ${money(x.at, f.quotes[x.sym].currency, x.sym.startsWith("^"))}.` }); }
   if (all.length) { paid(all.length); cheer(all); }
 }
 
@@ -164,7 +165,7 @@ async function pull(symbols: string[]) {
   if (lost.length) for (const q of await getQuotes(lost.map((c) => `${c}=X`))) perUsd[q.symbol.slice(0, 3)] = q.price;
   // A streamed price is newer than anything a poll returns, so keep it.
   const quotes = { ...useFeed.getState().quotes };
-  for (const q of fresh) { const old = quotes[q.symbol]; quotes[q.symbol] = old && old.live && useFeed.getState().stream && old.at > q.at - 5000 ? { ...q, price: old.price, at: old.at, changePct: (old.price / q.prevClose - 1) * 100 } : old && !old.live && old.at > q.at ? old : q; }
+  for (const q of fresh) { const old = quotes[q.symbol]; quotes[q.symbol] = old && old.live && useFeed.getState().stream && old.at > q.at - 5000 ? { ...q, price: old.price, at: old.at, changePct: (old.price / q.prevClose - 1) * 100 } : old && !old.live && old.at > q.at ? { ...q, price: old.price, at: old.at, flow: old.flow, open: old.open, changePct: (old.price / q.prevClose - 1) * 100 } : { ...q, flow: old?.flow }; }
   useFeed.setState((f) => ({ quotes, perUsd, loaded: true, missing: [...f.missing.filter((m) => !symbols.includes(m)), ...symbols.filter((s) => !fresh.some((q) => q.symbol === s) && !quotes[s])] }));
   run(fresh.map((q) => q.symbol), { quotes, perUsd });
   void catchUp();
@@ -177,7 +178,16 @@ export function useLiveFeed(symbols: string[]) {
     const list = key.split(",").filter(Boolean), coins = list.filter(isCrypto), rest = list.filter((s) => !isCrypto(s));
     let dead = false; const buf = new Map<string, { last: Quote; lo: number; hi: number }>();
     void pull(list).then(() => !dead && useFeed.setState({ loaded: true }));
-    const slow = setInterval(() => { if (!document.hidden) void pull(rest); }, 15_000);
+    // Prices that stream in, and markets that are shut, only need a look once a minute.
+    let round = 0; const slow = setInterval(() => { if (document.hidden) return; const f = useFeed.getState().quotes, all = ++round % 4 === 0; void pull(rest.filter((s) => all || !f[s] || (f[s].open !== false && Date.now() - (f[s].flow ?? 0) > 20_000))); }, 15_000);
+    const back = () => { if (!document.hidden) void pull(list); }; document.addEventListener("visibilitychange", back);
+    const mute = listenTo(rest, (t) => {
+      const q = buf.get(t.symbol)?.last ?? useFeed.getState().quotes[t.symbol]; if (!q || t.hours !== 1 || t.at < q.at || (q.end !== undefined && t.at > q.end + 60_000)) return;
+      // A price that suddenly looks completely different is a mix-up, not a trade. The next full check decides.
+      if (Math.abs(t.price / q.price - 1) > 0.25) return;
+      const last = { ...q, price: t.price, at: t.at, flow: Date.now(), open: true, changePct: (t.price / q.prevClose - 1) * 100, hi: Math.max(q.hi ?? t.price, t.price), lo: Math.min(q.lo ?? t.price, t.price), ...(t.vol ? { vol: t.vol } : {}) }, b = buf.get(t.symbol);
+      buf.set(t.symbol, { last, lo: Math.min(b?.lo ?? t.price, t.price), hi: Math.max(b?.hi ?? t.price, t.price) });
+    });
     // The day's opening price rolls forward, and this also covers for a dropped stream.
     const coinPoll = setInterval(() => { if (!document.hidden && (!useFeed.getState().stream || Date.now() % 60_000 < 10_000)) void pull(coins); }, 10_000);
     const stop = streamCrypto(coins, (t) => {
@@ -195,7 +205,7 @@ export function useLiveFeed(symbols: string[]) {
       for (const [s, b] of now) if (accounts.some((a) => a.orders.some((o) => o.sym === s))) for (const price of [b.lo, b.hi]) run([s], { perUsd: f.perUsd, quotes: { ...quotes, [s]: { ...quotes[s], price } } });
       run(now.map(([s]) => s), { quotes, perUsd: f.perUsd });
     }, 400);
-    return () => { dead = true; clearInterval(slow); clearInterval(coinPoll); clearInterval(paint); stop(); };
+    return () => { dead = true; clearInterval(slow); clearInterval(coinPoll); clearInterval(paint); document.removeEventListener("visibilitychange", back); mute(); stop(); };
   }, [key]);
 }
 

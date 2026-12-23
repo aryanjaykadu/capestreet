@@ -25,7 +25,7 @@ function PileRound({ r, lv, tag, brief, g }: GameProps & { g: Rounds }) {
         <path d={`M218 ${Y(guess)}H346`} stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" /><Grip x={282} y={Y(guess)} label="Your guess" value={f(guess)} nudge={(d) => setGuess(clamp(guess + (d * q.max) / 50, 0, q.max))} off={go} />
         <text x="16" y="30" className="gm-t">{go && !pct ? `Year ${Math.round(at)}` : ""}</text>
       </svg>
-      {!go && <Dock>{g.pips()}<div className="gm-line"><span>Drag the bar to your guess</span><b className="num big">{f(guess)}</b></div><Btn full tone="hue" onClick={() => { play("whoosh"); setGo(true); }}>{pct ? "Check it" : `Run ${q.years} years`}</Btn></Dock>}
+      {!go && <Dock>{g.pips()}<div className="gm-line"><span>Drag the bar to your guess</span><b className="num big">{f(guess)}</b></div><Btn full tone="hue" onClick={() => { play("go"); setGo(true); }}>{pct ? "Check it" : `Run ${q.years} years`}</Btn></Dock>}
       <After rounds={g} />
     </Board>
   );
@@ -110,7 +110,7 @@ export function Books({ r, lv, brief, onEnd }: GameProps) {
       <div className="shaft">{on && !sorted && x && <motion.div key={i} className="crate" drag dragSnapToOrigin dragElastic={0.8} dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }} onDragEnd={(_, e) => { if (e.offset.x < -60) put("own"); else if (e.offset.x > 60) put("owe"); else if (e.offset.y < -60) put("no"); }} style={{ top: `${isCalm() ? 20 : fall * 62}%` }} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={pop}><b>{x.name}</b><small className="num">{x.side === "no" ? `$${x.v}k` : `$${x.v}k`}</small></motion.div>}
         {!on && <p className="gm-tip">Things fall from the sky. Swipe left if the company owns it, right if it owes it{lv > 6 ? ", up if it doesn't belong on a balance sheet" : ""}.</p>}{say && <p className="gm-tip bad">{say}</p>}
         <motion.div className="beam" animate={{ rotate: tilt }} transition={glide}><i>Owns</i><i>Owes{sorted ? " + owners" : ""}</i></motion.div></div>
-      <Dock>{!on ? <Btn full tone="hue" onClick={() => { play("whoosh"); setOn(true); }}>Open the gates</Btn> : sorted ? <><div className="gm-line"><span>Set the owners' share so it balances</span><b className="num">{cash(equity)}k</b></div><Slider size="m" aria-label="Owners' equity" value={equity} min={0} max={big} step={5} onChange={(_, v) => setEquity(v)} color="var(--h)" /><Btn full tone="hue" onClick={end}>Sign the accounts</Btn></>
+      <Dock>{!on ? <Btn full tone="hue" onClick={() => { play("go"); setOn(true); }}>Open the gates</Btn> : sorted ? <><div className="gm-line"><span>Set the owners' share so it balances</span><b className="num">{cash(equity)}k</b></div><Slider size="m" aria-label="Owners' equity" value={equity} min={0} max={big} step={5} onChange={(_, v) => setEquity(v)} color="var(--h)" /><Btn full tone="hue" onClick={end}>Sign the accounts</Btn></>
         : <div className="swipe-btns"><button className="opt opt-side" onClick={() => put("own")}>Owns</button><button className="opt opt-side" onClick={() => put("owe")}>Owes</button>{lv > 6 && <button className="opt opt-side both" onClick={() => put("no")}>Not on this sheet</button>}</div>}</Dock>
     </Board>
   );

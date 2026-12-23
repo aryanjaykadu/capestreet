@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Slider } from "../m3/Slider";
-import { buzz, confetti, play } from "../lib/juice";
+import { confetti, play } from "../lib/juice";
 import { Btn, Segments, Sheet } from "../components/ui";
 import { getHistory, type PriceBar } from "./feed";
 import { brief, cash, currency } from "./format";
@@ -35,7 +35,7 @@ function Form({ sym, onClose }: { sym: string; onClose: () => void }) {
       {line && end ? <figure className="tr-replay"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Putting in ${cash(end.put, cur, 0)} over ${years.toFixed(0)} years would now be worth ${cash(end.v, cur, 0)}`}><path d={`${path("v")}L${W} ${H}L0 ${H}Z`} fill="var(--soft)" /><path d={path("put")} fill="none" stroke="var(--mute)" strokeWidth="2" strokeDasharray="4 5" /><path d={path("v")} fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinejoin="round" /></svg>
         <figcaption>If you'd done this for the last {years < 1.5 ? "year" : `${Math.round(years)} years`}, you'd have put in <b className="num">{brief(end.put, cur)}</b> and have <b className={`num ${end.v >= end.put ? "tr-up" : "tr-down"}`}>{brief(end.v, cur)}</b> now. That's from real past prices, before dividends and charges. The next few years will be different.</figcaption></figure> : <p className="tr-src">{bars ? "There isn't enough price history to replay this one." : "Replaying it on real past prices"}</p>}
       {tooSmall && <p className="tr-tip">One share costs {cash(px, cur)}, so {cash(amount, cur, 0)} won't buy any. Raise the amount, or pick a cheaper fund.</p>}
-      <Btn full big disabled={tooSmall} onClick={() => { plan({ sym, amount, every, next: Date.now() }); play("bell"); buzz([20, 40, 20]); confetti(0.4); onClose(); }}>Start today</Btn>
+      <Btn full big disabled={tooSmall} onClick={() => { plan({ sym, amount, every, next: Date.now() }); play("buy"); confetti(0.4); onClose(); }}>Start today</Btn>
       <p className="tr-src">Buys happen when Cape Street is open on or after the due date, at the price then. Stop any time from your portfolio.</p>
     </div>);
 }

@@ -27,16 +27,20 @@ In finance, being wrong costs less than being wrong and certain. So before you s
 - **App icons.** Ten versions of the winking mask. Some have to be earned.
 - **Profiles.** Everyone who shares a device gets their own progress, with an optional lock that uses the device's face, fingerprint or PIN. Cloud sign-in (email code, Google, Apple) switches on with a Supabase project.
 - **Languages.** Menus and buttons in English, Hindi, Hinglish and Spanish. Where the browser has its own on-device translator, lessons can be translated too, with the English one tap away.
-- **Sound and touch.** Every sound and all the music is synthesised. Android gets vibration patterns with real strength levels.
+- **Sound and touch.** 41 effects modelled on real things: struck wood, glass, metal, plucked strings, drums and brass. They're recorded on the device in the first few seconds, so nothing downloads. Three styles to pick from, and every sound has a vibration that lands with it.
+- **Built for fast screens.** The app learns how fast the screen runs and trades a little sharpness for speed if it falls behind. The iPhone app asks for 120 Hz, but Apple may still hold web content at 60.
 - **Refill.** Out of hearts? Wait, practise, spend cheddar, or watch a 15-second ad.
-- **iPhone.** A SwiftUI app with Apple's Liquid Glass, Core Haptics and a widget, in [`ios/`](ios).
+- **Android.** A native app with six home screen widgets (live prices, practice portfolio, streak, word of the day, Ask Pip, and a question you can answer right on the widget), real vibration, price alerts while the app is closed, and the screen's top refresh rate, in [`android/`](android).
+- **iPhone.** A SwiftUI app with Apple's Liquid Glass, Core Haptics and five widgets, in [`ios/`](ios).
 - **A street that's alive.** The Learn page is a hand-painted 2D cartoon city. The sky follows the clock on your wall, and the weather follows how you play: hit your goal and there's a rainbow or fireworks, lose your streak and it rains, run out of hearts and a storm rolls in.
 - **A way in worth watching.** A short film, your age, your hero, then a 30-second game that teaches inflation and compounding before you've read a word.
 - **Ask Pip.** Tap and ask any money question out loud, in English or Hindi. Pip answers out loud, the words light up as he says them, and he keeps listening for your next question.
+- **The Bell.** Every day the real market becomes a new 90-second lesson: how big today's move is against the past year, which share moved most, and what it would have done to you.
 - **Learn.** You fly down a street where every building is a course and every window is a level. Twelve courses, 96 skills and 1,920 levels: money, money in India, stocks, charts, options, company accounts, quant, economy, risk, crypto, startups and money psychology. Questions are generated from templates and the answers are worked out in code, not by a language model. Every lesson ends with a game you play with your hands. The Tower is a story mode with seven bosses.
 - **Play.** Thirty-two mini games, each built around one idea: fly through the right answer, slice your spending, mine a block and catch the forger, stack a leverage tower, buy on the beat, find the lie in a balance sheet. A new challenge every day.
 - **Case files.** Six real collapses, from Barings and Enron to Satyam and Silicon Valley Bank. Read the evidence, stake your reputation on a decision, then find out what happened.
 - **Trade.** Paper trading in 16 currencies, with 152 Indian companies, US and world shares, funds, crypto, currencies, gold and oil, and a search that covers every exchange the price source knows.
+  - Prices stream in as trades happen, with a regular check behind them.
   - A live heat map, movers and indexes for each market.
   - Market, limit and stop orders, targets and stops that cancel each other, same-day trades, regular monthly buys and price alerts.
   - Real charges: Indian transaction tax, stamp duty, GST and depository fees, so practice costs what the real thing costs.
@@ -96,6 +100,8 @@ npm run dev            # app and API on http://localhost:5173
 npm test
 ```
 
+The Android app opens in Android Studio from [`android/`](android), or build it with `gradlew assembleDebug` there. Run `npm run android` first to refresh the words and questions its widgets start with.
+
 No keys needed. The only server code fetches market prices, and Stripe Checkout switches on if you add a test key as `STRIPE_SECRET_KEY`.
 
 ## Optional extras
@@ -115,15 +121,17 @@ Import the repo into [Vercel](https://vercel.com/new). That's all.
 ## Honest limits
 
 - Progress, heroes and chats are saved in the browser. Profiles live on the device unless cloud sign-in is set up. You can save a backup file in Settings and restore it on another device. Friends and chats aren't in it.
-- The iPhone app has to be built on a Mac or by GitHub's, and needs an Apple Developer account for the App Store. Android has no native app yet, so it has no home screen widget. The Windows widgets need Edge.
+- The iPhone app has to be built on a Mac or by GitHub's, and needs an Apple Developer account for the App Store. The Android app isn't on Google Play yet. The Windows widgets need Edge.
 - Lessons are written in English. We tried small open translation models and dropped them, because they got finance words wrong.
 - Squad connects browsers directly, so friends you accept can see your network address. Messages wait until both of you are online.
-- Stock prices come from an unofficial Yahoo Finance endpoint, refresh every 15 seconds and can be a few minutes late. Crypto is live.
+- Stock prices come from an unofficial Yahoo Finance source. Some exchanges run about 15 minutes behind, and only prices that are really arriving in real time are marked Live. Crypto is live.
+- Phone widgets refresh about every 15 minutes, which is as often as Android and iOS allow. Tapping refresh on Android gets prices at once.
+- iPhones can't vibrate from a website since iOS 26.5. The iPhone app can.
 - Real Indian share prices in Trade and the Alpha lab are recent. SEBI has rules on using recent market prices for education and virtual trading, so get legal advice and a licensed feed before running this as a business.
 - Ranked needs both players online, and the relays are run by volunteers. Results are checked by the two players' devices, not by a server.
 - The newest screens (Ranked, the two code labs, Founder, Career paths and Legends) are in English only for now.
 - The Alpha lab's companies are invented, with patterns planted in them. A signal that works there may not work on real shares.
-- Waiting orders, regular buys and alerts only run while Cape Street is open.
+- Waiting orders and regular buys only run while Cape Street is open. Price alerts also work while it's closed in the Android app.
 - Trading charges use the rates published in 2026. Real brokers differ, and the tax figure is an estimate.
 - The weekly board is made of game characters, not other people.
 - The Call is practice in judging odds. One-day moves are close to a coin flip, and the app says so.

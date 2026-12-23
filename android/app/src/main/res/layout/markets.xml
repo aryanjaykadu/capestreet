@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/b_card" android:clipToOutline="true" android:paddingStart="16dp" android:paddingEnd="8dp" android:paddingTop="6dp" android:paddingBottom="8dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView style="@style/Title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Prices" android:textSize="15sp" />
+        <TextView android:id="@+id/time" style="@style/Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dim" android:textSize="12sp" />
+        <ImageView android:id="@+id/refresh" android:layout_width="40dp" android:layout_height="40dp" android:padding="10dp" android:src="@drawable/i_refresh" android:contentDescription="@string/refresh" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/rows" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="8dp" />
+    <TextView android:id="@+id/empty" style="@style/Body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:maxLines="3" android:textColor="@color/dim" android:textSize="14sp" android:text="Getting today\'s prices…" />
+</LinearLayout>

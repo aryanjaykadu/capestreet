@@ -27,7 +27,7 @@ export function Stage({ id, seed, onClose }: { id: GameId; /** Set for the daily
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [onClose]);
   const finish = (score: number, note: string) => { const s = Math.max(0, Math.min(1, score)), won = scoreGame(id, s, daily && n === 1); setEnd({ score: s, note, ...won }); play(s >= 0.55 ? "win" : "tap"); if (s >= 0.78) confetti(s >= 0.93 ? 1.6 : 0.8); };
   useEffect(() => { startMusic("play"); return stopMusic; }, []);
-  const start = () => { play("whoosh"); setEnd(null); setN(n + 1); }, k = end ? stars(end.score) : 0;
+  const start = () => { play("go"); setEnd(null); setN(n + 1); }, k = end ? stars(end.score) : 0;
   return (
     <motion.div className="play-stage" role="dialog" aria-modal="true" aria-label={g.name} style={artVars(g.hue)} {...grow}>
       <header><IconBtn label="Close" tone="standard" onClick={onClose}><Close size={24} /></IconBtn><b>{g.name}</b>{daily ? <span className="tag">Today's challenge</span> : <Stars n={stars(best)} />}</header>

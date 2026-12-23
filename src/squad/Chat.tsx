@@ -52,7 +52,7 @@ function Thread({ code }: { code: string }) {
   useEffect(() => { log.current?.scrollTo({ top: 1e6 }); useSquad.setState((s) => (s.unread[code] ? { unread: { ...s.unread, [code]: 0 } } : s)); }, [list.length, busy, tray]);
   if (!f) return null;
   const waiting = list.filter((m) => m.mine && !m.delivered).length;
-  const say = (t: string) => { const v = t.trim(); if (!v) return; sendMessage(code, { kind: "text", text: v.slice(0, LIMITS.text) }); play("tap"); buzz(8); setText(""); typing(code, false); };
+  const say = (t: string) => { const v = t.trim(); if (!v) return; sendMessage(code, { kind: "text", text: v.slice(0, LIMITS.text) }); play("sent"); setText(""); typing(code, false); };
   const first = f.card.name.split(" ")[0];
   return (
     <motion.div className="sq-thread-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
@@ -68,7 +68,7 @@ function Thread({ code }: { code: string }) {
           <AnimatePresence>{busy && <motion.div className="sq-line" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><span className="sq-mini"><Face look={f.card.look} size={30} /></span><span className="sq-bubble sq-dots" role="status" aria-label={`${first} is typing`}><i /><i /><i /></span></motion.div>}</AnimatePresence>
         </div>
         {(waiting > 0 || !online) && <p className="sq-wait" role="status">{waiting ? `${waiting} ${waiting === 1 ? "message is" : "messages are"} saved on this device. They go out when you and ${first} are both online.` : `${first} is offline. Anything you write waits here until you're both online.`}</p>}
-        <AnimatePresence initial={false}>{tray === "stickers" && <motion.div className="sq-stickers" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>{MOODS.map((m) => <button key={m} onClick={() => { sendMessage(code, { kind: "sticker", text: "", mood: m }); play("squeak"); buzz(12); setTray("none"); }}><MyFace size={62} mood={m} /><small>{MOOD_LINE[m]}</small></button>)}</motion.div>}</AnimatePresence>
+        <AnimatePresence initial={false}>{tray === "stickers" && <motion.div className="sq-stickers" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>{MOODS.map((m) => <button key={m} onClick={() => { sendMessage(code, { kind: "sticker", text: "", mood: m }); play("sent"); setTray("none"); }}><MyFace size={62} mood={m} /><small>{MOOD_LINE[m]}</small></button>)}</motion.div>}</AnimatePresence>
         {!text && tray === "none" && <div className="sq-quick">{QUICK.map((q) => <button key={q} onClick={() => say(q)}>{q}</button>)}</div>}
         <form onSubmit={(e) => { e.preventDefault(); say(text); }}>
           <IconBtn label="Share a trade or badge" onClick={() => setShare(true)}><Plus /></IconBtn>
@@ -76,7 +76,7 @@ function Thread({ code }: { code: string }) {
           <input value={text} maxLength={LIMITS.text} placeholder={`Message ${first}`} aria-label={`Message ${f.card.name}`} enterKeyHint="send" onChange={(e) => { setText(e.target.value); typing(code, !!e.target.value); }} />
           <button type="submit" className="sq-send" aria-label="Send" disabled={!text.trim()}><Send size={20} /></button>
         </form>
-        <ShareSheet open={share} onClose={() => setShare(false)} onPick={(c) => { sendMessage(code, { kind: "card", text: "", card: c }); play("coin"); setShare(false); }} />
+        <ShareSheet open={share} onClose={() => setShare(false)} onPick={(c) => { sendMessage(code, { kind: "card", text: "", card: c }); play("sent"); setShare(false); }} />
         <Sheet open={menu} onClose={() => setMenu(false)} title={f.card.name}>
           <p className="muted">Duels: you won {f.won}, they won {f.lost}. Removing them deletes this chat from this device.</p>
           <Btn full tone="white" onClick={() => { setMenu(false); remove(code); }}>Remove friend</Btn>

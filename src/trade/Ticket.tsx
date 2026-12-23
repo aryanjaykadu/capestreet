@@ -47,7 +47,7 @@ function Form({ sym, side, onClose }: { sym: string; side: Side; onClose: () => 
   const set = (v: number) => { setText(String(Math.max(0, Math.min(most, v)))); setError(""); play("tick"); buzz(4); };
   const send = () => {
     const e = place(order);
-    if (e) { setError(e); play("wrong"); buzz([20, 40, 20]); return; }
+    if (e) { setError(e); play("no"); return; }
     if (type !== "market" || !k.open) useNav.getState().open({ toast: type === "market" ? "Queued. It fills on the first real price after the market opens." : "Order placed. It fills when a real price gets there." });
     onClose();
   };

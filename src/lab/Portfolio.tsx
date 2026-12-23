@@ -18,7 +18,7 @@ export function Portfolio() {
   const alive = useAlive();
   const toggle = (s: string) => setSyms((x) => (x.includes(s) ? x.filter((y) => y !== s) : x.length < 6 ? [...x, s] : x));
   const run = async () => {
-    if (!canRun()) { play("growl"); return useNav.getState().open({ paywall: true }); }
+    if (!canRun()) { play("no"); return useNav.getState().open({ paywall: true }); }
     setBusy(true); setErr("");
     const h = await Promise.all(syms.map((s) => getHistory(s, span).catch(() => [])));
     if (!alive.current) return;
@@ -29,7 +29,7 @@ export function Portfolio() {
     if (a.days.length < 40) return setErr("Those tickers don't share enough trading days to compare.");
     spendRun();
     const rows = a.closes.map(returns), py = span === "5y" ? 52 : Math.min(252, barsPerYear(a.days.map((x) => ({ t: Date.parse(x) / 1000 })))), cov = covariance(rows, py), mu = rows.map((x) => mean(x) * py);
-    setD({ syms, mu, cov, corr: correlation(cov), days: a.days.length, from: a.days[0], to: a.days[a.days.length - 1] }); setW(syms.map(() => 1 / syms.length)); play("bell"); claim("portfolio", 25, 15);
+    setD({ syms, mu, cov, corr: correlation(cov), days: a.days.length, from: a.days[0], to: a.days[a.days.length - 1] }); setW(syms.map(() => 1 / syms.length)); play("star"); claim("portfolio", 25, 15);
   };
   return (
     <>
@@ -54,7 +54,7 @@ function Mix({ d, w, setW, rf }: { d: Data; w: number[]; setW: (w: number[]) => 
   const vols = d.mu.map((_, i) => Math.sqrt(d.cov[i][i])), v = portVol(w, d.cov), r = portReturn(w, d.mu), vmax = Math.max(...vols) * 1.1, vmin = Math.max(0, portVol(mv, d.cov) * 0.6), rs = [...d.mu, ...fr.map((f) => f.r), 0], rlo = Math.min(...rs), rhi = Math.max(...rs), pad = (rhi - rlo) * 0.12;
   const X = (x: number) => L + ((x - vmin) / (vmax - vmin)) * (W - L - 12), Y = (y: number) => (H - B) * (1 - (y - rlo + pad) / (rhi - rlo + 2 * pad));
   const star = (q: number[]) => [X(portVol(q, d.cov)), Y(portReturn(q, d.mu))] as const, [ax, ay] = star(mv), [bx, by] = star(ms), wavg = w.reduce((s, x, i) => s + x * vols[i], 0);
-  const go = (q: number[]) => { play("coin"); setW(q); };
+  const go = (q: number[]) => { play("pop"); setW(q); };
   return (
     <>
       <section className="card lab-stack"><h2>Your mix</h2>

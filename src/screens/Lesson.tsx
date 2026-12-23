@@ -94,7 +94,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
       if (card.ref) game.fixed(card.ref);
       if (boss) { const crit = c >= 3; const dmg = crit ? 20 : 13; setHp((h) => Math.max(0, h - dmg)); setHit({ n: Date.now(), dmg, crit }); }
       say.current = YAY[Math.floor(Math.random() * YAY.length)];
-      play(c >= 3 ? "pow" : "right"); burst(innerWidth / 2, innerHeight * 0.42, c >= 5 ? "UNSTOPPABLE!" : c === 4 ? "KA-CHING!" : c === 3 ? "POW!" : c === 2 ? "ZAP!" : "", c >= 3 ? 1.7 : 1);
+      play(c % 5 === 0 ? "pow" : "right", Math.min(7, c - 1)); burst(innerWidth / 2, innerHeight * 0.42, c >= 5 ? "UNSTOPPABLE!" : c === 4 ? "KA-CHING!" : c === 3 ? "POW!" : c === 2 ? "ZAP!" : "", c >= 3 ? 1.7 : 1);
     } else {
       setCombo(0);
       // A game costs no heart and doesn't come back. The memory engine still hears about it.
@@ -122,7 +122,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
 
   const next = useCallback(() => {
     if (!ex) return;
-    if (ok === false && risky && !plus && heartsNow(useGame.getState()).hearts <= 0) { setBroke(true); play("growl"); return; }
+    if (ok === false && risky && !plus && heartsNow(useGame.getState()).hearts <= 0) { setBroke(true); play("heart"); return; }
     if ((boss && hp <= 0) || at + 1 >= queue.length) return finish();
     setAt(at + 1); setValue(null); setOk(null); setHit(null); setSure(null);
   }, [ex, ok, at, queue, hp, plus]);
@@ -240,7 +240,7 @@ function Results({ result: r, run, title, right, asked, tries, hue, onDone }: { 
   const notes = useMemo(() => memoryNotes(tries), []);
   const [page, setPage] = useState<"score" | "level">("score"), look = useHero((h) => h.look);
   const perfect = right === asked;
-  useEffect(() => { play("win"); buzz([20, 40, 20, 40, 60]); confetti(perfect ? 1.3 : 0.8); burst(innerWidth / 2, innerHeight * 0.3, perfect ? "FLAWLESS!" : "CLEARED!", 2); const t = setTimeout(() => play("coin"), 900); return () => clearTimeout(t); }, []);
+  useEffect(() => { play("win"); confetti(perfect ? 1.3 : 0.8); burst(innerWidth / 2, innerHeight * 0.3, perfect ? "FLAWLESS!" : "CLEARED!", 2); const t = setTimeout(() => play("coin"), 900); return () => clearTimeout(t); }, []);
   const go = () => { if (page === "score" && r.levelUp) { setPage("level"); play("level"); confetti(1.4); } else onDone(); };
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); go(); } }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); });
   const badges = BADGES.filter((b) => r.badges.includes(b.id));

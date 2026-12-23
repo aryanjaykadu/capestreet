@@ -10,7 +10,7 @@ import { streakNow, useGame } from "../store";
 import { levelOf } from "../data/items";
 import { useHero } from "../hero/store";
 import { useNav } from "../nav";
-import { buzz, play } from "../lib/juice";
+import { play } from "../lib/juice";
 import {
   LIMITS, POOL, ROUNDS, addMessage, makeId, makeSecret, markDelivered, outbox, readWire,
   type Chat, type Emoji, type Profile, type ShareCard, type WireMsg, type Wire,
@@ -76,7 +76,7 @@ function openInbox() {
       // Someone using a friend's code only gets the room key back if it really is that friend's browser.
       if (s.friends[code]) { if (s.friends[code].uid === uid) send(inbox, { t: "ok", card: myProfile(), secret: s.friends[code].secret }, peer); return; }
       if (Object.keys(s.incoming).length >= LIMITS.requests && !s.incoming[code]) return;
-      if (!s.incoming[code]) { play("bell"); buzz([20, 40, 20]); toast(`${w.card.name} wants to join your squad.`); }
+      if (!s.incoming[code]) { play("alert"); toast(`${w.card.name} wants to join your squad.`); }
       waiting.set(code, { peer, uid });
       set({ incoming: { ...s.incoming, [code]: w.card } });
     },
@@ -179,9 +179,9 @@ function onPair(code: string, link: Link, w: Wire, peer: string) {
     send(link, { t: "ack", ids: [w.m.id] }, peer);
     setTyping(code, false);
     if (!fresh) return;
-    if (get().open === code) { play("tick"); buzz(6); return; }
+    if (get().open === code) { play("got"); return; }
     set((s) => ({ unread: { ...s.unread, [code]: (s.unread[code] ?? 0) + 1 } }));
-    play("coin"); buzz([12, 30, 12]);
+    play("got");
     toast(`${nameOf(code)}: ${w.m.kind === "text" ? w.m.text.slice(0, 80) : w.m.kind === "sticker" ? "sent a sticker" : w.m.card!.title}`);
   } else if (w.t === "ack") patchChat(code, (l) => markDelivered(l, w.ids));
   else if (w.t === "react") patchChat(code, (l) => l.map((m) => (m.id === w.id ? { ...m, reacts: { ...m.reacts, them: w.emoji || undefined } } : m)));
@@ -221,7 +221,7 @@ export function challenge(foe: string) {
   setTimeout(() => { if (pending?.id !== id) return; pending = null; const now = get().duel; if (now?.phase === "inviting" && now.id === id) { set({ duel: null }); toast(`${nameOf(foe)} didn't answer in time.`); } else patchDuel({ asked: false }); }, 45_000);
 }
 let pending: { id: string; seed: string; foe: string } | null = null;
-const begin = (foe: string, id: string, seed: string) => { pending = null; play("bell"); buzz([30, 40, 30]); set({ duel: { id, seed, foe, phase: "count", me: side(), them: side(), at: Date.now() } }); };
+const begin = (foe: string, id: string, seed: string) => { pending = null; play("foe"); set({ duel: { id, seed, foe, phase: "count", me: side(), them: side(), at: Date.now() } }); };
 
 export function answerDuel(yes: boolean, again?: { id: string; seed: string }) {
   const d = get().duel; if (!d) return;
@@ -247,7 +247,7 @@ function onDuel(code: string, w: Extract<Wire, { t: "duel" }>) {
     if (pending?.foe === code) { if (w.id < pending.id) { send(pairs.get(code), { t: "duel", op: "accept", id: w.id }); begin(code, w.id, w.seed); } return; }
     if (d?.foe === code && d.phase === "play" && d.me.marks.length >= ROUNDS) return patchDuel({ again: { id: w.id, seed: w.seed } });
     if (d) return send(pairs.get(code), { t: "duel", op: "decline", id: w.id });
-    play("bell"); buzz([40, 60, 40]); toast(`${nameOf(code)} challenged you to a duel.`);
+    play("alert"); toast(`${nameOf(code)} challenged you to a duel.`);
     set({ duel: { id: w.id, seed: w.seed, foe: code, phase: "incoming", me: side(), them: side(), at: Date.now() } });
   } else if (w.op === "accept") { if (pending?.id === w.id && pending.foe === code) begin(code, w.id, pending.seed); }
   else if (w.op === "decline") {
@@ -284,7 +284,7 @@ export async function joinSquadRoom(word: string) {
         return patchRoom((x) => ({ mates: { ...x.mates, [code]: { peer, card: w.card } } }));
       }
       const mate = Object.values(r.mates).find((m) => m.peer === peer); if (!mate) return;
-      if (w.t === "say" && !r.lines.some((l) => l.id === w.id)) { play("tick"); patchRoom((x) => ({ lines: [...x.lines, { id: w.id, name: mate.card.name, mine: false, text: w.text, code: mate.card.code }].slice(-80), mates: { ...x.mates, [mate.card.code]: { ...mate, say: w.text, sayAt: Date.now() } } })); }
+      if (w.t === "say" && !r.lines.some((l) => l.id === w.id)) { play("got"); patchRoom((x) => ({ lines: [...x.lines, { id: w.id, name: mate.card.name, mine: false, text: w.text, code: mate.card.code }].slice(-80), mates: { ...x.mates, [mate.card.code]: { ...mate, say: w.text, sayAt: Date.now() } } })); }
       if (w.t === "emote") pop(w.emoji, mate.card.code);
     },
   });

@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/b_card" android:clipToOutline="true" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/skill" style="@style/Body" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="@color/dim" android:textSize="12sp" android:text="Quick question" />
+        <TextView android:id="@+id/score" style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/accent" android:textSize="12sp" />
+    </LinearLayout>
+    <TextView android:id="@+id/q" style="@style/Title" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="4dp" android:gravity="center_vertical" android:maxLines="5" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="11sp" android:autoSizeMaxTextSize="17sp" android:text="Open Cape Street to get your questions" />
+    <TextView android:id="@+id/why" style="@style/Body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:maxLines="5" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="11sp" android:autoSizeMaxTextSize="14sp" android:textColor="@color/dim" android:visibility="gone" />
+    <LinearLayout android:id="@+id/opts" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+</LinearLayout>

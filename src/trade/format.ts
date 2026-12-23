@@ -42,6 +42,7 @@ const span = (ms: number) => { const m = Math.max(1, Math.round(ms / 60_000)), h
 export type Freshness = { label: string; tone: "live" | "slow" | "shut"; detail: string };
 export function freshness(q: Quote, stream: boolean, now = Date.now()): Freshness {
   if (q.live) return stream ? { label: "Live", tone: "live", detail: `${q.source}, trading around the clock` } : { label: "Reconnecting", tone: "slow", detail: `${q.source}, last price ${when(q.at)}` };
+  if (q.open && q.flow && now - q.flow < 90_000 && now - q.at < 120_000) return { label: "Live", tone: "live", detail: `${q.source}, last trade ${when(q.at)}` };
   if (q.open) return { label: "Open", tone: "live", detail: `${q.source}, last trade ${when(q.at)}${q.end && q.end > now && q.end - now < 12 * 3_600_000 ? `, closes in ${span(q.end - now)}` : ""}` };
   return { label: "Closed", tone: "shut", detail: `${q.source}, last trade ${when(q.at)}${q.opensAt && q.opensAt > now ? `, opens in ${span(q.opensAt - now)}` : ""}` };
 }

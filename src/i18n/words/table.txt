@@ -446,3 +446,26 @@ Clouds are gathering. Play today to keep your streak.|बादल घिर र
 You hit today's goal. Look for the rainbow.|आज का लक्ष्य पूरा। इंद्रधनुष देखो।|Aaj ka goal poora. Rainbow dekho.|Cumpliste la meta de hoy. Busca el arcoíris.
 You hit today's goal. The city is celebrating.|आज का लक्ष्य पूरा। शहर जश्न मना रहा है।|Aaj ka goal poora. City jashn mana rahi hai.|Cumpliste la meta de hoy. La ciudad lo celebra.
 {0} days in a row. The balloons are for you.|लगातार {0} दिन। गुब्बारे तुम्हारे लिए हैं।|Lagatar {0} din. Balloons tumhare liye hain.|{0} días seguidos. Los globos son para ti.
+The Bell|घंटी|The Bell|La Campana
+Today's real market, in 90 seconds|आज का असली बाज़ार, 90 सेकंड में|Aaj ka asli market, 90 seconds mein|El mercado real de hoy, en 90 segundos
+Today's real market, in five cards.|आज का असली बाज़ार, पाँच कार्ड में।|Aaj ka asli market, paanch cards mein.|El mercado real de hoy, en cinco tarjetas.
+Getting today's prices|आज के दाम आ रहे हैं|Aaj ke prices aa rahe hain|Buscando los precios de hoy
+Ring it|घंटी बजाओ|Bajao|Hazla sonar
+Is that a big day?|क्या यह बड़ा दिन है?|Kya yeh bada din hai?|¿Es un día grande?
+Up or down, only the size counts.|ऊपर या नीचे, सिर्फ़ आकार मायने रखता है।|Upar ya neeche, sirf size matter karta hai.|Arriba o abajo, solo cuenta el tamaño.
+What if it was yours?|अगर यह आपका होता?|Agar yeh aapka hota?|¿Y si fuera tuyo?
+Learn it|यह सीखो|Seekho|Apréndelo
+Lock it in|पक्का करो|Lock karo|Confirmar
+Made of|किससे बनी|Kis cheez se bani|Hecho de
+Toybox|खिलौनों का डिब्बा|Toybox|Juguetes
+Glass|काँच|Glass|Cristal
+Arcade|आर्केड|Arcade|Arcade
+Wood, strings and small bells|लकड़ी, तार और छोटी घंटियाँ|Lakdi, strings aur chhoti ghantiyaan|Madera, cuerdas y campanitas
+Soft, airy and quiet|नरम, हल्की और शांत|Soft, halki aur shaant|Suave, ligero y tranquilo
+Like an old games console|पुराने गेम कंसोल जैसी|Purane game console jaisi|Como una consola antigua
+Evening reminder|शाम की याद|Shaam ka reminder|Recordatorio de tarde
+Only when today's goal isn't done|सिर्फ़ जब आज का लक्ष्य बाकी हो|Sirf jab aaj ka goal baaki ho|Solo si falta la meta de hoy
+Vibration patterns, from a tick to a slam|कंपन, हल्की टिक से ज़ोरदार धमक तक|Vibration, halki tick se zordar slam tak|Vibraciones, de un toque a un golpe
+Next|आगे|Aage|Siguiente
+Right.|सही।|Sahi.|Correcto.
+Which moved the most today?|आज सबसे ज़्यादा कौन हिला?|Aaj sabse zyada kaun hila?|¿Cuál se movió más hoy?

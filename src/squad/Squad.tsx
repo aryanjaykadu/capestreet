@@ -29,7 +29,7 @@ export function Squad() {
   const friends = Object.values(s.friends).sort((a, b) => Number(!!s.online[b.card.code]) - Number(!!s.online[a.card.code]) || b.seen - a.seen);
   const live = friends.filter((f) => s.online[f.card.code]).length;
   const pick = (code: string) => {
-    if (s.share) { sendMessage(code, { kind: "card", text: "", card: s.share }); useSquad.setState({ share: null }); play("coin"); }
+    if (s.share) { sendMessage(code, { kind: "card", text: "", card: s.share }); useSquad.setState({ share: null }); play("sent"); }
     useSquad.setState({ open: code });
   };
   return (
@@ -73,7 +73,7 @@ function Requests() {
 function InviteCard({ empty }: { empty: boolean }) {
   const code = useSquad((s) => s.code), name = useHero((h) => h.name), xp = useGame((g) => g.xp), streak = useGame((g) => streakNow(g));
   const [copied, setCopied] = useState(false);
-  const copy = async () => { try { await navigator.clipboard.writeText(inviteLink()); setCopied(true); play("coin"); buzz(12); setTimeout(() => setCopied(false), 1800); } catch { toast(`Copying is blocked here. Your code is ${code}`); } };
+  const copy = async () => { try { await navigator.clipboard.writeText(inviteLink()); setCopied(true); play("on"); setTimeout(() => setCopied(false), 1800); } catch { toast(`Copying is blocked here. Your code is ${code}`); } };
   const share = async () => { if (!navigator.share) return copy(); try { await navigator.share({ title: "Join my squad on Cape Street", text: `Add me on Cape Street. My code is ${code}`, url: inviteLink() }); } catch { /* closed the share menu */ } };
   return (
     <section className="sq-invitecard">
@@ -96,7 +96,7 @@ function AddCard() {
     if (r === "self") return setErr("That's your own code. Send it to a friend.");
     if (r === "full") return setErr("Your squad is full at 40 friends.");
     setErr(""); setText("");
-    if (r === "already") toast("You're already friends."); else if (r === "sent") { play("coin"); toast("Request sent."); }
+    if (r === "already") toast("You're already friends."); else if (r === "sent") { play("sent"); toast("Request sent."); }
   };
   return <section className={`card sq-add ${adding ? "hot" : ""}`}><h2>{adding ? "You've been invited" : "Add a friend"}</h2>{adding && <p className="muted">Send a request and your friend gets it the moment they're online.</p>}
     <form onSubmit={(e) => { e.preventDefault(); go(); }}><input value={text} placeholder="CAPE-7K2P-9QXM" aria-label="Friend code or invite link" aria-invalid={!!err} autoCapitalize="characters" autoComplete="off" spellCheck={false} onChange={(e) => { setText(e.target.value); setErr(""); }} /><Btn type="submit" disabled={!text.trim()}><Plus /> Add</Btn></form>{err && <p className="sq-err" role="alert">{err}</p>}</section>;

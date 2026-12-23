@@ -1,11 +1,10 @@
 .hero { display: block; overflow: visible; }
 .hero-bust { overflow: hidden; border-radius: 22%; }
-.hero-live .hero-eyes { transform-origin: 200px 168px; animation: hero-blink 4.8s infinite; }
-.hero-live .hero-cape { transform-origin: 200px 240px; animation: hero-sway 3.6s ease-in-out infinite alternate; }
-.hero-live .hero-head { transform-origin: 200px 246px; animation: hero-nod 3.2s ease-in-out infinite alternate; }
-@keyframes hero-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
-@keyframes hero-sway { from { transform: skewX(-1.6deg) scaleX(.985); } to { transform: skewX(1.8deg) scaleX(1.02); } }
-@keyframes hero-nod { from { transform: translateY(0); } to { transform: translateY(2.6px) rotate(.5deg); } }
+.hero-eyes { transform-origin: 200px 168px; }
+/* The whole hero moves as one layer, so the graphics chip does the work and the drawing is never repainted. */
+.hero-live { transform-origin: 50% 96%; animation: hero-float 2.9s ease-in-out infinite alternate; will-change: transform; }
+/* On a drawing, only "transform" is handed to the graphics chip. The newer "translate" and "rotate" are not. */
+@keyframes hero-float { from { transform: translateY(.6%) rotate(-.7deg); } to { transform: translateY(-1.6%) rotate(.8deg); } }
 
 .hero-studio { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
 .hero-stage { display: grid; justify-items: center; gap: 18px; align-content: start; }

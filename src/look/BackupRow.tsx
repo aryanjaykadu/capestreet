@@ -19,7 +19,7 @@ export function BackupRow() {
   </>; }
   return <>
     <p>Your progress lives in this browser. Save a file to keep it safe or move it to another device. Friends and chats aren't included.</p>
-    <div className="two"><Btn full tone="white" onClick={() => { play("coin"); saveBackup(); setNote("Saved to your downloads."); }}>Save a backup</Btn><Btn full tone="white" onClick={() => file.current?.click()}>Restore</Btn></div>
+    <div className="two"><Btn full tone="white" onClick={() => { play("on"); saveBackup(); setNote("Saved to your downloads."); }}>Save a backup</Btn><Btn full tone="white" onClick={() => file.current?.click()}>Restore</Btn></div>
     <input ref={file} type="file" accept=".json,application/json" hidden aria-label="Backup file" onChange={(e) => { void read(e.target.files?.[0]); e.target.value = ""; }} />
     {was && <Btn full tone="ghost" onClick={() => undoRestore(was)}>Undo my last restore</Btn>}
     {note && <p role="status">{note}</p>}

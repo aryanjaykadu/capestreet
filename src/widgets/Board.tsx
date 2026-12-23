@@ -117,7 +117,7 @@ export function Board() {
       </div>
       <AnimatePresence>{edit && rest.length > 0 && (
         <motion.div className="card w-shelf" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={pop}>
-          {rest.map((w) => <div key={w.id}><div><h3>{w.name}</h3><p>{w.line}</p></div><Btn small tone="white" label={`Add ${w.name}`} onClick={() => { play("coin"); save([...ids, w.id]); }}><Plus size={18} /> Add</Btn></div>)}
+          {rest.map((w) => <div key={w.id}><div><h3>{w.name}</h3><p>{w.line}</p></div><Btn small tone="white" label={`Add ${w.name}`} onClick={() => { play("pop"); save([...ids, w.id]); }}><Plus size={18} /> Add</Btn></div>)}
         </motion.div>)}</AnimatePresence>
     </section>
   );

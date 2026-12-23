@@ -1,17 +1,27 @@
-import { feel, setHaptics, type Feel } from "./haptics";
-import { setLevels, sound, type Sound } from "./sound";
-export type { Sound } from "./sound";
-export { startMusic, stopMusic } from "./sound";
+import { FEELS, feel, fromList, setHaptics, weight, type Feel, type Touch } from "./haptics";
+import { setKit, setLevels, sound, type Kit, type Sound } from "./sound";
+export type { Kit, Sound } from "./sound";
+export { startMusic, stopMusic, warmUp } from "./sound";
 
 /** One place for sound, haptics and confetti. */
 let calm = false;
-export function setJuice(o: { volume: number; music?: number; haptics: boolean; buzz?: number; calm: boolean }) { calm = o.calm; setLevels(o.volume, o.music ?? 0); setHaptics(o.haptics, o.buzz ?? 0.8); }
+export function setJuice(o: { volume: number; music?: number; haptics: boolean; buzz?: number; calm: boolean; kit?: Kit }) { calm = o.calm; setKit(o.kit ?? "toybox"); setLevels(o.volume, o.music ?? 0); setHaptics(o.haptics, o.buzz ?? 0.8); }
 export const isCalm = () => calm || (typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches);
-/** What each sound feels like in the hand. */
-const FEEL: Partial<Record<Sound, Feel>> = { tap: "tap", tick: "tick", on: "on", off: "off", open: "tick", close: "tick", right: "right", wrong: "wrong", coin: "coin", drop: "tick", win: "win", level: "level", bell: "select", growl: "growl", whoosh: "tap", pop: "pop", slam: "slam", slice: "pop", pow: "slam", charge: "rise", burst: "slam", star: "press", squeak: "select" };
-export function play(name: Sound) { const f = FEEL[name]; if (f) feel(f); sound(name); }
-/** A haptic by name, or a short buzz in milliseconds. */
-export const buzz = (f: Feel | number | number[] = 8) => feel(Array.isArray(f) ? "pop" : f);
+
+/* A tap often asks for several things at once: the button's own click, then whatever the button does.
+ * Only the most important sound and the most important feel are played, so every moment is one clear thing. */
+const SMALL: Sound[] = ["tick", "tap", "key", "nav", "close", "open", "whoosh", "flip", "drop", "pop", "squeak", "off", "on", "go"];
+const rank = (s: Sound) => { const i = SMALL.indexOf(s); return i < 0 ? 100 : i; };
+let heard: { name: Sound; step: number } | null = null, felt: { f: Feel | number | Touch[]; w: number } | null = null, due = false;
+const flush = () => { due = false; const h = heard, f = felt; heard = null; felt = null; if (h) sound(h.name, h.step); const own = h ? FEELS[h.name] : null; if (f && (!own || f.w > weight(own))) feel(f.f); else if (own) feel(own); };
+let asked = 0;
+/** True when something has just made a sound or a buzz, so a plain tap isn't needed. */
+export const spoken = () => performance.now() - asked < 80;
+const soon = () => { asked = performance.now(); if (!due) { due = true; queueMicrotask(flush); } };
+/** Plays a sound with its own feel. `step` raises the pitch, for streaks. */
+export function play(name: Sound, step = 0) { if (!heard || rank(name) >= rank(heard.name)) heard = { name, step }; soon(); }
+/** A haptic by name, a short buzz in milliseconds, or a list of on and off times. */
+export const buzz = (f: Feel | number | number[] = 8) => { const x = Array.isArray(f) ? fromList(f) : f, w = weight(x); if (!felt || w >= felt.w) felt = { f: x, w }; soon(); };
 
 const COLORS = ["#D6246E", "#2F62D9", "#F0AE1B", "#0B7A8A", "#22834E", "#E0561F"];
 export function confetti(power = 1) {

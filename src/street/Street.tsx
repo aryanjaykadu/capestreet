@@ -11,21 +11,23 @@ import { plot, useStage, useWorld } from "../anime/useStage";
 import { isNight } from "../anime/world";
 import "./street.css";
 
+/** One clap of thunder per visit is plenty. */
+let stormed = false;
 export interface Lot { t: Track; done: number; total: number; next: string; level: number; }
 
 /** A street you fly along. The building in the middle is the course you're about to play, and the sky knows how your day is going. */
 export function Street({ lots, start, onPlay, onEnter }: { lots: Lot[]; start: string; onPlay: (l: Lot) => void; onEnter: (id: string) => void }) {
-  const box = useRef<HTMLDivElement>(null), hero = useHero(), world = useWorld(), busy = useNav((n) => !!n.run || !!n.paywall || !!n.teach || !!n.calls || !!n.place), wide = useRef(372), drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const box = useRef<HTMLDivElement>(null), hero = useHero(), world = useWorld(), busy = useNav((n) => !!n.run || !!n.paywall || !!n.teach || !!n.calls || !!n.bell || !!n.place), wide = useRef(372), drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
   const first = Math.max(0, lots.findIndex((l) => l.t.id === start)), [at, setAt] = useState(first), [going, setGoing] = useState(false), [spin, setSpin] = useState(false), now = lots[at];
   const plots = useMemo(() => lots.map((l) => plot(l.t, l.done, l.total)), [lots]), cleared = lots.reduce((n, l) => n + l.done, 0), was = useRef(cleared);
-  const { canvas, stage, wake } = useStage({ lots: plots, look: hero.look, world, start: first, asleep: busy, hooks: { onLand: () => play("drop") } });
+  const { canvas, stage, wake } = useStage({ lots: plots, look: hero.look, world, start: first, asleep: busy, hooks: { onLand: () => play("drop"), onThunder: () => { if (!stormed) { stormed = true; play("thunder"); } } } });
   // One building per swipe, wherever the painter put it.
   useEffect(() => { const b = box.current!, fit = () => { const w = Math.round((b.clientHeight / VIEW) * SP); if (w === wide.current && b.dataset.ready) return; const i = b.dataset.ready ? Math.round(b.scrollLeft / wide.current) : first; wide.current = w; b.dataset.ready = "1"; b.style.setProperty("--lot", `${w}px`); b.scrollLeft = i * w; stage.current?.focus(i, true); wake(); }, o = new ResizeObserver(fit); fit(); o.observe(b); return () => o.disconnect(); }, []);
   // Coming back from a finished level: the window lights up and the street goes wild.
   useEffect(() => { if (busy) return; const up = cleared - was.current; was.current = cleared; if (up > 0) { stage.current?.cheer(3); stage.current?.boom(5); play("burst"); } }, [cleared, busy]);
   const scrolled = () => { const b = box.current; if (!b) return; const v = b.scrollLeft / wide.current; if (isCalm()) { stage.current?.focus(Math.round(v), true); wake(); } else stage.current?.scrub(Math.max(-0.2, Math.min(lots.length - 0.8, v))); const i = Math.max(0, Math.min(lots.length - 1, Math.round(v))); setAt((o) => { if (o !== i) play("tick"); return i; }); };
   const to = (i: number) => box.current!.scrollTo({ left: Math.max(0, Math.min(lots.length - 1, i)) * wide.current, behavior: isCalm() ? "auto" : "smooth" });
-  const enter = async () => { if (going) return; setGoing(true); play("whoosh"); if (!isCalm()) await stage.current?.enter(); onEnter(now.t.id); };
+  const enter = async () => { if (going) return; setGoing(true); play("go"); if (!isCalm()) await stage.current?.enter(); onEnter(now.t.id); };
   const key = (e: KeyboardEvent) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); to(at + (e.key === "ArrowRight" ? 1 : -1)); } else if (e.key === "Enter") { e.preventDefault(); void enter(); } };
   // A mouse can drag the street too. Touch screens scroll it by themselves.
   const down = (e: PointerEvent) => { if (e.pointerType === "mouse" && e.button === 0) drag.current = { x: e.clientX, left: box.current!.scrollLeft, moved: false }; };

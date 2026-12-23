@@ -29,7 +29,7 @@ export function MonteCarlo() {
     const X = (i: number) => (i / months) * W, Y = (v: number) => (H - B) * (1 - v / top);
     const cols = ["--lab-blue", "--lab-pink", "--lab-lilac", "--lab-mint", "--lab-butter"].map(css), ink = css("--ink"), mute = css("--mute");
     let k = 0, hit = 0;
-    setDone(null); setStale(false); setN(1); if (!quiet) play("bell");
+    setDone(null); setStale(false); setN(1); if (!quiet) play("go");
     const frame = () => {
       const stop = Math.min(PATHS, k + (quiet ? 250 : 60));
       for (; k < stop; k++) {

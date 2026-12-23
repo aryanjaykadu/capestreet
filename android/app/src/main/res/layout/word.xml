@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:background="@drawable/b_sky" android:clipToOutline="true" android:padding="16dp">
+    <TextView android:id="@+id/skill" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/sky_dim" android:textSize="12sp" android:text="@string/w_word" />
+    <TextView android:id="@+id/term" style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:textColor="@color/sky_text" android:textSize="20sp" android:text="Diversify" />
+    <TextView android:id="@+id/meaning" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="5" android:textColor="@color/sky_text" android:textSize="14sp" android:text="Spread your money so one mistake can\'t sink you" />
+</LinearLayout>

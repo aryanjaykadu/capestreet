@@ -18,6 +18,7 @@ import { Board } from "../widgets/Board";
 import { Street, type Lot } from "../street/Street";
 import { Painted } from "../anime/Painted";
 import { Tower } from "./Tower";
+import { BellCard } from "../bell/BellCard";
 import { PathCards, PathPage } from "../paths/Paths";
 
 type View = { at: "hub" } | { at: "tower" } | { at: "track"; id: string } | { at: "path"; id: string };
@@ -29,7 +30,7 @@ const nextIn = (skillId: string, levels: number, done: Record<string, number>) =
 
 export function Learn() {
   const [view, set] = useState<View>(kept);
-  const go = (v: View) => { kept = v; play("whoosh"); buzz(); set(v); scrollTo(0, 0); };
+  const go = (v: View) => { kept = v; play("nav"); set(v); scrollTo(0, 0); };
   if (view.at === "tower") return <><button className="back tower-back" onClick={() => go({ at: "hub" })}><Back size={20} /> All tracks</button><Tower /></>;
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -60,11 +61,12 @@ function Hub({ go }: { go: (v: View) => void }) {
     <>
       <Street lots={lots} start={track.id} onPlay={(l) => startLevel(l.next)} onEnter={(id) => go({ at: "track", id })} />
       <div className="trio">
-        <button className="t1" onClick={() => { play("whoosh"); if (due) nav.start({ mode: "practice" }); else nav.go("mind"); }}><Brain size={28} /><span><b>{due ? `Review ${due}` : "Memory"}</b><small>{due ? (due === 1 ? "skill is fading" : "skills are fading") : "Nothing fading yet"}</small></span></button>
-        <button className="t2" onClick={() => { play("whoosh"); nav.go("arcade"); }}><Joystick size={28} /><span><b>Play</b><small>Mini games you learn from</small></span></button>
-        <button className="t3" onClick={() => { play("whoosh"); nav.open({ play: "cases" }); nav.go("arcade"); }}><Case size={28} /><span><b>Case files</b><small>Real collapses, your call</small></span></button>
+        <button className="t1" onClick={() => { play("go"); if (due) nav.start({ mode: "practice" }); else nav.go("mind"); }}><Brain size={28} /><span><b>{due ? `Review ${due}` : "Memory"}</b><small>{due ? (due === 1 ? "skill is fading" : "skills are fading") : "Nothing fading yet"}</small></span></button>
+        <button className="t2" onClick={() => { play("nav"); nav.go("arcade"); }}><Joystick size={28} /><span><b>Play</b><small>Mini games you learn from</small></span></button>
+        <button className="t3" onClick={() => { play("nav"); nav.open({ play: "cases" }); nav.go("arcade"); }}><Case size={28} /><span><b>Case files</b><small>Real collapses, your call</small></span></button>
       </div>
 
+      <BellCard onOpen={() => nav.open({ bell: true })} />
       <PathCards onOpen={(id) => go({ at: "path", id })} />
       <Board />
 

@@ -139,7 +139,7 @@ function SkillMap({ now }: { now: number }) {
       </div>
       <div className="map-key"><span>Fading</span><i className="cell s1" /><i className="cell s2" /><i className="cell s3" /><i className="cell s4" /><span>Solid</span></div>
       <div className="map-read"><div><h3>{keyName(on)}</h3><p>{m ? `${Math.round(r! * 100)}% likely to come back today. ${m.due <= now ? "Due for a review now." : `Next review ${whenIs(m.due, now)}.`}` : begun.has(on) ? "Started, but not measured yet." : "Not started."}</p></div>
-        {begun.has(on) || m ? <Btn small tone="white" onClick={() => startReview(on)}>Review</Btn> : <Btn small tone="white" onClick={() => { play("whoosh"); nav.start({ mode: "lesson", id: `${on}:1` }); }}>Start</Btn>}</div>
+        {begun.has(on) || m ? <Btn small tone="white" onClick={() => startReview(on)}>Review</Btn> : <Btn small tone="white" onClick={() => { play("go"); nav.start({ mode: "lesson", id: `${on}:1` }); }}>Start</Btn>}</div>
     </section>
   );
 }

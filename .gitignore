@@ -14,6 +14,7 @@ __pycache__
 
 # iPhone app: made by `npm run ios` and xcodegen
 ios/CapeStreet/www/
-ios/Widget/words.json
+ios/Widget/starter.json
+ios/**/*.entitlements
 ios/*.xcodeproj
 ios/**/Info.plist

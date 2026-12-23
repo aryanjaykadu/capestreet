@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application><activity android:name="app.capestreet.Gallery" android:exported="true" android:theme="@style/Cape" /></application></manifest>

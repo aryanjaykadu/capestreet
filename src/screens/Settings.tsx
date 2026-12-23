@@ -8,7 +8,8 @@ import { Item, List } from "../m3/kit";
 import { useGame, type PaletteId } from "../store";
 import { PALETTES, lookOf, roles } from "../theme";
 import { play, setJuice, startMusic, stopMusic } from "../lib/juice";
-import { canBuzz, feel, type Feel } from "../lib/haptics";
+import { canBuzz, feel, inAndroid } from "../lib/haptics";
+import { KITS, type Kit, type Sound as SoundName } from "../lib/foley/kits";
 import { useNav } from "../nav";
 import { useHero } from "../hero/store";
 import { Hero } from "../hero/Hero";
@@ -82,20 +83,21 @@ function Sky() {
   return <><h3>Sky over your street</h3>{on ? <><Segments value={s.sky === undefined ? "real" : String(s.sky)} onChange={(v) => { play("tick"); g.tune({ sky: v === "real" ? undefined : Number(v) }); }} options={[{ id: "real", label: "Real" }, { id: "6.5", label: "Dawn" }, { id: "12", label: "Noon" }, { id: "18.2", label: "Sunset" }, { id: "22", label: "Night" }]} /><Segments value={s.air ?? "real"} onChange={(v) => { play("tick"); g.tune({ air: v === "real" ? undefined : v }); }} options={[{ id: "real", label: "How I play" }, { id: "clear", label: "Clear" }, { id: "rain", label: "Rain" }, { id: "snow", label: "Snow" }]} /></> : <List><Item label="Choose the time and the weather" line="Comes with the Cosmic Cape" end={<Lock size={18} />} onClick={() => useNav.getState().open({ settings: false, paywall: true })} /></List>}</>;
 }
 
-const PADS: [Feel, string][] = [["tick", "Tick"], ["pop", "Pop"], ["coin", "Coin"], ["right", "Right"], ["wrong", "Wrong"], ["slam", "Slam"], ["heart", "Heartbeat"], ["level", "Level up"]];
+const PADS: [SoundName, string][] = [["tap", "Tap"], ["right", "Right"], ["wrong", "Wrong"], ["coin", "Coin"], ["star", "Star"], ["buy", "Buy"], ["sell", "Sell"], ["bell", "Opening bell"], ["slice", "Slice"], ["slam", "Slam"], ["burst", "Firework"], ["foe", "Match found"], ["heart", "Heart"], ["unlock", "Unlock"], ["win", "Win"], ["level", "Level up"], ["rank", "Rank up"], ["growl", "Grizz"], ["thunder", "Thunder"], ["squeak", "Pip"]];
 function Sound() {
   const g = useGame(), s = g.settings, live = (p: Partial<typeof s>) => { setJuice({ ...s, ...p }); g.tune(p); };
   return <><section className="card"><label className="set-row"><span>Effects</span><Slider aria-label="Effects volume" size="s" value={Math.round(s.volume * 100)} onChange={(_, v) => live({ volume: v / 100 })} onChangeCommitted={() => play("win")} /></label>
     <label className="set-row"><span>Music<small>Plays in games</small></span><Slider aria-label="Music volume" size="s" value={Math.round(s.music * 100)} onChange={(_, v) => { live({ music: v / 100 }); if (v) startMusic("street"); }} /></label></section>
-    <section className="card"><label className="set-row"><span>Haptics<small>{canBuzz() ? "Vibration patterns, from a tick to a slam" : "This device has no vibration on the web. iPhones get a light tap."}</small></span><Toggle checked={s.haptics} onChange={(haptics) => { live({ haptics }); if (haptics) feel("on"); }} /></label>
+    <h3>Made of</h3><div className="kit-row" role="radiogroup" aria-label="Sound style">{(Object.keys(KITS) as Kit[]).map((k) => <button key={k} role="radio" aria-checked={(s.kit ?? "toybox") === k} className={`kit ripple ${(s.kit ?? "toybox") === k ? "on" : ""}`} onClick={() => { live({ kit: k }); setTimeout(() => play("right"), 90); setTimeout(() => play("coin"), 620); }}><b>{KITS[k].name}</b><small>{KITS[k].say}</small></button>)}</div>
+    <section className="card"><label className="set-row"><span>Haptics<small>{canBuzz() ? "Vibration patterns, from a tick to a slam" : "This browser can't vibrate. Our phone app can."}</small></span><Toggle checked={s.haptics} onChange={(haptics) => { live({ haptics }); if (haptics) feel("on"); }} /></label>
       {s.haptics && <label className="set-row"><span>Strength</span><Slider aria-label="Haptic strength" size="s" min={20} step={10} value={Math.round(s.buzz * 100)} onChange={(_, v) => live({ buzz: v / 100 })} onChangeCommitted={() => feel("slam")} /></label>}</section>
-    <h3>Try them</h3><div className="set-pad">{PADS.map(([f, n]) => <button key={f} className="ripple" onClick={() => { const m = { right: "right", wrong: "wrong", coin: "coin", slam: "slam", level: "level", pop: "pop", tick: "tick" } as const; if (f in m) play(m[f as keyof typeof m]); else feel(f); }}>{n}</button>)}</div></>;
+    <h3>Try them</h3><div className="set-pad">{PADS.map(([f, n]) => <button key={f} className="ripple" onClick={() => play(f)}>{n}</button>)}</div></>;
 }
 
 function Learning() {
   const g = useGame(), s = g.settings;
   return <><section className="card"><label className="set-row"><span className="num">{s.goal} XP<small>Every day</small></span><Slider aria-label="Daily XP goal" size="s" value={s.goal} min={10} max={100} step={5} onChange={(_, v) => g.tune({ goal: v })} /></label></section>
-    <List><Item label="Gut check" line="Say how sure you are when you answer" end={<Toggle label="Gut check" checked={s.gut} onChange={(gut) => g.tune({ gut })} />} /><Item label="Calm mode" line="No confetti, gentler motion" end={<Toggle label="Calm mode" checked={s.calm} onChange={(calm) => g.tune({ calm })} />} /></List></>;
+    <List><Item label="Gut check" line="Say how sure you are when you answer" end={<Toggle label="Gut check" checked={s.gut} onChange={(gut) => g.tune({ gut })} />} /><Item label="Calm mode" line="No confetti, gentler motion" end={<Toggle label="Calm mode" checked={s.calm} onChange={(calm) => g.tune({ calm })} />} />{inAndroid() && <Item label="Evening reminder" line="Only when today's goal isn't done" end={<Toggle label="Evening reminder" checked={!!s.remind} onChange={(remind) => g.tune({ remind })} />} />}</List></>;
 }
 
 function About() {

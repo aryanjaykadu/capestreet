@@ -86,7 +86,7 @@ function Fight() {
 }
 
 function Result({ onClose }: { onClose: () => void }) {
-  const m = useMatch(), s = useClash(), look = useHero((h) => h.look), r = m.result!, me = total(m.mine), them = total(m.theirs), out = s.past[0].out, p = placeOf(r.after), kid = useGame((g) => g.kid), nav = useNav(); useEffect(() => { if (out === "win") confetti(r.up ? 1.8 : 1); if (r.up) { play("level"); burst(innerWidth / 2, innerHeight * 0.3, "RANK UP!", 2); } }, []);
+  const m = useMatch(), s = useClash(), look = useHero((h) => h.look), r = m.result!, me = total(m.mine), them = total(m.theirs), out = s.past[0].out, p = placeOf(r.after), kid = useGame((g) => g.kid), nav = useNav(); useEffect(() => { if (out === "win") confetti(r.up ? 1.8 : 1); if (r.up) { play("rank"); burst(innerWidth / 2, innerHeight * 0.3, "RANK UP!", 2); } }, []);
   const missed = m.cards.map((c, i) => ({ c, i })).filter(({ i }) => m.mine[i] && !m.mine[i].ok);
   return <div className="clash-done"><motion.div className="clash-hero" initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={pop}><Chibi look={look} pose={out === "win" ? "cheer" : out === "draw" ? "hover" : "land"} size={170} /></motion.div>
     <h1>{m.left ? "They left. You win." : out === "win" ? "You win" : out === "draw" ? "A draw" : "They got this one"}</h1><p className="clash-score num"><b>{me}</b> to {them}</p>

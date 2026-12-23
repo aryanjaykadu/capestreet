@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Btn, Segments, pop } from "../components/ui";
 import { Slider } from "../m3/Slider";
-import { buzz, isCalm, play } from "../lib/juice";
+import { isCalm, play } from "../lib/juice";
 import { After, Board, Dock, Grip, Hud, cash, path, scale, staged, tall, useDrag, useLoop, type GameProps, type Rounds } from "./kit";
 import { CALL, PRICES, PUT, SHAPES, binom, cdf, clamp, expect, gauss, matches, mean, payoff, type Leg, type LegKind } from "./logic";
 
@@ -14,7 +14,7 @@ function PayoffRound({ r, lv, tag, brief, g }: GameProps & { g: Rounds }) {
   const [legs, setLegs] = useState<Leg[]>([]), [k, setK] = useState("100"), [moves, setMoves] = useState(0), won = matches(legs, goal.legs) && legs.length > 0;
   const X = scale(70, 130, 14, 346), Y = scale(-22, 22, H - 18, 14), target = path(PRICES.map((s) => [X(s), Y(clamp(payoff(goal.legs, s), -22, 22))])), mine = PRICES.map((s) => [X(s), Y(clamp(payoff(legs, s), -22, 22))] as [number, number]);
   useEffect(() => { if (won && !g.last) { play("pow"); const t = setTimeout(() => g.mark(clamp(1 - Math.max(0, moves - goal.legs.length) * 0.08, 0.6, 1), `${goal.name}. ${goal.note}`), 500); return () => clearTimeout(t); } }, [won]);
-  const add = (l: Leg) => { if (g.last || legs.length >= 5) return; play("coin"); buzz(8); setLegs([...legs, l]); setMoves(moves + 1); };
+  const add = (l: Leg) => { if (g.last || legs.length >= 5) return; play("drop"); setLegs([...legs, l]); setMoves(moves + 1); };
   const cost = legs.reduce((n, l) => n + (l.kind === "buy call" ? CALL[l.k] : l.kind === "sell call" ? -CALL[l.k] : l.kind === "buy put" ? PUT[l.k] : l.kind === "sell put" ? -PUT[l.k] : 0), 0);
   return (
     <Board>
@@ -43,7 +43,7 @@ export function Tightrope({ r, lv, brief, onEnd }: GameProps) {
   useLoop((dt) => {
     const x = sim.current; if (x.t >= secs) return;
     x.v += (gauss(r) * 13 - x.v * 0.9 - (x.s - 100) * 0.35) * dt * (1.7 + lv * 0.03); x.s = clamp(x.s + x.v * dt * 2.1, 80, 120); x.t += dt; if (safe) x.ok += dt;
-    if (x.trail.length < x.t * 6) x.trail.push(x.s); draw((n) => n + 1); if (x.t >= secs) play("bell");
+    if (x.trail.length < x.t * 6) x.trail.push(x.s); draw((n) => n + 1); if (x.t >= secs) play("time");
   }, on && !over);
   const X = scale(0, secs * 6, 8, 352), Y = scale(84, 116, 104 + more, 10), share = st.ok / secs;
   return (
@@ -58,7 +58,7 @@ export function Tightrope({ r, lv, brief, onEnd }: GameProps) {
       </svg>
       <Dock>{over ? <Btn full tone="hue" onClick={() => onEnd(clamp(share / 0.62), `You stayed level ${Math.round(share * 100)}% of the time. A call's delta runs from 0 to 1 as the stock passes the strike, and it swings fastest near expiry. That speed is gamma, and it's why sellers of options have to keep trading.`)}>Close the book</Btn>
         : <><div className="gm-line"><span>Shares you hold</span><b className="num">{hedge}</b></div><Slider size="l" aria-label="Shares you hold" value={hedge} min={0} max={1000} step={10} quiet onChange={(_, n) => setHedge(n)} color={safe ? "var(--up)" : "var(--down)"} />
-          {on ? <p className="gm-tip">{safe ? "Level. Keep following the delta." : net > 0 ? "Too many shares. A fall would hurt." : "Too few shares. A rise would hurt."}</p> : <><p className="gm-tip">You sold calls on 1,000 shares. Hold just enough stock to cancel their risk, as the price moves.</p><Btn full tone="hue" onClick={() => { play("whoosh"); setOn(true); }}>Step on</Btn></>}</>}</Dock>
+          {on ? <p className="gm-tip">{safe ? "Level. Keep following the delta." : net > 0 ? "Too many shares. A fall would hurt." : "Too few shares. A rise would hurt."}</p> : <><p className="gm-tip">You sold calls on 1,000 shares. Hold just enough stock to cancel their risk, as the price moves.</p><Btn full tone="hue" onClick={() => { play("go"); setOn(true); }}>Step on</Btn></>}</>}</Dock>
     </Board>
   );
 }

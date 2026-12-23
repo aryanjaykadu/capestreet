@@ -3,6 +3,7 @@ export interface Quote {
   symbol: string; name: string; price: number; prevClose: number; changePct: number; currency: string; at: number; source: string;
   /** True only when prices stream in as trades happen. */
   live: boolean;
+  /** When a trade last streamed in for this one. */ flow?: number;
   open?: boolean; opensAt?: number; /** Today's trading session. */ start?: number; end?: number; hi?: number; lo?: number; vol?: number; yhi?: number; ylo?: number; exchange?: string; spark?: number[];
 }
 export interface PriceBar { t: number; o: number; h: number; l: number; c: number; v: number; }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="card">#1B1730</color><color name="tile">#2C2646</color><color name="text">#F6F2FF</color><color name="dim">#B9B1D3</color>
+    <color name="up">#5FE39B</color><color name="down">#FF8A95</color><color name="accent">#BDB0FF</color><color name="on_accent">#1E1147</color>
+    <color name="sun">#4A3800</color><color name="sun_text">#FFE9A8</color><color name="sun_dim">#E8CB77</color><color name="sun_tile">#665000</color>
+    <color name="sky">#12294A</color><color name="sky_text">#DCE9FF</color><color name="sky_dim">#A9C4EE</color>
+    <color name="yes">#1D4D33</color><color name="no">#5C2430</color>
+</resources>

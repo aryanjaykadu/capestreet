@@ -33,7 +33,7 @@ export function Paywall({ open, onClose }: { open: boolean; onClose: () => void 
           {have ? <p><b>{mine > t.cape ? "Your cape already covers this." : g.plusUntil > Date.now() ? `You're wearing it. It runs until ${until}.` : "Someone on this device shares this with you."}</b></p>
             : pay !== "off" ? <Btn full tone="blue" disabled={busy} onClick={() => void buy()}>{busy ? "Opening checkout" : `Wear the ${t.name}`}</Btn> : null}
           {trial && <p>You're trying the Gold Cape until {until}.</p>}
-          {!g.trialUsed && mine < 2 && <><Btn full tone={pay === "off" ? "blue" : "white"} onClick={() => { if (g.startTrial()) { play("level"); confetti(1.4); setAt(1); } }}>Try Gold free for 7 days</Btn><p className="muted">No card needed. It simply ends after 7 days.</p></>}
+          {!g.trialUsed && mine < 2 && <><Btn full tone={pay === "off" ? "blue" : "white"} onClick={() => { if (g.startTrial()) { play("unlock"); confetti(1.4); setAt(1); } }}>Try Gold free for 7 days</Btn><p className="muted">No card needed. It simply ends after 7 days.</p></>}
           {pay === "test" && <p className="muted">Stripe test mode. No real money moves.</p>}
           {g.trialUsed && !have && pay === "off" && <p className="muted">Paid capes aren't open yet.</p>}
           <Btn full tone="ghost" onClick={onClose}>{mine ? "Done" : "Not now"}</Btn>

@@ -43,7 +43,7 @@ export function Calls({ onClose }: { onClose: () => void }) {
     if (!at || !q) return;
     const c = makeCall(at.sym, at.name, q, p / 100, Date.now());
     if (!useGame.getState().addCall(c)) return;
-    play("bell"); buzz([12, 30, 18]); setTold(c);
+    play("go"); setTold(c);
     const rate = upRate(await getHistory(at.sym, "1y"));
     if (rate === undefined) return;
     useGame.setState((s) => ({ calls: s.calls.map((x) => (x.id === c.id ? { ...x, rate } : x)) })); setTold((t) => t && { ...t, rate });

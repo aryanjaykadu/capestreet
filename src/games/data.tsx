@@ -20,7 +20,7 @@ function CrowdRound({ r, lv, g }: GameProps & { g: Rounds }) {
   // Real hits come first, then missed ones, then false alarms, then everyone else.
   const kind = (k: number) => (k < q.real ? "hit" : k < q.bad ? "miss" : k < q.bad + q.fake ? "fake" : "calm");
   const pack = (k: number) => { const t = kind(k), j = t === "hit" ? k : q.real + k - q.bad; return { x: 17 + (j % 16) * 21.6, y: 66 + Math.floor(j / 16) * 21.6 }; };
-  const show = () => { play("whoosh"); setStage(1); setTimeout(() => { setStage(2); play("pow"); }, isCalm() ? 50 : 900); setTimeout(() => g.mark(clamp(1 - (Math.abs(guess / 100 - q.share) - 0.06) / 0.3), `${q.real} of the ${n} ${q.what} it ${q.verb} are ${q.rare}. That's ${Math.round(q.share * 100)}%. ${q.share < 0.5 ? "Most alarms are false, because the harmless ones outnumber the bad ones so heavily." : "The rarer the thing you're hunting, the worse this number gets."}`), isCalm() ? 100 : 1900); };
+  const show = () => { play("go"); setStage(1); setTimeout(() => { setStage(2); play("pow"); }, isCalm() ? 50 : 900); setTimeout(() => g.mark(clamp(1 - (Math.abs(guess / 100 - q.share) - 0.06) / 0.3), `${q.real} of the ${n} ${q.what} it ${q.verb} are ${q.rare}. That's ${Math.round(q.share * 100)}%. ${q.share < 0.5 ? "Most alarms are false, because the harmless ones outnumber the bad ones so heavily." : "The rarer the thing you're hunting, the worse this number gets."}`), isCalm() ? 100 : 1900); };
   return (
     <Board>
       <div className="gm-brief"><b>{q.who} checks 400 {q.what}. {Math.round(q.base * 100)}% are {q.rare}. It catches {Math.round(q.hit * 100)}% of those, and wrongly {q.verb} {Math.round(q.alarm * 100)}% of the rest.</b></div>

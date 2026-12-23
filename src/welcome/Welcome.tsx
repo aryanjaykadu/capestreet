@@ -55,11 +55,11 @@ export function Welcome() {
   useEffect(() => { stage.current?.focus(at); }, [at]);
 
   const wear = (l: HeroLook) => { draft.look = l; setLook(l); stage.current?.shake(0.5); play("pop"); };
-  const open = () => { play("bell"); startMusic("street"); go("film"); };
-  const enter = (extra: Partial<Person> = {}) => { play("bell"); begin({ name: draft.name.trim(), look: draft.look, age: draft.age, ...extra }); stage.current?.cheer(2); stage.current?.boom(3); go("fly"); };
+  const open = () => { play("go"); startMusic("street"); go("film"); };
+  const enter = (extra: Partial<Person> = {}) => { play("unlock"); begin({ name: draft.name.trim(), look: draft.look, age: draft.age, ...extra }); stage.current?.cheer(2); stage.current?.boom(3); go("fly"); };
   const finish = (track: string, goal: number, place: boolean) => {
     const g = useGame.getState(), hero = useHero.getState(), nav = useNav.getState(), first = TRACKS.find((t) => t.id === track)!.skills[0].id; if (!hero.name.trim()) hero.rename("Captain Compound");
-    kept = null; stopMusic(); g.set({ onboarded: true, why: track, fund: useHero.getState().name.slice(0, 16) }); g.tune({ goal }); play("bell"); nav.go("learn"); if (place) setTimeout(() => nav.open({ place: track }), 500); else { confetti(1.2); setTimeout(() => nav.start({ mode: "lesson", id: `${first}:1` }), 600); }
+    kept = null; stopMusic(); g.set({ onboarded: true, why: track, fund: useHero.getState().name.slice(0, 16) }); g.tune({ goal }); play("go"); nav.go("learn"); if (place) setTimeout(() => nav.open({ place: track }), 500); else { confetti(1.2); setTimeout(() => nav.start({ mode: "lesson", id: `${first}:1` }), 600); }
   };
   const back: Partial<Record<Step, Step>> = { age: list.length ? "who" : "title", hero: "age", save: "hero", email: list.length && !draft.age ? "who" : "save", code: "email" }, bare = step === "title" || step === "film" || step === "fly" || step === "window";
   return (

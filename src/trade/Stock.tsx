@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { growth } from "../components/Fly";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { buzz, play } from "../lib/juice";
+import { play } from "../lib/juice";
 import { Slider } from "../m3/Slider";
 import { Btn, IconBtn, Sheet } from "../components/ui";
 import { Back } from "../components/Icons";
@@ -84,7 +84,7 @@ function AlertSheet({ open, s, price, cur, onClose }: { open: boolean; s: string
   return <Sheet open={open} onClose={onClose} title={`Tell me when ${short(s)} hits`}><div className="tr-ticket">
     <p className={`tr-big num ${p > 0 ? "tr-up" : "tr-down"}`}>{money(at, cur, s.startsWith("^"))}</p>
     <Slider size="m" centered aria-label="Alert price" value={p} min={-25} max={25} step={0.5} color={p >= 0 ? "var(--up-fill)" : "var(--down-fill)"} onChange={(_, v) => setP(v)} getAriaValueText={(v) => `${v > 0 ? "+" : ""}${v}%`} />
-    <Btn full big disabled={!p} onClick={() => { warn(s, +at.toPrecision(6), p > 0); play("bell"); buzz(12); onClose(); }}>Set the alert</Btn>
+    <Btn full big disabled={!p} onClick={() => { warn(s, +at.toPrecision(6), p > 0); play("on"); onClose(); }}>Set the alert</Btn>
     {mine.length > 0 && <div className="tr-rows">{mine.map((a) => <div key={a.id} className="tr-row"><span className="tr-id"><b className="num">{a.up ? "Rises to" : "Falls to"} {money(a.at, cur, s.startsWith("^"))}</b></span><button className="tr-add" onClick={() => { play("tap"); unwarn(a.id); }}>Remove</button></div>)}</div>}
     <p className="tr-src">Alerts ring while Cape Street is open.</p></div></Sheet>;
 }

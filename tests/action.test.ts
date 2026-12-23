@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rng } from "../src/tracks/kit";
-import { FEELS, pattern } from "../src/lib/haptics";
+import { FEELS, fromList, pattern } from "../src/lib/haptics";
 import { N, SPEND, WHACK, averageCost, beatMark, bestSteady, brokenBy, bubbleScore, cushion, drop, hash, hashOf, hitScore, lineScore, makeGates, makePairs, makeSlice, makeSlope, makeStatement, makeTune, mine, mined, pairScore, popAt, recompute, slide, steady, stuck, tallest, towerScore, type Block, type Grid } from "../src/games/logic2";
 
 const R = (n: number) => rng(`action:${n}`), many = Array.from({ length: 200 }, (_, i) => i);
@@ -38,6 +38,8 @@ describe("the action games", () => {
 });
 
 describe("haptics", () => {
-  it("every feel is a pattern a phone accepts", () => { for (const [name, f] of Object.entries(FEELS)) for (const p of [0.2, 0.6, 1]) { const x = pattern(f as [number, number][], p); expect(x.length % 2, name).toBe(1); expect(x.length).toBeLessThanOrEqual(99); expect(x.every((n) => Number.isFinite(n) && n >= 0), name).toBe(true); expect(x.reduce((a, b) => a + b, 0)).toBeLessThan(1500); } });
-  it("a weaker setting moves the motor for less time", () => { const run = (p: number) => pattern([[200, 0.8]], p).filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0); expect(run(0.2)).toBeLessThan(run(1)); expect(pattern([[200, 1]], 1)).toEqual([200]); });
+  it("every feel is a pattern a phone accepts", () => { for (const [name, f] of Object.entries(FEELS)) for (const p of [0.2, 0.6, 1]) { const x = pattern(f, p); expect(x.length % 2, name).toBe(1); expect(x.length).toBeLessThanOrEqual(99); expect(x.every((n) => Number.isInteger(n) && n >= 0), name).toBe(true); expect(x.reduce((a, b) => a + b, 0)).toBeLessThan(2600); } });
+  it("a weaker setting moves the motor for less time", () => { const run = (p: number) => pattern(FEELS.level, p).filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0); expect(run(0.2)).toBeLessThan(run(1)); });
+  it("a tap is short, and a hold swells", () => { expect(pattern(FEELS.tap, 1)).toHaveLength(1); expect(pattern(FEELS.tap, 1)[0]).toBeLessThan(25); const up = pattern(FEELS.rise, 1).filter((_, i) => i % 2 === 0 && _ > 0); expect(up.at(-1)!).toBeGreaterThan(up[0] * 2); });
+  it("lists of times land where they should", () => { expect(pattern(fromList([20, 40, 20]), 1).length).toBe(3); expect(fromList([20, 40, 20]).map((x) => x.at)).toEqual([0, 60]); });
 });

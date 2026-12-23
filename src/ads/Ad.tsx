@@ -48,7 +48,7 @@ function Spot({ what, then }: { what: Reward; then?: () => void }) {
   const [grow] = useState(growth), promo = useMemo(() => PROMOS[Math.floor(Math.random() * PROMOS.length)], []), [t, setT] = useState(0), done = t >= AD_SECONDS, scene = Math.min(2, Math.floor(t / (AD_SECONDS / 3))), look = useHero((h) => h.look), close = () => useAd.setState({ on: null, then: undefined });
   // The clock only runs while someone is actually looking.
   useEffect(() => { const id = setInterval(() => { if (!document.hidden) setT((x) => Math.min(AD_SECONDS, x + 0.25)); }, 250); return () => clearInterval(id); }, []);
-  useEffect(() => { play(scene ? "whoosh" : "open"); }, [scene]); useEffect(() => { if (done) play("bell"); }, [done]);
+  useEffect(() => { play(scene ? "whoosh" : "open"); }, [scene]); useEffect(() => { if (done) play("star"); }, [done]);
   const claim = (go: boolean) => { if (payFor(what)) cheer(what); close(); then?.(); if (go) { const nav = useNav.getState(); if (nav.run) nav.end(); nav.go(promo.tab); setTimeout(() => promo.then?.(), 350); } };
   return (
     <motion.div className="ad" role="dialog" aria-modal="true" aria-label="Advertisement" style={hueVars(promo.hue)} {...grow}>

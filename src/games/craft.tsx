@@ -70,7 +70,7 @@ function LineRound({ r, lv, brief, g }: GameProps & { g: Rounds }) {
         <path d={`M${X(0)} ${Y(ends[0])}L${X(n + 7)} ${Y(ends[0] + ((ends[1] - ends[0]) * (n + 7)) / (n - 1))}`} stroke="var(--butter-b)" strokeWidth="6" strokeLinecap="round" />
         {[0, 1].map((k) => <Grip key={k} x={k ? x1 : X(0) + 14} y={Y(ends[k])} label={k ? "Right end" : "Left end"} value={`${Math.round(ends[k])}`} nudge={(d) => setEnds((e) => (k ? [e[0], clamp(e[1] + d, 1, 99)] : [clamp(e[0] + d, 1, 99), e[1]]))} off={go} />)}
       </svg>
-      {!go && <Dock>{g.pips()}<p className="gm-tip">Drag the left and right ends until the line touches the turning points.</p><Btn full tone="hue" onClick={() => { play("whoosh"); setGo(true); }}>See what happens next</Btn></Dock>}
+      {!go && <Dock>{g.pips()}<p className="gm-tip">Drag the left and right ends until the line touches the turning points.</p><Btn full tone="hue" onClick={() => { play("go"); setGo(true); }}>See what happens next</Btn></Dock>}
       <After rounds={g} />
     </Board>
   );

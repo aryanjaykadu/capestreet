@@ -41,7 +41,7 @@ export function Lab() {
     <AnimatePresence mode="wait" initial={false}>
       {sim ? (
         <motion.div key={sim.id} className="page lab" {...move}>
-          <header className="lab-back"><button aria-label="Back to the lab" onClick={() => go(null)}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg></button><div><h1>{sim.name}</h1><p>{sim.say}</p></div></header>
+          <header className="lab-back"><button data-back aria-label="Back to the lab" onClick={() => go(null)}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg></button><div><h1>{sim.name}</h1><p>{sim.say}</p></div></header>
           <sim.Body />
         </motion.div>
       ) : (

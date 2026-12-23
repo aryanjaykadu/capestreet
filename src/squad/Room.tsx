@@ -16,7 +16,7 @@ const idea = () => { const r = crypto.getRandomValues(new Uint8Array(3)); return
 export function RoomTab() {
   const room = useSquad((s) => s.room), last = useSquad((s) => s.lastWord);
   const [word, setWord] = useState(() => last || idea()), [busy, setBusy] = useState(false);
-  const go = async () => { const w = readWord(word); if (!w) return useNav.getState().open({ toast: "Use at least 4 letters or numbers." }); setBusy(true); play("bell"); await joinSquadRoom(w); setBusy(false); };
+  const go = async () => { const w = readWord(word); if (!w) return useNav.getState().open({ toast: "Use at least 4 letters or numbers." }); setBusy(true); play("go"); await joinSquadRoom(w); setBusy(false); };
   if (room) return <Scene />;
   return (
     <section className="card sq-door"><div className="sq-door-art" aria-hidden="true"><i /><i /><i /></div>

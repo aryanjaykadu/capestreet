@@ -1,3 +1,5 @@
+import { play, spoken } from "../lib/juice";
+
 /** Google's ripple for every button in the app, set up once for the whole page instead of button by button. */
 const HOLD = 225;
 const timers = new WeakMap<Element, number>();
@@ -9,6 +11,8 @@ const press = (el: HTMLElement) => {
 };
 
 export function installTouch() {
+  // A button that says nothing for itself still gets a tap, so nothing in the app feels dead.
+  document.addEventListener("click", (e) => { if (target(e) && !spoken()) play("tap"); });
   document.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") target(e)?.classList.add("ripple"); }, { passive: true });
   document.addEventListener("pointerdown", (e) => {
     const el = target(e); if (!el) return;

@@ -10,7 +10,7 @@ export function paint(src: string, lang: Lang): string { let out = "", last = 0;
 
 export function CodeBox({ value, onChange, lang, bad, keys = [], label, rows = 3, onRun, locked }: { value: string; onChange: (v: string) => void; lang: Lang; /** Where the mistake is: an offset and length, or a line. */ bad?: { at: number; len: number } | { line: number } | null; keys?: string[]; label: string; rows?: number; onRun?: () => void; locked?: boolean }) {
   const box = useRef<HTMLTextAreaElement>(null), html = useMemo(() => paint(value, lang), [value, lang]), lines = value.split("\n").length, tall = Math.max(rows, lines);
-  const put = (s: string) => { const t = box.current!; play("tick"); const a = t.selectionStart, b = t.selectionEnd, next = value.slice(0, a) + s + value.slice(b); onChange(next); const at = a + s.length; requestAnimationFrame(() => { t.focus(); t.setSelectionRange(at, at); }); };
+  const put = (s: string) => { const t = box.current!; play("key"); const a = t.selectionStart, b = t.selectionEnd, next = value.slice(0, a) + s + value.slice(b); onChange(next); const at = a + s.length; requestAnimationFrame(() => { t.focus(); t.setSelectionRange(at, at); }); };
   const key = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onRun?.(); return; } e.stopPropagation(); if (lang === "alpha" && e.key === "Enter" && !e.shiftKey && onRun) { e.preventDefault(); onRun(); return; }
     const t = e.currentTarget, a = t.selectionStart; if (lang === "py" && e.key === "Tab" && !e.shiftKey) { e.preventDefault(); put("    "); return; }

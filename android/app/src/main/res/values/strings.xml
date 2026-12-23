@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cape Street</string>
+    <string name="w_markets">Live prices</string><string name="s_markets">The shares you follow, with today\'s chart</string>
+    <string name="w_money">Practice portfolio</string><string name="s_money">What your practice money is worth right now</string>
+    <string name="w_today">Streak and goal</string><string name="s_today">Your hero, your streak and what\'s left today</string>
+    <string name="w_quiz">Quick question</string><string name="s_quiz">Answer without opening the app. It counts</string>
+    <string name="w_word">Word of the day</string><string name="s_word">One money word, every day</string>
+    <string name="w_pip">Ask Pip</string><string name="s_pip">Ask a question, start a match or check prices</string>
+    <string name="c_alerts">Price alerts</string><string name="c_nudge">Evening reminder</string>
+    <string name="refresh">Refresh prices</string><string name="ask">Ask Pip about money</string><string name="ranked">Ranked match</string><string name="trade">Prices</string><string name="review">Review</string><string name="play">Play</string><string name="next">Next</string>
+</resources>

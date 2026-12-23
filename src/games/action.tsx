@@ -13,7 +13,7 @@ import { SPEND, WHACK, hitScore, makeGates, makePairs, pairScore } from "./logic
 /** Three, two, one. Gives people a moment to get their thumbs ready. */
 export function useCount(on = true) {
   const [n, set] = useState(on ? 3 : 0);
-  useEffect(() => { if (!n) return; play("tick"); const t = setTimeout(() => { set(n - 1); if (n === 1) play("on"); }, isCalm() ? 250 : 620); return () => clearTimeout(t); }, [n]);
+  useEffect(() => { if (!n) return; play("count"); const t = setTimeout(() => { set(n - 1); if (n === 1) play("go"); }, isCalm() ? 250 : 620); return () => clearTimeout(t); }, [n]);
   return n;
 }
 export const CountDown = ({ n }: { n: number }) => <AnimatePresence>{n > 0 && <motion.div key={n} className="gx-count" initial={{ scale: 2.2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={pop}>{n}</motion.div>}</AnimatePresence>;
@@ -70,7 +70,7 @@ export function Whack({ r, lv, brief, tag, onEnd }: GameProps) {
      if (free.length) { const bad = r.n() < 0.66; let text = r.of(bad ? set.bad : set.good); for (let k = 0; k < 6 && (text === o.last || out.some((x) => x.text === text)); k++) text = r.of(bad ? set.bad : set.good); o.last = text; if (bad) o.bads++; out = [...out, { id: ++o.id, hole: r.of(free), text, bad, until: o.t + stay * (0.85 + r.n() * 0.3) }]; }
       }
     if (out.length !== before.length || out.some((x, i) => x !== before[i])) { live.current = out; setMoles(out); }
-    if (o.t >= secs) { o.over = true; play("bell"); const sc = hitScore(o.hits, o.wrong, o.bads); setTimeout(() => onEnd(sc, `You stopped ${o.hits} of ${o.bads}${o.wrong ? ` and hit ${o.wrong} good ${o.wrong === 1 ? "one" : "ones"}` : ""}. ${tag === "pay" || tag === "defi" ? "Real ones never rush you or ask for a secret." : tag === "anchor" ? "A fact is still true tomorrow. Pressure isn't." : "Each fee looks small. Together they can take a fifth of your money."}`), 500); }
+    if (o.t >= secs) { o.over = true; play("time"); const sc = hitScore(o.hits, o.wrong, o.bads); setTimeout(() => onEnd(sc, `You stopped ${o.hits} of ${o.bads}${o.wrong ? ` and hit ${o.wrong} good ${o.wrong === 1 ? "one" : "ones"}` : ""}. ${tag === "pay" || tag === "defi" ? "Real ones never rush you or ask for a secret." : tag === "anchor" ? "A fact is still true tomorrow. Pressure isn't." : "Each fee looks small. Together they can take a fifth of your money."}`), 500); }
   }, count === 0);
   const hit = (m: Mole, e: PointerEvent) => { if (m.hit) return; const o = s.current; if (m.bad) { o.hits++; play("slam"); burst(e.clientX, e.clientY, "", 0.8); } else { o.wrong++; play("wrong"); } live.current = live.current.map((x) => (x.id === m.id ? { ...x, hit: true, until: o.t + 0.28 } : x)); setMoles(live.current); };
   return (
@@ -98,7 +98,7 @@ export function Slicer({ r, lv, brief, onEnd }: GameProps) {
     for (const f of all.current) { f.vy += 300 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.a += f.spin * dt; if (f.cut !== undefined) f.cut += dt; }
     all.current = all.current.filter((f) => f.y < H + 90 && (f.cut ?? 0) < 0.9);
     trail.current = trail.current.filter((p) => o.t - p.t < 0.13);
-    if (o.t >= secs) { o.over = true; play("bell"); const sc = hitScore(o.hits, o.wrong, o.wants); setTimeout(() => onEnd(sc, `You cut ${o.hits} of ${o.wants} extras${o.wrong ? `, and sliced ${o.wrong} ${o.wrong === 1 ? "thing" : "things"} you needed` : " and kept everything you need"}. Cutting is easy once you know which is which.`), 400); }
+    if (o.t >= secs) { o.over = true; play("time"); const sc = hitScore(o.hits, o.wrong, o.wants); setTimeout(() => onEnd(sc, `You cut ${o.hits} of ${o.wants} extras${o.wrong ? `, and sliced ${o.wrong} ${o.wrong === 1 ? "thing" : "things"} you needed` : " and kept everything you need"}. Cutting is easy once you know which is which.`), 400); }
     draw((k) => k + 1);
   }, count === 0);
   const at = (e: PointerEvent) => { const m = svg.current!.getScreenCTM()!; const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); return { x: p.x, y: p.y }; };
@@ -127,7 +127,7 @@ export function Flip({ r, brief, tag, skill, onEnd }: GameProps) {
   useEffect(() => { const t = setTimeout(() => { setPeek(false); play("whoosh"); }, brief ? 2600 : 3600); return () => clearTimeout(t); }, []);
   const tap = (i: number) => {
     if (peek || busy.current || up.includes(i) || won.includes(cards[i].k)) return;
-    play("pop"); const now = [...up, i]; setUp(now); if (now.length < 2) return;
+    play("flip"); const now = [...up, i]; setUp(now); if (now.length < 2) return;
     const t = turns + 1; setTurns(t); busy.current = true;
     const ok = cards[now[0]].k === cards[now[1]].k && cards[now[0]].term !== cards[now[1]].term;
     setTimeout(() => { busy.current = false; setUp([]); if (ok) { const w = [...won, cards[i].k]; setWon(w); play("star"); if (w.length === pairs) setTimeout(() => onEnd(pairScore(t, pairs), `${pairs} pairs in ${t} turns. Saying the word out loud as you flip makes it stick better.`), 700); } else { play("drop"); buzz("off"); } }, ok ? 380 : 900);

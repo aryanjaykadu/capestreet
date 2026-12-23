@@ -49,7 +49,7 @@ export function Act() {
 function Rooms({ onPlay }: { onPlay: (l: Live) => void }) {
   const acts = useGame((g) => g.acts), chat = useBrain((b) => b.chat);
   const [custom, setCustom] = useState("");
-  const begin = (scene: Scene, text = "") => { play("bell"); buzz(14); onPlay({ scene, custom: text }); };
+  const begin = (scene: Scene, text = "") => { play("go"); onPlay({ scene, custom: text }); };
   return (
     <div className="lr-rooms">
       {SCENES.map((s, i) => {

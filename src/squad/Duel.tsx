@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { useGame } from "../store";
-import { buzz, confetti, play } from "../lib/juice";
+import { confetti, play } from "../lib/juice";
 import { Bolt, Cheddar, Check, Close } from "../components/Icons";
 import { Btn, Count, pop } from "../components/ui";
 import { BOT_PAY, DUEL_PAY, ROUNDS, ROUND_MS, duelQuestions, outcome, points } from "./protocol";
@@ -50,8 +50,8 @@ function Arena({ d }: { d: Duel }) {
   const [n, setN] = useState(3);
   useEffect(() => {
     if (d.phase !== "count") return;
-    if (n === 0) { play("bell"); buzz(40); patchDuel({ phase: "play" }); return; }
-    play("tick"); buzz(12);
+    if (n === 0) { play("go"); patchDuel({ phase: "play" }); return; }
+    play("count");
     const t = setTimeout(() => setN(n - 1), 850); return () => clearTimeout(t);
   }, [n, d.phase]);
   useEffect(() => { document.body.classList.add("locked"); return () => { if (!useSquad.getState().open) document.body.classList.remove("locked"); }; }, []);
@@ -87,7 +87,7 @@ function Rounds({ d, onDone }: { d: Duel; onDone: () => void }) {
     if (locked.current) return;
     locked.current = true;
     const right = k === q.a, pts = points(right, ROUND_MS - (performance.now() - started.current));
-    setPick(k); pushMark(right ? 1 : 0, pts); play(right ? "right" : "wrong"); buzz(right ? 14 : [30, 50, 30]);
+    setPick(k); pushMark(right ? 1 : 0, pts); play(right ? "right" : "wrong");
   };
   useEffect(() => {
     locked.current = false; started.current = performance.now(); setPick(null);
@@ -96,7 +96,7 @@ function Rounds({ d, onDone }: { d: Duel; onDone: () => void }) {
       const left = Math.max(0, ROUND_MS - (performance.now() - started.current)), sec = Math.ceil(left / 1000);
       if (locked.current) return;
       if (bar.current) { bar.current.style.transform = `scaleX(${left / ROUND_MS})`; bar.current.dataset.hot = String(sec <= 4); }
-      if (sec !== lastSec) { lastSec = sec; if (sec <= 3 && sec > 0) play("tick"); }
+      if (sec !== lastSec) { lastSec = sec; if (sec <= 3 && sec > 0) play("count"); }
       if (left <= 0) return answer(-1);
       raf = requestAnimationFrame(tick);
     };
@@ -135,7 +135,7 @@ function Result({ d }: { d: Duel }) {
     patchDuel({ paid: true });
     useGame.getState().reward({ xp: pay.xp, cheddar: pay.cheddar });
     if (d.foe !== "bot") useSquad.setState((s) => (s.friends[d.foe] ? { friends: { ...s.friends, [d.foe]: { ...s.friends[d.foe], won: s.friends[d.foe].won + (res === "win" ? 1 : 0), lost: s.friends[d.foe].lost + (res === "lose" ? 1 : 0) } } } : s));
-    if (res === "win") { play("win"); confetti(1.2); buzz([20, 40, 20, 40, 60]); } else play(res === "draw" ? "coin" : "wrong");
+    if (res === "win") { play("win"); confetti(1.2); } else play(res === "draw" ? "coin" : "wrong");
   }, [over]);
   const foe = nameOf(d.foe);
   if (!over) return <div className="sq-result"><motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 1.1 }}><Foe foe={d.foe} size={150} mood="think" /></motion.div><h1>You're done first</h1><p>{foe} is on question {Math.min(ROUNDS, d.them.marks.length + 1)}.</p><Btn small tone="ghost" onClick={quitDuel}>Leave without a result</Btn></div>;

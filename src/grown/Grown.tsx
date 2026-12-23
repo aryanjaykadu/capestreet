@@ -31,7 +31,7 @@ export function GrownPage() {
 export function Landing() {
   const g = useGame(), look = useHero((h) => h.look), [asking, ask] = useState(false), today = dayKey();
   useEffect(() => { const t = setInterval(() => { if (document.hidden) return; const s = useGame.getState(), d = dayKey(); s.set({ used: { day: d, n: (s.used.day === d ? s.used.n : 0) + 0.25 } }); }, 15_000); return () => clearInterval(t); }, []);
-  const over = g.cap > 0 && g.used.day === today && g.used.n >= g.cap + (g.more.day === today ? g.more.n : 0); useEffect(() => { if (over) { play("bell"); ask(false); } }, [over]);
+  const over = g.cap > 0 && g.used.day === today && g.used.n >= g.cap + (g.more.day === today ? g.more.n : 0); useEffect(() => { if (over) { play("time"); ask(false); } }, [over]);
   if (!over) return null;
   return <motion.div className="landing" role="dialog" aria-modal="true" aria-label="Time to land" initial={{ opacity: 0 }} animate={{ opacity: 1 }}><motion.div initial={{ y: -260 }} animate={{ y: 0 }} transition={{ ...pop, stiffness: 160 }}><Chibi look={look} pose="land" size={230} /></motion.div><h1>Time to land</h1><p>That's {g.cap} minutes for today. Your street will be here tomorrow.</p>
     {asking ? <Gate why="Give 10 more minutes."><Btn full onClick={() => { g.set({ more: { day: today, n: (g.more.day === today ? g.more.n : 0) + 10 } }); play("on"); }}>10 more minutes</Btn></Gate> : <Btn tone="white" onClick={() => ask(true)}>Ask a grown-up</Btn>}</motion.div>;

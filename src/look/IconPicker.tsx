@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useGame } from "../store";
 import { useNav } from "../nav";
-import { buzz, play } from "../lib/juice";
+import { play } from "../lib/juice";
 import { Btn } from "../components/ui";
 import { Lock } from "../components/Icons";
 import { ICONS, unlocked, wearIcon } from "./icons";
@@ -18,7 +18,7 @@ export function IconPicker() {
   const [note, setNote] = useState(""), left = ICONS.filter((i) => !unlocked(i, g)).length;
   const pick = (id: string) => {
     const i = ICONS.find((x) => x.id === id)!;
-    if (wearIcon(id)) { play("coin"); buzz(12); setNote(installed ? AFTER[here()] : `${i.name} is your icon now. It's in the browser tab, and it's what you'll get when you install.`); }
+    if (wearIcon(id)) { play("star"); setNote(installed ? AFTER[here()] : `${i.name} is your icon now. It's in the browser tab, and it's what you'll get when you install.`); }
     else if (i.need === "plus") { play("tap"); useNav.getState().open({ paywall: true }); }
     else { play("wrong"); setNote(`${i.line} to unlock ${i.name}.`); }
   };

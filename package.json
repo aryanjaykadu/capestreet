@@ -11,7 +11,8 @@
     "test": "vitest run",
     "icons": "node scripts/icons/make.mjs",
     "words": "node scripts/words.mjs",
-    "ios": "npm run build && node scripts/ios.mjs"
+    "ios": "npm run build && node scripts/ios.mjs",
+    "android": "node scripts/android.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

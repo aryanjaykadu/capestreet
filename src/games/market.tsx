@@ -108,7 +108,7 @@ function StopsRound({ r, lv, tag, brief, g }: GameProps & { g: Rounds }) {
         <text x="8" y={Y(s.entry) - 7} className="gm-t">{s.short ? "Short" : "Buy"} at {cash(s.entry, 2)}</text><text x="352" y={Y(stop) + (stop < s.entry ? 17 : -8)} textAnchor="end" className="gm-t down">Stop {cash(stop, 2)}</text><text x="352" y={Y(target) + (target > s.entry ? -8 : 17)} textAnchor="end" className="gm-t up">Target {cash(target, 2)}</text>
         <Grip x={214} y={Y(stop)} label="Stop loss" value={cash(stop, 2)} nudge={(d) => setS(stop + d * s.atr * 0.1)} off={going} /><Grip x={214} y={Y(target)} label="Target" value={cash(target, 2)} nudge={(d) => setT(target + d * s.atr * 0.1)} off={going} />
       </svg>
-      {!going && <Dock>{g.pips()}<div className="gm-line"><span>Shares</span><b className="num">{shares}</b></div><Slider size="m" aria-label="Shares" value={shares} min={1} max={max} onChange={(_, n) => setShares(n)} color="var(--h)" /><p className="gm-tip">Account {cash(account)}. A normal day moves {cash(s.atr, 2)}.</p><Btn full tone="hue" onClick={() => { play("whoosh"); setGoing(true); }}>Place the trade</Btn></Dock>}
+      {!going && <Dock>{g.pips()}<div className="gm-line"><span>Shares</span><b className="num">{shares}</b></div><Slider size="m" aria-label="Shares" value={shares} min={1} max={max} onChange={(_, n) => setShares(n)} color="var(--h)" /><p className="gm-tip">Account {cash(account)}. A normal day moves {cash(s.atr, 2)}.</p><Btn full tone="hue" onClick={() => { play("go"); setGoing(true); }}>Place the trade</Btn></Dock>}
       <After rounds={g} />
     </Board>
   );
@@ -118,7 +118,7 @@ function StopsRound({ r, lv, tag, brief, g }: GameProps & { g: Rounds }) {
 export function Timing({ r, lv, brief, onEnd }: GameProps) {
   const H = useMemo(() => tall(400, brief), []), era = useMemo(() => makeEra(r, brief ? 8 : lv > 10 ? 15 : 10), []), [on, setOn] = useState(false), [pos, setPos] = useState(0), [inn, setInn] = useState(true), held = useRef<boolean[]>([]), acc = useRef(0), n = era.at.length - 1, over = pos >= n;
   const now = timed(era.at.slice(0, pos + 1), held.current), speed = n / (brief ? 16 : 24);
-  useLoop((dt) => { acc.current += dt * speed; while (acc.current >= 1 && held.current.length < n) { acc.current--; held.current.push(inn); } if (held.current.length !== pos) { setPos(held.current.length); if (held.current.length >= n) play("bell"); } }, on && !over);
+  useLoop((dt) => { acc.current += dt * speed; while (acc.current >= 1 && held.current.length < n) { acc.current--; held.current.push(inn); } if (held.current.length !== pos) { setPos(held.current.length); if (held.current.length >= n) play("time"); } }, on && !over);
   const hi = Math.max(...now.line, ...now.base, 1.3), lo = Math.min(...now.line, ...now.base, 0.8), X = scale(0, n, 10, 350), Y = scale(lo, hi, H - 24, 24), k = era.month + pos, date = new Date(era.year, k), out = held.current.filter((x) => !x).length;
   const done = () => { const f = now.you / now.hold; onEnd(clamp((f - 0.7) / 0.28), `That was ${era.name}, from ${new Date(era.year, era.month).toLocaleDateString("en-US", { month: "long", year: "numeric" })}. Staying in turned $1,000 into ${cash(now.hold * 1000)}. You ended with ${cash(now.you * 1000)}${out ? `, after sitting out ${out} months. The best month you missed gained ${(now.bestMissed * 100).toFixed(1)}%` : ""}. Big up months hide inside scary stretches, which is why jumping out usually costs more than it saves.`); };
   return (

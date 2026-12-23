@@ -68,7 +68,7 @@ export function Tower() {
 
 function begin(run: Parameters<ReturnType<typeof useNav.getState>["start"]>[0]) {
   const g = useGame.getState(), nav = useNav.getState();
-  if (!isPlus(g) && heartsNow(g).hearts <= 0) { play("growl"); nav.open({ hearts: true }); } else nav.start(run);
+  if (!isPlus(g) && heartsNow(g).hearts <= 0) { play("heart"); nav.open({ hearts: true }); } else nav.start(run);
 }
 const jump = (unit: number) => { play("growl"); begin({ mode: "boss", id: `${UNITS[unit - 1].id}boss`, skip: true }); };
 

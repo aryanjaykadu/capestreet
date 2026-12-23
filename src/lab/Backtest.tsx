@@ -28,7 +28,7 @@ export function Backtest() {
   const stale = !!out && (out.sym !== sym || out.span !== span || out.s !== s || out.p.a !== p.a || out.p.b !== p.b || out.cost !== cost);
 
   const run = async (tune: boolean) => {
-    if (!canRun()) { play("growl"); return useNav.getState().open({ paywall: true }); }
+    if (!canRun()) { play("no"); return useNav.getState().open({ paywall: true }); }
     setBusy(true); setErr("");
     const bars = await getHistory(sym, span).catch(() => []);
     if (!alive.current) return;
@@ -41,7 +41,7 @@ export function Backtest() {
     const res = simulate(bars, signals(bars, s, q), cost), hold = simulate(bars, signals(bars, "hold", q), cost);
     const cut = (r: Result, a: number, b: number) => statsOf(r.equity.slice(a, b), r.pos.slice(a, b), py);
     setOut({ bars, sym, span, s, p: q, cost, res, hold, split, train: cut(res, 0, split + 1), test: cut(res, split, bars.length), all: cut(res, 0, bars.length), bh: cut(hold, 0, bars.length), tuned: tune });
-    play("bell"); claim("backtest", 25, 15);
+    play("star"); claim("backtest", 25, 15);
   };
   return (
     <>

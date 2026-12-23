@@ -142,7 +142,7 @@ export function Studio() {
           <Hero look={{ ...look, suit: buying.id, suitColor: buying.base, trim: buying.trim, capeColor: buying.cape }} size={220} sticker mood={g.cheddar >= buying.price ? "happy" : "think"} />
           <p>{buying.line}</p>
           {g.cheddar >= buying.price
-            ? <Btn full tone="good" onClick={() => { if (buySuit(buying.id)) { play("coin"); buzz([10, 30, 18]); confetti(0.6); cheer(); setUndo(null); setBuying(null); } }}>Buy for <Price n={buying.price} /></Btn>
+            ? <Btn full tone="good" onClick={() => { if (buySuit(buying.id)) { play("buy"); confetti(0.6); cheer(); setUndo(null); setBuying(null); } }}>Buy for <Price n={buying.price} /></Btn>
             : <><Btn full disabled>Costs <Price n={buying.price} /></Btn><p>You need {buying.price - g.cheddar} more. Finish a lesson to earn some.</p></>}
         </div>}
       </Sheet>

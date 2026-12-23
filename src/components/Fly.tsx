@@ -39,9 +39,21 @@ export function sweep(change: () => void) {
 
 let box: { t: number; r: number; b: number; l: number } | null = null, when = 0;
 if (typeof document !== "undefined") document.addEventListener("click", (e) => { const el = (e.target as Element).closest?.("button, [role=button], [role=option], .grow-from"); if (!el) return; const r = el.getBoundingClientRect(); box = { t: r.top, r: innerWidth - r.right, b: innerHeight - r.bottom, l: r.left }; when = performance.now(); }, { capture: true, passive: true });
+/* While something fills the screen, the page behind it isn't drawn at all. Phones would otherwise paint and sort a thousand hidden things on every frame of a game. */
+let top: HTMLElement | null = null;
+export const uncover = () => { top = null; delete document.documentElement.dataset.covered; };
+/** Hides the page, but only if whatever just opened is solid and really covers everything. */
+export function cover() {
+  let e = document.elementFromPoint(innerWidth / 2, 6) as HTMLElement | null; while (e && e !== document.body && getComputedStyle(e).position !== "fixed") e = e.parentElement;
+  if (!e || e === document.body || e.closest(".app, .tabbar")) return; const r = e.getBoundingClientRect(), c = getComputedStyle(e).backgroundColor;
+  if (r.width < innerWidth - 2 || r.height < innerHeight - 2 || c === "transparent" || /[,/]\s*0?\.\d+\)$/.test(c) || /, 0\)$/.test(c)) return; top = e; document.documentElement.dataset.covered = "";
+}
+/** In case it vanished without closing properly. */
+export const checkCover = () => { if (top && !top.isConnected) uncover(); };
+
 /** Material's container transform: a full-screen page opens out of the button you tapped, and folds back into it. */
 export function growth() {
   const near = box && performance.now() - when < 900 ? box : { t: innerHeight * 0.4, r: innerWidth * 0.3, b: innerHeight * 0.4, l: innerWidth * 0.3 }, n = (v: number) => Math.max(0, Math.round(v));
   const small = `inset(${n(near.t)}px ${n(near.r)}px ${n(near.b)}px ${n(near.l)}px round 28px)`, full = "inset(0px 0px 0px 0px round 0px)";
-  return { initial: { clipPath: small, opacity: 0.4 }, animate: { clipPath: full, opacity: 1, transitionEnd: { clipPath: "none" } }, exit: { clipPath: [full, small], opacity: [1, 1, 0], transition: { duration: 0.3, ease: [0.3, 0, 0.8, 0.15] as [number, number, number, number] } }, transition: { clipPath: { duration: 0.46, ease: [0.2, 0.9, 0.1, 1] as [number, number, number, number] }, opacity: { duration: 0.12 } } };
+  return { onAnimationStart: (d: unknown) => { if (Array.isArray((d as { clipPath?: unknown } | null)?.clipPath)) uncover(); }, onAnimationComplete: (d: unknown) => { if ((d as { clipPath?: unknown } | null)?.clipPath === full) cover(); }, initial: { clipPath: small, opacity: 0.4 }, animate: { clipPath: full, opacity: 1, transitionEnd: { clipPath: "none" } }, exit: { clipPath: [full, small], opacity: [1, 1, 0], transition: { duration: 0.3, ease: [0.3, 0, 0.8, 0.15] as [number, number, number, number] } }, transition: { clipPath: { duration: 0.46, ease: [0.2, 0.9, 0.1, 1] as [number, number, number, number] }, opacity: { duration: 0.12 } } };
 }

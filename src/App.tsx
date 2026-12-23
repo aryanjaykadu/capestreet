@@ -46,6 +46,7 @@ const Mind = lazy(() => import("./mind/Mind").then((m) => ({ default: m.Mind }))
 const Ask = lazy(() => import("./ask/Ask").then((m) => ({ default: m.Ask })));
 const Teach = lazy(() => import("./mind/Teach").then((m) => ({ default: m.Teach })));
 const Place = lazy(() => import("./mind/Placement").then((m) => ({ default: m.Place })));
+const Bell = lazy(() => import("./bell/Bell").then((m) => ({ default: m.Bell })));
 const Calls = lazy(() => import("./calls/Calls").then((m) => ({ default: m.Calls })));
 const Act = lazy(() => import("./screens/Act").then((m) => ({ default: m.Act })));
 const Shop = lazy(() => import("./screens/Shop").then((m) => ({ default: m.Shop })));
@@ -125,6 +126,7 @@ function Street() {
         )}
         <AnimatePresence>{nav.run && <LessonScreen key={nav.run.n} run={nav.run} onExit={nav.end} onPaywall={() => nav.open({ paywall: true })} />}</AnimatePresence>
         <Safe of={String(nav.teach)} onFail={(toast) => nav.open({ teach: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.teach && onboarded && <Teach key="teach" first={nav.topic} onClose={() => { if (location.hash === "#teach") history.replaceState(null, "", "#mind"); nav.open({ teach: false, topic: "" }); }} />}</AnimatePresence></Suspense></Safe>
+        <Safe of={String(nav.bell)} onFail={(toast) => nav.open({ bell: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.bell && onboarded && <Bell key="bell" onClose={() => { if (location.hash === "#bell") history.replaceState(null, "", "#learn"); nav.open({ bell: false }); }} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.calls)} onFail={(toast) => nav.open({ calls: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.calls && onboarded && <Calls key="calls" onClose={() => { if (location.hash === "#call") history.replaceState(null, "", "#learn"); nav.open({ calls: false }); }} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.place)} onFail={(toast) => nav.open({ place: "", toast })}><Suspense fallback={null}><AnimatePresence>{nav.place && onboarded && <Place key="place" trackId={nav.place} onClose={() => nav.open({ place: "" })} />}</AnimatePresence></Suspense></Safe>
         <Safe of={nav.ask} onFail={(toast) => nav.open({ ask: "", toast })}><Suspense fallback={null}><AnimatePresence>{nav.ask && onboarded && <Ask key="ask" first={nav.ask.trim()} onClose={() => { if (location.hash === "#ask") history.replaceState(null, "", "#mind"); nav.open({ ask: "" }); }} />}</AnimatePresence></Suspense></Safe>
@@ -149,7 +151,7 @@ function NavBtn({ t, dock }: { t: Tab; dock?: boolean }) {
   const due = useGame((g) => (t === "mind" ? dueCount(g, Date.now()) : 0)), unread = useSquad((s) => (t === "squad" ? Object.values(s.unread).reduce((n, v) => n + v, 0) : 0)), on = tab === t, news = on ? 0 : due + unread;
   const ico = <motion.span initial={false} animate={{ scale: on ? [1, 0.82, 1] : 1 }} transition={{ duration: 0.35 }} style={{ position: "relative" }}>{NAV[t].icon}</motion.span>;
   return (
-    <button className={`nav ${on ? "on" : ""}`} aria-current={on ? "page" : undefined} onClick={() => { if (!on) { play("whoosh"); go(t); } }}>
+    <button className={`nav ${on ? "on" : ""}`} aria-current={on ? "page" : undefined} onClick={() => { if (!on) { play("nav"); go(t); } }}>
       {dock ? <span className="nav-ico"><NavPill on={on} /><Badge n={news}>{ico}</Badge></span> : <><NavPill on={on} /><span className="nav-ico"><Badge n={news}>{ico}</Badge></span></>}<b>{NAV[t].label}</b>
     </button>
   );
@@ -173,7 +175,7 @@ function TopStats() {
   const plus = isPlus(g, now), streak = streakNow(g), lv = levelOf(g.xp), coins = useRain(g.cheddar, "coin", 3), life = useRain(plus ? MAX_HEARTS : hearts, "heart", 0.34);
   return (
     <header className="top">
-      <button className="stat me-chip" aria-label={`Your profile, level ${lv.level}`} onClick={() => { play("whoosh"); nav.go("me"); }}><span style={{ background: look.bg }}><Hero look={look} size={50} bust /></span><em className="me-lv"><b className="num">{lv.level}</b><i><u style={{ width: `${(lv.into / lv.need) * 100}%` }} /></i></em></button>
+      <button className="stat me-chip" aria-label={`Your profile, level ${lv.level}`} onClick={() => { play("nav"); nav.go("me"); }}><span style={{ background: look.bg }}><Hero look={look} size={50} bust /></span><em className="me-lv"><b className="num">{lv.level}</b><i><u style={{ width: `${(lv.into / lv.need) * 100}%` }} /></i></em></button>
       <button className="stat" aria-label={`${streak} day streak`} onClick={() => { play("tap"); nav.open({ quests: true }); }}><Streak size={22} off={!streak} /><b className="num">{streak}</b></button>
       <button ref={coins} className="stat" aria-label={`${g.cheddar} cheddar`} onClick={() => { play("tap"); nav.go("shop"); }}><motion.i key={g.cheddar} initial={{ scale: 1.5, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={pop}><Cheddar size={22} /></motion.i><b><Count to={g.cheddar} from={g.cheddar} /></b></button>
       <button ref={life} className="stat" aria-label={plus ? "Unlimited hearts" : `${hearts} hearts`} onClick={() => { play("tap"); nav.open({ hearts: true }); }}><motion.i key={hearts} initial={{ scale: 1.4 }} animate={{ scale: 1 }} transition={pop}><Heart size={22} empty={!plus && hearts === 0} /></motion.i><b className="num">{plus ? "∞" : hearts}</b></button>

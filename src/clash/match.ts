@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { cleanLook, randomLook, type HeroLook } from "../hero/types";
 import { useHero } from "../hero/store";
 import { useGame } from "../store";
-import { buzz, play } from "../lib/juice";
+import { play } from "../lib/juice";
 import { rng } from "../tracks/kit";
 import { EDITION, FASTEST, ROUNDS, ROUND_MS, cardsFor, score, type Card } from "./round";
 import { settle, useClash, type Settled } from "./store";
@@ -48,10 +48,10 @@ export function practice() { const p = useClash.getState().points, b = Math.roun
 
 function begin(foe: Foe, id: string, seed: string) {
   hush(); clearInterval(beat); busy = null; wire?.off(LOBBY); if (!foe.bot) wire?.on(room(id), inRoom);
-  useClash.setState({ live: { them: foe.points, bot: foe.bot, who: foe.name } }); set({ ...blank(), phase: "versus", foe, id, cards: cardsFor(seed), links: get().links }); play("whoosh"); later(() => { play("slam"); buzz("slam"); }, 620); later(() => { set({ phase: "play" }); round(0); }, 2700);
+  useClash.setState({ live: { them: foe.points, bot: foe.bot, who: foe.name } }); set({ ...blank(), phase: "versus", foe, id, cards: cardsFor(seed), links: get().links }); later(() => play("foe"), 260); later(() => { set({ phase: "play" }); round(0); }, 2700);
 }
 function round(n: number) {
-  hush(); set({ n, at: performance.now(), show: false }); play("tick"); const s = get();
+  hush(); set({ n, at: performance.now(), show: false }); play("flip"); const s = get();
   later(() => { if (!get().mine[n]) shoot(-1); }, ROUND_MS);
   if (s.foe?.bot) { const { pick, ms, bold } = botShot(s.cards[n], n, s.foe.points, `${s.id}:${n}`); later(() => foeShots([...get().theirs.map((x) => [x.pick, x.ms, x.bold] as const), [pick, ms, bold]]), ms); }
   else later(() => { if (get().theirs[n]) return; const quietBefore = n > 0 && get().theirs[n - 1]?.pick === -1; if (quietBefore) return finish(true); foeShots([...get().theirs.map((x) => [x.pick, x.ms, x.bold] as const), [-1, ROUND_MS, false]]); }, ROUND_MS + 3500);
@@ -62,7 +62,7 @@ const judge = (i: number, pick: number, ms: number, bold: boolean): Shot => { co
 
 export function shoot(pick: number) {
   const s = get(), i = s.n; if (s.phase !== "play" || s.show || s.mine[i]) return; const ms = Math.min(ROUND_MS, Math.max(FASTEST, Math.round(performance.now() - s.at))), used = s.mine.some((x) => x.bold), shot = judge(i, pick, ms, s.bold && !used); set({ mine: [...s.mine, shot], bold: false });
-  if (shot.ok) play(shot.bold ? "pow" : "right"); else play("wrong"); if (!s.foe?.bot) void wire?.say(room(s.id), { t: "a", s: get().mine.map((x) => [x.pick, x.ms, x.bold ? 1 : 0]) }); both();
+  if (shot.ok) { let run = 0; for (const x of [...get().mine].reverse()) { if (!x.ok) break; run++; } play(shot.bold ? "pow" : "right", Math.min(6, Math.max(0, run - 1))); } else play("wrong"); if (!s.foe?.bot) void wire?.say(room(s.id), { t: "a", s: get().mine.map((x) => [x.pick, x.ms, x.bold ? 1 : 0]) }); both();
 }
 export const goBold = () => { const s = get(); if (!s.mine.some((x) => x.bold) && !s.mine[s.n]) { set({ bold: !s.bold }); play(s.bold ? "off" : "charge"); } };
 /** Their points are worked out here from what they tapped, so nobody can simply send a big score. */
@@ -71,13 +71,13 @@ function both() { const s = get(); if (s.phase !== "play" || s.show || !s.mine[s
 function inRoom({ from, body }: Note) {
   const s = get(), o = body as Obj; if (from !== s.foe?.id || !o) return;
   if (o.t === "a" && Array.isArray(o.s)) foeShots(o.s.slice(0, ROUNDS).map((x) => { const [k, ms, b] = Array.isArray(x) ? x : []; return [typeof k === "number" && k >= -1 && k < 4 ? Math.round(k) : -1, typeof ms === "number" ? Math.max(FASTEST, Math.min(ROUND_MS, ms)) : ROUND_MS, b === 1] as const; }));
-  else if (o.t === "q" && typeof o.e === "number" && QUIPS[o.e]) { set({ quip: { ...s.quip, them: [o.e, Date.now()] } }); play("pop"); } else if (o.t === "bye" && s.phase !== "done") finish(true);
+  else if (o.t === "q" && typeof o.e === "number" && QUIPS[o.e]) { set({ quip: { ...s.quip, them: [o.e, Date.now()] } }); play("got"); } else if (o.t === "bye" && s.phase !== "done") finish(true);
 }
 let lastQuip = 0;
 export function quip(e: number) { const s = get(); if (Date.now() - lastQuip < 1800) return; lastQuip = Date.now(); set({ quip: { ...s.quip, me: [e, Date.now()] } }); play("pop"); if (!s.foe?.bot) void wire?.say(room(s.id), { t: "q", e }); else if (Math.random() < 0.6) later(() => set({ quip: { ...get().quip, them: [Math.floor(Math.random() * QUIPS.length), Date.now()] } }), 900); }
 function finish(left: boolean) {
   const s = get(); if (s.phase === "done" || !s.foe) return; hush(); const mine = total(s.mine), theirs = total(s.theirs), out = left ? "win" : mine > theirs ? "win" : mine < theirs ? "lose" : "draw", result = settle({ out, who: s.foe.name, look: s.foe.look, them: s.foe.points, bot: s.foe.bot, mine, theirs });
-  set({ phase: "done", left, result }); play(out === "win" ? "win" : out === "draw" ? "bell" : "growl"); const g = useGame.getState(), known = s.cards.flatMap((c, i) => (c.skill && c.skill in g.mem && s.mine[i] ? [{ key: c.skill, right: s.mine[i].ok, sure: undefined }] : [])); if (known.length) g.study(known);
+  set({ phase: "done", left, result }); play(out === "win" ? "win" : out === "draw" ? "time" : "heart"); const g = useGame.getState(), known = s.cards.flatMap((c, i) => (c.skill && c.skill in g.mem && s.mine[i] ? [{ key: c.skill, right: s.mine[i].ok, sure: undefined }] : [])); if (known.length) g.study(known);
   const id = s.id; setTimeout(() => wire?.off(room(id)), 4000);
 }
 /** Closing the page or pressing leave. In the middle of a match that's a loss, and the other player is told. */
