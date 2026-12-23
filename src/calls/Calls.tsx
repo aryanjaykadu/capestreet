@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { growth } from "../components/Fly";
 import { Slider } from "../m3/Slider";
 import { AnimatePresence, motion } from "motion/react";
 import { useGame } from "../store";
@@ -31,6 +32,7 @@ function Tug({ p }: { p: number }) {
 }
 
 export function Calls({ onClose }: { onClose: () => void }) {
+  const [grow] = useState(growth);
   const calls = useGame((g) => g.calls), today = utcDay(Date.now()), three = useMemo(() => todaysThree(today), [today]);
   const made = (sym: string) => calls.find((c) => c.id === `${today}:${sym}`), next = three.find((t) => !made(t.sym));
   const [quotes, setQuotes] = useState<Quote[] | null>(null), [p, setP] = useState(50), [told, setTold] = useState<Call | null>(null), [skip, setSkip] = useState<string[]>([]);
@@ -47,7 +49,7 @@ export function Calls({ onClose }: { onClose: () => void }) {
     useGame.setState((s) => ({ calls: s.calls.map((x) => (x.id === c.id ? { ...x, rate } : x)) })); setTold((t) => t && { ...t, rate });
   };
   return (
-    <motion.div className="lesson calls" style={hueVars("blue")} role="dialog" aria-label="The Call" initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 260, damping: 30 }}>
+    <motion.div className="lesson calls" style={hueVars("blue")} role="dialog" aria-label="The Call" {...grow}>
       <header className="lesson-top"><IconBtn label="Close" onClick={onClose}><Close size={20} /></IconBtn><div className="teach-dots" role="img" aria-label={`${three.filter((t) => made(t.sym)).length} of 3 calls made`}>{three.map((t) => <i key={t.sym} className={made(t.sym) ? "got" : t.sym === at?.sym ? "now" : ""} />)}</div></header>
       <main className="lesson-main"><AnimatePresence mode="wait">
         {told ? (

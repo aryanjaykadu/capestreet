@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { growth } from "../components/Fly";
 import { AnimatePresence, motion } from "motion/react";
 import { TRACKS } from "../tracks";
 import { useGame } from "../store";
@@ -12,6 +13,7 @@ import { SURE, type Sure } from "./engine";
 import { nextProbe, placement, probeQuestion, type Shot } from "./place";
 
 export function Place({ trackId, onClose }: { trackId: string; onClose: () => void }) {
+  const [grow] = useState(growth);
   const track = TRACKS.find((t) => t.id === trackId) ?? TRACKS[0], ids = useMemo(() => track.skills.map((s) => s.id), [track]);
   const [seed] = useState(() => 1 + (Math.floor(Date.now() / 1000) % 1_000_000));
   const [shots, setShots] = useState<Shot[]>([]), [pick, setPick] = useState<number | null>(null), [ok, setOk] = useState<boolean | null>(null);
@@ -28,7 +30,7 @@ export function Place({ trackId, onClose }: { trackId: string; onClose: () => vo
   };
   const seen = new Set(shots.map((s) => s.skill));
   return (
-    <motion.div className="lesson place" style={hueVars(track.hue)} role="dialog" aria-label={`Find my level in ${track.name}`} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 260, damping: 30 }}>
+    <motion.div className="lesson place" style={hueVars(track.hue)} role="dialog" aria-label={`Find my level in ${track.name}`} {...grow}>
       <header className="lesson-top"><IconBtn label="Close" onClick={onClose}><Close size={20} /></IconBtn><div className="teach-dots" role="img" aria-label={`Skill ${Math.max(1, seen.size)} of ${ids.length}`}>{ids.map((s) => <i key={s} className={probe?.skill === s ? "now" : seen.has(s) ? "got" : ""} />)}</div></header>
       {ex && probe ? <>
         <main className="lesson-main"><AnimatePresence mode="wait">

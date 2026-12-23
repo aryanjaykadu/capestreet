@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { coachTurn, coachVerdict, judge, swing, type Turns } from "../src/larp/coach";
-import { cleanLine } from "../src/larp/improv";
-import { SCRIPTS, type Beat } from "../src/larp/script";
+import { coachTurn, coachVerdict, judge, swing, type Turns } from "../src/act/coach";
+import { cleanLine } from "../src/act/improv";
+import { SCRIPTS, type Beat } from "../src/act/script";
 import { SCENES, SCENE_TURNS } from "../src/data/scenes";
-import { MODELS } from "../src/larp/models";
+import { MODELS } from "../src/act/models";
 import { TRACKS, parseLevelId } from "../src/tracks";
 import { realQuote } from "../src/ai/quotes";
 

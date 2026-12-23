@@ -1,0 +1,61 @@
+# Makes CapeStreet.xcodeproj. Run ./setup.sh, or `xcodegen` in this folder.
+name: CapeStreet
+options:
+  bundleIdPrefix: app.capestreet
+  deploymentTarget: { iOS: "26.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  CapeStreet:
+    type: application
+    platform: iOS
+    sources:
+      - path: CapeStreet
+        excludes: [www]
+      - path: CapeStreet/www
+        type: folder
+        buildPhase: resources
+        optional: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.capestreet.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: CapeStreet/Info.plist
+      properties:
+        CFBundleDisplayName: Cape Street
+        UILaunchScreen: { UIColorName: AccentColor }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        "UISupportedInterfaceOrientations~ipad": [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        CFBundleURLTypes: [{ CFBundleURLName: app.capestreet, CFBundleURLSchemes: [capestreet] }]
+        NSCameraUsageDescription: Take a photo to turn yourself into a hero. It never leaves this phone.
+        NSPhotoLibraryUsageDescription: Pick a photo to turn yourself into a hero. It never leaves this phone.
+        NSPhotoLibraryAddUsageDescription: Save your hero card to your photos.
+        NSMicrophoneUsageDescription: Speak your answers in the Role play.
+        ITSAppUsesNonExemptEncryption: false
+    dependencies:
+      - target: CapeStreetWidget
+  CapeStreetWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.capestreet.ios.widget
+        SKIP_INSTALL: "YES"
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Cape Street
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+schemes:
+  CapeStreet:
+    build: { targets: { CapeStreet: all } }
+    run: { config: Debug }

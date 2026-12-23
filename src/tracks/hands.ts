@@ -1,0 +1,75 @@
+import type { Exercise } from "../data/course";
+
+/** Hands-on cards. Early on it's one line: tap the pieces together and see it work on real numbers. Later the same skill comes back as Python or a trading signal. Skills where code adds nothing have none. */
+type Line = [level: number, q: string, vars: [name: string, means: string, eg: number][], a: string, unit: "₹" | "%" | "×" | "", why: string];
+type Task = [level: number, lang: "py" | "alpha", id: string];
+const f = (level: number, q: string, vars: string, a: string, unit: Line[4], why: string): Line => [level, q, vars.split(";").map((v) => { const [n, m, e] = v.split(":").map((x) => x.trim()); return [n, m, Number(e)]; }), a, unit, why];
+
+export const LINES: Record<string, Line[]> = {
+  "money.budget": [f(4, "What's left to save each month?", "pay:what comes in:30000;needs:rent and food:16000;wants:fun:8000", "pay - needs - wants", "₹", "Saving is what's left only if you let it be. Better to take it out first.")],
+  "money.inflation": [f(3, "What will something cost after some years?", "price:today:100;rate:yearly rise:0.06;years:how long:10", "price * (1 + rate)^years", "₹", "Each year multiplies the last one, so prices climb faster and faster."), f(9, "What is cash in a drawer really worth later, in today's money?", "cash:in the drawer:1000;rate:yearly rise:0.06;years:how long:10", "cash / (1 + rate)^years", "₹", "The note says 1,000. What it buys is another number.")],
+  "money.compound": [f(2, "What do you have after one year?", "start:money in:100;rate:yearly growth:0.1", "start * (1 + rate)", "₹", "1 keeps your money, and the rate adds the growth."), f(5, "Now for many years.", "start:money in:100;rate:yearly growth:0.1;years:how long:30", "start * (1 + rate)^years", "₹", "The years go in the power. That little number does all the work."), f(13, "Roughly how many years until it doubles? Use the rule of 72.", "rate:percent a year:8", "72 / rate", "", "72 ÷ the rate. At 8% it's nine years.")],
+  "money.debt": [f(4, "What does one month of interest cost?", "owed:card balance:20000;rate:a year:0.36", "owed * rate / 12", "₹", "Yearly rates sound calm. Divide by 12 and look at the bill.")],
+  "money.loans": [f(5, "How much extra do you pay over the whole loan?", "emi:each month:1100;months:how many:12;loan:borrowed:12000", "emi * months - loan", "₹", "Add up every payment, then take away what you borrowed.")],
+  "money.index": [f(6, "How many units do you get?", "money:you put in:5000;nav:price of one unit:25", "money / nav", "", "A lower price isn't cheaper. You just get more units.")],
+  "money.fees": [f(4, "What does the fund take this year?", "pot:your money:100000;fee:a year:0.015", "pot * fee", "₹", "It's charged on everything, every year, win or lose."), f(11, "What's left after many years with a fee?", "pot:your money:100000;growth:a year:0.1;fee:a year:0.015;years:how long:25", "pot * (1 + growth - fee)^years", "₹", "The fee comes out of the growth, so it compounds against you.")],
+  "money.tax": [f(5, "How much tax on this sale?", "buy:price paid:100;sell:price got:150;qty:shares:40;rate:tax:0.2", "(sell - buy) * qty * rate", "₹", "Only the gain is taxed, never the whole amount.")],
+  "money.retire": [f(6, "How big a pot do you need?", "spend:each year:400000;draw:share you take a year:0.04", "spend / draw", "₹", "Taking 4% a year means you need 25 years of spending.")],
+  "india.sip": [f(3, "How many units does this month's SIP buy?", "amount:each month:5000;nav:unit price:40", "amount / nav", "", "When prices fall, the same 5,000 buys more.")],
+  "india.safe": [f(5, "What does an FD really earn after tax and rising prices?", "rate:FD rate:0.07;tax:your tax:0.3;prices:yearly rise:0.05", "rate * (1 - tax) - prices", "", "7% can turn into almost nothing. Always check this line.")],
+  "india.tax": [f(6, "Tax on income above the free part?", "income:a year:900000;free:not taxed:400000;rate:tax:0.05", "(income - free) * rate", "₹", "Only the slice above the line is taxed.")],
+  "stocks.basics": [f(3, "What is the whole company worth?", "price:one share:250;shares:how many exist:4000", "price * shares", "₹", "That's market cap. A cheap share can still be an expensive company."), f(6, "Percent change in the price?", "before:old price:200;after:new price:210", "(after - before) / before * 100", "%", "Divide by where you started.")],
+  "stocks.orders": [f(6, "How wide is the spread, as a percent of the ask?", "bid:best buyer:99;ask:best seller:100", "(ask - bid) / ask * 100", "%", "You pay it every time you're in a hurry.")],
+  "stocks.statements": [f(5, "What percent of sales becomes profit?", "profit:left over:12;sales:total:80", "profit / sales * 100", "%", "That's the net margin.")],
+  "stocks.pe": [f(2, "What is the P/E?", "price:one share:200;profit:for each share:10", "price / profit", "×", "You're paying for 20 years of today's profit.")],
+  "stocks.dcf": [f(5, "What is future cash worth today?", "cash:you'll get:1100;rate:you want a year:0.1;years:from now:1", "cash / (1 + rate)^years", "₹", "Discounting is compounding run backwards."), f(13, "Cash that grows forever, worth today?", "cash:next year:50;rate:you want:0.12;growth:forever:0.04", "cash / (rate - growth)", "₹", "A tiny change in growth moves the answer a lot. That's the weak spot.")],
+  "stocks.dividends": [f(4, "What's the dividend yield?", "paid:a year:6;price:one share:150", "paid / price * 100", "%", "A huge yield often means the price just fell.")],
+  "stocks.short": [f(5, "What do you make on a short?", "sold:price you sold at:100;bought:price you paid back:80;qty:shares:10;fee:to borrow:15", "(sold - bought) * qty - fee", "₹", "Sell first, buy later. If it rises, this goes negative with no floor.")],
+  "stocks.beta": [f(6, "What return should this stock give?", "safe:risk-free:0.06;market:the market:0.12;beta:how jumpy:1.5", "safe + beta * (market - safe)", "", "You're paid for market risk, times how much of it you take.")],
+  "options.calls": [f(4, "What do you make on a call at the end?", "price:at the end:130;strike:fixed price:100;cost:you paid:12", "max(0, price - strike) - cost", "₹", "max(0, …) is the whole idea: you can walk away.")],
+  "options.puts": [f(4, "What do you make on a put at the end?", "price:at the end:70;strike:fixed price:100;cost:you paid:8", "max(0, strike - price) - cost", "₹", "Same shape as a call, flipped.")],
+  "options.parity": [f(7, "Find the put from the call. No interest.", "call:call price:12;stock:price now:100;strike:fixed price:105", "call - stock + strike", "₹", "If this ever breaks, someone gets free money, so it doesn't.")],
+  "options.greeks": [f(6, "How much does the option move?", "delta:sensitivity:0.6;move:in the stock:5", "delta * move", "₹", "Delta turns stock moves into option moves.")],
+  "accounts.income": [f(4, "What is the net profit?", "sales:total:500;costs:to run it:380;tax:paid:30", "sales - costs - tax", "₹", "Start at the top line, end at the bottom line.")],
+  "accounts.balance": [f(4, "What do the owners really have?", "owns:assets:900;owes:debts:550", "owns - owes", "₹", "That's equity. It can be negative.")],
+  "accounts.cash": [f(6, "What is the free cash flow?", "cash:from the business:120;spent:on machines:45", "cash - spent", "₹", "It's what the company could hand over without hurting itself.")],
+  "accounts.margins": [f(5, "How many must you sell to break even?", "fixed:rent and salaries:60000;price:each:50;cost:to make one:20", "fixed / (price - cost)", "", "Each sale pays off a little of the rent.")],
+  "accounts.returns": [f(5, "What is the return on equity?", "profit:a year:18;equity:owners' money:120", "profit / equity * 100", "%", "Check debt too. Borrowing can fake a high number.")],
+  "quant.ev": [f(2, "What is this bet worth on average?", "chance:to win:0.4;win:if you win:10;loss:if you lose:5", "chance * win - (1 - chance) * loss", "₹", "Every trade, every insurance policy and every game show is this line.")],
+  "quant.prob": [f(5, "Chance it happens at least once in many tries?", "chance:each time:0.1;tries:how many:10", "1 - (1 - chance)^tries", "", "Work out the chance it never happens, then flip it.")],
+  "quant.bayes": [f(7, "The alarm rang. What's the chance it's real?", "real:how common:0.01;hit:catches it:0.9;false:cries wolf:0.05", "real * hit / (real * hit + (1 - real) * false)", "", "True alarms over all alarms. Rare things make most alarms false.")],
+  "quant.stats": [f(5, "How unusual is this value, in standard deviations?", "x:today:12;mean:usual:8;sd:usual wobble:2", "(x - mean) / sd", "", "That's a z-score. Beyond 2 is worth a look.")],
+  "quant.sharpe": [f(4, "What is the Sharpe ratio?", "gain:a year:0.14;safe:risk-free:0.06;wobble:volatility:0.16", "(gain - safe) / wobble", "", "Reward above the safe rate, for each unit of wobble.")],
+  "quant.kelly": [f(5, "What share of your money should you bet?", "chance:to win:0.6;odds:won for each ₹1:1", "chance - (1 - chance) / odds", "", "If this is zero or less, don't play.")],
+  "quant.mm": [f(6, "Where do you set your buying price?", "fair:true value:100;width:between buy and sell:2;held:you own:10;lean:shift for each:0.1", "fair - held * lean - width / 2", "₹", "Hold too much, and you bid lower.")],
+  "quant.infer": [f(5, "How sure can you be the edge is real?", "edge:average gain:0.4;sd:wobble:5;days:tested:400", "edge / (sd / sqrt(days))", "", "That's the t-stat. Above 2 is a start, and more days help.")],
+  "economy.bonds": [f(4, "What's the current yield?", "coupon:paid a year:70;price:today:875", "coupon / price * 100", "%", "Price down, yield up. Always.")],
+  "economy.duration": [f(5, "How much does the bond's price move?", "price:today:1000;duration:sensitivity:6;rise:in rates:0.01", "-price * duration * rise", "₹", "Rates up 1%, price down about 6%.")],
+  "economy.cpi": [f(4, "What is inflation this year?", "before:basket last year:200;after:basket now:212", "(after - before) / before * 100", "%", "Same basket, new price.")],
+  "economy.fx": [f(3, "What does it cost at home?", "price:in dollars:10;rate:rupees for a dollar:85", "price * rate", "₹", "When the rate rises, everything imported does too.")],
+  "economy.credit": [f(5, "What loss should a lender expect?", "loan:lent:10000;chance:it isn't repaid:0.05;lost:share that's gone:0.6", "loan * chance * lost", "₹", "Lenders charge at least this much extra.")],
+  "risk.sizing": [f(3, "How many shares can you buy?", "risk:most you'll lose:1000;entry:buy at:100;stop:sell at:92", "risk / (entry - stop)", "", "Start from what you can lose. The size follows.")],
+  "risk.drawdown": [f(4, "How big was the fall?", "high:peak:120;low:bottom:90", "(1 - low / high) * 100", "%", "Measured from the top, because that's what people remember."), f(8, "What gain gets you back to even?", "fall:share lost:0.5", "(1 / (1 - fall) - 1) * 100", "%", "Lose half and you need to double.")],
+  "risk.leverage": [f(4, "How much leverage is this?", "own:your money:1000;borrowed:extra:4000", "(own + borrowed) / own", "×", "Five times the gain, and five times the loss."), f(7, "What fall wipes you out?", "times:leverage:5", "100 / times", "%", "At 5 times, a 20% dip ends it.")],
+  "crypto.supply": [f(5, "What is the whole coin worth?", "price:one coin:2;supply:coins out there:5000000", "price * supply", "₹", "A coin at ₹2 can be worth more than one at ₹2,000.")],
+  "crypto.tokens": [f(6, "How much are you diluted when new coins unlock?", "now:coins today:100;new:unlocking:25", "new / (now + new) * 100", "%", "Your share of the pie shrinks by this much.")],
+  "charts.average": [f(3, "Average of the last three prices?", "a:two days ago:10;b:yesterday:12;c:today:14", "(a + b + c) / 3", "₹", "Tomorrow the oldest one drops out. That's why it moves.")],
+  "charts.levels": [f(7, "How much reward for each rupee of risk?", "entry:buy at:100;target:sell at:115;stop:give up at:95", "(target - entry) / (entry - stop)", "×", "At 3 to 1 you can be wrong most of the time.")],
+  "startups.unit": [f(3, "What is a customer worth over time?", "month:profit each month:200;stay:months they stay:18", "month * stay", "₹", "That's lifetime value."), f(6, "How many times over do you earn back the cost of getting them?", "value:lifetime value:3600;cost:to win one:1200", "value / cost", "×", "Investors look for 3 or more.")],
+  "startups.runway": [f(2, "How many months until the money runs out?", "bank:cash:1200000;burn:lost each month:200000", "bank / burn", "", "Six months is an emergency. Start raising at nine.")],
+  "startups.value": [f(4, "What is the company worth after the round?", "raised:new money:2000000;share:they get:0.2", "raised / share", "₹", "That's post-money. Take away the raise for pre-money.")],
+  "startups.dilute": [f(4, "What do you own after the round?", "mine:before:0.6;sold:new shares' slice:0.2", "mine * (1 - sold)", "", "Everyone shrinks by the same amount. 60% becomes 48%.")],
+  "startups.growth": [f(4, "What is yearly revenue from subscriptions?", "users:paying:400;fee:each month:99", "users * fee * 12", "₹", "ARR is just this month, times twelve."), f(8, "How many months does a customer stay?", "churn:share leaving a month:0.05", "1 / churn", "", "5% leaving means 20 months on average.")],
+};
+export const TASKS: Record<string, Task[]> = {
+  "money.budget": [[12, "py", "p1"], [17, "py", "p4"]], "money.compound": [[10, "py", "p5"]], "money.loans": [[14, "py", "p7"]], "india.sip": [[12, "py", "p6"]], "india.tax": [[15, "py", "p8"]], "stocks.basics": [[12, "py", "p2"], [16, "py", "p3"]], "stocks.orders": [[15, "py", "p13"], [19, "py", "p23"]],
+  "charts.average": [[11, "py", "p11"]], "charts.momentum": [[10, "alpha", "a6"]], "charts.volume": [[12, "alpha", "a9"]], "charts.proof": [[14, "py", "p19"]],
+  "quant.ev": [[8, "py", "p14"]], "quant.prob": [[10, "py", "p17"]], "quant.bayes": [[12, "py", "p22"]], "quant.stats": [[8, "py", "p9"], [13, "py", "p10"], [18, "py", "p25"]], "quant.sharpe": [[9, "py", "p15"], [15, "alpha", "a10"]], "quant.corr": [[9, "py", "p18"], [14, "alpha", "a8"], [18, "alpha", "a11"]], "quant.kelly": [[10, "py", "p16"]], "quant.mm": [[13, "py", "p26"]], "quant.strategy": [[3, "alpha", "a1"], [7, "alpha", "a2"], [13, "py", "p19"], [19, "alpha", "a12"]], "quant.infer": [[9, "alpha", "a5"]],
+  "risk.sizing": [[9, "alpha", "a3"]], "risk.drawdown": [[12, "py", "p12"]], "risk.var": [[11, "py", "p21"]], "risk.exec": [[8, "alpha", "a4"], [14, "py", "p24"]], "risk.hedging": [[11, "alpha", "a7"]], "options.pricing": [[14, "py", "p20"]],
+};
+export function handsFor(skillId: string, level: number): Exercise[] {
+  const line = LINES[skillId]?.find((l) => l[0] === level), task = TASKS[skillId]?.find((t) => t[0] === level), out: Exercise[] = [];
+  if (line) { const [, q, vars, a, unit, why] = line; out.push({ t: "formula", q, vars, a, why, ...(unit ? { unit } : {}) }); }
+  if (task) out.push({ t: "code", lang: task[1], id: task[2], q: "Write it yourself", why: "You can come back to this one in the Lab any time." });
+  return out;
+}

@@ -28,8 +28,8 @@ function useGaze(on: boolean) {
   return ref;
 }
 
-export function Pip({ mood = "idle", size = 160, look, bust = false, gaze = true, className = "" }: {
-  mood?: Mood; size?: number; look?: PipLook; bust?: boolean; gaze?: boolean; className?: string;
+export function Pip({ mood = "idle", size = 160, look, bust = false, gaze = true, talking = false, className = "" }: {
+  mood?: Mood; size?: number; look?: PipLook; bust?: boolean; gaze?: boolean; /** Moves the mouth, as if speaking. */ talking?: boolean; className?: string;
 }) {
   const saved = useGame((s) => s.outfit), savedBody = useGame((s) => s.body);
   const o = look?.outfit ?? saved, b = look?.body ?? savedBody;
@@ -61,7 +61,7 @@ export function Pip({ mood = "idle", size = 160, look, bust = false, gaze = true
           <Eyes mood={mood} closed={closed} lid={fur.base} />
           <Brows mood={mood} />
           <g stroke={fur.dark} strokeWidth="2.6" strokeLinecap="round"><path d="M74 154 42 149M75 161 44 164M166 154l32-5M165 161l31 3" /></g>
-          <Mouth mood={mood} />
+          {talking ? <ellipse className="pip-say" cx="120" cy="158" rx="13" ry="10" fill="#8E2148" stroke={INK} strokeWidth="4" /> : <Mouth mood={mood} />}
           <path d="M120 131c7 0 11 3 11 7 0 5-6 9-11 9s-11-4-11-9c0-4 4-7 11-7Z" fill="#DC297C" /><ellipse cx="117" cy="135.5" rx="3.2" ry="1.8" fill="#fff" opacity=".7" />
           <Eyewear id={o.eyes} />
         </g>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { growth } from "../components/Fly";
 import { AnimatePresence, motion } from "motion/react";
 import { UNITS, questionsOf, unitOf, type Exercise, type Hue } from "../data/course";
 import { parseLevelId, trackOf } from "../tracks";
@@ -13,6 +14,7 @@ import { Bar, Btn, Count, IconBtn, Sheet, hueVars, pop } from "../components/ui"
 import { Bolt, Brain, Cheddar, Close, Heart, Star, Streak } from "../components/Icons";
 import { MarginCall } from "../components/MarginCall";
 import { AskPip } from "../components/AskPip";
+import { EnglishBtn } from "../i18n/Picker";
 import { buzz, confetti, play } from "../lib/juice";
 import { burst, shake } from "../components/Fx";
 import { Hero } from "../hero/Hero";
@@ -48,6 +50,7 @@ const YAY = ["Nice fill!", "Green candle!", "That's alpha.", "Textbook.", "Clean
 const NAY = ["Not quite.", "Red candle.", "Slipped.", "Close, but no."];
 
 export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () => void; onPaywall: () => void }) {
+  const [grow] = useState(growth);
   const { title, hue, cards } = useMemo(() => deal(run), []);
   const total = useMemo(() => questionsOf(cards.map((c) => c.ex)).length, [cards]);
   const [queue, setQueue] = useState(cards);
@@ -82,7 +85,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
     if (!ex || ex.t === "teach") return;
     const good = grade(ex, v);
     setOk(good); setSure(felt ?? null);
-    if (!card.retry) { stat.current.asked++; if (card.ref) tries.current.push({ key: keyOf(card.ref.lesson), right: good, sure: felt }); }
+    if (!card.retry && !(ex.t === "code" && !good)) { stat.current.asked++; if (card.ref) tries.current.push({ key: keyOf(card.ref.lesson), right: good, sure: felt }); }
     if (good) {
       const c = combo + 1;
       setCombo(c); setCleared((n) => n + 1);
@@ -95,7 +98,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
     } else {
       setCombo(0);
       // A game costs no heart and doesn't come back. The memory engine still hears about it.
-      if (ex.t === "play") { say.current = NAY[0]; play("tap"); return; }
+      if (ex.t === "play" || ex.t === "code") { say.current = ex.t === "code" ? "Saved for later" : NAY[0]; play("tap"); return; }
       if (card.ref) game.miss({ ...card.ref, sure: felt });
       if (risky) game.loseHeart();
       setQueue((q) => [...q, { ...card, key: q.length + 100, retry: true }]);
@@ -125,7 +128,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
   }, [ex, ok, at, queue, hp, plus]);
 
   const ready = !!ex && isReady(ex, ex.t === "slide" && value === null ? ex.start : value) && !(ex.t === "slide" && value === null);
-  const asksSure = gut && !!ex && ex.t !== "teach" && ex.t !== "swipe" && ex.t !== "match" && ex.t !== "play" && !card.retry;
+  const asksSure = gut && !!ex && ex.t !== "teach" && ex.t !== "swipe" && ex.t !== "match" && ex.t !== "play" && ex.t !== "code" && ex.t !== "formula" && !card.retry;
   const primary = () => {
     if (!ex) return;
     if (ex.t === "teach" || ok !== null) { if (ex.t === "teach") play("tap"); next(); }
@@ -133,7 +136,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
   };
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key !== "Enter" || result || broke || leaving || asking || (ex?.t === "play" && ok === null)) return;
+      if (e.key !== "Enter" || result || broke || leaving || asking || ((ex?.t === "play" || ex?.t === "code") && ok === null)) return;
       e.preventDefault(); primary();
     };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
@@ -143,15 +146,16 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
   if (result) return <Results result={result} run={run} title={title} right={stat.current.right} asked={stat.current.asked} tries={tries.current} hue={hue} onDone={onExit} />;
   if (!ex) return null;
 
-  const auto = ex.t === "swipe" || ex.t === "match" || ex.t === "play", playing = ex.t === "play" && ok === null, note = value && typeof value === "object" && "note" in value ? value.note : "";
+  const hands = ex.t === "play" || ex.t === "code", auto = ex.t === "swipe" || ex.t === "match" || hands, playing = hands && ok === null, note = value && typeof value === "object" && "note" in value ? value.note : "";
   const mood: Mood = ok === null ? (combo >= 3 ? "smug" : "think") : ok ? "happy" : "shock";
   return (
-    <motion.div className="lesson" style={hueVars(hue)} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 260, damping: 30 }}>
+    <motion.div className="lesson" style={hueVars(hue)} {...grow}>
       <header className="lesson-top">
         <IconBtn label="Leave lesson" onClick={() => (cleared || at ? setLeaving(true) : onExit())}><Close size={20} /></IconBtn>
         {boss
           ? <div className="boss-hp"><span>Grizz</span><Bar big value={hp / 100} color="var(--down)" label="Grizz's health" /></div>
           : <Bar big value={(cleared + queue.slice(0, at).filter((c) => c.ex.t === "teach").length) / Math.max(1, total + cards.filter((c) => c.ex.t === "teach").length)} color="var(--h)" label="Lesson progress" />}
+        <EnglishBtn />
         {risky && <motion.span key={hearts} className="hearts" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={pop}><Heart size={26} /><b className="num">{plus ? "∞" : hearts}</b></motion.span>}
       </header>
 
@@ -169,10 +173,10 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
             ) : (
               <>
                 <div className="ask">
-                  {ex.t === "play" ? null : boss
+                  {hands ? null : boss
                     ? <motion.div className="boss-face" key={hit?.n ?? "b"} animate={hit ? { x: [0, -12, 12, -7, 7, 0], rotate: [0, -6, 6, 0] } : ok === false ? { scale: [1, 1.2, 1] } : {}} transition={{ duration: 0.45 }}><Cast who="grizz" size={96} mad={ok === false} />{hit && <motion.b className={hit.crit ? "crit" : ""} initial={{ y: 0, opacity: 1, scale: 0.6 }} animate={{ y: -46, opacity: 0, scale: 1.3 }} transition={{ duration: 1 }}>{hit.crit ? "Crit " : ""}−{hit.dmg}</motion.b>}</motion.div>
                     : <div className="ask-hero"><Hero look={look} size={112} bust mood={mood} /></div>}
-                  <h1>{card.retry && <em>Once more</em>}{ex.t === "play" && <em>Now try it</em>}{ex.t === "swipe" ? (ex.l === "Myth" ? "Myth or legit?" : "Swipe your answer") : ex.t === "match" ? "Match the pairs" : ex.q}</h1>
+                  <h1>{card.retry && <em>Once more</em>}{hands && <em>Now try it</em>}{ex.t === "swipe" ? (ex.l === "Myth" ? "Myth or legit?" : "Swipe your answer") : ex.t === "match" ? "Match the pairs" : ex.q}</h1>
                 </div>
                 <ExerciseView ex={ex} value={value} ok={ok} locked={ok !== null} set={(v, go) => { setValue(v); if (go) submit(v); }} />
               </>
@@ -188,11 +192,11 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
             {ok !== null && ex.t !== "teach" && (
               <motion.div className="feedback" aria-live="polite" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} transition={{ type: "spring", stiffness: 380, damping: 32 }}>
                 <h2>{say.current}</h2>
-                {!ok && ex.t !== "match" && ex.t !== "play" && <p className="answer">Answer: <b>{answerText(ex)}</b></p>}
+                {!ok && ex.t !== "match" && !hands && <p className="answer">Answer: <b>{answerText(ex)}</b></p>}
                 <p>{note || ex.why}</p>
                 {sure === 2 && !ok && <p className="gut-note bad">You said certain. That's a blind spot, so it comes back in your next review.</p>}
                 {sure === 0 && ok && <p className="gut-note">Right, but you were guessing. It will come back so you can be sure.</p>}
-                {ex.t !== "play" && <button className="asklink" onClick={() => { play("squeak"); setAsking(true); }}><Pip bust size={34} gaze={false} /> {ok ? "Go deeper with Pip" : "Explain my mistake"}</button>}
+                {!hands && <button className="asklink" onClick={() => { play("squeak"); setAsking(true); }}><Pip bust size={34} gaze={false} /> {ok ? "Go deeper with Pip" : "Explain my mistake"}</button>}
               </motion.div>
             )}
           </AnimatePresence>

@@ -1,9 +1,9 @@
-import { isPlus, useGame } from "../store";
+import { capeOf, useGame } from "../store";
 
 export interface AppIcon { id: string; name: string; line: string; /** A badge to earn first, or "plus" for members. */ need?: string; }
 export const ICONS: AppIcon[] = [
-  { id: "classic", name: "The cape", line: "The original" },
-  { id: "sorbet", name: "Sorbet", line: "Soft and sweet" },
+  { id: "classic", name: "The mask", line: "The original" },
+  { id: "sorbet", name: "Bubblegum", line: "Loud and happy" },
   { id: "blueprint", name: "Blueprint", line: "For people with a plan" },
   { id: "green", name: "Green day", line: "Up and to the right" },
   { id: "night", name: "After hours", line: "Markets never sleep" },
@@ -11,9 +11,9 @@ export const ICONS: AppIcon[] = [
   { id: "comic", name: "Splash page", line: "Reach a 3-day streak", need: "streak3" },
   { id: "pip", name: "Pip", line: "Teach Pip 10 ideas", need: "teacher" },
   { id: "grizz", name: "Grizz", line: "Beat a Grizz boss fight", need: "boss" },
-  { id: "foil", name: "Blue Chip foil", line: "For members", need: "plus" },
+  { id: "foil", name: "Gold foil", line: "Gold Cape", need: "plus" },
 ];
-export const unlocked = (i: AppIcon, g: { badges: Record<string, number>; plusUntil: number }) => !i.need || (i.need === "plus" ? isPlus(g) : i.need in g.badges);
+export const unlocked = (i: AppIcon, g: { badges: Record<string, number>; plusUntil: number }) => !i.need || (i.need === "plus" ? capeOf(g) > 1 : i.need in g.badges);
 
 const href = (sel: string, to: string) => document.querySelector(sel)?.setAttribute("href", to);
 /** Swaps the tab icon, the home-screen icon and the manifest, so installing now uses this look. */

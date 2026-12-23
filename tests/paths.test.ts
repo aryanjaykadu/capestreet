@@ -1,0 +1,10 @@
+import { expect, it } from "vitest";
+import { PATHS, progressOf, type Facts } from "../src/paths/careers";
+import { ALPHA_TASKS, PY_TASKS } from "../src/paths/totals";
+import { CHALLENGES } from "../src/code/challenges";
+import { MISSIONS } from "../src/alpha/missions";
+import { SCENES } from "../src/data/scenes";
+import { TRACKS } from "../src/tracks";
+const none: Facts = { done: {}, code: 0, alphas: 0, signals: 0, rank: 900, trades: 0, closed: 0, stars: 0, cases: 0, acts: [], arena: 0 }, all: Facts = { done: Object.fromEntries(TRACKS.flatMap((t) => t.skills.flatMap((s) => Array.from({ length: 20 }, (_, i) => [`${s.id}:${i + 1}`, 1])))), code: 26, alphas: 12, signals: 3, rank: 1500, trades: 40, closed: 20, stars: 3, cases: 6, acts: SCENES.map((s) => s.id), arena: 30 };
+it("counts match the real tasks", () => { expect(PY_TASKS).toBe(CHALLENGES.length); expect(ALPHA_TASKS).toBe(MISSIONS.length); });
+it.each(PATHS.map((p) => [p.name, p] as const))("%s starts empty, can be finished, and points somewhere real", (_, p) => { const a = progressOf(p, none), b = progressOf(p, all); expect(a.at).toBe(0); expect(a.done).toBe(false); expect(a.share).toBeLessThan(0.16); expect(b.stages.flatMap((s) => s.needs).filter((n) => n.have < n.goal)).toEqual([]); expect(b.done).toBe(true); expect(b.share).toBe(1); for (const s of a.stages) for (const n of s.needs) { expect(n.goal).toBeGreaterThan(0); if (n.go.at === "level") expect(n.go.id).toMatch(/^[a-z]+\.[a-z]+:\d+$/); } expect(p.honest.length).toBeGreaterThan(80); });

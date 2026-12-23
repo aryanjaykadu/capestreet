@@ -8,7 +8,7 @@ export const ITEMS: Item[] = [
   { id: "party", slot: "head", name: "Bonus day hat", price: 120, line: "Comes once a year." },
   { id: "tophat", slot: "head", name: "Tycoon hat", price: 220, line: "You own a railroad now." },
   { id: "goldhorns", slot: "head", name: "Golden horns", price: 400, line: "Not cardboard. Probably." },
-  { id: "crown", slot: "head", name: "Blue Chip crown", price: 0, plus: true, line: "For members of the fund." },
+  { id: "crown", slot: "head", name: "Gold Cape crown", price: 0, plus: true, line: "Comes with the Gold Cape." },
   { id: "noeyes", slot: "eyes", name: "No glasses", price: 0, line: "20/20 hindsight." },
   { id: "round", slot: "eyes", name: "Analyst rounds", price: 60, line: "Adds 10 IQ points." },
   { id: "shades", slot: "eyes", name: "Bull run shades", price: 150, line: "The future's bright." },
@@ -63,8 +63,8 @@ export const BADGES: { id: string; name: string; line: string }[] = [
   { id: "streak7", name: "Weekly close", line: "Reach a 7-day streak" },
   { id: "boss", name: "Bear hunter", line: "Beat a Grizz boss fight" },
   { id: "trader", name: "On the floor", line: "Make 5 paper trades" },
-  { id: "larp", name: "In character", line: "Finish a LARP Room scene" },
-  { id: "legit", name: "Not a LARP", line: "Finish a scene under 25% bluff" },
+  { id: "act", name: "In character", line: "Finish a role-play scene" },
+  { id: "legit", name: "No bluff", line: "Finish a scene under 25% bluff" },
   { id: "forge", name: "Blacksmith", line: "Forge your own lesson" },
   { id: "dressed", name: "Dressed for it", line: "Own 3 wardrobe items you bought" },
   { id: "rich", name: "Big cheese", line: "Hold 500 cheddar" },
@@ -73,7 +73,7 @@ export const BADGES: { id: string; name: string; line: string }[] = [
   { id: "quant", name: "Honorary frog", line: "Beat the quant floor" },
 ];
 
-export type QuestKind = "xp" | "lesson" | "perfect" | "combo" | "trade" | "practice" | "larp";
+export type QuestKind = "xp" | "lesson" | "perfect" | "combo" | "trade" | "practice" | "act";
 export interface Quest { id: string; kind: QuestKind; goal: number; name: string; pay: number; }
 const QUESTS: Quest[] = [
   { id: "xp30", kind: "xp", goal: 30, name: "Earn 30 XP", pay: 15 },
@@ -93,10 +93,10 @@ export function questsFor(day: string): Quest[] {
   return [QUESTS[seed % 2], rest[i], rest[j]];
 }
 
-export const PRICES = { hearts: 60, stopLoss: 80, boost: 50, larp: 40, forge: 40 };
+export const PRICES = { hearts: 60, stopLoss: 80, boost: 50, act: 40, forge: 40 };
 export const PACKS = [
   { id: "wedge", name: "Wedge", cheddar: 300, usd: 1.99 },
   { id: "wheel", name: "Wheel", cheddar: 900, usd: 4.99 },
   { id: "vault", name: "Vault", cheddar: 2500, usd: 9.99 },
 ] as const;
-export const PLUS_USD = 4.99;
+

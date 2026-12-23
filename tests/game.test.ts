@@ -95,12 +95,12 @@ describe("progress and rewards", () => {
     expect(g().grant("cs_1", "pack", 300)).toBe(false);
   });
   it("one free AI session a day, then cheddar", () => {
-    expect(aiPrice(g(), "larp")).toBe(0);
-    expect(g().spendAi("larp")).toBe(true);
-    expect(aiPrice(g(), "larp")).toBe(40);
-    expect(g().spendAi("larp")).toBe(true);
+    expect(aiPrice(g(), "act")).toBe(0);
+    expect(g().spendAi("act")).toBe(true);
+    expect(aiPrice(g(), "act")).toBe(40);
+    expect(g().spendAi("act")).toBe(true);
     expect(g().cheddar).toBe(10);
-    expect(g().spendAi("larp")).toBe(false);
+    expect(g().spendAi("act")).toBe(false);
   });
 });
 

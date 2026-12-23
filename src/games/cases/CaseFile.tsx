@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { growth } from "../../components/Fly";
 import { AnimatePresence, motion } from "motion/react";
 import { Btn, Count, IconBtn, Segments, glide, pop } from "../../components/ui";
 import { Bolt, Check, Cheddar, Close } from "../../components/Icons";
@@ -19,13 +20,14 @@ const KIND = { doc: "Evidence", chart: "The numbers", guess: "Work it out", call
 const best = (c: Case) => c.scenes.reduce((n, s) => n + (s.t === "call" ? 20 : 10), 0);
 
 export function CaseFile({ c, onClose }: { c: Case; onClose: () => void }) {
+  const [grow] = useState(growth);
   const [at, setAt] = useState(-1), [trust, setTrust] = useState(0), [won, setWon] = useState<{ xp: number; cheddar: number; score: number } | null>(null), past = usePlay((s) => s.cases[c.id]), top = useRef<HTMLElement>(null);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [onClose]);
   useEffect(() => { top.current?.scrollTo(0, 0); }, [at]);
   const next = () => { play("tap"); if (at + 1 < c.scenes.length) return setAt(at + 1); const score = clamp(trust / best(c)); setWon({ ...scoreCase(c, score), score }); setAt(at + 1); play("win"); if (score > 0.7) confetti(1.2); };
   const s = c.scenes[at];
   return (
-    <motion.div className="play-stage" role="dialog" aria-modal="true" aria-label={c.title} style={artVars(c.hue)} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 260, damping: 30 }}>
+    <motion.div className="play-stage" role="dialog" aria-modal="true" aria-label={c.title} style={artVars(c.hue)} {...grow}>
       <header><IconBtn label="Close" tone="standard" onClick={onClose}><Close size={24} /></IconBtn>{s ? <div className="gm-pips" aria-label={`Scene ${at + 1} of ${c.scenes.length}`}>{c.scenes.map((_, i) => <i key={i} className={i < at ? "ok" : i === at ? "now" : ""} />)}</div> : <b>Case file</b>}<span className="trust"><small>Reputation</small><b className="num"><Count to={trust} /></b></span></header>
       <main ref={top}>
         <AnimatePresence mode="wait">

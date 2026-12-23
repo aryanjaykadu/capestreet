@@ -1,59 +1,17 @@
-/** Sound, haptics and confetti. All synthesised, no asset downloads. */
-let ctx: AudioContext | null = null;
-let volume = 0.6;
-let haptics = true;
+import { feel, setHaptics, type Feel } from "./haptics";
+import { setLevels, sound, type Sound } from "./sound";
+export type { Sound } from "./sound";
+export { startMusic, stopMusic } from "./sound";
+
+/** One place for sound, haptics and confetti. */
 let calm = false;
-export function setJuice(o: { volume: number; haptics: boolean; calm: boolean }) { volume = o.volume; haptics = o.haptics; calm = o.calm; }
-export const isCalm = () => calm || matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function tone(freq: number, at: number, len: number, type: OscillatorType = "sine", gain = 0.2, slideTo?: number) {
-  if (!ctx) return;
-  const t = ctx.currentTime + at;
-  const o = ctx.createOscillator(), g = ctx.createGain();
-  o.type = type;
-  o.frequency.setValueAtTime(freq, t);
-  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + len);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain * volume), t + 0.012);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-  o.connect(g).connect(ctx.destination);
-  o.start(t); o.stop(t + len + 0.02);
-}
-
-const SOUNDS = {
-  tap: () => tone(520, 0, 0.05, "triangle", 0.1),
-  tick: () => tone(880, 0, 0.025, "sine", 0.05),
-  right: () => { tone(660, 0, 0.12, "triangle", 0.2); tone(990, 0.08, 0.2, "triangle", 0.2); },
-  wrong: () => { tone(220, 0, 0.18, "sawtooth", 0.08, 150); tone(165, 0.1, 0.24, "triangle", 0.15, 110); },
-  coin: () => { tone(988, 0, 0.07, "square", 0.06); tone(1319, 0.07, 0.24, "square", 0.06); },
-  squeak: () => { tone(1300, 0, 0.08, "sine", 0.12, 1900); tone(1700, 0.09, 0.09, "sine", 0.1, 1200); },
-  win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.3, "triangle", 0.16)),
-  level: () => [392, 523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.34, "triangle", 0.18)),
-  bell: () => [0, 0.22, 0.44].forEach((d) => { tone(1568, d, 0.5, "sine", 0.12); tone(2350, d, 0.35, "sine", 0.05); }),
-  whoosh: () => { tone(240, 0, 0.16, "sine", 0.09, 760); tone(480, 0.03, 0.14, "triangle", 0.04, 1100); },
-  pow: () => { tone(150, 0, 0.16, "square", 0.09, 60); tone(700, 0, 0.07, "triangle", 0.14, 1500); tone(1180, 0.06, 0.16, "triangle", 0.1); },
-  growl: () => { tone(90, 0, 0.4, "sawtooth", 0.12, 60); tone(130, 0.05, 0.3, "square", 0.04, 70); },
-};
-export type Sound = keyof typeof SOUNDS;
+export function setJuice(o: { volume: number; music?: number; haptics: boolean; buzz?: number; calm: boolean }) { calm = o.calm; setLevels(o.volume, o.music ?? 0); setHaptics(o.haptics, o.buzz ?? 0.8); }
+export const isCalm = () => calm || (typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches);
 /** What each sound feels like in the hand. */
-const FEEL: Partial<Record<Sound, number | number[]>> = { tap: 9, tick: 5, right: [14, 40, 22], wrong: [42, 45, 42], coin: [8, 24, 8, 24, 14], win: [22, 46, 22, 46, 22, 46, 64], level: [16, 30, 16, 30, 16, 30, 16, 30, 90], bell: [30, 90, 30], growl: [70, 30, 70], whoosh: 12, pow: [10, 18, 46] };
-export function play(name: Sound) {
-  if (FEEL[name]) buzz(FEEL[name]);
-  if (volume <= 0) return;
-  try {
-    ctx ??= new AudioContext();
-    if (ctx.state === "suspended") void ctx.resume();
-    SOUNDS[name]();
-  } catch { /* no audio device */ }
-}
-let taptic: HTMLLabelElement | null = null;
-/** Android vibrates through the Vibration API. iPhones have none, but toggling a native switch gives a real taptic tick. */
-export function buzz(pattern: number | number[] = 8) {
-  if (!haptics || navigator.userActivation?.hasBeenActive === false) return;
-  if ("vibrate" in navigator) { navigator.vibrate(pattern); return; }
-  if (!taptic) { taptic = document.createElement("label"); taptic.style.display = "none"; taptic.innerHTML = '<input type="checkbox" switch>'; taptic.setAttribute("aria-hidden", "true"); document.head.append(taptic); }
-  taptic.click();
-}
+const FEEL: Partial<Record<Sound, Feel>> = { tap: "tap", tick: "tick", on: "on", off: "off", open: "tick", close: "tick", right: "right", wrong: "wrong", coin: "coin", drop: "tick", win: "win", level: "level", bell: "select", growl: "growl", whoosh: "tap", pop: "pop", slam: "slam", slice: "pop", pow: "slam", charge: "rise", burst: "slam", star: "press", squeak: "select" };
+export function play(name: Sound) { const f = FEEL[name]; if (f) feel(f); sound(name); }
+/** A haptic by name, or a short buzz in milliseconds. */
+export const buzz = (f: Feel | number | number[] = 8) => feel(Array.isArray(f) ? "pop" : f);
 
 const COLORS = ["#D6246E", "#2F62D9", "#F0AE1B", "#0B7A8A", "#22834E", "#E0561F"];
 export function confetti(power = 1) {

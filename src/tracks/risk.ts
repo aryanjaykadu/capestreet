@@ -1,7 +1,7 @@
 import { N1, N2, PCT, PCT1, PCT2, SH, USD, USD2, X1, X2, ask, bd, m, nn, pc, pk, slides, taps, type TrackDef } from "./kit";
 
 export const risk: TrackDef = {
-  id: "risk", name: "Crypto and risk", line: "Survive first, then get rich.", hue: "butter", icon: "shield",
+  id: "risk", name: "Risk", line: "Survive first, then get rich.", hue: "butter", icon: "shield",
   skills: [
     {
       id: "risk.sizing", name: "Position sizing", line: "How much to put on.",

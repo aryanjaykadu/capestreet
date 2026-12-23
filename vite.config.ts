@@ -40,7 +40,13 @@ function apiDev(): Plugin {
   };
 }
 
+/** Our JSX runtime is part of the app. If Vite bundled it as a dependency, it would get its own copy of the chosen language. */
+function ownRuntime(): Plugin {
+  const ours = (id: string) => id.startsWith("@i18n/");
+  return { name: "capestreet-own-runtime", enforce: "post", configResolved(c) { const all = [c.optimizeDeps, ...Object.values(c.environments ?? {}).map((e) => e.optimizeDeps)]; for (const o of all) if (o?.include) o.include = o.include.filter((id) => !ours(id)); } };
+}
+
 export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ["STRIPE_"]));
-  return { plugins: [react(), apiDev()], server: { port: 5173 } };
+  return { plugins: [react({ jsxImportSource: "@i18n" }), ownRuntime(), apiDev()], resolve: { alias: { "@i18n": `${import.meta.dirname.replace(/\\/g, "/")}/src/i18n` } }, server: { port: 5173 }, worker: { format: "es" } };
 });

@@ -1,6 +1,7 @@
 import { memo, useId, type ReactNode } from "react";
 import { isCalm } from "../lib/juice";
 import { EMBLEM, INK, darker, lighter, lum, mix } from "./art";
+import { Hat } from "./Hats";
 import type { HeroLook } from "./types";
 import "./hero.css";
 
@@ -66,8 +67,8 @@ export const Hero = memo(function Hero({ look, size = 160, bust, mood = "idle", 
   );
 });
 
-interface Ctx extends HeroLook { id: string; url: (n: string) => string; }
-const HEAD = "M200 58 C262 58 304 102 304 160 C304 216 260 249 200 249 C140 249 96 216 96 160 C96 102 138 58 200 58Z";
+export interface Ctx extends HeroLook { id: string; url: (n: string) => string; }
+export const HEAD = "M200 58 C262 58 304 102 304 160 C304 216 260 249 200 249 C140 249 96 216 96 160 C96 102 138 58 200 58Z";
 const TORSO = "M160 234 C146 238 141 262 143 288 C144 306 148 318 151 326 L249 326 C252 318 256 306 257 288 C259 262 254 238 240 234Z";
 
 /* Cape ------------------------------------------------------------------ */
@@ -185,7 +186,7 @@ const Blob = ({ c, fill }: { c: number[][]; fill: string }) => <><g>{c.map(([x, 
 const ring = (cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, n: number, r: number) => Array.from({ length: n }, (_, i) => { const a = ((a0 + ((a1 - a0) * i) / (n - 1)) * Math.PI) / 180; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a), r + (i % 2) * r * 0.14]; });
 const LOCS = [[94, 118, 82, 212], [104, 98, 96, 232], [114, 92, 112, 246]];
 
-function HairBack({ g }: { g: Ctx }) {
+export function HairBack({ g }: { g: Ctx }) {
   const f = g.url("hair"), d = darker(g.hair, 0.35);
   switch (g.hairStyle) {
     case "curtain": return <Two><path d="M112 96 C82 150 92 190 86 220 C82 236 74 240 66 242 C78 252 92 250 98 244 C98 256 92 262 88 266 C104 268 118 260 122 250 C124 258 122 264 120 268 C134 264 142 254 144 242 L160 150Z" fill={d} /></Two>;
@@ -202,7 +203,7 @@ function HairBack({ g }: { g: Ctx }) {
   }
 }
 
-function HairFront({ g }: { g: Ctx }) {
+export function HairFront({ g }: { g: Ctx }) {
   const f = g.url("hair");
   const S = ({ d }: { d: string }) => <path d={d} fill={f} />;
   switch (g.hairStyle) {
@@ -226,7 +227,7 @@ function HairFront({ g }: { g: Ctx }) {
 }
 
 /* Face ------------------------------------------------------------------ */
-function Face({ g, mood }: { g: Ctx; mood: Mood }) {
+export function Face({ g, mood }: { g: Ctx; mood: Mood }) {
   const warm = mix(g.skin, "#D9536F", 0.55), deep = mix(g.skin, "#5A2030", 0.62);
   const m = mood === "happy" ? "laugh" : mood === "shock" ? "oh" : mood === "smug" ? "smirk" : mood === "think" ? "small" : g.mouth;
   const lip = { ...line, stroke: INK, strokeWidth: 5.5 };
@@ -244,19 +245,20 @@ function Face({ g, mood }: { g: Ctx; mood: Mood }) {
   );
 }
 
-function Eyes({ g, mood }: { g: Ctx; mood: Mood }) {
+export function Eyes({ g, mood }: { g: Ctx; mood: Mood }) {
   const e = mood === "happy" ? "happy" : mood === "shock" ? "wide" : g.eyes;
   const c = g.eyeColor ?? "#3B2A26", look = mood === "think" ? -3 : 0;
   const Eye = ({ x, side }: { x: number; side: -1 | 1 }) => {
     if (e === "happy" || (e === "wink" && side === 1)) return <path d={`M${x - 15} 172 C${x - 8} 158 ${x + 8} 158 ${x + 15} 172`} {...line} strokeWidth="6.5" />;
     if (e === "dot" || e === "wink" || e === "lash") return <g><ellipse cx={x} cy={166 + look} rx="10" ry="15" fill={INK} stroke="none" /><circle cx={x + 3.6} cy={160 + look} r="4" fill="#fff" stroke="none" /><circle cx={x - 3.4} cy={173 + look} r="2" fill="#fff" stroke="none" opacity=".75" /><path d={`M${x - 20} 160 C${x - 12} 145 ${x + 12} 145 ${x + 20} 160`} {...line} strokeWidth="4.5" />{e === "lash" && <path d={`M${x + side * 20} 160 l${side * 9} -7 M${x + side * 15} 153 l${side * 8} -9`} {...line} strokeWidth="4" />}</g>;
+    if (e === "pie") return <path d={`M${x} ${166 + look} L${x + 13} ${150 + look} C${x + 6} ${142 + look} ${x - 13} ${144 + look} ${x - 13} ${166 + look} C${x - 13} ${190 + look} ${x + 13} ${190 + look} ${x + 13} ${166 + look} C${x + 13} ${162 + look} ${x + 13} ${162 + look} ${x + 12} ${158 + look}Z`} fill={INK} stroke="none" />;
     const h = e === "wide" ? 20 : e === "focus" ? 12 : 16;
     return <g><path d={e === "focus" ? `M${x - 21} 163 C${x - 10} 157 ${x + 10} 157 ${x + 21} 163 C${x + 16} 180 ${x - 16} 180 ${x - 21} 163Z` : `M${x - 21} 170 C${x - 14} ${166 - h} ${x + 14} ${166 - h} ${x + 21} 170 C${x + 14} ${170 + h * 0.8} ${x - 14} ${170 + h * 0.8} ${x - 21} 170Z`} fill="#fff" strokeWidth="4" /><circle cx={x} cy={167 + look} r={e === "wide" ? 9 : 10.500} fill={c} stroke={darker(c, 0.5)} strokeWidth="2.5" /><circle cx={x} cy={167 + look} r="5" fill={INK} stroke="none" /><circle cx={x + 4} cy={162 + look} r="3.6" fill="#fff" stroke="none" />{e !== "wide" && <path d={e === "focus" ? `M${x - 23} 164 C${x - 10} 155 ${x + 10} 155 ${x + 23} 164` : `M${x - 23} 170 C${x - 15} 147 ${x + 15} 147 ${x + 23} 170 l${side * 5} -7`} {...line} strokeWidth="6" />}</g>;
   };
   return <g className="hero-eyes"><Eye x={155} side={-1} /><Eye x={245} side={1} /></g>;
 }
 
-function Brows({ g, mood }: { g: Ctx; mood: Mood }) {
+export function Brows({ g, mood }: { g: Ctx; mood: Mood }) {
   const c = g.hairStyle === "hijab" || g.hairStyle === "bald" ? "#3A2A2E" : darker(g.hair, 0.32);
   const b = mood === "shock" ? "worried" : g.brows, up = mood === "shock" ? -8 : mood === "think" ? -4 : 0;
   const d = b === "arch" ? "M132 139 C142 122 158 121 176 133" : b === "fierce" ? "M130 126 C146 127 162 132 178 143" : b === "worried" ? "M132 138 C146 133 162 127 174 122" : "M132 136 C144 126 160 126 175 133";
@@ -264,7 +266,7 @@ function Brows({ g, mood }: { g: Ctx; mood: Mood }) {
   return <g transform={`translate(0 ${up})`}><path d={d} {...line} stroke={c} strokeWidth={w} /><g transform={`${flip} ${mood === "smug" || mood === "think" ? "translate(0 -7)" : ""}`}><path d={d} {...line} stroke={c} strokeWidth={w} /></g></g>;
 }
 
-function Facial({ g }: { g: Ctx }) {
+export function Facial({ g }: { g: Ctx }) {
   const c = g.hairStyle === "bald" || g.hairStyle === "hijab" ? "#3A2A2E" : darker(g.hair, 0.15);
   if (g.facial === "beard") return <path d="M94 166 C106 206 130 200 152 200 C176 196 190 202 200 202 C210 202 224 196 248 200 C270 200 294 206 306 166 V262 H94Z M170 210 C170 236 230 236 230 210 C214 204 186 204 170 210Z" fillRule="evenodd" fill={c} />;
   if (g.facial === "stubble") return <path d="M96 176 C112 208 140 200 160 200 C186 197 214 197 240 200 C260 200 288 208 304 176 V262 H96Z" fill={c} opacity=".2" />;
@@ -274,7 +276,7 @@ function Facial({ g }: { g: Ctx }) {
 }
 
 /* Glasses and extras ---------------------------------------------------- */
-function Glasses({ g }: { g: Ctx }) {
+export function Glasses({ g }: { g: Ctx }) {
   const c = g.glassesColor, lens = g.url("lens");
   const Frame = ({ d, w = 7, fill = lens }: { d: string; w?: number; fill?: string }) => <><path d={d} fill={fill} strokeWidth={w + 4} /><path d={d} fill="none" stroke={c} strokeWidth={w} /><path d={d} fill="none" stroke="#fff" strokeWidth="1.6" opacity=".55" /></>;
   const Shine = () => <Two><path d="M127 158 C129 149 134 143 141 139" {...line} stroke="#fff" strokeWidth="5" opacity=".75" /><path d="M172 194 C178 191 182 187 185 181" {...line} stroke="#fff" strokeWidth="3" opacity=".45" /></Two>;
@@ -290,7 +292,7 @@ function Glasses({ g }: { g: Ctx }) {
   }
 }
 
-function Extra({ g }: { g: Ctx }) {
+export function Extra({ g }: { g: Ctx }) {
   const t = g.url("trim");
   switch (g.extra) {
     case "crown": return <g transform="translate(200 40) rotate(-6)"><path d="M-46 18 L-54 -26 L-26 -6 L0 -38 L26 -6 L54 -26 L46 18 C16 26 -16 26 -46 18Z" fill="#F0C55E" /><path d="M-43 6 C-16 14 16 14 43 6" {...line} stroke="#C98F2B" strokeWidth="4" /><circle cx="0" cy="0" r="6" fill="#D9536F" strokeWidth="3.500" /><path d="M-40 -8 L-38 4" {...line} stroke="#fff" strokeWidth="4" opacity=".7" /></g>;
@@ -298,6 +300,6 @@ function Extra({ g }: { g: Ctx }) {
     case "cap": return <g><path d="M92 112 C92 58 138 26 204 28 C268 30 310 64 308 112 C250 94 150 94 92 112Z" fill={g.capeColor} /><path d="M92 112 C150 92 250 92 308 112 C330 116 350 124 356 138 C300 128 190 116 112 128 C98 126 92 120 92 112Z" fill={darker(g.capeColor, 0.2)} /><circle cx="202" cy="28" r="6" fill={t} strokeWidth="4" /><g transform="translate(200 72) scale(1.1)"><path d={EMBLEM[g.emblem]} fillRule="evenodd" fill="#FFF6DC" stroke="none" /></g><path d="M118 82 C130 60 150 48 170 44" {...line} stroke="#fff" strokeWidth="5" opacity=".4" /></g>;
     case "flower": return <g transform="translate(288 82) rotate(14)">{[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx="0" cy="-16" rx="11" ry="14" fill="#F3A8C0" strokeWidth="4.500" transform={`rotate(${a})`} />)}<circle r="9" fill="#F3D27A" strokeWidth="4" /></g>;
     case "ticker": return <g><path d="M92 118 C130 92 270 92 308 118 L306 138 C268 112 132 112 94 138Z" fill="#2E2643" strokeWidth="5" /><path d="M112 121 L128 112 L140 118 L156 104 L172 112 L190 100 L206 110 L224 101 L242 112 L258 106 L272 117 L288 114" {...line} stroke="#7FD6B0" strokeWidth="4" /></g>;
-    default: return null;
+    default: return <Hat g={g} />;
   }
 }

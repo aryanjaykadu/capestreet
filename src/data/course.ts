@@ -17,10 +17,14 @@ export type Exercise =
   | { t: "build"; q: string; lead: string; tiles: string[]; a: string[]; why: string }
   | { t: "tap"; q: string; candles: Candle[]; level?: number; a: number; why: string }
   | { t: "num"; q: string; a: number; tol?: number; pre?: string; post?: string; why: string }
+  /** One line of maths, built from named pieces and checked against many sets of numbers. */
+  | { t: "formula"; q: string; vars: [name: string, means: string, eg: number][]; a: string; unit?: "₹" | "%" | "×"; why: string }
+  /** A Python challenge or a trading signal to write. Skipping it costs nothing. */
+  | { t: "code"; lang: "py" | "alpha"; id: string; q: string; why: string }
   /** A hands-on game. Always the last card of a level, so older saved mistakes still point at the right question. */
   | { t: "play"; game: GameId; skill: string; level: number; seed: number; q: string; why: string };
 
-export type Hue = "pink" | "blue" | "butter" | "magenta" | "mint" | "lilac" | "navy";
+export type Hue = "pink" | "blue" | "butter" | "magenta" | "mint" | "lilac" | "navy" | "ember" | "violet" | "lime" | "teal" | "plum";
 
 export interface Lesson { id: string; title: string; ex: Exercise[]; }
 export interface Unit { id: string; title: string; line: string; hue: Hue; key: string[]; lessons: Lesson[]; }

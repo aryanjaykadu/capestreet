@@ -8,13 +8,20 @@ import { options } from "./options";
 import { quant } from "./quant";
 import { economy } from "./economy";
 import { risk } from "./risk";
+import { india } from "./india";
+import { crypto } from "./crypto";
+import { charts } from "./charts";
+import { accounts } from "./accounts";
+import { startups } from "./startups";
+import { mindset } from "./mindset";
+import { handsFor } from "./hands";
 
 export interface Skill { id: string; name: string; line: string; levels: number; real?: string; }
 export interface Track { id: string; name: string; line: string; hue: Hue; icon: string; skills: Skill[]; }
 export interface Level { id: string; title: string; ex: Exercise[]; }
 
 export const LEVELS_PER_SKILL = 20;
-const DEFS: TrackDef[] = [money, stocks, options, quant, economy, risk];
+const DEFS: TrackDef[] = [money, india, stocks, charts, options, accounts, quant, economy, risk, crypto, startups, mindset];
 const SKILLS = new Map<string, SkillDef>(DEFS.flatMap((t) => t.skills.map((s) => [s.id, s] as const)));
 
 export const TRACKS: Track[] = DEFS.map(({ skills, ...t }) => ({ ...t, skills: skills.map(({ id, name, line, real }) => ({ id, name, line, real, levels: LEVELS_PER_SKILL })) }));
@@ -72,6 +79,7 @@ export function buildLevel(skillId: string, level: number, seed = 0): Level {
   const soft = take(r.mix([...myths, ...glossary(s.terms), ...s.facts]), concepts), hard = take(s.gens, total - soft.length);
   // Alternate ideas and arithmetic so no level feels like a worksheet.
   while (soft.length || hard.length) { if (soft.length) ex.push(soft.shift()!); if (hard.length) ex.push(hard.shift()!); }
+  ex.push(...handsFor(skillId, lv));
   const game = gameFor(skillId, lv);
   if (game) ex.push({ t: "play", game, skill: skillId, level: lv, seed, q: ASK[game], why: "This one lives in Play too, with longer and harder rounds." });
   return { id: `${skillId}:${lv}`, title: levelTitle(skillId, lv), ex };

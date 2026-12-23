@@ -1,6 +1,8 @@
 # Cape Street
 
-![Cape Street heroes](public/og.png)
+![Cape Street](public/og.png)
+
+**Role-play it until you're not pretending.**
 
 Everyone in finance is wearing a costume. Cape Street hands you one, then makes you earn it. Turn a photo into a comic-book hero, learn money, stocks, options and quant, trade live prices with practice money, and bluff your way through scenes that show you exactly what you don't know yet.
 
@@ -12,7 +14,7 @@ Most learning apps ask one thing: did you get it right? Cape Street asks a secon
 
 In finance, being wrong costs less than being wrong and certain. So before you see an answer you tap *Guessing*, *Fairly sure* or *Certain*, and the app tracks the gap between how you feel and how you do. Then it works on closing that gap.
 
-- **Mind.** A memory model works out which of the 60 skills you'd still get right today, draws what happens if you stop, and plans each review for just before you forget. Answers you were certain about and got wrong come back first. After 100 answers it compares your first 50 with your latest 50, and only says you've improved when luck can't explain it.
+- **Mind.** A memory model works out which of the 96 skills you'd still get right today, draws what happens if you stop, and plans each review for just before you forget. Answers you were certain about and got wrong come back first. After 100 answers it compares your first 50 with your latest 50, and only says you've improved when luck can't explain it.
 - **Teach Pip.** Explain an idea in your own words to a mouse who believes whatever you tell him. A model trained for this app decides if your explanation holds up, and which idea you mixed it up with. Then Pip sits an exam using what you taught him.
 - **The Call.** Put a number on a real market move, then real prices settle it. You're scored against a coin that always says 50%, so being loud doesn't help and being honest does.
 - **Find my level.** Up to 20 questions place you in a track. Lucky guesses don't count, because the check asks how sure you were.
@@ -21,19 +23,35 @@ In finance, being wrong costs less than being wrong and certain. So before you s
 
 - **Hero studio.** Drop in a photo and a face model running in your browser builds a matching hero. The photo is never uploaded. Then change the hair, eyes, glasses, suit, cape, emblem and more.
 - **Your page, your way.** Ten widgets to add, drag and drop on the home page. The question widget can float over your other windows in Chrome and Edge, and two widgets pin to the Windows 11 widgets board when you install from Edge.
-- **App icons.** Ten to choose from. Some have to be earned.
-- **Learn.** Six tracks (money, stocks, options, quant, economy, risk) with over a thousand levels. Every lesson ends with a game you play with your hands. Questions are generated from templates and the answers are worked out in code, not by a language model. The Tower is a story mode with seven bosses.
-- **Play.** Twenty mini games, each built around one idea: fill an order book, shape a candle, balance an options position on a tightrope, run a central bank, spot the scam text. A new challenge every day.
+- **Legends.** Play as Sherlock Holmes, Birbal, the Monkey King, Captain Nemo and other classic characters whose stories are out of copyright, all drawn from scratch. An "Old film" switch turns the whole app into a 1920s reel.
+- **App icons.** Ten versions of the winking mask. Some have to be earned.
+- **Profiles.** Everyone who shares a device gets their own progress, with an optional lock that uses the device's face, fingerprint or PIN. Cloud sign-in (email code, Google, Apple) switches on with a Supabase project.
+- **Languages.** Menus and buttons in English, Hindi, Hinglish and Spanish. Where the browser has its own on-device translator, lessons can be translated too, with the English one tap away.
+- **Sound and touch.** Every sound and all the music is synthesised. Android gets vibration patterns with real strength levels.
+- **Refill.** Out of hearts? Wait, practise, spend cheddar, or watch a 15-second ad.
+- **iPhone.** A SwiftUI app with Apple's Liquid Glass, Core Haptics and a widget, in [`ios/`](ios).
+- **A street that's alive.** The Learn page is a hand-painted 2D cartoon city. The sky follows the clock on your wall, and the weather follows how you play: hit your goal and there's a rainbow or fireworks, lose your streak and it rains, run out of hearts and a storm rolls in.
+- **A way in worth watching.** A short film, your age, your hero, then a 30-second game that teaches inflation and compounding before you've read a word.
+- **Ask Pip.** Tap and ask any money question out loud, in English or Hindi. Pip answers out loud, the words light up as he says them, and he keeps listening for your next question.
+- **Learn.** You fly down a street where every building is a course and every window is a level. Twelve courses, 96 skills and 1,920 levels: money, money in India, stocks, charts, options, company accounts, quant, economy, risk, crypto, startups and money psychology. Questions are generated from templates and the answers are worked out in code, not by a language model. Every lesson ends with a game you play with your hands. The Tower is a story mode with seven bosses.
+- **Play.** Thirty-two mini games, each built around one idea: fly through the right answer, slice your spending, mine a block and catch the forger, stack a leverage tower, buy on the beat, find the lie in a balance sheet. A new challenge every day.
 - **Case files.** Six real collapses, from Barings and Enron to Satyam and Silicon Valley Bank. Read the evidence, stake your reputation on a decision, then find out what happened.
 - **Trade.** Paper trading in 16 currencies, with 152 Indian companies, US and world shares, funds, crypto, currencies, gold and oil, and a search that covers every exchange the price source knows.
   - A live heat map, movers and indexes for each market.
   - Market, limit and stop orders, targets and stops that cancel each other, same-day trades, regular monthly buys and price alerts.
   - Real charges: Indian transaction tax, stamp duty, GST and depository fees, so practice costs what the real thing costs.
   - A portfolio with your return against the Nifty or S&P 500, a split by sector and country, dividends and share splits, a check-up that points to the lesson you need, and a spreadsheet export.
+- **Ranked.** Get matched with a stranger, answer the same seven questions, and climb from Bronze to Legend. Seasons last a month. Matches run over public relays, so neither player sees the other's address, and nobody can type a message. If no one's around in time, you play a bot for half the points.
+- **Alpha lab.** Write a trading signal such as `rank(-delta(close, 5))` and test it on 60 made-up companies over four years. The last year stays hidden until you're done, so you find out if you fooled yourself. Twelve missions, 23 operators, and a run on real shares.
+- **Python lab.** Real Python with NumPy-style arrays, running on your device and offline. 26 graded challenges, from a loan payment to pricing an option.
+- **Code where it helps.** Lessons mix in one-line formulas you tap together from level 2, then Python and signals in the higher levels. Skipping a code task costs nothing.
+- **Founder.** Run a startup for 24 months: price it, hire, raise money, and try not to run out of cash.
+- **Career paths.** Quant engineer, stock trader or founder. Each step is ticked off by work you did, with notes on what the app can't teach you.
 - **Lab.** An options strategy builder with Greeks, Monte Carlo runs, backtests on real price history, a Kelly bet sizer, a market-making game and a portfolio optimiser.
 - **Role play.** Pitch a stock to a bear, survive a quant interview or defend a trade to the risk desk. A coach on your device quotes your weak line back to you, moves the bluff meter and sends you to the level that fixes it.
 - **Squad.** Add a friend with a code. Your heroes chat, share trades and fight quiz duels, browser to browser.
-- **Blue Chip.** The premium tier, with a 7-day trial that needs no card, and Stripe Checkout once a key is set.
+- **Capes.** Learning is free. Red Cape, Gold Cape and Cosmic Cape take the limits off, with a 7-day Gold trial that needs no card. Stripe Checkout switches on once a key is set.
+- **Safe for children.** Under 13 there are no ads, no buying, no chat and no online account, and hearts never run out. A grown-up can set a daily time limit and decide whether Pip may listen.
 
 ## Where the AI is
 
@@ -43,8 +61,9 @@ There is no API key and no AI server. Every model is open source and runs inside
 | --- | --- |
 | Photo to hero | MediaPipe face landmarks and segmentation read the photo. It is never uploaded. |
 | Judging your explanations | **Cape Judge** (14 MB), trained for this app. More below. |
-| Understanding what you said | MiniLM (`all-MiniLM-L6-v2`, 23 MB) turns text into meaning. It helps the role-play coach compare your answer with good and weak ones, and finds lessons for any topic you type. |
-| Talking back | Qwen3 1.7B (984 MB, optional) runs on your graphics chip through WebLLM. It speaks for the role-play characters and explains your wrong answers as Pip, and code checks its sums before you see them. Needs WebGPU. |
+| Understanding what you said | MiniLM (`all-MiniLM-L6-v2`, 23 MB) turns text into meaning. It helps the Role play coach compare your answer with good and weak ones, and finds lessons for any topic you type. |
+| Ask Pip | 71 money words written by hand in English and Hindi, plus every term in the lessons, so the common answers are right first time and work offline. Sums are worked out in code. Qwen3 adds longer answers for people 13 and over, if it's awake. Speech uses the browser's own voices and recognition, on the device where the browser supports that. |
+| Talking back | Qwen3 1.7B (984 MB, optional) runs on your graphics chip through WebLLM. It speaks for the Role play characters and explains your wrong answers as Pip, and code checks its sums before you see them. Needs WebGPU. |
 
 Reviews are planned by FSRS, the open-source memory model behind Anki, through `ts-fsrs`.
 
@@ -63,6 +82,8 @@ It started from Microsoft's `xtremedistil-l6-h256` (MIT) and was fine-tuned on s
 
 It's strict on purpose, so it turns away about one good answer in five. When it does, you can tell Pip you were right.
 
+On 56 fresh answers about the six newer courses, which it never trained on, it accepted 24 of 28 right ones and turned away 26 of 28 wrong ones.
+
 What to keep in mind: the training and test answers were written with the help of a language model, not collected from students. Real people will phrase things in ways it hasn't met, and we haven't measured that yet. The data, training and scoring scripts are in [`training/`](training).
 
 **The language model never keeps score.** A small model can sound sure and be wrong, so a rule-based coach sets the bluff score and picks the quotes, and lesson answers are worked out in code. The model only gets to do the talking. Without it, everything still works with written lines.
@@ -77,16 +98,31 @@ npm test
 
 No keys needed. The only server code fetches market prices, and Stripe Checkout switches on if you add a test key as `STRIPE_SECRET_KEY`.
 
+## Optional extras
+
+Everything works without these. Each one switches on when you set it.
+
+| Setting | What it adds |
+| --- | --- |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Cloud accounts and sync. Run [`cloud/schema.sql`](cloud/schema.sql) once in the Supabase SQL editor. |
+| `VITE_ADSENSE_CLIENT` | Google's rewarded ads for web games, in place of Cape Street's own. |
+| `STRIPE_SECRET_KEY` | Payments. |
+
 ## Deploy
 
 Import the repo into [Vercel](https://vercel.com/new). That's all.
 
 ## Honest limits
 
-- Progress, heroes and chats are saved in the browser. There are no accounts. You can save a backup file in Settings and restore it on another device. Friends and chats aren't in it.
-- Home screen widgets on iPhone and Android need a native app, so there aren't any. The Windows ones need Edge.
+- Progress, heroes and chats are saved in the browser. Profiles live on the device unless cloud sign-in is set up. You can save a backup file in Settings and restore it on another device. Friends and chats aren't in it.
+- The iPhone app has to be built on a Mac or by GitHub's, and needs an Apple Developer account for the App Store. Android has no native app yet, so it has no home screen widget. The Windows widgets need Edge.
+- Lessons are written in English. We tried small open translation models and dropped them, because they got finance words wrong.
 - Squad connects browsers directly, so friends you accept can see your network address. Messages wait until both of you are online.
 - Stock prices come from an unofficial Yahoo Finance endpoint, refresh every 15 seconds and can be a few minutes late. Crypto is live.
+- Real Indian share prices in Trade and the Alpha lab are recent. SEBI has rules on using recent market prices for education and virtual trading, so get legal advice and a licensed feed before running this as a business.
+- Ranked needs both players online, and the relays are run by volunteers. Results are checked by the two players' devices, not by a server.
+- The newest screens (Ranked, the two code labs, Founder, Career paths and Legends) are in English only for now.
+- The Alpha lab's companies are invented, with patterns planted in them. A signal that works there may not work on real shares.
 - Waiting orders, regular buys and alerts only run while Cape Street is open.
 - Trading charges use the rates published in 2026. Real brokers differ, and the tax figure is an estimate.
 - The weekly board is made of game characters, not other people.
@@ -95,4 +131,4 @@ Import the repo into [Vercel](https://vercel.com/new). That's all.
 
 ## Stack
 
-React, TypeScript, Vite, Google's Material 3 Expressive (`@material/web`), Material UI, Motion, Zustand, WebGL, WebLLM, Transformers.js, ONNX Runtime, ts-fsrs, MediaPipe, Lightweight Charts, Trystero and Vercel Functions. All characters, icons, sounds and music are made in code. Built with Claude Code running Claude Opus 5.6 with parallel agents.
+React, TypeScript, Vite, Google's Material 3 Expressive (`@material/web`), Material UI, Motion, Zustand, WebGL, WebLLM, Transformers.js, ONNX Runtime, ts-fsrs, MediaPipe, Lightweight Charts, Trystero, Nostr relays, MicroPython and Vercel Functions. All characters, icons, sounds and music are made in code. Built with Claude Code running Claude Opus 5.6 with parallel agents.

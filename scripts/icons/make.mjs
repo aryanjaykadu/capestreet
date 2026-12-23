@@ -23,5 +23,9 @@ for (const { id, round, full, safe } of icons) {
   // Each look has its own manifest. The app id stays the same, so the browser sees one app with a new icon.
   await writeFile(id === "classic" ? "public/manifest.webmanifest" : `${out}/${id}.webmanifest`, JSON.stringify({ ...manifest, icons }, null, 2) + "\n");
 }
+// The iPhone app uses the same drawing at 1024 pixels: normal, dark and one-colour.
+const { draw: big } = { draw: (id) => icons.find((i) => i.id === id).full }, set = "ios/CapeStreet/Assets.xcassets/AppIcon.appiconset";
+await mkdir(set, { recursive: true });
+for (const [file, svg] of [["light", big("classic")], ["dark", big("night").replace(/M64 126h28/, "M78 116v18").replace(/M148 126h28/, "M142 134l20-21 20 21")], ["tinted", big("classic").replace(/#FFD23F|#FFA51F/g, "#1c1c1e").replace(/#17122B/g, "#d8d8dc").replace(/stroke="#fff"/g, 'stroke="#1c1c1e"')]]) await shot(svg, 1024, `../../${set}/${file}.png`);
 await browser.close();
 console.log(`${icons.length} icons drawn`);

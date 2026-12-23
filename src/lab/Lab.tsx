@@ -11,10 +11,16 @@ import { KellyLab } from "./Kelly";
 import { MarketMaker } from "./MarketMaker";
 import { Portfolio } from "./Portfolio";
 import { Arena } from "./Arena";
+import { AlphaLab } from "../alpha/AlphaLab";
+import { CodeLab } from "../code/CodeLab";
+import { Founder } from "../founder/Founder";
 import "./lab.css";
 
 const S = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const SIMS: { id: SimId; name: string; say: string; tag: string; tone: string; art: ReactNode; Body: () => ReactNode }[] = [
+  { id: "alpha", name: "Alpha lab", say: "Write a trading signal. Test it on four years in a blink.", tag: "Write code", tone: "lilac", Body: AlphaLab, art: <g {...S} stroke="var(--art)" strokeWidth="6"><path d="M96 22C74 22 74 62 50 62C32 62 26 50 26 40S32 18 50 18C74 18 74 58 98 58" /></g> },
+  { id: "python", name: "Python lab", say: "Real Python, with 26 challenges.", tag: "Write code", tone: "butter", Body: CodeLab, art: <g {...S} stroke="var(--art)" strokeWidth="6"><path d="M40 20L18 40L40 60M80 20L102 40L80 60" /><path d="M68 14L52 66" opacity=".5" /></g> },
+  { id: "founder", name: "Founder", say: "Run a startup for 24 months. Don't run out of cash.", tag: "Game", tone: "mint", Body: Founder, art: <g {...S} stroke="var(--art)" strokeWidth="6"><path d="M60 8C74 20 76 36 72 52H48C44 36 46 20 60 8Z" /><path d="M48 44L34 58V66L49 60M72 44L86 58V66L71 60" /><path d="M56 64V72M64 64V72" opacity=".5" /></g> },
   { id: "options", name: "Options lab", say: "Build a trade and watch time eat it.", tag: "Real prices", tone: "blue", Body: OptionsLab, art: <g {...S} strokeWidth="5"><path d="M4 52H116" stroke="var(--art)" strokeWidth="2.5" opacity=".35" /><path d="M6 68H52L112 14" stroke="var(--art)" /><path d="M6 65C44 63 62 46 112 10" stroke="var(--art)" strokeDasharray="1 9" opacity=".7" /><circle cx="69" cy="52" r="7" fill="var(--card)" stroke="var(--art)" strokeWidth="4" /></g> },
   { id: "monte", name: "Monte Carlo", say: "See 5,000 futures for one plan.", tag: "Simulated", tone: "pink", Body: MonteCarlo, art: <g {...S} strokeWidth="3.5" stroke="var(--art)"><path d="M6 60C34 52 40 30 62 34S92 8 114 6" opacity=".45" /><path d="M6 60C30 58 48 44 66 46S96 26 114 28" strokeWidth="6" /><path d="M6 60C28 66 44 52 64 58S96 48 114 50" opacity=".55" /><path d="M6 60C28 62 46 68 66 68S96 72 114 70" opacity=".35" /></g> },
   { id: "backtest", name: "Backtester", say: "Try a trading rule on real history.", tag: "Real prices", tone: "lilac", Body: Backtest, art: <g {...S} stroke="var(--art)"><rect x="80" y="4" width="36" height="70" rx="8" fill="var(--art)" stroke="none" opacity=".16" /><path d="M6 62L24 54L38 58L56 40L72 44L90 26L114 30" strokeWidth="3" opacity=".45" /><path d="M6 62L24 50L38 48L56 28L72 24L90 30L114 12" strokeWidth="6" /></g> },
@@ -40,7 +46,7 @@ export function Lab() {
         </motion.div>
       ) : (
         <motion.div key="hub" className="page lab" {...move}>
-          <header className="page-head"><div><h1>Quant lab</h1><p>Working models to poke, break and learn from.</p></div><div className="lab-count" aria-label={`${done} of ${SIMS.length} done today`}><b className="num">{done}/{SIMS.length}</b><small>today</small></div></header>
+          <header className="page-head"><div><h1>Lab</h1><p>Write code, run companies and break things safely.</p></div><div className="lab-count" aria-label={`${done} of ${SIMS.length} done today`}><b className="num">{done}/{SIMS.length}</b><small>today</small></div></header>
           <div className="lab-hub">{SIMS.map((s) => (
             <motion.button key={s.id} className={`lab-tile ${s.tone}`} whileHover={{ y: -4 }} whileTap={{ scale: 0.97 }} onClick={() => go(s.id)}>
               <svg className="lab-art" viewBox="0 0 120 78" aria-hidden="true">{s.art}</svg>

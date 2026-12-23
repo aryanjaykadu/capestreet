@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { growth } from "../components/Fly";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { buzz, play } from "../lib/juice";
@@ -21,6 +22,7 @@ export function StockLayer() {
 const close = () => { play("tap"); useDesk.setState({ stock: "" }); };
 
 function Stock({ s }: { s: string }) {
+  const [grow] = useState(growth);
   const { acc, cur, marks } = useAccount(), q = useFeed((f) => f.quotes[s]), missing = useFeed((f) => f.missing.includes(s)), per = useFeed((f) => f.perUsd), stream = useFeed((f) => f.stream);
   const it = listing(s), peers = useMemo(() => (it?.g ? LISTINGS.filter((l) => l.k === it.k && l.g === it.g && l.s !== s).slice(0, 5) : []), [s]);
   useLiveFeed([s, ...peers.map((p) => p.s)]);
@@ -31,7 +33,7 @@ function Stock({ s }: { s: string }) {
   const trade = (side: Side) => useDesk.setState({ ticket: { sym: s, side } }), move = q ? q.price - q.prevClose : 0, buyFee = q && acc?.fees ? charges(s, "buy", 1e5, false, minor(q.currency)[0] !== cur) : [];
   const short_ = mine.length > 0 && mine.every((k) => acc!.pos[k].qty < 0);
   return (
-    <motion.div className="tr-stock" role="dialog" aria-modal="true" aria-label={name} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 280, damping: 32 }}>
+    <motion.div className="tr-stock" role="dialog" aria-modal="true" aria-label={name} {...grow}>
       <header><IconBtn label="Back" tone="standard" onClick={close}><Back size={24} /></IconBtn><b>{short(s)}</b>{q && <IconBtn label="Set a price alert" tone="standard" pressed={alerts.length > 0} onClick={() => setBell(true)}><Bell on={alerts.length > 0} /></IconBtn>}<StarBtn s={s} /></header>
       <main><div className="tr-cols">
         <div className="tr-col">

@@ -11,3 +11,9 @@ src/trade/dev.*
 tests/zz_*
 # Python caches
 __pycache__
+
+# iPhone app: made by `npm run ios` and xcodegen
+ios/CapeStreet/www/
+ios/Widget/words.json
+ios/*.xcodeproj
+ios/**/Info.plist

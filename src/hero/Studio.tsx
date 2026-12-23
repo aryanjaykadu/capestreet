@@ -13,10 +13,12 @@ import { HoloCard } from "./HoloCard";
 import { PhotoSheet } from "./PhotoSheet";
 import { cardPng } from "./savePng";
 import { canWear, useHero } from "./store";
+import { Chibi } from "./Chibi";
+import { HATS, LEGENDS } from "./legends";
 import { BACKGROUNDS, BROWS, CAPES, EMBLEMS, EXTRAS, EYES, EYE_COLORS, FABRICS, FACIAL, GLASSES, HAIR_COLORS, HAIR_STYLES, METALS, MOUTHS, POSES, SKINS, SUITS, randomLook, type HeroLook, type Opt, type Suit } from "./types";
 
 export { HoloCard } from "./HoloCard";
-type TabId = "suit" | "hair" | "face" | "gear";
+type TabId = "legend" | "suit" | "hair" | "face" | "gear";
 
 function Swatches({ label, value, list, onPick }: { label: string; value: string; list: string[]; onPick: (c: string) => void }) {
   const own = !list.some((c) => c.toLowerCase() === value.toLowerCase());
@@ -45,7 +47,7 @@ function Slide({ label, value, onChange }: { label: string; value: number; onCha
 }
 
 export function Studio() {
-  const { look, name, owned, set, rename, suitUp, buySuit } = useHero();
+  const { look, name, owned, set, rename, suitUp, buySuit, become } = useHero();
   const g = useGame(), nav = useNav();
   const [tab, setTab] = useState<TabId>("suit"), [photo, setPhoto] = useState(false), [buying, setBuying] = useState<Suit | null>(null);
   const [mood, setMood] = useState<Mood>("idle"), [undo, setUndo] = useState<HeroLook | null>(null), [saving, setSaving] = useState(false);
@@ -90,8 +92,9 @@ export function Studio() {
 
         <section className="card hero-panel">
           <label className="hero-name"><span>Codename</span><input value={name} maxLength={22} onChange={(e) => rename(e.target.value)} placeholder="Captain Compound" autoComplete="off" spellCheck={false} /></label>
-          <Segments id="hero-tab" value={tab} onChange={setTab} options={[{ id: "suit", label: "Suit" }, { id: "hair", label: "Hair" }, { id: "face", label: "Face" }, { id: "gear", label: "Gear" }]} />
+          <Segments id="hero-tab" value={tab} onChange={setTab} options={[{ id: "legend", label: "Legends" }, { id: "suit", label: "Suit" }, { id: "hair", label: "Hair" }, { id: "face", label: "Face" }, { id: "gear", label: "Gear" }]} />
           <motion.div key={tab} className="hero-fields" initial={isCalm() ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }}>
+            {tab === "legend" && <div className="hero-field"><h3>Straight out of old stories</h3><div className="hero-legends">{LEGENDS.map((l) => { const mine = !l.price || owned.includes(`legend:${l.id}`), on = look.extra === l.look.extra, worn = { ...look, ...l.look }; return <button key={l.id} aria-pressed={on} disabled={!mine && g.cheddar < l.price} onClick={() => { setUndo(look); if (become(l.id)) { play(mine ? "pop" : "coin"); buzz("select"); cheer("happy", 1200); if (!mine) confetti(0.5); } }}><Chibi look={worn} pose="hover" size={84} /><span><b>{l.name}</b><small>{l.from}</small><i>{l.line}</i></span>{on ? <em className="hero-tag"><Check size={14} /></em> : !mine && <em className="hero-tag"><Price n={l.price} size={15} /></em>}</button>; })}</div><p className="muted">These tales belong to everyone now. The drawings are ours.</p></div>}
             {tab === "suit" && <>
               <div className="hero-field"><h3>Suits</h3><div className="hero-suits" role="group" aria-label="Suits">
                 {SUITS.map((s) => { const ok = canWear(s.id, owned), on = look.suit === s.id; return (
@@ -123,7 +126,7 @@ export function Studio() {
             {tab === "gear" && <>
               <Thumbs label="Glasses" list={GLASSES} value={look.glasses} draw={(glasses) => bust({ glasses })} onPick={(glasses) => pick({ glasses })} />
               {!["none", "mask"].includes(look.glasses) && <Swatches label="Frame color" value={look.glassesColor} list={METALS} onPick={(glassesColor) => pick({ glassesColor })} />}
-              <Thumbs label="Extras" list={EXTRAS} value={look.extra} draw={(extra) => bust({ extra })} onPick={(extra) => pick({ extra })} />
+              <Thumbs label="Extras" list={[...EXTRAS, ...HATS.filter((h) => LEGENDS.some((l) => l.look.extra === h.id && (!l.price || owned.includes(`legend:${l.id}`))))]} value={look.extra} draw={(extra) => bust({ extra })} onPick={(extra) => pick({ extra })} />
               <Thumbs label="Cape" list={CAPES} value={look.cape} draw={(cape) => <Hero look={{ ...look, cape }} size={72} still />} onPick={(cape) => pick({ cape })} />
               <Swatches label="Cape color" value={look.capeColor} list={FABRICS} onPick={(capeColor) => pick({ capeColor })} />
               <Thumbs label="Pose" list={POSES} value={look.pose ?? "stand"} draw={(pose) => <Hero look={{ ...look, pose }} size={72} still />} onPick={(pose) => pick({ pose })} />

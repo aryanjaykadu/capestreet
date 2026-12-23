@@ -14,7 +14,7 @@ describe("the games", () => {
   it("every skill has a game and every game teaches a skill", () => {
     for (const s of skills) { expect(gamesFor(s).length, s).toBeGreaterThan(0); for (let lv = 1; lv <= 20; lv++) expect(GAMES.some((g) => g.id === gameFor(s, lv))).toBe(true); }
     for (const g of GAMES) { expect(skillsFor(g.id).length, g.id).toBeGreaterThan(0); expect(skillsFor(g.id).every((s) => skills.includes(s)), g.id).toBe(true); expect(ASK[g.id].length).toBeGreaterThan(5); expect(TRACKS.some((t) => t.id === g.track)).toBe(true); }
-    expect(GAMES).toHaveLength(20); expect(new Set(GAMES.map((g) => g.id)).size).toBe(20);
+    expect(GAMES).toHaveLength(32); expect(new Set(GAMES.map((g) => g.id)).size).toBe(32);
   });
   it("a level ends with a game for its own skill", () => { const l = buildLevel("options.greeks", 3), last = l.ex.at(-1)!; expect(last.t === "play" && last.game).toBe("tightrope"); });
 

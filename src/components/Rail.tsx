@@ -1,9 +1,9 @@
 import { questsFor } from "../data/items";
-import { dayKey, isPlus, streakNow, useGame } from "../store";
+import { capeOf, dayKey, isPlus, streakNow, useGame } from "../store";
 import { useNav } from "../nav";
 import { confetti, play } from "../lib/juice";
 import { Pip } from "./Pip";
-import { Bolt, Chest, Chip, Shield, Streak } from "./Icons";
+import { Bolt, Chest, Cape, Shield, Streak } from "./Icons";
 import { Bar, Btn, Price } from "./ui";
 import { rivals } from "../lib/rivals";
 import { Cast } from "./Cast";
@@ -40,7 +40,7 @@ export function DailyChest() {
   return (
     <div className="quest">
       <span className={`chest ${opened ? "" : "chest-ready"}`}><Chest size={34} /></span>
-      <div><b>Daily chest</b><p className="muted">{opened ? "Back tomorrow" : isPlus(g) ? "Double cheddar inside" : "Free cheddar, every day"}</p></div>
+      <div><b>Daily chest</b><p className="muted">{opened ? "Back tomorrow" : ["Free cheddar, every day", "Double cheddar inside", "Double cheddar inside", "Triple cheddar inside"][capeOf(g)]}</p></div>
       <Btn small tone={opened ? "white" : "accent"} disabled={opened} onClick={() => { const n = g.openDailyChest(); if (n) { play("coin"); confetti(0.5); toast({ toast: `The chest had ${n} cheddar in it.` }); } }}>{opened ? "Opened" : "Open"}</Btn>
     </div>
   );
@@ -53,7 +53,7 @@ export function SideRail() {
     <aside className="rail">
       <section className="card"><h2>Today</h2><Quests /></section>
       <section className="card"><h2>The desk</h2><p className="muted">Weekly XP against Pip's coworkers</p><Board rows={board} /></section>
-      {!isPlus(g) && <section className="card promo"><Pip bust size={88} gaze={false} look={{ outfit: { ...g.outfit, head: "crown" }, body: g.body }} mood="smug" /><div><h2>Blue Chip</h2><p>Unlimited hearts and live orders.</p><Btn small tone="blue" onClick={() => nav.open({ paywall: true })}><Chip size={20} /> See plans</Btn></div></section>}
+      {!isPlus(g) && <section className="card promo"><Pip bust size={88} gaze={false} look={{ outfit: { ...g.outfit, head: "crown" }, body: g.body }} mood="smug" /><div><h2>Get a cape</h2><p>Unlimited hearts, more live orders and new suits.</p><Btn small tone="blue" onClick={() => nav.open({ paywall: true })}><Cape size={20} /> See the capes</Btn></div></section>}
     </aside>
   );
 }

@@ -1,3 +1,4 @@
+import { PERKS, endOf, type Cape } from "./data/capes";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { FREE_ITEMS, ITEMS, PRICES, itemById, levelOf, questsFor, type QuestKind, type Slot } from "./data/items";
@@ -17,12 +18,12 @@ export const dayKey = (t = Date.now()) => {
 export const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 
 export type PaletteId = "sorbet" | "blueberry" | "magenta" | "pistachio" | "butter" | "own";
-export interface LarpRecord { scene: string; title: string; bluff: number; at: number; }
+export interface ActRecord { scene: string; title: string; bluff: number; at: number; }
 /** A question someone got wrong. `seed` rebuilds a freshly made one, and `sure` is how confident they were. */
 export interface MistakeRef { lesson: string; i: number; seed?: number; sure?: Sure; }
 /** Enough to compare your latest answers with your first ones for a long time. About 35 kB. */
 const KEEP_GUT = 1000;
-export interface Settings { palette: PaletteId; /** The hue behind the "own" palette, 0 to 360. */ own: number; mode: "auto" | "light" | "dark"; volume: number; haptics: boolean; calm: boolean; goal: number; /** Ask how sure you are before each answer. */ gut: boolean; icon: string; }
+export interface Settings { palette: PaletteId; /** The hue behind the "own" palette, 0 to 360. */ own: number; mode: "auto" | "light" | "dark"; volume: number; /** Music in games, 0 to 1. */ music: number; haptics: boolean; /** How strong haptics feel, 0 to 1. */ buzz: number; /** The app's language. */ lang: string; /** Which design the app wears. */ skin: "auto" | "material" | "glass"; calm: boolean; goal: number; /** Ask how sure you are before each answer. */ gut: boolean; icon: string; /** The sky a Cosmic Cape holder has chosen: an hour, or nothing for the real one. */ sky?: number; /** Black and white, like a 1920s cartoon. */ film?: boolean; air?: "clear" | "rain" | "snow"; }
 
 interface Data {
   onboarded: boolean; fund: string; why: string;
@@ -35,7 +36,8 @@ interface Data {
   chestDay: string;
   owned: string[]; outfit: Record<Slot, string>; body: { ears: number; horns: number; cheeks: number };
   settings: Settings;
-  plusUntil: number; plusVia: "" | "trial" | "stripe"; trialUsed: boolean; claimed: string[];
+  /** Which cape, and until when. */ cape: Cape; plusUntil: number; plusVia: "" | "trial" | "stripe"; trialUsed: boolean; claimed: string[];
+  /** Under 13: no ads, no buying, no chat. `cap` is a daily limit in minutes a grown-up can set, 0 for none. */ kid: boolean; cap: number; more: { day: string; n: number }; used: { day: string; n: number }; ears: boolean;
   badges: Record<string, number>;
   mistakes: MistakeRef[];
   /** How well each skill is sticking, what Pip has been taught, and confidence against results. */
@@ -44,8 +46,10 @@ interface Data {
   /** The tiles on the Learn page, in order. */
   widgets: string[];
   book: Book; market: Market; missions: string[];
-  larps: LarpRecord[]; forged: Lesson[];
-  ai: { day: string; larp: number; forge: number };
+  acts: ActRecord[]; forged: Lesson[];
+  ai: { day: string; act: number; forge: number };
+  /** Ads watched for a reward today. */
+  ads: { day: string; n: number };
 }
 
 export interface FinishResult { xp: number; cheddar: number; levelUp: number | null; streakUp: boolean; streak: number; badges: string[]; heart: boolean; }
@@ -63,7 +67,7 @@ interface Actions {
   buyItem: (id: string) => boolean;
   wear: (id: string) => void;
   startTrial: () => boolean;
-  grant: (session: string, kind: string, cheddar: number) => boolean;
+  grant: (session: string, kind: string, cheddar: number, cape?: 1 | 2 | 3) => boolean;
   miss: (m: MistakeRef) => void;
   fixed: (m: MistakeRef) => void;
   /** Files one sitting's first tries into memory. */
@@ -78,9 +82,9 @@ interface Actions {
   closeCalls: (settled: Call[]) => void;
   doTrade: (side: "buy" | "sell", sym: string, qty: number, price: number) => boolean;
   claimMission: (id: string, pay: number) => void;
-  spendAi: (kind: "larp" | "forge") => boolean;
-  refundAi: (kind: "larp" | "forge", paid: boolean) => void;
-  addLarp: (r: LarpRecord) => string[];
+  spendAi: (kind: "act" | "forge") => boolean;
+  refundAi: (kind: "act" | "forge", paid: boolean) => void;
+  addAct: (r: ActRecord) => string[];
   addForged: (l: Lesson) => void;
   /** Pay out XP and cheddar from any part of the app. `quest` bumps a daily quest. */
   reward: (r: { xp?: number; cheddar?: number; quest?: QuestKind; badge?: string }) => void;
@@ -95,15 +99,21 @@ export const fresh = (): Data => ({
   quest: { day: "", got: {}, claimed: [] }, chestDay: "",
   owned: [...FREE_ITEMS], outfit: { head: "horns", eyes: "noeyes", neck: "tie", fur: "sky", back: "office" },
   body: { ears: 50, horns: 50, cheeks: 50 },
-  settings: { palette: "sorbet", own: 300, mode: "light", volume: 0.6, haptics: true, calm: false, goal: 30, gut: true, icon: "classic" },
-  plusUntil: 0, plusVia: "", trialUsed: false, claimed: [],
+  settings: { palette: "sorbet", own: 300, mode: "light", volume: 0.6, music: 0.3, haptics: true, buzz: 0.8, lang: "en", skin: "auto", calm: false, goal: 30, gut: true, icon: "classic" },
+  cape: 0, plusUntil: 0, plusVia: "", trialUsed: false, claimed: [], kid: false, cap: 0, more: { day: "", n: 0 }, used: { day: "", n: 0 }, ears: false,
   badges: {}, mistakes: [], mem: {}, taught: {}, gut: [], calls: [],
   widgets: ["ask", "recall", "goal", "call", "idea", "gut", "pip", "market"],
   book: newBook(), market: newMarket(), missions: [],
-  larps: [], forged: [], ai: { day: "", larp: 0, forge: 0 },
+  acts: [], forged: [], ai: { day: "", act: 0, forge: 0 }, ads: { day: "", n: 0 },
 });
 
-export const isPlus = (s: Pick<Data, "plusUntil">, now = Date.now()) => s.plusUntil > now;
+type Worn = Pick<Data, "plusUntil"> & Partial<Pick<Data, "cape" | "kid">>;
+/** A Cosmic Cape covers everyone on the device, so it's kept outside any one person's save. */
+const FAMILY = "capestreet-family"; let family = 0; try { family = Number(localStorage.getItem(FAMILY)) || 0; } catch { /* private mode */ }
+const cover = (until: number) => { family = Math.max(family, until); try { localStorage.setItem(FAMILY, String(family)); } catch { /* private mode */ } };
+/** The cape someone is wearing right now. Members from before there were tiers wear Gold, and under-13s get Red for free. */
+export const capeOf = (s: Worn, now = Date.now()): Cape => Math.max(s.plusUntil > now ? s.cape || 2 : 0, family > now ? 2 : 0, s.kid ? 1 : 0) as Cape;
+export const isPlus = (s: Worn, now = Date.now()) => capeOf(s, now) > 0;
 
 /** Hearts refill by the clock, so the live number is worked out rather than stored. */
 export function heartsNow(s: Pick<Data, "hearts" | "heartsAt">, now = Date.now()) {
@@ -202,7 +212,7 @@ export const useGame = create<Data & Actions>()(
         openDailyChest: () => {
           const s = get();
           if (s.chestDay === dayKey()) return 0;
-          const pay = (20 + Math.floor(Math.random() * 21)) * (isPlus(s) ? 2 : 1);
+          const pay = (20 + Math.floor(Math.random() * 21)) * PERKS[capeOf(s)].chest;
           set({ chestDay: dayKey(), cheddar: s.cheddar + pay });
           return pay;
         },
@@ -240,22 +250,23 @@ export const useGame = create<Data & Actions>()(
         },
         wear: (id) => set((s) => {
           const item = itemById(id);
-          return s.owned.includes(id) || (item.plus && isPlus(s)) ? { outfit: { ...s.outfit, [item.slot]: id } } : s;
+          return s.owned.includes(id) || (item.plus && capeOf(s) > 1) ? { outfit: { ...s.outfit, [item.slot]: id } } : s;
         }),
 
         startTrial: () => {
           const s = get();
-          if (s.trialUsed || isPlus(s)) return false;
-          set({ trialUsed: true, plusUntil: Date.now() + TRIAL_MS, plusVia: "trial" });
+          if (s.trialUsed || s.kid || capeOf(s) > 1) return false;
+          set({ trialUsed: true, cape: 2, plusUntil: Date.now() + TRIAL_MS, plusVia: "trial" });
           return true;
         },
-        grant: (session, kind, cheddar) => {
+        grant: (session, kind, cheddar, cape = 2) => {
           const s = get();
           if (s.claimed.includes(session)) return false;
           set({
             claimed: [...s.claimed, session], cheddar: s.cheddar + cheddar,
-            ...(kind === "plus" ? { plusUntil: Math.max(Date.now(), s.plusUntil) + 31 * 86_400_000, plusVia: "stripe" as const } : {}),
+            ...(kind === "plus" ? { cape, plusUntil: endOf(Date.now(), { cape: s.plusUntil > Date.now() ? s.cape || 2 : 0, until: s.plusUntil }, cape, s.plusVia === "stripe"), plusVia: "stripe" as const } : {}),
           });
+          if (kind === "plus" && cape === 3) cover(get().plusUntil);
           return true;
         },
 
@@ -305,21 +316,21 @@ export const useGame = create<Data & Actions>()(
 
         spendAi: (kind) => {
           const s = get();
-          const ai = s.ai.day === dayKey() ? s.ai : { day: dayKey(), larp: 0, forge: 0 };
+          const ai = s.ai.day === dayKey() ? s.ai : { day: dayKey(), act: 0, forge: 0 };
           const free = isPlus(s) || ai[kind] < 1;
           if (!free && s.cheddar < PRICES[kind]) return false;
           set({ ai: { ...ai, [kind]: ai[kind] + 1 }, cheddar: free ? s.cheddar : s.cheddar - PRICES[kind] });
           return true;
         },
         refundAi: (kind, paid) => set((s) => ({ ai: { ...s.ai, [kind]: Math.max(0, s.ai[kind] - 1) }, cheddar: s.cheddar + (paid ? PRICES[kind] : 0) })),
-        addLarp: (r) => {
+        addAct: (r) => {
           const s = get();
           const today = dayKey();
           set({
-            larps: [r, ...s.larps].slice(0, 20), xp: s.xp + 25, cheddar: s.cheddar + 15,
-            daily: { ...s.daily, [today]: (s.daily[today] ?? 0) + 25 }, quest: bump(s.quest, { xp: 25, larp: 1 }),
+            acts: [r, ...s.acts].slice(0, 20), xp: s.xp + 25, cheddar: s.cheddar + 15,
+            daily: { ...s.daily, [today]: (s.daily[today] ?? 0) + 25 }, quest: bump(s.quest, { xp: 25, act: 1 }),
           });
-          return award(["larp", ...(r.bluff < 25 ? ["legit"] : [])]);
+          return award(["act", ...(r.bluff < 25 ? ["legit"] : [])]);
         },
         addForged: (l) => { set((s) => ({ forged: [l, ...s.forged].slice(0, 12) })); award(["forge"]); },
         reward: ({ xp = 0, cheddar = 0, quest, badge }) => {
@@ -330,12 +341,12 @@ export const useGame = create<Data & Actions>()(
         reset: () => set(fresh()),
       };
     },
-    { name: "capestreet-v1", merge: (saved, now) => { const v = (saved ?? {}) as Partial<typeof now>; return { ...now, ...v, settings: { ...now.settings, ...v.settings } }; } },
+    { name: "capestreet-v1", merge: (saved, now) => { const v = (saved ?? {}) as Partial<typeof now>, isActs = (x: unknown): x is ActRecord[] => Array.isArray(x) && x.length > 0 && typeof x[0] === "object" && x[0] !== null && "bluff" in x[0] && "scene" in x[0]; /* Role-play scenes were saved under another name once. */ return { ...now, ...v, acts: v.acts ?? Object.values(v).find(isActs) ?? [], ai: { ...now.ai, ...v.ai }, settings: { ...now.settings, ...v.settings } }; } },
   ),
 );
 
 /** What the next AI session costs right now: 0 when it's free. */
-export function aiPrice(s: Pick<Data, "ai" | "plusUntil">, kind: "larp" | "forge") {
+export function aiPrice(s: Pick<Data, "ai"> & Worn, kind: "act" | "forge") {
   if (isPlus(s)) return 0;
   return s.ai.day === dayKey() && s.ai[kind] >= 1 ? PRICES[kind] : 0;
 }

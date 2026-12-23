@@ -1,7 +1,8 @@
 import { useEffect, useMemo } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { dayKey, isPlus, useGame } from "../store";
+import { PERKS } from "../data/capes";
+import { capeOf, dayKey, useGame } from "../store";
 import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";
 import { getEvents, getHistory, getQuotes, isCrypto, streamCrypto, type Quote } from "./feed";
@@ -51,8 +52,8 @@ export const useTrade = create<TradeState>()(persist((set, get) => {
   return {
     accounts: [], active: "", watch: DEFAULT_WATCH, tokens: { day: "", used: 0, extra: 0 }, known: {}, alerts: [],
     open: (name, start, cur = "USD", fees = true) => {
-      const l = LIMITS[isPlus(useGame.getState()) ? "plus" : "free"], k = currency(cur).scale;
-      if (get().accounts.length >= l.accounts || start < l.min * k || start > l.max * k) return false;
+      const l = LIMITS[capeOf(useGame.getState()) > 1 ? "plus" : "free"], k = currency(cur).scale;
+      if (get().accounts.length >= PERKS[capeOf(useGame.getState())].accounts || start < l.min * k || start > l.max * k) return false;
       const a = newAccount(id(), name, start, Date.now(), cur, fees);
       set((s) => ({ accounts: [...s.accounts, a], active: a.id }));
       return true;
@@ -69,7 +70,7 @@ export const useTrade = create<TradeState>()(persist((set, get) => {
       if (!tradable(o.sym)) return "This one can only be watched, not traded.";
       if (!k) return "There's no real price for this right now, so the order wasn't placed.";
       if (k.open && Date.now() - k.at > (isCrypto(o.sym) ? 150_000 : 45 * 60_000)) return "That price is too old to trade on. Wait for a fresh one.";
-      const exit = reduces(acc, o), free = isPlus(useGame.getState()) || exit, tokens = free ? s.tokens : spendToken(s.tokens, dayKey());
+      const exit = reduces(acc, o), each = PERKS[capeOf(useGame.getState())].orders, free = each === Infinity || exit, tokens = free ? s.tokens : spendToken(s.tokens, dayKey(), each);
       if (!exit && o.side === "sell" && isIndia(o.sym) && !o.day) return "Indian rules only let you short within one day. Switch to Same day.";
       if (o.day && !exit && !k.open) return "Same-day trades need the market to be open.";
       if (!tokens) return "You're out of orders for today.";
@@ -147,6 +148,9 @@ async function catchUp() {
     }
   }
 }
+
+/** Asks for every price on screen again, right now. */
+export const refresh = () => pull(Object.keys(useFeed.getState().quotes).filter((s) => !isCrypto(s)).slice(0, 220));
 
 async function pull(symbols: string[]) {
   if (!symbols.length) return;

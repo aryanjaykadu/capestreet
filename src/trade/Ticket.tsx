@@ -1,7 +1,9 @@
+import { WatchBtn } from "../ads/Ad";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Slider } from "../m3/Slider";
-import { dayKey, isPlus, useGame } from "../store";
+import { PERKS } from "../data/capes";
+import { capeOf, dayKey, useGame } from "../store";
 import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";
 import { Btn, Segments, Sheet, Toggle, glide } from "../components/ui";
@@ -40,7 +42,7 @@ function Form({ sym, side, onClose }: { sym: string; side: Side; onClose: () => 
   const local = +at, bad = type !== "market" && !(local > 0), wrongSide = type !== "market" && !bad && (type === "limit") === (dir === "buy" ? local > q.price : local < q.price);
   const up = dir === "buy" ? 1 : -1, base = type === "market" || bad ? q.price : local, target = base * (1 + (up * win) / 100), stop = base * (1 - (up * lose) / 100);
   const order = { sym, side: dir, type, qty: n, local: true, ...(day ? { day } : {}), ...(type !== "market" ? { at: local } : {}), ...(exits && !closing ? { target, stop } : {}) };
-  const free = reduces(acc, order), plus = isPlus(g), left = tokensLeft(tokens, dayKey()), worth = equity(acc, marks), stake = worth > 0 ? (Math.abs(have + signed(dir, n)) * k.px) / worth : 0;
+  const free = reduces(acc, order), each = PERKS[capeOf(g)].orders, plus = each === Infinity, left = tokensLeft(tokens, dayKey(), each), worth = equity(acc, marks), stake = worth > 0 ? (Math.abs(have + signed(dir, n)) * k.px) / worth : 0;
   const noShort = india && dir === "sell" && !day && !closing, over = n > most * (1 + 1e-9), verb = closing ? (have > 0 ? "Sell" : "Buy back") : dir === "buy" ? "Buy" : "Short";
   const set = (v: number) => { setText(String(Math.max(0, Math.min(most, v)))); setError(""); play("tick"); buzz(4); };
   const send = () => {
@@ -84,7 +86,8 @@ function Form({ sym, side, onClose }: { sym: string; side: Side; onClose: () => 
       {over && <p className="tr-tip">{closing ? `You only hold ${fmtQty(Math.abs(have))}.` : `Your free cash covers ${fmtQty(most)} at most.`}</p>}
       {!closing && whole && most < 1 && <p className="tr-tip">One share costs {cash(k.px, cur)}, which is more than your free cash.</p>}
       {error && <p className="tr-error" role="alert">{error}</p>}
-      {!plus && !free && left === 0
+      {!plus && !free && left === 0 && <WatchBtn full what="orders" />}
+        {!plus && !free && left === 0
         ? <Btn full big tone="blue" onClick={() => { onClose(); useNav.getState().open({ paywall: true }); }}>Get unlimited orders</Btn>
         : <Btn full big tone={dir === "buy" ? "good" : "bad"} disabled={!(n > 0) || bad || over || noShort || (day && !closing && !k.open)} onClick={send}>{type === "market" ? (k.open ? `${verb} ${fmtQty(n)} ${short(sym)}` : `Queue ${verb.toLowerCase()} for the open`) : `Place ${type} order`}</Btn>}
       <p className="tr-src">{freshness(q, stream).detail}. A 0.05% gap between buying and selling is built into the price.</p>

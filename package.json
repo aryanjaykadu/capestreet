@@ -9,7 +9,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "icons": "node scripts/icons/make.mjs"
+    "icons": "node scripts/icons/make.mjs",
+    "words": "node scripts/words.mjs",
+    "ios": "npm run build && node scripts/ios.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -21,8 +23,10 @@
     "@material/material-color-utilities": "^0.4.0",
     "@material/web": "^2.5.0",
     "@mediapipe/tasks-vision": "^1.5.0",
+    "@micropython/micropython-webassembly-pyscript": "^1.29.0-6",
     "@mlc-ai/web-llm": "^0.2.89",
     "@mui/material": "^9.6.0",
+    "@noble/secp256k1": "^3.3.0",
     "lightweight-charts": "^5.4.0",
     "motion": "^15.0.3",
     "react": "^19.3.1",

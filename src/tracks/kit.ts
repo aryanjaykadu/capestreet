@@ -33,19 +33,22 @@ export const USD: Fmt = { pre: "$", d: 0 }, USD2: Fmt = { pre: "$", d: 2 }, PCT:
   YRS: Fmt = { post: "years", d: 0 }, YRS1: Fmt = { post: "years", d: 1 }, SH: Fmt = { post: "shares", d: 0 }, BPS: Fmt = { post: "bps", d: 0 }, MO: Fmt = { post: "months", d: 0 };
 /** Formatters are kept: calling toLocaleString each time builds a new one and dominated the time to make a level. */
 const formats = new Map<string, Intl.NumberFormat>();
-const commas = (v: number, d: number, fixed: boolean) => {
-  const key = `${d}${fixed}`;
+const commas = (v: number, d: number, fixed: boolean, loc = "en-US") => {
+  const key = `${d}${fixed}${loc}`;
   let f = formats.get(key);
-  if (!f) formats.set(key, (f = new Intl.NumberFormat("en-US", { minimumFractionDigits: fixed ? d : 0, maximumFractionDigits: d })));
+  if (!f) formats.set(key, (f = new Intl.NumberFormat(loc, { minimumFractionDigits: fixed ? d : 0, maximumFractionDigits: d })));
   return f.format(Math.abs(v));
 };
-export const show = (v: number, f: Fmt) => { const x = +v.toFixed(f.d); return `${x < 0 ? "−" : ""}${f.pre ?? ""}${commas(x, f.d, true)}${f.post ? (f.post.length > 1 ? " " : "") + f.post : ""}`; };
+export const show = (v: number, f: Fmt) => { const x = +v.toFixed(f.d); return `${x < 0 ? "−" : ""}${f.pre ?? ""}${commas(x, f.d, true, f.pre === "₹" ? "en-IN" : undefined)}${f.post ? (f.post.length > 1 ? " " : "") + f.post : ""}`; };
 /** Plain number for explanations: rounds to d places and drops trailing zeros. */
 export const nn = (v: number, d = 2) => { const x = +v.toFixed(d); return `${x < 0 ? "−" : ""}${commas(x, d, false)}`; };
 export const m = (v: number, d = 2) => { const x = +v.toFixed(d), whole = Number.isInteger(x); return `${x < 0 ? "−" : ""}$${commas(x, whole ? 0 : d, !whole)}`; };
+/** Rupees, with Indian commas: ₹1,50,000. */
+export const RS: Fmt = { pre: "₹", d: 0 }, RS2: Fmt = { pre: "₹", d: 2 };
+export const rs = (v: number, d = 2) => { const x = +v.toFixed(d), whole = Number.isInteger(x); return `${x < 0 ? "−" : ""}₹${commas(x, whole ? 0 : d, !whole, "en-IN")}`; };
 export const pc = (v: number, d = 2) => `${nn(v, d)}%`;
 
-const HINT = (f: Fmt) => (f.d === 0 ? (f.pre === "$" ? "Nearest dollar." : "Nearest whole number.") : f.d === 1 ? "One decimal." : `${["", "", "Two", "Three"][f.d]} decimals.`);
+const HINT = (f: Fmt) => (f.d === 0 ? (f.pre === "$" ? "Nearest dollar." : f.pre === "₹" ? "Nearest rupee." : "Nearest whole number.") : f.d === 1 ? "One decimal." : `${["", "", "Two", "Three"][f.d]} decimals.`);
 /** A numeric question. `wrong` holds the answers real beginner mistakes lead to. */
 export function ask(r: Rng, lv: number, q: string, a: number, wrong: number[], f: Fmt, why: string, mode?: "num" | "pick"): Exercise {
   const right = +a.toFixed(f.d), unit = 10 ** -f.d, exact = Math.abs(right - a) < 1e-7;

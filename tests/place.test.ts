@@ -3,7 +3,7 @@ import { nextProbe, placement, probeQuestion, type Shot } from "../src/mind/plac
 import { TRACKS } from "../src/tracks";
 import { useGame } from "../src/store";
 
-const track = TRACKS[1], ids = track.skills.map((s) => s.id);
+const track = TRACKS.find((t) => t.id === "stocks")!, ids = track.skills.map((s) => s.id);
 /** Plays the whole check as someone who knows skills up to `medium`, and the hard side up to `hard`. */
 const sit = (medium: number, hard: number, sure: 0 | 1 | 2 = 2) => { const shots: Shot[] = []; for (let p = nextProbe(ids, shots); p; p = nextProbe(ids, shots)) { const i = ids.indexOf(p.skill); shots.push({ ...p, right: i < (p.hard ? hard : medium), sure }); expect(shots.length).toBeLessThan(25); } return shots; };
 

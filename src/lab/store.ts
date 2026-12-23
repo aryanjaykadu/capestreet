@@ -5,7 +5,7 @@ import { useNav } from "../nav";
 import { confetti, play } from "../lib/juice";
 
 export const FREE_RUNS = 3;
-export type SimId = "options" | "monte" | "backtest" | "kelly" | "maker" | "portfolio" | "arena";
+export type SimId = "alpha" | "python" | "founder" | "options" | "monte" | "backtest" | "kelly" | "maker" | "portfolio" | "arena";
 interface LabState { paid: Partial<Record<SimId, string>>; runs: { day: string; n: number }; best: { maker?: number; arena?: number; kelly?: number }; }
 export const useLab = create<LabState>()(persist((): LabState => ({ paid: {}, runs: { day: "", n: 0 }, best: {} }), { name: "capestreet-lab" }));
 

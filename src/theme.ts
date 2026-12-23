@@ -19,6 +19,7 @@ export const lookOf = (palette: PaletteId, own: number): Look => (palette === "o
 /** The seven subject colours: hue, colourfulness, then the tone of the solid block in light mode. */
 const HUE: Record<Hue, [number, number, number]> = {
   pink: [4, 84, 45], blue: [268, 80, 42], butter: [78, 72, 80], magenta: [330, 58, 34], mint: [155, 50, 38], lilac: [40, 80, 48.5], navy: [215, 46, 36],
+  ember: [27, 92, 48], violet: [300, 74, 42], lime: [122, 58, 42], teal: [190, 48, 38], plum: [350, 62, 32],
 };
 export const HUE_IDS = Object.keys(HUE) as Hue[];
 
@@ -34,7 +35,7 @@ export function roles(look: Look, dark: boolean): Record<Role, string> {
   const [h, c] = look.lead;
   const s = new DynamicScheme({
     sourceColorHct: Hct.from(h, c, 50), variant: Variant.TONAL_SPOT, contrastLevel: 0, isDark: dark,
-    primaryPalette: pal(h, c), secondaryPalette: pal(h, Math.min(26, c * 0.42)), tertiaryPalette: pal(...look.counter), neutralPalette: pal(h, 5), neutralVariantPalette: pal(h, 9),
+    primaryPalette: pal(h, c), secondaryPalette: pal(h, Math.min(26, c * 0.42)), tertiaryPalette: pal(...look.counter), neutralPalette: pal(h, 9), neutralVariantPalette: pal(h, 14),
   });
   const read = mdc as unknown as Record<Role, () => { getArgb(x: DynamicScheme): number }>;
   const out = Object.fromEntries(ROLES.map((r) => [r, hexFromArgb(read[r]().getArgb(s))])) as Record<Role, string>;

@@ -6,10 +6,11 @@ import { Check, Close } from "../components/Icons";
 import { Shape } from "../m3/shapes";
 import { buzz, isCalm, play } from "../lib/juice";
 import "./games.css";
+import "./action.css";
 import { mean } from "./logic";
 
 /** Every game gets the same three things and gives back a score from 0 to 1 with one sentence about why. */
-export interface GameProps { r: Rng; lv: number; /** One short round inside a lesson. */ brief: boolean; tag: string; onEnd: (score: number, note: string) => void; }
+export interface GameProps { r: Rng; lv: number; /** One short round inside a lesson. */ brief: boolean; tag: string; /** The full skill, when played inside a lesson. */ skill?: string; onEnd: (score: number, note: string) => void; }
 
 export const cash = (n: number, d = 0) => `${n < 0 ? "−" : ""}$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 /** How tall a drawing can be so the whole game fits one screen. `rest` is what everything else needs, in pixels. */

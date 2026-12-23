@@ -195,11 +195,11 @@ export function convert(n: number, from: string, to: string, perUsd: Record<stri
 
 export const FREE_ORDERS = 10, PACK = 5, PACK_PRICE = 40;
 export interface Tokens { day: string; used: number; extra: number; }
-export const tokensLeft = (t: Tokens, day: string) => (t.day === day ? Math.max(0, FREE_ORDERS - t.used) + t.extra : FREE_ORDERS + t.extra);
+export const tokensLeft = (t: Tokens, day: string, each: number = FREE_ORDERS) => (t.day === day ? Math.max(0, each - t.used) + t.extra : each + t.extra);
 /** Spends today's free orders first, then bought ones. Null when there are none left. */
-export function spendToken(t: Tokens, day: string): Tokens | null {
+export function spendToken(t: Tokens, day: string, each: number = FREE_ORDERS): Tokens | null {
   const now = t.day === day ? t : { day, used: 0, extra: t.extra };
-  if (now.used < FREE_ORDERS) return { ...now, used: now.used + 1 };
+  if (now.used < each) return { ...now, used: now.used + 1 };
   return now.extra > 0 ? { ...now, extra: now.extra - 1 } : null;
 }
 /** In dollars. Other currencies multiply by their own scale. */

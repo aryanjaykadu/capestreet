@@ -2,7 +2,7 @@ import { levelOf } from "../data/items";
 import { dayKey, fresh } from "../store";
 
 /** A backup is one JSON file. Friends and chats are left out because they hold the private code other people use to reach you. */
-const KEYS = ["capestreet-v1", "capestreet-hero", "capestreet-trade", "capestreet-lab"] as const;
+const KEYS = ["capestreet-v1", "capestreet-hero", "capestreet-trade", "capestreet-lab", "capestreet-play"] as const;
 type Key = (typeof KEYS)[number];
 type Saved = Partial<Record<Key, { state: Record<string, unknown>; version?: number }>>;
 export interface Backup { app: "cape-street"; made: number; saved: Saved; }

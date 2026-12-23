@@ -61,6 +61,18 @@
       ]
     },
     {
+      "name": "The Call",
+      "description": "Three forecasts, settled by real prices",
+      "url": "/#call",
+      "icons": [
+        {
+          "src": "/icons/bell-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Trade",
       "description": "Live prices, practice money",
       "url": "/#trade",
@@ -76,7 +88,7 @@
       "name": "Role play",
       "short_name": "Role play",
       "description": "Bluff your way through a scene",
-      "url": "/#larp",
+      "url": "/#act",
       "icons": [
         {
           "src": "/icons/grizz-192.png",

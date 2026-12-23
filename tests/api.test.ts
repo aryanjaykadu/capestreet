@@ -10,8 +10,10 @@ describe("checkout", () => {
     process.env.STRIPE_SECRET_KEY = "sk_test_placeholder";
     let sent = "";
     vi.stubGlobal("fetch", async (url: string, init: any) => { sent = `${url} ${init.body ?? ""}`; return Response.json(init.method === "POST" ? { url: "https://checkout.stripe.com/x" } : { payment_status: "unpaid", metadata: { item: "wheel" } }); });
-    expect(await (await POST(post({ item: "plus", usd: 0.01 }))).json()).toEqual({ url: "https://checkout.stripe.com/x" });
-    expect(decodeURIComponent(sent)).toContain("[unit_amount]=499");
+    for (const [item, cents] of [["red", 299], ["gold", 599], ["cosmic", 999]] as const) {
+      expect(await (await POST(post({ item, usd: 0.01 }))).json()).toEqual({ url: "https://checkout.stripe.com/x" });
+      expect(decodeURIComponent(sent)).toContain(`[unit_amount]=${cents}`);
+    }
     expect((await POST(post({ item: "constructor" }))).status).toBe(400);
     expect(await (await GET(new Request("http://localhost/api/checkout?session_id=cs_test_abc"))).json()).toMatchObject({ paid: false });
   });

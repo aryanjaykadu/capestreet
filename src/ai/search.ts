@@ -6,10 +6,11 @@ export interface Found { skillId: string; name: string; score: number; }
 interface Doc { skillId: string; name: string; texts: string[]; }
 
 /** Term lists live next to each track. The glob keeps this working while tracks are added. */
-const files = import.meta.glob("../tracks/{money,stocks,options,quant,economy,risk}.ts", { eager: true }) as Record<string, Record<string, unknown>>;
+const files = import.meta.glob("../tracks/{money,stocks,options,quant,economy,risk,india,crypto,charts,accounts,startups,mindset}.ts", { eager: true }) as Record<string, Record<string, unknown>>;
 const terms = new Map<string, [string, string][]>();
 for (const f of Object.values(files)) for (const v of Object.values(f)) for (const s of (v as { skills?: { id: string; terms?: [string, string][] }[] })?.skills ?? []) terms.set(s.id, s.terms ?? []);
 
+export const TERMS: ReadonlyMap<string, [string, string][]> = terms;
 export const DOCS: Doc[] = TRACKS.flatMap((t) => t.skills.map((s) => ({
   skillId: s.id, name: s.name, texts: [`${s.name}. ${s.line}`, `${t.name}: ${s.name}`, PLAIN[s.id] ?? "", ...(terms.get(s.id) ?? []).map(([a, b]) => `${a}: ${b}`)],
 })));

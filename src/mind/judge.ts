@@ -1,5 +1,6 @@
 import { ideasIn, type Idea } from "../tracks";
 import WAYS from "./ways.json";
+import MORE from "./ways2.json";
 
 /** Reads an explanation and says whether it holds up. The model does the reading. A few plain rules catch what a model shouldn't have to. */
 export type Call = "right" | "vague" | "mixed" | "copied" | "unsure";
@@ -10,7 +11,7 @@ const words = (s: string) => s.toLowerCase().replace(/['’]/g, "").replace(/[^a
 const heavy = (s: string) => words(s).filter((w) => !STOP.has(w));
 
 /** Four right ways to explain an idea, in ordinary words. */
-export const waysTo = (i: Idea): string[] => (WAYS as Record<string, string[]>)[i.id] ?? [];
+export const waysTo = (i: Idea): string[] => (WAYS as Record<string, string[]>)[i.id] ?? (MORE as Record<string, string[]>)[i.id] ?? [];
 
 /** What can be settled without a model: nothing said, only the name repeated, or the book's words handed back. */
 export function plainly(idea: Idea, said: string, peeked: boolean): Call | null {
@@ -49,7 +50,7 @@ function score(a: string[], b: string[]): Promise<number[][]> {
 /** Loads the model ahead of time. */
 export const warmJudge = () => score([], []).then(() => true).catch(() => false);
 /** The definition, then two other right ways to say it. The model was trained on pairs written exactly like this. */
-export const premise = (i: Idea, ways: string[]) => `${i.term}: ${i.meaning}.${ways.map((w) => ` Or: ${w}.`).join("")}`;
+export const premise = (i: Idea, ways: string[]) => `${i.term}: ${i.meaning}.${ways.filter(Boolean).map((w) => ` Or: ${w}.`).join("")}`;
 /** What the model reads for one answer: the idea against two different pairs of references, then every neighbour in the skill. */
 export function lineUp(idea: Idea) {
   const near = ideasIn(idea.skillId).filter((i) => i.id !== idea.id), [a, b, c, d] = waysTo(idea);

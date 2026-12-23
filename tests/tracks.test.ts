@@ -9,7 +9,7 @@ const skills = TRACKS.flatMap((t) => t.skills);
 const levels = skills.flatMap((s) => Array.from({ length: s.levels }, (_, i) => ({ skill: s, lv: i + 1 })));
 const prompt = (e: Exercise) => (e.t === "teach" ? e.title : e.t === "swipe" ? e.card : e.t === "match" ? "match" : e.q);
 /** The number an option shows, or null when it is words. */
-const asNumber = (s: string) => (/^−?[$€]?[\d,]+(\.\d+)?( ?(%|x|years|shares|bps|months|cents))?$/.test(s) ? Number(s.replace("−", "-").replace(/[^\d.-]/g, "")) : null);
+const asNumber = (s: string) => (/^−?[$€₹]?[\d,]+(\.\d+)?( ?(%|x|years|shares|bps|months|cents|minutes|points|million|mugs|days))?$/.test(s) ? Number(s.replace("−", "-").replace(/[^\d.-]/g, "")) : null);
 const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
 
 /** Plain asserts here: this runs over a million times, and expect() is far slower. */
@@ -50,8 +50,8 @@ function check(e: Exercise, at: string) {
 }
 
 describe("the tracks", () => {
-  it("cover six subjects and well over a thousand levels", () => {
-    expect(TRACKS.map((t) => t.id)).toEqual(["money", "stocks", "options", "quant", "economy", "risk"]);
+  it("cover twelve subjects and well over a thousand levels", () => {
+    expect(TRACKS.map((t) => t.id)).toEqual(["money", "india", "stocks", "charts", "options", "accounts", "quant", "economy", "risk", "crypto", "startups", "mindset"]);
     expect(LEVEL_COUNT).toBe(levels.length);
     expect(LEVEL_COUNT).toBeGreaterThan(1000);
     expect(TEMPLATE_COUNT).toBeGreaterThan(600);
@@ -63,7 +63,7 @@ describe("the tracks", () => {
   for (const t of TRACKS) it(`${t.name}: every level is sound with several seeds`, () => {
     for (const s of t.skills) for (let lv = 1; lv <= s.levels; lv++) for (const seed of SEEDS) {
       const l = buildLevel(s.id, lv, seed), at = `${l.id} seed ${seed}`;
-      ok(l.id === `${s.id}:${lv}` && l.ex.length === 8 && l.ex[7].t === "play", `${at}: ${l.ex.length} cards`);
+      ok(l.id === `${s.id}:${lv}` && l.ex.length >= 8 && l.ex.length <= 10 && l.ex.at(-1)!.t === "play", `${at}: ${l.ex.length} cards`);
       ok((l.ex[0].t === "teach") === ((lv - 1) % 5 === 0) && l.ex.slice(1).every((e) => e.t !== "teach"), `${at}: teach card`);
       const p = l.ex.map(prompt);
       ok(new Set(p).size === p.length, `${at}: repeated prompt ${p}`);
@@ -85,7 +85,7 @@ describe("the tracks", () => {
 
   it("use every kind of question", () => {
     const seen = new Set(levels.flatMap(({ skill, lv }) => buildLevel(skill.id, lv).ex.map((e) => e.t)));
-    expect([...seen].sort()).toEqual(["build", "match", "num", "pick", "play", "slide", "swipe", "tap", "teach"]);
+    expect([...seen].sort()).toEqual(["build", "code", "formula", "match", "num", "pick", "play", "slide", "swipe", "tap", "teach"]);
   });
 
   it("read level ids both ways", () => {

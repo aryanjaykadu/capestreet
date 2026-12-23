@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { growth } from "../components/Fly";
 import { AnimatePresence, motion } from "motion/react";
 import { IDEAS, SKILL_NAMES, ideasIn, trackOf, type Idea } from "../tracks";
 import { useGame, type FinishResult } from "../store";
 import { rng } from "../tracks/kit";
 import { buzz, confetti, play } from "../lib/juice";
-import { canHear, listen } from "../larp/voice";
+import { canHear, listen } from "../act/voice";
 import { Pip, type Mood } from "../components/Pip";
 import { Btn, Count, IconBtn, hueVars, pop } from "../components/ui";
 import { Bolt, Check, Cheddar, Close, Send } from "../components/Icons";
@@ -37,6 +38,7 @@ const WRONG = ["Hmm, that isn't how I pictured it. Can you walk me through an ex
 interface Mark { idea: Idea; got: boolean; tries: number; twin?: Idea; }
 
 export function Teach({ onClose, first }: { onClose: () => void; first?: string }) {
+  const [grow] = useState(growth);
   const ideas = useMemo(() => pickIdeas(useGame.getState(), Date.now(), first), []);
   const [at, setAt] = useState(0), [text, setText] = useState(""), [busy, setBusy] = useState(false), [tries, setTries] = useState(0);
   const [out, setOut] = useState<Judged | null>(null), [shown, setShown] = useState(false), [stood, setStood] = useState(false), [marks, setMarks] = useState<Mark[]>([]);
@@ -78,7 +80,7 @@ export function Teach({ onClose, first }: { onClose: () => void; first?: string 
     : out.call === "unsure" ? "I can't check this one right now. Have a look at the book and tell me if we agree."
     : FUZZY[Math.min(tries, 3) - 1];
   return (
-    <motion.div className="lesson teach-stage" style={hueVars(hue)} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 260, damping: 30 }}>
+    <motion.div className="lesson teach-stage" style={hueVars(hue)} {...grow}>
       <header className="lesson-top"><IconBtn label="Leave" onClick={onClose}><Close size={20} /></IconBtn>
         <div className="teach-dots" role="img" aria-label={`Idea ${at + 1} of ${ideas.length}`}>{ideas.map((i, k) => <i key={i.id} className={k < marks.length ? (marks[k].got ? "got" : "missed") : k === at ? "now" : ""} />)}</div></header>
       <main className="lesson-main"><div className="teach-in">

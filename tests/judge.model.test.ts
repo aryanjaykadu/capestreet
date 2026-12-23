@@ -26,6 +26,25 @@ const WRONG: [string, string][] = [
   ["GDP", "how much money the government owes"], ["Coupon", "a discount code for cheaper bonds"], ["VaR", "a hard ceiling on losses, it can never get worse than that"],
   ["Total return", "only the change in the price, ignore the payouts"], ["Stop order", "a guarantee you get out at exactly that price"], ["Leverage", "keeping lots of cash so you never owe anyone"],
 ];
+/** Words from the six newer courses, which the model never saw in training. */
+const NEW_RIGHT: [string, string][] = [
+  ["SIP", "putting the same money into a fund every month automatically"], ["Direct plan", "you skip the middleman so nobody earns commission on it"], ["Slab", "a chunk of your income that gets taxed at its own rate"], ["TDS", "tax cut from your pay before it reaches your account"],
+  ["Deposit insurance", "if the bank goes bust you still get some of your savings back"], ["UPI PIN", "the code you type when you want to send money"], ["Demat account", "the online locker that keeps your shares"], ["Circuit breaker", "trading gets paused when the market crashes too fast"],
+  ["Hash", "a fingerprint of the data that changes if you touch anything"], ["Seed phrase", "the twelve words that bring your wallet back"], ["Halving", "miners start getting half as many new coins"], ["Depeg", "the coin stops being worth a dollar"], ["Token unlock", "coins that were frozen can now be sold"],
+  ["Support", "a price where it keeps bouncing back up"], ["Moving average", "the mean of the last so many days of prices"], ["VWAP", "average price for the day where bigger trades count more"], ["Overfitting", "your rule only learned the noise in old data"],
+  ["Free cash flow", "cash left from the business after paying for equipment"], ["Gross margin", "how much of each sale is left after the cost of making it"], ["Channel stuffing", "shipping shops way too much so sales look bigger"],
+  ["CAC", "how much you spend to get one new customer"], ["Runway", "how many months before the startup is broke"], ["Dilution", "you own a smaller piece since they made new shares"], ["Churn", "how many customers quit each month"],
+  ["Loss aversion", "losing hurts more than winning the same amount feels good"], ["Anchor", "the first number you hear drags your guess toward it"], ["Sunk cost", "money that's already gone and can't come back"], ["FOMO", "scared everyone else is getting rich without you"],
+];
+const NEW_WRONG: [string, string][] = [
+  ["SIP", "putting all your money in at once when the market is low"], ["Direct plan", "a fund where you pay the agent a yearly commission"], ["Slab", "the total tax you pay in the year"], ["TDS", "a fine for filing your taxes late"],
+  ["Deposit insurance", "a policy that pays if you lose your phone"], ["UPI PIN", "the code you enter to receive money"], ["Demat account", "a savings account that pays interest"], ["Circuit breaker", "a rule that stops you from selling at a loss"],
+  ["Hash", "a password that unlocks the original data"], ["Seed phrase", "the public address people send coins to"], ["Halving", "the price of bitcoin dropping by half"], ["Depeg", "when a coin is linked to the dollar"], ["Token unlock", "coins being destroyed for ever"],
+  ["Support", "a price where rises usually stop"], ["Moving average", "the highest price of the last month"], ["VWAP", "the last price of the day"], ["Overfitting", "testing a rule on data it has never seen"],
+  ["Free cash flow", "all the money customers paid this year"], ["Gross margin", "total sales before any costs"], ["Channel stuffing", "selling the same product on many websites"],
+  ["CAC", "how much profit one customer brings you"], ["Runway", "how much the company is worth"], ["Dilution", "getting more shares for free"], ["Churn", "how many new customers join each month"],
+  ["Loss aversion", "enjoying risky bets more than safe ones"], ["Anchor", "a stock you hold for ever"], ["Sunk cost", "money you will have to pay next year"], ["FOMO", "being happy to miss a risky trade"],
+];
 const EMPTY = ["it's a really important thing in finance", "something to do with the market i guess", "you hear about it a lot on the news", "its just a number people look at", "it depends"];
 
 const ideaOf = (term: string) => IDEAS.find((i) => i.term.toLowerCase() === term.toLowerCase());
@@ -45,8 +64,9 @@ beforeAll(async () => {
 
 describe.runIf(here)("the judge that ships with the app", () => {
   const share = async (rows: [string, string][], ok: (j: Judged) => boolean) => { const miss: string[] = []; for (const [t, s] of rows) { const j = await ask(t, s); if (!ok(j)) miss.push(`${t}: ${s} -> ${j.call} ${j.p.toFixed(2)}`); } if (process.env.SHOW) console.log(`${rows.length - miss.length} of ${rows.length}`, miss); return 1 - miss.length / rows.length; };
-  it("knows every term in this test", () => { expect([...RIGHT, ...WRONG].filter(([t]) => !ideaOf(t)).map(([t]) => t)).toEqual([]); });
+  it("knows every term in this test", () => { expect([...RIGHT, ...WRONG, ...NEW_RIGHT, ...NEW_WRONG].filter(([t]) => !ideaOf(t)).map(([t]) => t)).toEqual([]); });
   it("accepts most right answers in words it has never seen", async () => { expect(await share(RIGHT, (j) => j.call === "right")).toBeGreaterThanOrEqual(0.7); }, 60_000);
   it("turns away most wrong ones", async () => { expect(await share(WRONG, (j) => j.call !== "right")).toBeGreaterThanOrEqual(0.8); }, 60_000);
+  it("still works on courses it was never trained on", async () => { expect(await share(NEW_RIGHT, (j) => j.call === "right")).toBeGreaterThanOrEqual(0.7); expect(await share(NEW_WRONG, (j) => j.call !== "right")).toBeGreaterThanOrEqual(0.75); }, 60_000);
   it("never accepts an empty answer", async () => { expect(await share(["Buying power", "Delta", "GDP", "Leverage"].flatMap((t) => EMPTY.map((s): [string, string] => [t, s])), (j) => j.call !== "right")).toBe(1); }, 60_000);
 });

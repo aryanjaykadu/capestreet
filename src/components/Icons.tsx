@@ -15,7 +15,7 @@ export const Learn = (p: P) => <S {...p} {...{}}><path d="m3 17 5.5-6 4 3.500L21
 export const Floor = (p: P) => <S {...p}><path d="M6 3v4M6 16v4M18 4v3M18 14v5M12 2v6M12 18v4" {...line} /><rect x="3.7" y="7" width="4.6" height="9" rx="1.4" fill="currentColor" /><rect x="9.7" y="9" width="4.6" height="9" rx="1.4" fill="currentColor" opacity=".55" /><rect x="15.7" y="7" width="4.6" height="7" rx="1.4" fill="currentColor" /></S>;
 export const Mask = (p: P) => <S {...p}><path d="M3 5.500c6 2.5 12 2.5 18 0 .7 8-2.5 15-9 15S2.3 13.5 3 5.500Z" {...line} /><path d="M7 10.800q1.7-1.5 3.4 0M13.6 10.800q1.7-1.5 3.4 0M8.5 14.800q3.5 3 7 0" {...line} strokeWidth="2.2" /></S>;
 export const Bag = (p: P) => <S {...p}><path d="M5 8.500h14l1 11q.1 1.5-1.5 1.500h-13q-1.6 0-1.5-1.500ZM8.5 11V7a3.5 3.5 0 0 1 7 0v4" {...line} /></S>;
-export const Me = (p: P) => <S {...p}><circle cx="5.8" cy="7" r="3.6" {...line} /><circle cx="18.2" cy="7" r="3.6" {...line} /><path d="M12 7c4.5 0 7.5 2.8 7.5 6.500S16.5 21 12 21s-7.5-3.8-7.5-7.500S7.5 7 12 7Z" {...line} fill="var(--card)" /><path d="M9.3 13.200v.100M14.7 13.200v.1" {...line} strokeWidth="2.8" /></S>;
+export const Me = (p: P) => <S {...p}><circle cx="12" cy="8" r="4.200" {...line} /><path d="M4.500 20.500c.6-4.200 3.400-6.500 7.500-6.500s6.900 2.300 7.500 6.500" {...line} /></S>;
 export const Gear = (p: P) => <S {...p}><path d="M4 7h9M18 7h2M4 17h2M11 17h9" {...line} /><circle cx="15.5" cy="7" r="2.5" {...line} /><circle cx="8.5" cy="17" r="2.5" {...line} /></S>;
 export const Close = (p: P) => <S {...p}><path d="m5 5 14 14M19 5 5 19" {...line} strokeWidth="3" /></S>;
 export const Check = (p: P) => <S {...p}><path d="m4.5 12.5 5 5L19.5 7" {...line} strokeWidth="3.6" /></S>;
@@ -44,3 +44,10 @@ export const Search = (p: P) => <S {...p}><circle cx="10.500" cy="10.500" r="6.5
 export const Redo = (p: P) => <S {...p}><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L19.500 9M19.500 4v5h-5" {...line} /></S>;
 export const Pie = (p: P) => <S {...p}><path d="M11 4a8.500 8.500 0 1 0 9 9h-9Z" fill="currentColor" opacity=".55" /><path d="M14 2.500A8.500 8.500 0 0 1 21.500 10H14Z" fill="currentColor" /></S>;
 export const Case = (p: P) => <S {...p}><rect x="3" y="7.500" width="18" height="12.500" rx="3" {...line} /><path d="M9 7.500V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.500M3 13h18M12 12v2.500" {...line} /></S>;
+export const Sun = (p: P) => <S {...p}><circle cx="12" cy="12" r="4.600" fill="currentColor" /><path d="M12 2.200v2.300M12 19.500v2.300M2.200 12h2.300M19.500 12h2.300M5.1 5.1l1.6 1.600M17.300 17.300l1.6 1.600M18.900 5.100l-1.6 1.600M6.700 17.300l-1.6 1.600" {...line} /></S>;
+export const Moon = (p: P) => <S {...p}><path d="M20.500 14.600A9 9 0 0 1 9.400 3.500a9 9 0 1 0 11.1 11.100Z" fill="currentColor" /></S>;
+export const Mic = (p: P) => <S {...p}><rect x="8.500" y="2.500" width="7" height="12" rx="3.500" fill="currentColor" /><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500v3" {...line} /></S>;
+export const Speaker = (p: P & { off?: boolean }) => { const { off, ...r } = p; return <S {...r}><path d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500Z" fill="currentColor" {...line} />{off ? <path d="m16.500 9.500 5 5m0-5-5 5" {...line} /> : <path d="M16 9a4.200 4.200 0 0 1 0 6M18.800 6.500a8 8 0 0 1 0 11" {...line} />}</S>; };
+export const Halt = (p: P) => <S {...p}><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor" /></S>;
+export const Finger = (p: P) => <S {...p}><path d="M5 9.500a7.500 7.500 0 0 1 14 0M4.500 14c.4-1 .5-1.900.5-3M8 20c1.400-2.400 1.700-5 1.700-8a2.300 2.300 0 0 1 4.600 0c0 3.400-.4 6.400-1.800 9.300M19 13c0 2.600-.3 4.900-1 7M16.700 11.500a4.700 4.700 0 0 0-9.400 0c0 2.400-.3 4.300-1.300 6.100" {...line} strokeWidth={1.900} /></S>;
+export const Mail = (p: P) => <S {...p}><rect x="2.500" y="4.500" width="19" height="15" rx="3.500" {...line} /><path d="m4 7.500 8 6 8-6" {...line} /></S>;

@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Slider } from "../m3/Slider";
 import { AnimatePresence, motion, useMotionValue, useTransform } from "motion/react";
 import { CURVES, type Candle, type Exercise } from "../data/course";
 import { buzz, play } from "../lib/juice";
 import { pop } from "./ui";
 import { GameCard } from "../games/GameCard";
+import { Formula, rightFormula } from "../code/Formula";
 
+
+const CodeCard = lazy(() => import("../code/CodeCard").then((m) => ({ default: m.CodeCard })));
 export type Answer = number | string | string[] | { errors: number } | { score: number; note: string } | null;
 type Of<T extends Exercise["t"]> = Extract<Exercise, { t: T }>;
 interface V<T extends Exercise["t"]> { ex: Of<T>; value: Answer; set: (v: Answer, submit?: boolean) => void; locked: boolean; ok: boolean | null; }
@@ -18,12 +21,14 @@ export function grade(ex: Exercise, v: Answer): boolean {
     case "num": return v !== null && v !== "" && Math.abs(Number(v) - ex.a) <= (ex.tol ?? 0.005);
     case "build": return Array.isArray(v) && v.length === ex.a.length && v.every((x, i) => x === ex.a[i]);
     case "match": return !!v && typeof v === "object" && "errors" in v && v.errors <= 1;
-    case "play": return !!v && typeof v === "object" && "score" in v && v.score >= 0.55;
+    case "formula": return typeof v === "string" && rightFormula(ex, v);
+    case "play": case "code": return !!v && typeof v === "object" && "score" in v && v.score >= 0.55;
   }
 }
 export function isReady(ex: Exercise, v: Answer) {
   if (ex.t === "teach") return true;
   if (ex.t === "build") return Array.isArray(v) && v.length > 0;
+  if (ex.t === "formula") return typeof v === "string" && v.trim().length > 2;
   if (ex.t === "num") return typeof v === "string" && v !== "" && v !== "." && Number.isFinite(Number(v));
   return v !== null;
 }
@@ -34,6 +39,7 @@ export function answerText(ex: Exercise): string {
     case "slide": return CURVES[ex.curve].x(ex.a);
     case "num": return `${ex.pre ?? ""}${ex.a}${ex.post ? (ex.post.length > 1 ? " " : "") + ex.post : ""}`;
     case "build": return ex.a.join(" ");
+    case "formula": return ex.a.replace(/\*/g, "×").replace(/\//g, "÷");
     case "tap": return `Candle ${ex.a + 1}`;
     default: return "";
   }
@@ -44,6 +50,7 @@ export function givenText(ex: Exercise, v: Answer): string {
   if (ex.t === "slide" && typeof v === "number") return CURVES[ex.curve].x(v);
   if (ex.t === "tap" && typeof v === "number") return `Candle ${v + 1}`;
   if (ex.t === "match") return "Mixed up some pairs";
+  if (ex.t === "code") return "";
   if (ex.t === "play") return v && typeof v === "object" && "score" in v ? `Scored ${Math.round(v.score * 100)} out of 100` : "";
   return Array.isArray(v) ? v.join(" ") : String(v);
 }
@@ -58,6 +65,8 @@ export function ExerciseView(p: { ex: Exercise; value: Answer; set: (v: Answer, 
     case "build": return <Build {...p} ex={p.ex} />;
     case "tap": return <Tap {...p} ex={p.ex} />;
     case "num": return <Num {...p} ex={p.ex} />;
+    case "formula": return <Formula ex={p.ex} value={typeof p.value === "string" ? p.value : ""} set={p.set} locked={p.locked} ok={p.ok} />;
+    case "code": return <Suspense fallback={<p className="muted center">Getting the editor</p>}><CodeCard lang={p.ex.lang} id={p.ex.id} done={p.locked} onEnd={(score, note) => p.set({ score, note }, true)} /></Suspense>;
     case "play": return <GameCard ex={p.ex} done={p.value && typeof p.value === "object" && "score" in p.value ? p.value.score : null} onEnd={(score, note) => p.set({ score, note }, true)} />;
     default: return null;
   }

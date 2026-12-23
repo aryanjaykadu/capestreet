@@ -23,8 +23,8 @@ export async function askPip(body: { kind: Kind; context: string; turns: Turn[] 
 }
 
 export type Verdict = "solid" | "shaky" | "wrong" | "dodge";
-export interface LarpTurn { line: string; mood: "calm" | "impressed" | "skeptical" | "angry" | "amused"; bluff: number; note: { verdict: Verdict; quote: string; fix: string } | null; }
-export interface LarpVerdict { headline: string; nailed: string[]; gaps: { topic: string; why: string }[]; drill: string; }
+export interface ActTurn { line: string; mood: "calm" | "impressed" | "skeptical" | "angry" | "amused"; bluff: number; note: { verdict: Verdict; quote: string; fix: string } | null; }
+export interface ActVerdict { headline: string; nailed: string[]; gaps: { topic: string; why: string }[]; drill: string; }
 
 export async function checkout(item: string): Promise<{ url: string }> {
   const res = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ item }) })
@@ -33,5 +33,5 @@ export async function checkout(item: string): Promise<{ url: string }> {
   if (!res.ok) throw new AiError(j.error ?? "Something went wrong on the server. Try again in a moment.", j.code);
   return j;
 }
-export const confirmCheckout = (id: string): Promise<{ paid: boolean; kind: string; cheddar: number }> =>
+export const confirmCheckout = (id: string): Promise<{ paid: boolean; kind: string; cheddar: number; cape?: 1 | 2 | 3 }> =>
   fetch(`/api/checkout?session_id=${encodeURIComponent(id)}`).then((r) => { if (!r.ok) throw new AiError("Couldn't confirm that payment yet."); return r.json(); });

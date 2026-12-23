@@ -30,7 +30,7 @@ export function freshOn(key: string, done: Past["done"], seed: number, skip: Set
   const pool: Dealt[] = tower
     ? tower.lessons.flatMap((l) => l.ex.map((ex, i) => ({ ex, ref: { lesson: l.id, i } })))
     : (() => { const id = `${key}:${Math.max(1, topOf(done, key))}`; return (findLesson(id, seed)?.ex ?? []).map((ex, i) => ({ ex, ref: { lesson: id, i, seed } })); })();
-  const open = pool.filter((c) => c.ex.t !== "teach" && c.ex.t !== "play" && !skip.has(asked(c.ex)) && fits(c.ex));
+  const open = pool.filter((c) => c.ex.t !== "teach" && c.ex.t !== "play" && c.ex.t !== "code" && !skip.has(asked(c.ex)) && fits(c.ex));
   return open.length ? open[(seed * 7 + key.length) % open.length] : null;
 }
 

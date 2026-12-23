@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { isPlus, useGame } from "../store";
+import { capeOf, useGame } from "../store";
+import { legendById } from "./legends";
 import { DEFAULT_LOOK, SUITS, cleanLook, suitById, type HeroLook } from "./types";
 
 interface HeroState {
@@ -10,8 +11,10 @@ interface HeroState {
   suitUp: (id: string) => boolean;
   /** Spends cheddar on a suit and puts it on. */
   buySuit: (id: string) => boolean;
+  /** Dresses up as someone from an old story, keeping your own face where the story doesn't say. Buys it first if needed. */
+  become: (id: string) => boolean;
 }
-export const canWear = (id: string, owned: string[]) => { const s = suitById(id); return s.plus ? isPlus(useGame.getState()) : !s.price || owned.includes(id); };
+export const canWear = (id: string, owned: string[]) => { const s = suitById(id); return s.plus ? capeOf(useGame.getState()) >= s.plus : !s.price || owned.includes(id); };
 
 export const useHero = create<HeroState>()(persist((set, get) => ({
   look: DEFAULT_LOOK, name: "Captain Compound", owned: [],
@@ -29,6 +32,11 @@ export const useHero = create<HeroState>()(persist((set, get) => ({
     game.reward({ cheddar: -s.price });
     set((x) => ({ owned: [...x.owned, id] }));
     return get().suitUp(id);
+  },
+  become: (id) => {
+    const l = legendById(id), key = `legend:${id}`, game = useGame.getState(); if (!l) return false;
+    if (l.price && !get().owned.includes(key)) { if (game.cheddar < l.price) return false; game.reward({ cheddar: -l.price }); set((x) => ({ owned: [...x.owned, key] })); }
+    set((x) => ({ look: { ...x.look, ...l.look, suit: "classic" } })); return true;
   },
 }), {
   name: "capestreet-hero",

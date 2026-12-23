@@ -38,7 +38,7 @@ export const css = (name: string) => getComputedStyle(document.querySelector(".l
 export function RunsLeft() {
   const lab = useLab(), plus = useGame((g) => isPlus(g)), open = useNav((n) => n.open);
   const n = Math.max(0, runsLeft(lab));
-  return plus ? <p className="muted center">Unlimited runs with Blue Chip.</p>
+  return plus ? <p className="muted center">Unlimited runs with your cape.</p>
     : <p className="muted center">{n ? `${n} of ${FREE_RUNS} free data runs left today.` : "Today's free data runs are used up."} <button className="lab-link" onClick={() => { play("tap"); open({ paywall: true }); }}>Go unlimited</button></p>;
 }
 export const useAlive = () => { const a = useRef(true); useEffect(() => { a.current = true; return () => { a.current = false; }; }, []); return a; };

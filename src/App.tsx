@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import Snackbar from "@mui/material/Snackbar";
@@ -8,22 +8,33 @@ import { Logo } from "./components/Logo";
 import { Loading } from "./m3/shapes";
 import { Hero } from "./hero/Hero";
 import { useHero } from "./hero/store";
-import { heartsNow, isPlus, streakNow, useGame } from "./store";
+import { MAX_HEARTS, capeOf, heartsNow, isPlus, streakNow, useGame } from "./store";
+import { levelOf } from "./data/items";
+import { flyTo } from "./components/Fly";
 import { TABS, followHash, useNav, type Tab } from "./nav";
+import { tierOf } from "./data/capes";
 import { confirmCheckout, getStatus } from "./lib/ai";
 import { confetti, play, setJuice } from "./lib/juice";
-import { Bag, Book, Brain, Cheddar, Chip, Floor as FloorIcon, Heart, Cape, Joystick, Lab as LabIcon, Mask, People, Stats, Streak } from "./components/Icons";
+import { Bag, Book, Brain, Cheddar, Floor as FloorIcon, Heart, Cape, Joystick, Lab as LabIcon, Mask, Me, People, Streak } from "./components/Icons";
 import { Count, Sheet, glide, pop, useNow } from "./components/ui";
 import { MarginCall } from "./components/MarginCall";
 import { SideRail, Quests } from "./components/Rail";
 import { Learn } from "./screens/Learn";
 import { LessonScreen } from "./screens/Lesson";
 import { Safe } from "./components/Safe";
-import { Onboarding } from "./screens/Onboarding";
+
 import { Paywall } from "./screens/Paywall";
+import { Locked, Welcome } from "./welcome/Welcome";
+import { useMe } from "./people/people";
 import { SettingsSheet } from "./screens/Settings";
 import { Floater } from "./widgets/Floater";
 import { watchDesk } from "./widgets/desk";
+import { useSquad } from "./squad/store";
+import { dueCount } from "./mind/review";
+import { Badge } from "./m3/kit";
+import { AdLayer } from "./ads/Ad";
+import { Landing } from "./grown/Grown";
+import { wearSkin } from "./look/shell";
 
 const Arcade = lazy(() => import("./games/Arcade").then((m) => ({ default: m.Arcade })));
 const Trade = lazy(() => import("./trade/Trade").then((m) => ({ default: m.Trade })));
@@ -32,39 +43,45 @@ const SquadService = lazy(() => import("./squad/SquadService").then((m) => ({ de
 const Lab = lazy(() => import("./lab/Lab").then((m) => ({ default: m.Lab })));
 const Squad = lazy(() => import("./squad/Squad").then((m) => ({ default: m.Squad })));
 const Mind = lazy(() => import("./mind/Mind").then((m) => ({ default: m.Mind })));
+const Ask = lazy(() => import("./ask/Ask").then((m) => ({ default: m.Ask })));
 const Teach = lazy(() => import("./mind/Teach").then((m) => ({ default: m.Teach })));
 const Place = lazy(() => import("./mind/Placement").then((m) => ({ default: m.Place })));
 const Calls = lazy(() => import("./calls/Calls").then((m) => ({ default: m.Calls })));
-const Larp = lazy(() => import("./screens/Larp").then((m) => ({ default: m.Larp })));
+const Act = lazy(() => import("./screens/Act").then((m) => ({ default: m.Act })));
 const Shop = lazy(() => import("./screens/Shop").then((m) => ({ default: m.Shop })));
 const Profile = lazy(() => import("./screens/Profile").then((m) => ({ default: m.Profile })));
 const Studio = lazy(() => import("./hero/Studio").then((m) => ({ default: m.Studio })));
 
 /** The phone dock. Everything else is one tap away from the top bar. */
 const DOCK: Tab[] = ["learn", "arcade", "trade", "mind", "squad"];
-const WIDE: Tab[] = ["arcade", "trade", "lab", "squad", "hero", "larp"];
+const WIDE: Tab[] = ["arcade", "trade", "lab", "squad", "hero", "act"];
 
+/** Profiles already unlocked since the app was opened. */
+const opened = new Set<string>();
 const NAV: Record<Tab, { label: string; icon: ReactNode }> = {
   learn: { label: "Learn", icon: <Book size={24} /> },
   arcade: { label: "Play", icon: <Joystick size={24} /> },
   mind: { label: "Mind", icon: <Brain size={24} /> },
   trade: { label: "Trade", icon: <FloorIcon size={24} /> },
-  larp: { label: "LARP", icon: <Mask size={24} /> },
+  act: { label: "Role play", icon: <Mask size={24} /> },
   lab: { label: "Lab", icon: <LabIcon size={24} /> },
   squad: { label: "Squad", icon: <People size={24} /> },
   hero: { label: "Hero", icon: <Cape size={24} /> },
   shop: { label: "Shop", icon: <Bag size={24} /> },
-  me: { label: "Stats", icon: <Stats size={24} /> },
+  me: { label: "Profile", icon: <Me size={24} /> },
 };
 
-export function App() {
-  const s = useGame((g) => g.settings);
-  const onboarded = useGame((g) => g.onboarded);
+/** Changing the language builds the page afresh, so every label is read again. */
+export function App() { const lang = useGame((g) => g.settings.lang); return <Street key={lang} />; }
+
+function Street() {
+  const s = useGame((g) => g.settings), who = useMe(), [shut, setShut] = useState(!!who?.key && !opened.has(who.id));
+  const onboarded = useGame((g) => g.onboarded), kid = useGame((g) => g.kid);
   const nav = useNav();
   const system = useMediaQuery("(prefers-color-scheme: dark)");
   const dark = s.mode === "dark" || (s.mode === "auto" && system);
   const theme = useMemo(() => muiTheme(s.palette, dark, s.own), [s.palette, dark, s.own]);
-  useMemo(() => { applyLook(s.palette, dark, s.own); setJuice(s); }, [s, dark]);
+  useMemo(() => { applyLook(s.palette, dark, s.own); wearSkin(s.skin); setJuice(s); }, [s, dark]);
 
   useEffect(() => { void getStatus().then((status) => nav.open({ status })); }, []);
   useEffect(() => {
@@ -75,7 +92,7 @@ export function App() {
     if (q.get("checkout") !== "success" || !id) return nav.open({ toast: "Checkout cancelled. Nothing was charged." });
     confirmCheckout(id).then((r) => {
       if (!r.paid) return nav.open({ toast: "That payment hasn't gone through yet." });
-      if (useGame.getState().grant(id, r.kind, r.cheddar)) { confetti(1.4); play("level"); nav.open({ toast: r.kind === "plus" ? "Welcome to Blue Chip!" : `${r.cheddar} cheddar added.` }); }
+      if (useGame.getState().grant(id, r.kind, r.cheddar, r.cape)) { confetti(1.4); play("level"); nav.open({ toast: r.kind === "plus" ? `Your ${tierOf(r.cape ?? 2)!.name} is on. Fly.` : `${r.cheddar} cheddar added.` }); }
     }).catch((e) => nav.open({ toast: (e as Error).message }));
   }, []);
   useEffect(() => { if (!onboarded) return; followHash(); addEventListener("hashchange", followHash); return () => removeEventListener("hashchange", followHash); }, [onboarded]);
@@ -86,16 +103,16 @@ export function App() {
   }, []);
   useEffect(() => { if (nav.tab !== "learn") scrollTo(0, 0); }, [nav.tab]);
 
-  const Screen = { learn: Learn, arcade: Arcade, mind: Mind, trade: Trade, larp: Larp, lab: Lab, squad: Squad, hero: Studio, shop: Shop, me: Profile }[nav.tab];
+  const Screen = { learn: Learn, arcade: Arcade, mind: Mind, trade: Trade, act: Act, lab: Lab, squad: kid ? Studio : Squad, hero: Studio, shop: Shop, me: Profile }[nav.tab];
   return (
     <ThemeProvider theme={theme}>
       <MotionConfig reducedMotion={s.calm ? "always" : "user"}>
-        {!onboarded ? <Onboarding /> : (
+        {who && shut ? <Locked who={who} onOpen={() => { opened.add(who.id); setShut(false); }} /> : !who || !onboarded ? <Welcome /> : (
           <>
             <div className={`app tab-${nav.tab} ${WIDE.includes(nav.tab) ? "wide" : ""}`}>
               <aside className="left">
                 <Logo />
-                <nav aria-label="Main">{TABS.map((t) => <NavBtn key={t} t={t} />)}</nav>
+                <nav aria-label="Main">{TABS.filter((t) => !kid || t !== "squad").map((t) => <NavBtn key={t} t={t} />)}</nav>
               </aside>
               <div className="mid">
                 <TopStats />
@@ -103,20 +120,24 @@ export function App() {
               </div>
               {!WIDE.includes(nav.tab) && <SideRail />}
             </div>
-            <nav className="tabbar" aria-label="Main">{DOCK.map((t) => <NavBtn key={t} t={t} dock />)}</nav>
+            <nav className="tabbar" aria-label="Main">{(kid ? DOCK.map((t) => (t === "squad" ? "hero" : t)) : DOCK).map((t) => <NavBtn key={t} t={t} dock />)}</nav>
           </>
         )}
         <AnimatePresence>{nav.run && <LessonScreen key={nav.run.n} run={nav.run} onExit={nav.end} onPaywall={() => nav.open({ paywall: true })} />}</AnimatePresence>
         <Safe of={String(nav.teach)} onFail={(toast) => nav.open({ teach: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.teach && onboarded && <Teach key="teach" first={nav.topic} onClose={() => { if (location.hash === "#teach") history.replaceState(null, "", "#mind"); nav.open({ teach: false, topic: "" }); }} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.calls)} onFail={(toast) => nav.open({ calls: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.calls && onboarded && <Calls key="calls" onClose={() => { if (location.hash === "#call") history.replaceState(null, "", "#learn"); nav.open({ calls: false }); }} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.place)} onFail={(toast) => nav.open({ place: "", toast })}><Suspense fallback={null}><AnimatePresence>{nav.place && onboarded && <Place key="place" trackId={nav.place} onClose={() => nav.open({ place: "" })} />}</AnimatePresence></Suspense></Safe>
+        <Safe of={nav.ask} onFail={(toast) => nav.open({ ask: "", toast })}><Suspense fallback={null}><AnimatePresence>{nav.ask && onboarded && <Ask key="ask" first={nav.ask.trim()} onClose={() => { if (location.hash === "#ask") history.replaceState(null, "", "#mind"); nav.open({ ask: "" }); }} />}</AnimatePresence></Suspense></Safe>
         <MarginCall open={nav.hearts} onClose={() => nav.open({ hearts: false })} onFixed={() => nav.open({ hearts: false })} onPaywall={() => nav.open({ hearts: false, paywall: true })} />
         <Paywall open={nav.paywall} onClose={() => nav.open({ paywall: false })} />
         <SettingsSheet open={nav.settings} onClose={() => nav.open({ settings: false })} />
         <QuestSheet />
+        {s.film && <div className="film" aria-hidden="true" />}
+        <AdLayer />
         <Floater />
         {onboarded && nav.tab !== "trade" && <Safe onFail={() => {}}><Suspense fallback={null}><TradeWatch /></Suspense></Safe>}
-        {onboarded && <Safe onFail={() => {}}><Suspense fallback={null}><SquadService /></Suspense></Safe>}
+        {onboarded && !kid && <Safe onFail={() => {}}><Suspense fallback={null}><SquadService /></Suspense></Safe>}
+        {onboarded && <Landing />}
         <Snackbar open={!!nav.toast} autoHideDuration={3600} onClose={(_, why) => { if (why !== "clickaway") nav.open({ toast: "" }); }} anchorOrigin={{ vertical: "top", horizontal: "center" }}><div className="toast" role="status">{nav.toast}</div></Snackbar>
       </MotionConfig>
     </ThemeProvider>
@@ -125,10 +146,11 @@ export function App() {
 
 function NavBtn({ t, dock }: { t: Tab; dock?: boolean }) {
   const tab = useNav((n) => n.tab), go = useNav((n) => n.go);
-  const on = tab === t, ico = <motion.span initial={false} animate={{ scale: on ? [1, 0.82, 1] : 1 }} transition={{ duration: 0.35 }} style={{ position: "relative" }}>{NAV[t].icon}</motion.span>;
+  const due = useGame((g) => (t === "mind" ? dueCount(g, Date.now()) : 0)), unread = useSquad((s) => (t === "squad" ? Object.values(s.unread).reduce((n, v) => n + v, 0) : 0)), on = tab === t, news = on ? 0 : due + unread;
+  const ico = <motion.span initial={false} animate={{ scale: on ? [1, 0.82, 1] : 1 }} transition={{ duration: 0.35 }} style={{ position: "relative" }}>{NAV[t].icon}</motion.span>;
   return (
     <button className={`nav ${on ? "on" : ""}`} aria-current={on ? "page" : undefined} onClick={() => { if (!on) { play("whoosh"); go(t); } }}>
-      {dock ? <span className="nav-ico"><NavPill on={on} />{ico}</span> : <><NavPill on={on} /><span className="nav-ico">{ico}</span></>}<b>{NAV[t].label}</b>
+      {dock ? <span className="nav-ico"><NavPill on={on} /><Badge n={news}>{ico}</Badge></span> : <><NavPill on={on} /><span className="nav-ico"><Badge n={news}>{ico}</Badge></span></>}<b>{NAV[t].label}</b>
     </button>
   );
 }
@@ -136,19 +158,26 @@ function NavBtn({ t, dock }: { t: Tab; dock?: boolean }) {
 /** The active pill opens from the middle, as Material draws it. */
 const NavPill = ({ on }: { on: boolean }) => <motion.i className="nav-blob" initial={false} animate={{ scaleX: on ? 1 : 0.3, opacity: on ? 1 : 0 }} transition={{ scaleX: pop, opacity: { duration: 0.12 } }} />;
 
+/** Throws coins, bolts or hearts at a counter whenever its number goes up. */
+function useRain(value: number, kind: "coin" | "heart", per: number) {
+  const el = useRef<HTMLButtonElement>(null), was = useRef(value);
+  useEffect(() => { const up = value - was.current; was.current = value; if (up > 0) flyTo(el.current, kind, up / per); }, [value]);
+  return el;
+}
+
 function TopStats() {
   const g = useGame();
   const nav = useNav(), look = useHero((h) => h.look);
   const now = useNow(1000);
   const { hearts } = heartsNow(g, now);
-  const plus = isPlus(g, now), streak = streakNow(g);
+  const plus = isPlus(g, now), streak = streakNow(g), lv = levelOf(g.xp), coins = useRain(g.cheddar, "coin", 3), life = useRain(plus ? MAX_HEARTS : hearts, "heart", 0.34);
   return (
     <header className="top">
-      <button className="stat me-chip" aria-label="Your hero" onClick={() => { play("whoosh"); nav.go("hero"); }}><span style={{ background: look.bg }}><Hero look={look} size={50} bust /></span></button>
+      <button className="stat me-chip" aria-label={`Your profile, level ${lv.level}`} onClick={() => { play("whoosh"); nav.go("me"); }}><span style={{ background: look.bg }}><Hero look={look} size={50} bust /></span><em className="me-lv"><b className="num">{lv.level}</b><i><u style={{ width: `${(lv.into / lv.need) * 100}%` }} /></i></em></button>
       <button className="stat" aria-label={`${streak} day streak`} onClick={() => { play("tap"); nav.open({ quests: true }); }}><Streak size={22} off={!streak} /><b className="num">{streak}</b></button>
-      <button className="stat" aria-label={`${g.cheddar} cheddar`} onClick={() => { play("tap"); nav.go("shop"); }}><motion.i key={g.cheddar} initial={{ scale: 1.5, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={pop}><Cheddar size={22} /></motion.i><b><Count to={g.cheddar} from={g.cheddar} /></b></button>
-      <button className="stat" aria-label={plus ? "Unlimited hearts" : `${hearts} hearts`} onClick={() => { play("tap"); nav.open({ hearts: true }); }}><motion.i key={hearts} initial={{ scale: 1.4 }} animate={{ scale: 1 }} transition={pop}><Heart size={22} empty={!plus && hearts === 0} /></motion.i><b className="num">{plus ? "∞" : hearts}</b></button>
-      <button className={`stat stat-plus ${plus ? "on" : ""}`} aria-label="Blue Chip membership" onClick={() => { play("tap"); nav.open({ paywall: true }); }}><Chip size={22} /><b>{plus ? "Member" : "Blue Chip"}</b></button>
+      <button ref={coins} className="stat" aria-label={`${g.cheddar} cheddar`} onClick={() => { play("tap"); nav.go("shop"); }}><motion.i key={g.cheddar} initial={{ scale: 1.5, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={pop}><Cheddar size={22} /></motion.i><b><Count to={g.cheddar} from={g.cheddar} /></b></button>
+      <button ref={life} className="stat" aria-label={plus ? "Unlimited hearts" : `${hearts} hearts`} onClick={() => { play("tap"); nav.open({ hearts: true }); }}><motion.i key={hearts} initial={{ scale: 1.4 }} animate={{ scale: 1 }} transition={pop}><Heart size={22} empty={!plus && hearts === 0} /></motion.i><b className="num">{plus ? "∞" : hearts}</b></button>
+      {!g.kid && <button className={`stat stat-plus ${plus ? "on" : ""}`} aria-label="Capes" onClick={() => { play("tap"); nav.open({ paywall: true }); }}><Cape size={22} /><b>{tierOf(capeOf(g, now))?.name ?? "Get a cape"}</b></button>}
     </header>
   );
 }

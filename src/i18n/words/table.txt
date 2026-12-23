@@ -1,0 +1,448 @@
+Learn|सीखो|Seekho|Aprender
+Play|खेलो|Khelo|Jugar
+Trade|ट्रेड|Trade|Operar
+Mind|दिमाग|Dimaag|Mente
+Squad|दोस्त|Dost|Amigos
+Hero|हीरो|Hero|Héroe
+Shop|दुकान|Dukaan|Tienda
+Lab|लैब|Lab|Laboratorio
+Profile|प्रोफ़ाइल|Profile|Perfil
+Start|शुरू करो|Shuru karo|Empezar
+Start here|यहाँ से शुरू करो|Yahan se shuru karo|Empieza aquí
+Continue|आगे बढ़ो|Aage badho|Continuar
+Check|जाँचो|Check karo|Comprobar
+Got it|समझ गया|Samajh gaya|Entendido
+Finish|पूरा करो|Khatam karo|Terminar
+Done|हो गया|Ho gaya|Listo
+Close|बंद करो|Band karo|Cerrar
+Back|वापस|Wapas|Atrás
+Save|सेव करो|Save karo|Guardar
+Save it|सेव करो|Save karo|Guárdalo
+Cancel|रद्द करो|Cancel karo|Cancelar
+Search|खोजो|Dhoondo|Buscar
+More|और|Aur|Más
+All|सब|Sab|Todo
+Yes|हाँ|Haan|Sí
+No|नहीं|Nahi|No
+None|कुछ नहीं|Kuch nahi|Ninguno
+Open|खोलो|Kholo|Abrir
+Opened|खुल गया|Khul gaya|Abierto
+View|देखो|Dekho|Ver
+Watch|देखो|Dekho|Ver
+Share|शेयर करो|Share karo|Compartir
+Add|जोड़ो|Jodo|Añadir
+Buy|ख़रीदो|Kharido|Comprar
+Sell|बेचो|Becho|Vender
+Short|शॉर्ट|Short|En corto
+Market|मार्केट|Market|Mercado
+Limit|लिमिट|Limit|Límite
+Stop|स्टॉप|Stop|Stop
+Wear|पहनो|Pehno|Ponerse
+Install|इंस्टॉल करो|Install karo|Instalar
+Restore|वापस लाओ|Wapas lao|Restaurar
+Review|दोहराओ|Revision karo|Repasar
+Shuffle|बदलो|Badlo|Mezclar
+Try again|फिर कोशिश करो|Phir try karo|Inténtalo otra vez
+Not now|अभी नहीं|Abhi nahi|Ahora no
+Keep going|जारी रखो|Jaari rakho|Seguir
+Leave|छोड़ दो|Chhod do|Salir
+Leave this one?|इसे छोड़ दें?|Ise chhod dein?|¿Salir de esta?
+Play again|फिर खेलो|Phir khelo|Jugar otra vez
+Next round|अगला राउंड|Agla round|Siguiente ronda
+Easy|आसान|Aasaan|Fácil
+Medium|बीच का|Beech ka|Medio
+Hard|मुश्किल|Mushkil|Difícil
+Loading|लोड हो रहा है|Load ho raha hai|Cargando
+All levels|सारे लेवल|Saare levels|Niveles
+Level {0}|लेवल {0}|Level {0}|Nivel {0}
+{0} levels|{0} लेवल|{0} level|{0} niveles
+Lit up|रोशन|Roshan|Iluminado
+All tracks|सारे कोर्स|Saare course|Todos los cursos
+Every course|सारे कोर्स|Saare course|Todos los cursos
+Your courses|तुम्हारे कोर्स|Tumhare course|Tus cursos
+Search lessons, words and games|पाठ, शब्द और गेम खोजो|Lessons, words aur games dhoondo|Busca lecciones, palabras y juegos
+Lessons, words, games, pages|पाठ, शब्द, गेम, पेज|Lessons, words, games, pages|Lecciones, palabras, juegos, páginas
+Try one of these|इनमें से कोई आज़माओ|Inme se koi try karo|Prueba con esto
+Quick play|झटपट खेल|Quick play|Juego rápido
+Today's challenge|आज की चुनौती|Aaj ka challenge|Reto de hoy
+Today's challenge. Double pay.|आज की चुनौती। दुगना इनाम।|Aaj ka challenge. Double inaam.|Reto de hoy. Premio doble.
+Take it on|खेलते हैं|Chalo khelte hain|Acepto
+Quick review|जल्दी से दोहराओ|Quick revision|Repaso rápido
+Teach Pip|पिप को सिखाओ|Pip ko sikhao|Enseña a Pip
+Make a call|अंदाज़ा लगाओ|Andaza lagao|Haz tu apuesta
+Review {0}|{0} दोहराओ|{0} revise karo|Repasa {0}
+Memory|याददाश्त|Yaaddaasht|Memoria
+Nothing fading yet|अभी सब याद है|Abhi sab yaad hai|Nada se olvida aún
+skills are fading|चीज़ें भूल रहे हो|cheezein bhool rahe ho|se te olvidan
+skill is fading|चीज़ भूल रहे हो|cheez bhool rahe ho|se te olvida
+Mini games you learn from|सीखने वाले मिनी गेम|Seekhne wale mini games|Minijuegos que enseñan
+Mini games|मिनी गेम|Mini games|Minijuegos
+Case files|केस फ़ाइलें|Case files|Casos reales
+Real collapses, your call|असली घोटाले, फ़ैसला तुम्हारा|Asli ghotale, faisla tumhara|Quiebras reales, tú decides
+Real collapses. Read the evidence, then make the call.|असली घोटाले। सबूत पढ़ो, फिर फ़ैसला लो।|Asli ghotale. Saboot padho, phir faisla lo.|Quiebras reales. Lee las pruebas y decide.
+Every game teaches one real idea with your hands.|हर गेम एक असली बात खेल-खेल में सिखाता है।|Har game ek asli baat khel khel mein sikhata hai.|Cada juego te enseña una idea real jugando.
+All games|सारे गेम|Saare games|Todos los juegos
+At a glance|एक नज़र में|Ek nazar mein|De un vistazo
+Arrange|सजाओ|Arrange karo|Ordenar
+Around the Street|स्ट्रीट के आसपास|Street ke aas paas|Por la calle
+Know some of this?|थोड़ा पहले से आता है?|Thoda pehle se aata hai?|¿Ya sabes algo de esto?
+Find my level|मेरा लेवल ढूँढो|Mera level dhoondo|Buscar mi nivel
+Today|आज|Aaj|Hoy
+today|आज|aaj|hoy
+This week|इस हफ़्ते|Is hafte|Esta semana
+Daily chest|रोज़ का ख़ज़ाना|Roz ka khazana|Cofre diario
+Free cheddar, every day|रोज़ मुफ़्त चेडर|Roz free cheddar|Cheddar gratis cada día
+Back tomorrow|कल फिर|Kal phir|Vuelve mañana
+Claim|ले लो|Le lo|Reclamar
+Claimed|मिल गया|Mil gaya|Reclamado
+{0}-day streak|{0} दिन की लड़ी|{0} din ki streak|Racha de {0} días
+Start a streak today|आज से लड़ी शुरू करो|Aaj se streak shuru karo|Empieza una racha hoy
+{0} of {1} XP today|आज {0} / {1} XP|Aaj {0} / {1} XP|{0} de {1} XP hoy
+Earn {0} XP|{0} XP कमाओ|{0} XP kamao|Gana {0} XP
+Finish {0} lessons|{0} पाठ पूरे करो|{0} lessons poore karo|Termina {0} lecciones
+Finish a lesson with no mistakes|बिना ग़लती के एक पाठ पूरा करो|Bina galti ke ek lesson poora karo|Termina una lección sin fallos
+Get {0} right in a row|लगातार {0} सही करो|Lagataar {0} sahi karo|Acierta {0} seguidas
+Make {0} paper trades|{0} प्रैक्टिस ट्रेड करो|{0} practice trade karo|Haz {0} operaciones de práctica
+Daily quests|रोज़ के मिशन|Roz ke mission|Misiones diarias
+Three new ones every morning.|हर सुबह तीन नए।|Har subah teen naye.|Tres nuevas cada mañana.
+The desk|मुक़ाबला|Muqabla|La clasificación
+How sure are you?|कितना यक़ीन है?|Kitna yakeen hai?|¿Qué tan seguro estás?
+Pick your answer, then say how sure you are|जवाब चुनो, फिर बताओ कितना यक़ीन है|Jawab chuno, phir batao kitna yakeen hai|Elige y di qué tan seguro estás
+Guessing|तुक्का|Tukka|Adivino
+Fairly sure|शायद सही|Shayad sahi|Casi seguro
+Certain|पक्का|Pakka|Seguro
+Answer:|जवाब:|Jawab:|Respuesta:
+Nice fill!|बढ़िया!|Badhiya!|¡Muy bien!
+Green candle!|हरी कैंडल!|Green candle!|¡Vela verde!
+That's alpha.|क्या बात है।|Kya baat hai.|Eso es talento.
+Textbook.|एकदम सही।|Ekdum sahi.|De manual.
+Clean entry.|साफ़ और सही।|Saaf aur sahi.|Entrada limpia.
+Sharp.|तेज़ दिमाग।|Tez dimaag.|Qué agudo.
+Not quite.|बस थोड़ा सा चूके।|Bas thoda sa chuke.|Casi.
+Red candle.|लाल कैंडल।|Red candle.|Vela roja.
+Slipped.|फिसल गए।|Phisal gaye.|Resbalaste.
+Close, but no.|पास थे, पर नहीं।|Paas the, par nahi.|Cerca, pero no.
+{0} in a row|लगातार {0}|Lagataar {0}|{0} seguidas
+Explain my mistake|मेरी ग़लती समझाओ|Meri galti samjhao|Explica mi error
+Go deeper with Pip|पिप से और जानो|Pip se aur jaano|Profundiza con Pip
+Once more|एक बार और|Ek baar aur|Otra vez
+Now try it|अब करके देखो|Ab karke dekho|Ahora pruébalo
+Myth or legit?|झूठ या सच?|Jhooth ya sach?|¿Mito o verdad?
+Myth|झूठ|Jhooth|Mito
+Legit|सच|Sach|Verdad
+Match the pairs|जोड़ी मिलाओ|Jodi milao|Une las parejas
+Tap the tiles below|नीचे के टुकड़े दबाओ|Neeche ke tiles dabao|Toca las fichas de abajo
+Drag the card, or use the buttons|कार्ड खींचो या बटन दबाओ|Card kheencho ya button dabao|Arrastra la carta o usa los botones
+Tap one on each side|हर तरफ़ से एक दबाओ|Har taraf se ek dabao|Toca una de cada lado
+Not a single slip|एक भी ग़लती नहीं|Ek bhi galti nahi|Ni un solo fallo
+Lesson closed|पाठ पूरा|Lesson poora|Lección terminada
+First try|पहली बार में|Pehli baar mein|A la primera
+Cheddar|चेडर|Cheddar|Cheddar
+Your card now says|अब तुम्हारे कार्ड पर लिखा है|Ab tumhare card par likha hai|Tu tarjeta ahora dice
+You earned a heart back|एक दिल वापस मिला|Ek dil wapas mila|Recuperaste un corazón
+Margin call!|दिल ख़त्म!|Dil khatam!|¡Sin corazones!
+You ran out of hearts. Pick a way to get back in.|सारे दिल ख़त्म। वापस आने का रास्ता चुनो।|Saare dil khatam. Wapas aane ka tareeka chuno.|Te quedaste sin corazones. Elige cómo volver.
+Top up your hearts|दिल भर लो|Dil bhar lo|Recarga corazones
+Every wrong answer costs one heart.|हर ग़लत जवाब पर एक दिल जाता है।|Har galat jawab par ek dil jaata hai.|Cada error cuesta un corazón.
+Fully funded|सब भरा हुआ|Sab bhara hua|Todo lleno
+All hearts are back. Go get it.|सारे दिल वापस। चलो शुरू करो।|Saare dil wapas. Chalo shuru karo.|Tienes todos los corazones. ¡A por ello!
+Next heart in|अगला दिल|Agla dil|Próximo corazón en
+Refill all|सब भरो|Sab bharo|Rellenar todo
+Practice for a heart|एक दिल के लिए अभ्यास|Ek dil ke liye practice|Practica por un corazón
+Watch an ad, fill hearts|ऐड देखो, दिल भरो|Ad dekho, dil bharo|Mira un anuncio y rellena
+Watch an ad, get {0} orders|ऐड देखो, {0} ऑर्डर पाओ|Ad dekho, {0} order pao|Mira un anuncio, gana {0} órdenes
+Watch an ad|ऐड देखो|Ad dekho|Ver un anuncio
+Double XP|दुगना XP|Double XP|XP doble
+Ad by Cape Street|Cape Street का ऐड|Cape Street ka ad|Anuncio de Cape Street
+Leave without the reward|इनाम छोड़कर बाहर जाओ|Inaam chhodkar bahar jao|Salir sin premio
+All {0} hearts back. Take it|सारे {0} दिल वापस। ले लो|Saare {0} dil wapas. Le lo|Tus {0} corazones. Tómalos
+Full hearts|पूरे दिल|Poore dil|Corazones llenos
+Stay in the game|खेल में बने रहो|Game mein bane raho|Sigue en el juego
+Get more cheddar|और चेडर कमाओ|Aur cheddar kamao|Consigue más cheddar
+Spend cheddar on style, or on staying alive.|चेडर से स्टाइल लो या दिल भरो।|Cheddar se style lo ya dil bharo.|Gasta cheddar en estilo o en seguir vivo.
+Dressing room|ड्रेसिंग रूम|Dressing room|Vestuario
+Supplies|सामान|Samaan|Suministros
+Money|पैसा|Paisa|Dinero
+Your own cash, sorted.|अपना पैसा, सही तरीक़े से।|Apna paisa, sahi tareeke se.|Tu dinero, en orden.
+Money in India|भारत में पैसा|India mein paisa|Dinero en India
+Rupees, SIPs, tax and UPI, the way they really work.|रुपये, SIP, टैक्स और UPI, जैसे सच में चलते हैं।|Rupaye, SIP, tax aur UPI, jaise sach mein chalte hain.|Rupias, SIP, impuestos y UPI, como funcionan de verdad.
+Stock market|शेयर बाज़ार|Share bazaar|Bolsa
+How the Street really works.|बाज़ार असल में कैसे चलता है।|Market asal mein kaise chalta hai.|Cómo funciona de verdad.
+Charts and trends|चार्ट और ट्रेंड|Charts aur trends|Gráficos y tendencias
+Read a chart without fooling yourself.|ख़ुद को धोखा दिए बिना चार्ट पढ़ो।|Khud ko dhokha diye bina chart padho.|Lee un gráfico sin engañarte.
+Options|ऑप्शन|Options|Opciones
+Rights, not obligations.|हक़ है, मजबूरी नहीं।|Haq hai, majboori nahi.|Derechos, no obligaciones.
+Company accounts|कंपनी का हिसाब|Company ka hisaab|Cuentas de empresa
+Find the truth in the numbers.|आँकड़ों में सच ढूँढो।|Numbers mein sach dhoondo.|Encuentra la verdad en los números.
+Quant|क्वांट|Quant|Quant
+Economy and bonds|अर्थव्यवस्था और बॉन्ड|Economy aur bonds|Economía y bonos
+The tides under every price.|हर क़ीमत के पीछे की लहरें।|Har price ke peeche ki lehrein.|Las mareas bajo cada precio.
+Risk|जोखिम|Risk|Riesgo
+Survive first, then get rich.|पहले टिको, फिर कमाओ।|Pehle tiko, phir kamao.|Primero sobrevive, luego gana.
+Crypto and blockchain|क्रिप्टो और ब्लॉकचेन|Crypto aur blockchain|Cripto y blockchain
+How it works under the hype.|शोर के पीछे की असलियत।|Shor ke peeche ki asliyat.|Cómo funciona sin el ruido.
+Startups and funding|स्टार्टअप और फ़ंडिंग|Startup aur funding|Startups y financiación
+Equity, burn and who owns what.|इक्विटी, ख़र्च और किसका कितना हिस्सा।|Equity, kharcha aur kiska kitna hissa.|Capital, gasto y quién tiene qué.
+Money mind|पैसे का दिमाग|Paise ka dimaag|Mente y dinero
+The tricks your brain plays with cash.|पैसे के साथ दिमाग की चालाकियाँ।|Paise ke saath dimaag ki chaalakiyan.|Los trucos de tu cerebro con el dinero.
+Cape run|केप रन|Cape run|Vuelo con capa
+Ride the bubble|बुलबुले की सवारी|Bubble ki sawaari|Monta la burbuja
+Slice|काटो|Kaato|Corta
+Leverage tower|उधार की मीनार|Udhaar ka tower|Torre de deuda
+Buy on the beat|ताल पर ख़रीदो|Beat par kharido|Compra al ritmo
+Mine the block|ब्लॉक माइन करो|Block mine karo|Mina el bloque
+Double up|दुगना करो|Double karo|Duplica
+Cook the books|झूठा हिसाब|Jhootha hisaab|Cuentas falsas
+Whack the fee|फ़ीस को मारो|Fees ko maaro|Golpea la comisión
+Draw the line|लाइन खींचो|Line kheencho|Traza la línea
+Cut the pie|हिस्सा काटो|Hissa kaato|Reparte el pastel
+Flip|जोड़ी|Jodi|Parejas
+Fly through the right answer.|सही जवाब में से उड़ो।|Sahi jawab mein se udo.|Vuela por la respuesta correcta.
+Hold to rise, let go to fall. Fly through the right answer.|ऊपर जाने को दबाए रखो, नीचे आने को छोड़ो। सही जवाब में से उड़ो।|Upar jaane ko dabaye rakho, neeche aane ko chhodo. Sahi jawab mein se udo.|Mantén para subir, suelta para bajar. Vuela por la respuesta correcta.
+Whack every sneaky fee. Leave the good stuff alone.|हर छुपी फ़ीस को मारो। अच्छी चीज़ों को छोड़ दो।|Har chhupi fees ko maaro. Achhi cheezon ko chhod do.|Golpea cada comisión oculta. Deja lo bueno en paz.
+Slice the extras. Never slice what you need.|फ़ालतू ख़र्च काटो। ज़रूरी चीज़ें मत काटो।|Faaltu kharcha kaato. Zaroori cheezein mat kaato.|Corta lo que sobra. Nunca lo que necesitas.
+Hold to ride the bubble. Let go before it pops.|दबाए रखो और बुलबुले पर सवार रहो। फूटने से पहले छोड़ दो।|Dabaye rakho aur bubble par sawaar raho. Phootne se pehle chhod do.|Mantén para montar la burbuja. Suelta antes de que explote.
+Every trader has a day like this|हर ट्रेडर का ऐसा दिन आता है|Har trader ka aisa din aata hai|Todo trader tiene un día así
+You're getting the feel of it|अब हाथ बैठ रहा है|Ab haath baith raha hai|Le vas cogiendo el truco
+Sharp work|बहुत बढ़िया|Bahut badhiya|Buen trabajo
+Flawless|एकदम परफ़ेक्ट|Ekdum perfect|Perfecto
+Spot on|बिल्कुल सही|Bilkul sahi|Exacto
+Good|अच्छा|Achha|Bien
+Not this time|इस बार नहीं|Is baar nahi|Esta vez no
+out of {0}|{0} में से|{0} mein se|de {0}
+Your mind|तुम्हारा दिमाग|Tumhara dimaag|Tu mente
+What's sticking, what's slipping, and how well you judge yourself.|क्या याद है, क्या भूल रहे हो, और ख़ुद को कितना सही आँकते हो।|Kya yaad hai, kya bhool rahe ho, aur khud ko kitna sahi jaante ho.|Qué recuerdas, qué olvidas y qué tan bien te juzgas.
+Gut check|यक़ीन की जाँच|Gut check|Prueba de intuición
+Every skill|हर हुनर|Har skill|Todas las habilidades
+Trade the real market|असली मार्केट में ट्रेड करो|Asli market mein trade karo|Opera en el mercado real
+Practice money, real prices from India, the US and beyond.|प्रैक्टिस का पैसा, असली भाव। भारत, अमेरिका और बाक़ी दुनिया।|Practice ka paisa, asli bhaav. India, US aur baaki duniya.|Dinero de práctica y precios reales de India, EE. UU. y más.
+Start with|शुरुआत|Shuruaat|Empieza con
+Close to a real first portfolio.|पहले असली पोर्टफ़ोलियो के आसपास।|Pehle asli portfolio ke aas paas.|Parecido a una primera cartera real.
+Real charges and taxes|असली चार्ज और टैक्स|Asli charges aur tax|Comisiones e impuestos reales
+Trades cost what they'd cost at a real broker.|ट्रेड का ख़र्च असली ब्रोकर जितना।|Trade ka kharcha asli broker jitna.|Cuesta lo mismo que en un bróker real.
+Open my account|मेरा खाता खोलो|Mera account kholo|Abrir mi cuenta
+Markets|मार्केट|Markets|Mercados
+Following|मेरी लिस्ट|Meri list|Siguiendo
+Portfolio|पोर्टफ़ोलियो|Portfolio|Cartera
+Simulator|सिमुलेटर|Simulator|Simulador
+Search any company, fund or coin|कोई भी कंपनी, फ़ंड या कॉइन खोजो|Koi bhi company, fund ya coin dhoondo|Busca una empresa, fondo o moneda
+India|भारत|India|India
+United States|अमेरिका|America|Estados Unidos
+World|दुनिया|Duniya|Mundo
+Funds|फ़ंड|Funds|Fondos
+Crypto|क्रिप्टो|Crypto|Cripto
+Currencies|करेंसी|Currency|Divisas
+Gold and oil|सोना और तेल|Sona aur tel|Oro y petróleo
+Biggest movers|सबसे बड़ी हलचल|Sabse badi hulchul|Mayores movimientos
+Rising|ऊपर|Upar|Suben
+Falling|नीचे|Neeche|Bajan
+Most traded|सबसे ज़्यादा ट्रेड|Sabse zyada trade|Más negociadas
+{0} falling, {1} rising|{0} नीचे, {1} ऊपर|{0} neeche, {1} upar|{0} bajan, {1} suben
+{0} rising, {1} falling|{0} ऊपर, {1} नीचे|{0} upar, {1} neeche|{0} suben, {1} bajan
+All Indian shares|सारे भारतीय शेयर|Saare Indian shares|Todas las acciones indias
+Holdings|होल्डिंग|Holdings|Posiciones
+Orders|ऑर्डर|Orders|Órdenes
+Report|रिपोर्ट|Report|Informe
+Invested|लगाया हुआ|Invested|Invertido
+Free cash|बचा कैश|Free cash|Efectivo libre
+Profit on paper|काग़ज़ी मुनाफ़ा|Paper profit|Ganancia latente
+Profit banked|पक्का मुनाफ़ा|Pakka profit|Ganancia cerrada
+Since you started|शुरू से अब तक|Shuru se ab tak|Desde el inicio
+Today's market|आज का मार्केट|Aaj ka market|El mercado hoy
+Charges|चार्ज|Charges|Cargos
+Keep it|रखो|Rakho|Conservar
+Same day|आज ही बेचो|Same day|El mismo día
+Plan the way out|निकलने का प्लान|Nikalne ka plan|Planea la salida
+Set a price alert|भाव का अलर्ट लगाओ|Price alert lagao|Crear alerta de precio
+Role play|रोल प्ले|Role play|Juego de rol
+Quant lab|क्वांट लैब|Quant lab|Laboratorio quant
+The Tower|द टावर|The Tower|La Torre
+The Call|द कॉल|The Call|La Apuesta
+The Lab|द लैब|The Lab|El Laboratorio
+Working models to poke, break and learn from.|छेड़ो, तोड़ो और सीखो।|Chhedo, todo aur seekho.|Modelos para tocar, romper y aprender.
+Talk your way through a finance job and find out where you're bluffing.|फ़ाइनेंस की नौकरी में बातें बनाओ और देखो कहाँ फेंक रहे हो।|Finance ki job mein baatein banao aur dekho kahan phenk rahe ho.|Habla como en un trabajo de finanzas y descubre dónde te la inventas.
+Friends|दोस्त|Dost|Amigos
+Squad room|ग्रुप रूम|Group room|Sala del grupo
+Bring a friend|दोस्त को बुलाओ|Dost ko bulao|Trae a un amigo
+Chat with friends and duel them on finance questions.|दोस्तों से चैट करो और सवालों पर भिड़ो।|Dosto se chat karo aur sawaalon par bhido.|Chatea con amigos y rétalos.
+Share invite|न्योता भेजो|Invite bhejo|Enviar invitación
+Copy link|लिंक कॉपी करो|Link copy karo|Copiar enlace
+Connected|जुड़ गए|Connected|Conectado
+Connecting|जुड़ रहे हैं|Connect ho raha hai|Conectando
+Your hero|तुम्हारा हीरो|Tumhara hero|Tu héroe
+This is you, everywhere on Cape Street.|Cape Street पर हर जगह यही तुम हो।|Cape Street par har jagah yahi tum ho.|Este eres tú en todo Cape Street.
+Upload a photo|फ़ोटो डालो|Photo daalo|Subir una foto
+Save card|कार्ड सेव करो|Card save karo|Guardar tarjeta
+Change my hero|हीरो बदलो|Hero badlo|Cambiar mi héroe
+Share my card|मेरा कार्ड शेयर करो|Mera card share karo|Compartir mi tarjeta
+Edit profile|प्रोफ़ाइल बदलो|Profile badlo|Editar perfil
+Switch profile|प्रोफ़ाइल बदलो|Profile switch karo|Cambiar de perfil
+Sign out|साइन आउट|Sign out|Cerrar sesión
+Delete profile|प्रोफ़ाइल मिटाओ|Profile delete karo|Borrar perfil
+Badges|बैज|Badges|Insignias
+{0} of {1} earned|{1} में से {0} मिले|{1} mein se {0} mile|{0} de {1} conseguidas
+Total XP|कुल XP|Total XP|XP total
+Day streak, best {0}|दिन की लड़ी, सबसे अच्छी {0}|Din ki streak, best {0}|Racha de días, mejor {0}
+Stars from games|गेम के सितारे|Games ke stars|Estrellas de juegos
+of {0} levels|{0} लेवल में से|{0} levels mein se|de {0} niveles
+of {0} Tower stops|{0} टावर पड़ाव में से|{0} Tower stops mein se|de {0} paradas
+You're playing as a guest|तुम मेहमान की तरह खेल रहे हो|Tum guest ban ke khel rahe ho|Juegas como invitado
+Give this profile a name so it's easy to find again.|इस प्रोफ़ाइल को नाम दो ताकि फिर मिल सके।|Is profile ko naam do taaki phir mil sake.|Ponle nombre para encontrarlo después.
+Settings|सेटिंग|Settings|Ajustes
+Language|भाषा|Bhasha|Idioma
+Change language|भाषा बदलो|Bhasha badlo|Cambiar idioma
+Look|रूप-रंग|Look|Aspecto
+Colours, dark mode and app icon|रंग, डार्क मोड और ऐप आइकन|Colours, dark mode aur app icon|Colores, modo oscuro e icono
+Sound and haptics|आवाज़ और वाइब्रेशन|Sound aur vibration|Sonido y vibración
+Effects, music and vibration|इफ़ेक्ट, संगीत और वाइब्रेशन|Effects, music aur vibration|Efectos, música y vibración
+Learning|पढ़ाई|Padhai|Aprendizaje
+Daily goal, gut check, calm mode|रोज़ का लक्ष्य, यक़ीन की जाँच, शांत मोड|Daily goal, gut check, calm mode|Meta diaria, intuición, modo tranquilo
+AI on this device|इस डिवाइस का AI|Is device ka AI|IA en este dispositivo
+Models that run without the internet|बिना इंटरनेट चलने वाले मॉडल|Bina internet chalne wale models|Modelos que funcionan sin internet
+Backup and storage|बैकअप और स्टोरेज|Backup aur storage|Copia y almacenamiento
+Save a copy or move to another device|कॉपी सेव करो या दूसरे डिवाइस पर ले जाओ|Copy save karo ya doosre device par le jao|Guarda una copia o cambia de dispositivo
+About|इसके बारे में|Iske baare mein|Acerca de
+Privacy, terms and version|प्राइवेसी और शर्तें|Privacy aur terms|Privacidad y términos
+Privacy notes|प्राइवेसी|Privacy|Privacidad
+Terms|शर्तें|Terms|Términos
+Profile on this device|इस डिवाइस की प्रोफ़ाइल|Is device ki profile|Perfil en este dispositivo
+Guest on this device|इस डिवाइस पर मेहमान|Is device par guest|Invitado en este dispositivo
+Profile and sign-in|प्रोफ़ाइल और साइन-इन|Profile aur sign-in|Perfil y acceso
+Light|हल्का|Light|Claro
+Dark|गहरा|Dark|Oscuro
+Auto|ऑटो|Auto|Auto
+Effects|इफ़ेक्ट|Effects|Efectos
+Music|संगीत|Music|Música
+Plays in games|गेम में बजता है|Games mein bajta hai|Suena en los juegos
+Haptics|वाइब्रेशन|Vibration|Vibración
+Strength|ताक़त|Taakat|Intensidad
+Try them|आज़माओ|Try karo|Pruébalos
+Calm mode|शांत मोड|Calm mode|Modo tranquilo
+Every day|रोज़|Roz|Cada día
+Learn money by playing with it|खेल-खेल में पैसा सीखो|Khel khel mein paisa seekho|Aprende de dinero jugando
+Twelve courses, thirty-two games and a real market with practice cash.|बारह कोर्स, बत्तीस गेम और प्रैक्टिस के पैसों वाला असली मार्केट।|Baarah course, battees games aur practice ke paise wala asli market.|Doce cursos, treinta y dos juegos y un mercado real con dinero de práctica.
+Create my profile|मेरी प्रोफ़ाइल बनाओ|Meri profile banao|Crear mi perfil
+Create your profile|अपनी प्रोफ़ाइल बनाओ|Apni profile banao|Crea tu perfil
+Create profile|प्रोफ़ाइल बनाओ|Profile banao|Crear perfil
+Look around first|पहले देख लूँ|Pehle dekh loon|Solo quiero mirar
+Who's playing?|कौन खेल रहा है?|Kaun khel raha hai?|¿Quién juega?
+New profile|नई प्रोफ़ाइल|Nayi profile|Perfil nuevo
+Your name|तुम्हारा नाम|Tumhara naam|Tu nombre
+Username|यूज़रनेम|Username|Usuario
+Kept on this device. No email needed.|इसी डिवाइस पर रहेगी। ईमेल की ज़रूरत नहीं।|Isi device par rahegi. Email ki zaroorat nahi.|Se guarda aquí. Sin correo.
+Where do you want to start?|कहाँ से शुरू करना है?|Kahan se shuru karna hai?|¿Por dónde quieres empezar?
+Start level {0}|लेवल {0} शुरू करो|Level {0} shuru karo|Empezar nivel {0}
+I know some of this already|मुझे थोड़ा पहले से आता है|Mujhe thoda pehle se aata hai|Ya sé algo de esto
+Pick your hero|अपना हीरो चुनो|Apna hero chuno|Elige tu héroe
+This is me|यही मैं हूँ|Yahi main hoon|Este soy yo
+XP a day|XP रोज़|XP roz|XP al día
+Sleepy|आराम से|Aaram se|Tranquilo
+Casual|हल्का-फुल्का|Halka phulka|Casual
+Serious|गंभीर|Serious|Serio
+Feral|जुनूनी|Junooni|Salvaje
+{0} levels across {1} courses. You can switch any time.|{1} कोर्स में {0} लेवल। जब चाहो बदलो।|{1} courses mein {0} levels. Jab chaho badlo.|{0} niveles en {1} cursos. Cambia cuando quieras.
+Unlimited|अनलिमिटेड|Unlimited|Ilimitado
+Try {0} days free|{0} दिन मुफ़्त आज़माओ|{0} din free try karo|Prueba {0} días gratis
+See plans|प्लान देखो|Plans dekho|Ver planes
+SIPs and mutual funds|SIP और म्यूचुअल फ़ंड|SIP aur mutual funds|SIP y fondos
+Income tax|इनकम टैक्स|Income tax|Impuesto sobre la renta
+FDs, PPF and gold|FD, PPF और सोना|FD, PPF aur sona|Depósitos, PPF y oro
+UPI, cards and scams|UPI, कार्ड और धोखाधड़ी|UPI, cards aur scams|UPI, tarjetas y estafas
+IPOs and demat|IPO और डीमैट|IPO aur demat|OPV y demat
+Nifty, Sensex and F&O|निफ़्टी, सेंसेक्स और F&O|Nifty, Sensex aur F&O|Nifty, Sensex y futuros
+Inflation|महँगाई|Mehngai|Inflación
+Compound growth|चक्रवृद्धि|Compound growth|Interés compuesto
+Debt and cards|क़र्ज़ और कार्ड|Karz aur cards|Deudas y tarjetas
+Budgets|बजट|Budget|Presupuesto
+Index investing|इंडेक्स निवेश|Index investing|Inversión indexada
+Fees|फ़ीस|Fees|Comisiones
+Taxes on investing|निवेश पर टैक्स|Investing par tax|Impuestos al invertir
+Retirement math|रिटायरमेंट का हिसाब|Retirement ka hisaab|Cuentas de jubilación
+Loans and homes|लोन और घर|Loan aur ghar|Préstamos y vivienda
+Trends|ट्रेंड|Trends|Tendencias
+Support and resistance|सपोर्ट और रेज़िस्टेंस|Support aur resistance|Soporte y resistencia
+Moving averages|मूविंग एवरेज|Moving average|Medias móviles
+Income statement|कमाई का हिसाब|Income statement|Cuenta de resultados
+Balance sheet|बैलेंस शीट|Balance sheet|Balance
+Cash flow|कैश फ़्लो|Cash flow|Flujo de caja
+Margins|मार्जिन|Margins|Márgenes
+Red flags|ख़तरे के निशान|Khatre ke nishaan|Señales de alarma
+Loss aversion|नुक़सान का डर|Nuksaan ka dar|Miedo a perder
+Following the herd|भेड़चाल|Bhedchaal|Seguir al rebaño
+Habits that stick|टिकने वाली आदतें|Tikne wali aadatein|Hábitos que duran
+Tap to begin|शुरू करने के लिए दबाओ|Shuru karne ke liye dabao|Toca para empezar
+Learn money by playing it|खेल-खेल में पैसा सीखो|Khel khel mein paisa seekho|Aprende de dinero jugando
+Money has a million tricks.|पैसे की लाखों चालें हैं।|Paise ki lakhon chaalein hain.|El dinero tiene mil trucos.
+You only need one street.|तुम्हें बस एक गली चाहिए।|Tumhe bas ek gali chahiye.|Solo necesitas una calle.
+Welcome to|स्वागत है|Swagat hai|Bienvenido a
+Skip|छोड़ो|Skip|Saltar
+How old are you?|तुम्हारी उम्र कितनी है?|Tumhari umar kitni hai?|¿Cuántos años tienes?
+So Pip can explain things your way.|ताकि पिप तुम्हारे हिसाब से समझाए।|Taaki Pip tumhare hisaab se samjhaye.|Para que Pip te lo explique a tu manera.
+Under {0}|{0} से कम|{0} se kam|Menos de {0}
+{0} to {1}|{0} से {1}|{0} se {1}|{0} a {1}
+{0} or older|{0} या ज़्यादा|{0} ya zyada|{0} o más
+Who's under the cape?|केप के पीछे कौन है?|Cape ke peeche kaun hai?|¿Quién lleva la capa?
+Hero name|हीरो का नाम|Hero ka naam|Nombre de héroe
+Suit up|तैयार हो जाओ|Taiyaar ho jao|Ponte el traje
+Call me Captain Compound|मुझे कैप्टन कंपाउंड बुलाओ|Mujhe Captain Compound bulao|Llámame Captain Compound
+You can change everything later, or turn a photo of you into a hero.|बाद में सब बदल सकते हो, या अपनी फ़ोटो से हीरो बना सकते हो।|Baad mein sab badal sakte ho, ya apni photo se hero bana sakte ho.|Puedes cambiarlo todo luego, o convertir una foto tuya en héroe.
+Keep your hero safe|अपने हीरो को सुरक्षित रखो|Apne hero ko safe rakho|Guarda a tu héroe
+So your streak and your street are here when you come back.|ताकि लौटने पर तुम्हारी स्ट्रीक और गली यहीं मिलें।|Taaki wapas aane par tumhari streak aur street yahin milein.|Para que tu racha y tu calle sigan aquí cuando vuelvas.
+Continue with Google|Google से जारी रखो|Google se continue karo|Continuar con Google
+Face, fingerprint or PIN|चेहरा, फिंगरप्रिंट या PIN|Face, fingerprint ya PIN|Cara, huella o PIN
+Keep it on this device|इसी डिवाइस पर रखो|Isi device par rakho|Guardar en este dispositivo
+Show this to a grown-up|यह किसी बड़े को दिखाओ|Yeh kisi bade ko dikhao|Enséñaselo a un adulto
+No ads, no buying and no chat|न विज्ञापन, न खरीदारी, न चैट|Na ads, na kharidari, na chat|Sin anuncios, sin compras y sin chat
+No account and no email|न अकाउंट, न ईमेल|Na account, na email|Sin cuenta y sin correo
+Everything stays on this device|सब कुछ इसी डिवाइस पर रहता है|Sab kuch isi device par rehta hai|Todo se queda en este dispositivo
+A grown-up says yes|बड़े ने हाँ कहा|Bade ne haan kaha|Un adulto dice que sí
+Drag to fly. Grab {0} coins and dodge the fees.|उड़ने के लिए खींचो। {0} सिक्के पकड़ो और फीस से बचो।|Udne ke liye kheencho. {0} coins pakdo aur fees se bacho.|Arrastra para volar. Atrapa {0} monedas y esquiva las comisiones.
+You caught ₹{0}. Now let time work.|तुमने ₹{0} पकड़े। अब समय को काम करने दो।|Tumne ₹{0} pakde. Ab time ko kaam karne do.|Atrapaste ₹{0}. Ahora deja trabajar al tiempo.
+Same ₹{0}. Very different endings.|वही ₹{0}। पर अंत बिल्कुल अलग।|Wahi ₹{0}. Par ant bilkul alag.|Los mismos ₹{0}. Finales muy distintos.
+In a drawer|दराज़ में|Daraaz mein|En un cajón
+Hold to let {0} years pass|{0} साल बिताने के लिए दबाए रखो|{0} saal bitane ke liye dabaye rakho|Mantén para que pasen {0} años
+Keep holding|दबाए रखो|Dabaye rakho|Sigue pulsando
+Year {0}|साल {0}|Saal {0}|Año {0}
+Light my first window|मेरी पहली खिड़की जलाओ|Meri pehli khidki jalao|Encender mi primera ventana
+This is your street. Tap the window.|यह तुम्हारी गली है। खिड़की दबाओ।|Yeh tumhari street hai. Khidki dabao.|Esta es tu calle. Toca la ventana.
+Clear levels and whole buildings light up. That's the game.|लेवल पूरे करो और पूरी इमारतें जगमगा उठेंगी। यही खेल है।|Level poore karo aur poori buildings jagmaga uthengi. Yahi game hai.|Supera niveles y se iluminan edificios enteros. Ese es el juego.
+Choose my first building|मेरी पहली इमारत चुनो|Meri pehli building chuno|Elegir mi primer edificio
+{0} min|{0} मिनट|{0} min|{0} min
+a day|रोज़|roz|al día
+New hero|नया हीरो|Naya hero|Nuevo héroe
+Ask Pip|पिप से पूछो|Pip se pucho|Pregunta a Pip
+Talk to Pip|पिप से बात करो|Pip se baat karo|Habla con Pip
+Ask a question|सवाल पूछो|Sawaal pucho|Haz una pregunta
+Any money question, out loud or typed. Pip talks back.|पैसे का कोई भी सवाल, बोलकर या लिखकर। पिप जवाब बोलता है।|Paise ka koi bhi sawaal, bolkar ya likhkar. Pip jawaab bolta hai.|Cualquier pregunta sobre dinero, hablada o escrita. Pip te contesta.
+Ask anything, and see what's sticking.|कुछ भी पूछो, और देखो क्या याद रहा।|Kuch bhi pucho, aur dekho kya yaad raha.|Pregunta lo que sea y mira qué se te queda.
+New word! +{0} XP|नया शब्द! +{0} XP|Naya word! +{0} XP|¡Palabra nueva! +{0} XP
+New word!|नया शब्द!|Naya word!|¡Palabra nueva!
+Your words|तुम्हारे शब्द|Tumhare words|Tus palabras
+Unlimited with a cape|केप के साथ अनलिमिटेड|Cape ke saath unlimited|Sin límite con una capa
+Get a cape|केप लो|Cape lo|Consigue una capa
+See the capes|केप देखो|Capes dekho|Ver las capas
+Pick your cape|अपना केप चुनो|Apna cape chuno|Elige tu capa
+Learning is free, always. A cape takes the brakes off.|सीखना हमेशा मुफ़्त है। केप रफ़्तार बढ़ा देता है।|Seekhna hamesha free hai. Cape speed badha deta hai.|Aprender es gratis, siempre. Una capa quita los frenos.
+Red Cape|लाल केप|Red Cape|Capa Roja
+Gold Cape|सुनहरा केप|Gold Cape|Capa Dorada
+Cosmic Cape|कॉस्मिक केप|Cosmic Cape|Capa Cósmica
+Try Gold free for {0} days|{0} दिन सुनहरा केप मुफ़्त आज़माओ|{0} din Gold free try karo|Prueba la Dorada gratis {0} días
+No card needed. It simply ends after {0} days.|कार्ड नहीं चाहिए। {0} दिन बाद अपने-आप ख़त्म।|Card nahi chahiye. {0} din baad apne aap khatam.|Sin tarjeta. Termina sola a los {0} días.
+Unlimited hearts|अनलिमिटेड दिल|Unlimited hearts|Corazones ilimitados
+Unlimited live orders|अनलिमिटेड लाइव ऑर्डर|Unlimited live orders|Órdenes en vivo ilimitadas
+Grown-ups|बड़ों के लिए|Bado ke liye|Adultos
+Time limits and a safe mode for children|समय सीमा और बच्चों के लिए सेफ़ मोड|Time limit aur bachchon ke liye safe mode|Límites de tiempo y modo seguro para niños
+Time each day|रोज़ का समय|Roz ka time|Tiempo al día
+Player's age|खिलाड़ी की उम्र|Player ki umar|Edad del jugador
+Time to land|अब उतरने का समय|Ab utarne ka time|Hora de aterrizar
+Ask a grown-up|किसी बड़े से पूछो|Kisi bade se pucho|Pregunta a un adulto
+Sky over your street|तुम्हारी गली का आसमान|Tumhari street ka aasman|El cielo de tu calle
+{0} XP to go, then watch the sky.|{0} XP और, फिर आसमान देखो।|{0} XP aur, phir aasman dekho.|Faltan {0} XP. Luego mira el cielo.
+Your street. Light the first window.|तुम्हारी गली। पहली खिड़की जलाओ।|Tumhari street. Pehli khidki jalao.|Tu calle. Enciende la primera ventana.
+A fresh day on the Street.|गली में एक नया दिन।|Street par ek naya din.|Un día nuevo en la calle.
+Out of hearts, so a storm rolled in. Refill to clear it.|दिल ख़त्म, इसलिए तूफ़ान आ गया। भरो तो साफ़ होगा।|Hearts khatam, isliye toofan aa gaya. Refill karo toh saaf hoga.|Sin corazones llegó la tormenta. Rellénalos para despejarla.
+Your streak ended, so it's raining. One lesson brings the sun back.|स्ट्रीक टूटी, इसलिए बारिश है। एक लेसन से धूप लौटेगी।|Streak tooti, isliye baarish hai. Ek lesson se dhoop lautegi.|Tu racha terminó y por eso llueve. Una lección trae el sol.
+Clouds are gathering. Play today to keep your streak.|बादल घिर रहे हैं। स्ट्रीक बचाने के लिए आज खेलो।|Baadal ghir rahe hain. Streak bachane ke liye aaj khelo.|Se está nublando. Juega hoy para no perder la racha.
+You hit today's goal. Look for the rainbow.|आज का लक्ष्य पूरा। इंद्रधनुष देखो।|Aaj ka goal poora. Rainbow dekho.|Cumpliste la meta de hoy. Busca el arcoíris.
+You hit today's goal. The city is celebrating.|आज का लक्ष्य पूरा। शहर जश्न मना रहा है।|Aaj ka goal poora. City jashn mana rahi hai.|Cumpliste la meta de hoy. La ciudad lo celebra.
+{0} days in a row. The balloons are for you.|लगातार {0} दिन। गुब्बारे तुम्हारे लिए हैं।|Lagatar {0} din. Balloons tumhare liye hain.|{0} días seguidos. Los globos son para ti.

@@ -1,8 +1,9 @@
-import { PACKS, PLUS_USD } from "../src/data/items.js";
+import { CAPES } from "../src/data/capes.js";
+import { PACKS } from "../src/data/items.js";
 import { HttpError, body, fail, json, limit } from "./_lib/http.js";
 
-const ITEMS: Record<string, { name: string; usd: number; kind: "plus" | "pack"; cheddar: number }> = {
-  plus: { name: "Blue Chip, one month", usd: PLUS_USD, kind: "plus", cheddar: 0 },
+const ITEMS: Record<string, { name: string; usd: number; kind: "plus" | "pack"; cheddar: number; cape?: number }> = {
+  ...Object.fromEntries(CAPES.map((t) => [t.id, { name: `${t.name}, one month`, usd: t.usd, kind: "plus" as const, cheddar: 0, cape: t.cape }])),
   ...Object.fromEntries(PACKS.map((p) => [p.id, { name: `${p.name} of ${p.cheddar} cheddar`, usd: p.usd, kind: "pack" as const, cheddar: p.cheddar }])),
 };
 
@@ -44,6 +45,6 @@ export async function GET(req: Request) {
     if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) throw new HttpError(400, "That isn't a checkout session.");
     const s = await stripe(`checkout/sessions/${id}`);
     const item = ITEMS[s.metadata?.item];
-    return json({ paid: s.payment_status === "paid" && !!item, kind: item?.kind ?? "", cheddar: item?.cheddar ?? 0 });
+    return json({ paid: s.payment_status === "paid" && !!item, kind: item?.kind ?? "", cheddar: item?.cheddar ?? 0, cape: item?.cape });
   } catch (e) { return fail(e); }
 }

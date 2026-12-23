@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { growth } from "../components/Fly";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { CUSTOM, SCENES, SCENE_TURNS, type Scene } from "../data/scenes";
@@ -17,10 +18,10 @@ import { BrainCard } from "../ai/BrainCard";
 import { CHAT_MODEL } from "../ai/models";
 import { byWords, findLessons, type Found } from "../ai/search";
 import { parseLevelId, trackOf } from "../tracks";
-import { coachTurn, coachVerdict, swing, type CoachTurn, type CoachVerdict, type Mood, type Near } from "../larp/coach";
-import { customTurn, customVerdict, improvise, nearness, warmUp } from "../larp/improv";
-import { canHear, canSpeak, hush, listen, setVoices, speak, useVoices } from "../larp/voice";
-import "../larp/larp.css";
+import { coachTurn, coachVerdict, swing, type CoachTurn, type CoachVerdict, type Mood, type Near } from "../act/coach";
+import { customTurn, customVerdict, improvise, nearness, warmUp } from "../act/improv";
+import { canHear, canSpeak, hush, listen, setVoices, speak, useVoices } from "../act/voice";
+import "../act/act.css";
 
 type Line = { who: "user" | "npc"; text: string; near?: Near; note?: CoachTurn["note"]; bluff?: number };
 type Live = { scene: Scene; custom: string };
@@ -30,15 +31,15 @@ function ModeLine() {
   return <p className="lr-mode">The coach runs on this device{chat === "ready" && <>, and characters improvise with {CHAT_MODEL.name}</>}.</p>;
 }
 
-export function Larp() {
+export function Act() {
   const nav = useNav();
   const [view, setView] = useState<"rooms" | "find">(nav.forgeTopic ? "find" : "rooms");
   const [live, setLive] = useState<Live | null>(null);
   return (
     <div className="page">
-      <header className="page-head"><div><h1>LARP Room</h1><p>Talk your way through a finance job and find out where you're bluffing.</p></div></header>
+      <header className="page-head"><div><h1>Role play</h1><p>Talk your way through a finance job and find out where you're bluffing.</p></div></header>
       <ModeLine />
-      <Segments id="larp" value={view} onChange={setView} options={[{ id: "rooms", label: "Scenes" }, { id: "find", label: "Find my lesson" }]} />
+      <Segments id="act" value={view} onChange={setView} options={[{ id: "rooms", label: "Scenes" }, { id: "find", label: "Find my lesson" }]} />
       {view === "rooms" ? <Rooms onPlay={setLive} /> : <Find />}
       {createPortal(<AnimatePresence>{live && <Stage key={live.scene.id} {...live} onClose={() => setLive(null)} />}</AnimatePresence>, document.body)}
     </div>
@@ -46,13 +47,13 @@ export function Larp() {
 }
 
 function Rooms({ onPlay }: { onPlay: (l: Live) => void }) {
-  const larps = useGame((g) => g.larps), chat = useBrain((b) => b.chat);
+  const acts = useGame((g) => g.acts), chat = useBrain((b) => b.chat);
   const [custom, setCustom] = useState("");
   const begin = (scene: Scene, text = "") => { play("bell"); buzz(14); onPlay({ scene, custom: text }); };
   return (
     <div className="lr-rooms">
       {SCENES.map((s, i) => {
-        const best = larps.filter((l) => l.scene === s.id).reduce((n, l) => Math.min(n, l.bluff), 101);
+        const best = acts.filter((l) => l.scene === s.id).reduce((n, l) => Math.min(n, l.bluff), 101);
         return (
           <motion.button key={s.id} className="lr-room" style={hueVars(s.hue as Hue)} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ ...pop, delay: i * 0.05 }} whileTap={{ scale: 0.97 }} onClick={() => begin(s)}>
             <span className="lr-poster"><Cast who={s.who} size={112} /></span>
@@ -82,7 +83,7 @@ const REACT: Record<Mood, Record<string, number[]>> = {
   calm: { rotate: [0, -2, 0] }, skeptical: { rotate: [0, -7, -7, 0], y: [0, 3, 3, 0] }, angry: { x: [0, -9, 9, -6, 6, 0], scale: [1, 1.07, 1] },
   impressed: { y: [0, -20, 0, -8, 0] }, amused: { rotate: [0, 6, -6, 4, 0], y: [0, -8, 0] },
 };
-const meterWord = (n: number) => (n < 25 ? "You know this" : n < 50 ? "Mostly real" : n < 75 ? "Winging it" : "Pure LARP");
+const meterWord = (n: number) => (n < 25 ? "You know this" : n < 50 ? "Mostly real" : n < 75 ? "Winging it" : "Pure bluff");
 const rest = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function Gauge({ n, live }: { n: number; live: boolean }) {
@@ -100,6 +101,7 @@ const Speaker = ({ on }: { on: boolean }) => <svg width="20" height="20" viewBox
 const Mic = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" /></svg>;
 
 function Stage({ scene, custom, onClose }: Live & { onClose: () => void }) {
+  const [grow] = useState(growth);
   const g = useGame(), nav = useNav(), look = useHero((h) => h.look), hero = useHero((h) => h.name), voices = useVoices();
   const [lines, setLines] = useState<Line[]>(scene.open ? [{ who: "npc", text: scene.open }] : []);
   const [bluff, setBluff] = useState(50);
@@ -145,7 +147,7 @@ function Stage({ scene, custom, onClose }: Live & { onClose: () => void }) {
         if (mine && v.drill) { const [hit] = await findLessons(v.drill); if (hit) v.drillLevel = `${hit.skillId}:1`; }
         await rest(900);
         if (!alive.current) return;
-        const badges = g.addLarp({ scene: scene.id, title: scene.title, bluff: meter, at: Date.now() });
+        const badges = g.addAct({ scene: scene.id, title: scene.title, bluff: meter, at: Date.now() });
         setVerdict(v); play("win"); confetti(meter < 50 ? 1.2 : 0.4);
         if (badges.length) nav.open({ toast: "New badge earned. It's on your profile." });
       }
@@ -173,7 +175,7 @@ function Stage({ scene, custom, onClose }: Live & { onClose: () => void }) {
   const skill = lv && trackOf(lv.skillId)?.skills.find((s) => s.id === lv.skillId)?.name;
   const done = said >= SCENE_TURNS;
   return (
-    <motion.div className="stage lr-stage" style={hueVars(scene.hue as Hue)} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 260, damping: 30 }}>
+    <motion.div className="stage lr-stage" style={hueVars(scene.hue as Hue)} {...grow}>
       <header className="stage-top lr-top">
         <IconBtn label="Leave scene" onClick={() => (judged && !verdict ? setSure(true) : onClose())}><Close size={20} /></IconBtn>
         <div className="lr-title"><b>{scene.title}</b><span className="lr-acts" aria-label={`Line ${Math.min(said, SCENE_TURNS)} of ${SCENE_TURNS}`}>{Array.from({ length: SCENE_TURNS }, (_, i) => <i key={i} className={lines.filter((l) => l.note)[i]?.note?.verdict ?? (i === said && !done ? "now" : "")} />)}</span></div>

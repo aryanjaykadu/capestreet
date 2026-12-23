@@ -14,6 +14,7 @@ import { canShare, shareGut } from "./card";
 import { GROWTH, RECENT, calibration, forecast, growth, recall, verdict, whenIs } from "./engine";
 import { dueCount, findLesson, keyName, keyOf } from "./review";
 import { startReview } from "./start";
+import { AskCard } from "../ask/Ask";
 
 export function Mind() {
   const g = useGame(), nav = useNav(), now = useNow(60_000);
@@ -24,8 +25,9 @@ export function Mind() {
   const taught = Object.keys(g.taught).length;
   return (
     <div className="page mind">
-      <header className="page-head"><div><h1>Your mind</h1><p>What's sticking, what's slipping, and how well you judge yourself.</p></div></header>
+      <header className="page-head"><div><h1>Your mind</h1><p>Ask anything, and see what's sticking.</p></div></header>
 
+      <AskCard />
       {keys.length ? (
         <section className="card recall-card">
           <div className="recall-top">
@@ -130,7 +132,7 @@ function SkillMap({ now }: { now: number }) {
   const m = mem[on], r = m && recall(m, now), nav = useNav();
   return (
     <section className="card skillmap">
-      <h2>All 60 skills</h2>
+      <h2>Every skill</h2>
       <div className="map">{TRACKS.map((t) => (
         <div key={t.id} className="map-row"><span><i style={{ background: `var(--${t.hue}-b)` }} />{t.name}</span>
           <div>{t.skills.map((s) => { const k = mem[s.id], v = k && recall(k, now); return <button key={s.id} className={`cell ${k ? `s${step(v!)}` : begun.has(s.id) ? "begun" : ""} ${on === s.id ? "on" : ""}`} aria-pressed={on === s.id} aria-label={`${s.name}: ${k ? `${Math.round(v! * 100)}% recall` : begun.has(s.id) ? "started, not measured" : "not started"}`} title={s.name} onClick={() => { play("tick"); buzz(5); setOn(s.id); }} />; })}</div></div>))}

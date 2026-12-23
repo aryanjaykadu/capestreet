@@ -5,9 +5,21 @@ import type { GameProps } from "./kit";
 
 export interface GameDef { id: GameId; name: string; line: string; learn: string; track: string; hue: Hue; View: FC<GameProps>; }
 const from = <K extends string>(load: () => Promise<Record<K, FC<GameProps>>>, k: K) => lazy(() => load().then((m) => ({ default: m[k] })));
-const market = () => import("./market"), options = () => import("./options"), data = () => import("./data"), money = () => import("./money"), macro = () => import("./macro");
+const market = () => import("./market"), options = () => import("./options"), data = () => import("./data"), money = () => import("./money"), macro = () => import("./macro"), action = () => import("./action"), nerve = () => import("./nerve"), craft = () => import("./craft");
 
 export const GAMES: GameDef[] = [
+  { id: "flight", name: "Cape run", line: "Fly through the right answer", learn: "Quick money sums, without a calculator", track: "india", hue: "ember", View: from(action, "Flight") },
+  { id: "bubble", name: "Ride the bubble", line: "Hold on, but not too long", learn: "Bubbles, greed and selling rules", track: "mindset", hue: "plum", View: from(nerve, "Bubble") },
+  { id: "slice", name: "Slice", line: "Cut the extras in mid-air", learn: "Needs, wants and a budget that works", track: "money", hue: "pink", View: from(action, "Slicer") },
+  { id: "tower", name: "Leverage tower", line: "Stack borrowed money, then hold your breath", learn: "Why leverage falls over", track: "risk", hue: "butter", View: from(nerve, "Tower") },
+  { id: "beat", name: "Buy on the beat", line: "A rhythm game for your savings", learn: "Regular investing and average cost", track: "india", hue: "ember", View: from(nerve, "Beat") },
+  { id: "miner", name: "Mine the block", line: "Hunt for zeros, then catch a forger", learn: "Hashes, mining and why chains hold", track: "crypto", hue: "violet", View: from(craft, "Miner") },
+  { id: "merge", name: "Double up", line: "Merge piles until one is huge", learn: "Doubling and the rule of 72", track: "startups", hue: "teal", View: from(nerve, "Merge") },
+  { id: "audit", name: "Cook the books", line: "One total is a lie. Find it.", learn: "How company accounts add up", track: "accounts", hue: "lime", View: from(craft, "Audit") },
+  { id: "whack", name: "Whack the fee", line: "Hit the sneaky ones, spare the rest", learn: "Hidden fees, scams and pressure tricks", track: "money", hue: "pink", View: from(action, "Whack") },
+  { id: "line", name: "Draw the line", line: "Find the hidden floor", learn: "Support, resistance and breakouts", track: "charts", hue: "navy", View: from(craft, "DrawLine") },
+  { id: "split", name: "Cut the pie", line: "Who owns what after the deal?", learn: "Valuation, dilution and payouts", track: "startups", hue: "teal", View: from(craft, "CutPie") },
+  { id: "flip", name: "Flip", line: "Match words with what they mean", learn: "The language of money", track: "mindset", hue: "plum", View: from(action, "Flip") },
   { id: "drop", name: "Drop zone", line: "Rain 140 futures and price the bet", learn: "Expected value, options and tail risk", track: "quant", hue: "lilac", View: from(options, "DropZone") },
   { id: "banker", name: "Central banker", line: "One lever. A whole economy.", learn: "Inflation, jobs and interest rates", track: "economy", hue: "mint", View: from(macro, "Banker") },
   { id: "payoff", name: "Payoff builder", line: "Stack options until the lines meet", learn: "Calls, puts and spreads", track: "options", hue: "magenta", View: from(options, "Payoff") },
