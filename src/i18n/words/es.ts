@@ -67,7 +67,7 @@ export default {
  "Try one of these": "Prueba con esto",
  "Quick play": "Juego rápido",
  "Today's challenge": "Reto de hoy",
- "Today's challenge. Double pay.": "Reto de hoy. Premio doble.",
+ "Double pay today": "Hoy, premio doble",
  "Take it on": "Acepto",
  "Quick review": "Repaso rápido",
  "Teach Pip": "Enseña a Pip",
@@ -471,5 +471,10 @@ export default {
  "Next": "Siguiente",
  "Right.": "Correcto.",
  "Which moved the most today?": "¿Cuál se movió más hoy?",
- "Happy cash": "Billetes felices"
+ "Happy cash": "Billetes felices",
+ "skills fading": "habilidades que se van",
+ "skill fading": "habilidad que se va",
+ "32 games": "32 juegos",
+ "Real collapses": "Quiebras reales",
+ "Split today": "Dividida hoy"
 } as Record<string, string>;

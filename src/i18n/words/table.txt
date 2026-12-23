@@ -65,7 +65,7 @@ Lessons, words, games, pages|पाठ, शब्द, गेम, पेज|Lesso
 Try one of these|इनमें से कोई आज़माओ|Inme se koi try karo|Prueba con esto
 Quick play|झटपट खेल|Quick play|Juego rápido
 Today's challenge|आज की चुनौती|Aaj ka challenge|Reto de hoy
-Today's challenge. Double pay.|आज की चुनौती। दुगना इनाम।|Aaj ka challenge. Double inaam.|Reto de hoy. Premio doble.
+Double pay today|आज दुगना इनाम|Aaj double inaam|Hoy, premio doble
 Take it on|खेलते हैं|Chalo khelte hain|Acepto
 Quick review|जल्दी से दोहराओ|Quick revision|Repaso rápido
 Teach Pip|पिप को सिखाओ|Pip ko sikhao|Enseña a Pip
@@ -470,3 +470,8 @@ Next|आगे|Aage|Siguiente
 Right.|सही।|Sahi.|Correcto.
 Which moved the most today?|आज सबसे ज़्यादा कौन हिला?|Aaj sabse zyada kaun hila?|¿Cuál se movió más hoy?
 Happy cash|मुस्कुराता कैश|Happy cash|Billetes felices
+skills fading|स्किल भूल रहे हो|skills fade ho rahi hain|habilidades que se van
+skill fading|स्किल भूल रहे हो|skill fade ho rahi hai|habilidad que se va
+32 games|32 गेम|32 games|32 juegos
+Real collapses|असली बर्बादियाँ|Asli collapses|Quiebras reales
+Split today|आज बँटा शेयर|Aaj split hua|Dividida hoy

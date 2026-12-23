@@ -4,9 +4,10 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import Snackbar from "@mui/material/Snackbar";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { applyLook, muiTheme } from "./theme";
-import { Logo } from "./components/Logo";
+import { Logo } from "./components/Mark";
 import { Loading } from "./m3/shapes";
 import { Hero } from "./hero/Hero";
+import { backing } from "./hero/types";
 import { useHero } from "./hero/store";
 import { MAX_HEARTS, capeOf, heartsNow, isPlus, streakNow, useGame } from "./store";
 import { levelOf } from "./data/items";
@@ -175,7 +176,7 @@ function TopStats() {
   const plus = isPlus(g, now), streak = streakNow(g), lv = levelOf(g.xp), coins = useRain(g.cheddar, "coin", 3), life = useRain(plus ? MAX_HEARTS : hearts, "heart", 0.34);
   return (
     <header className="top">
-      <button className="stat me-chip" aria-label={`Your profile, level ${lv.level}`} onClick={() => { play("nav"); nav.go("me"); }}><span style={{ background: look.bg }}><Hero look={look} size={50} bust /></span><em className="me-lv"><b className="num">{lv.level}</b><i><u style={{ width: `${(lv.into / lv.need) * 100}%` }} /></i></em></button>
+      <button className="stat me-chip" aria-label={`Your profile, level ${lv.level}`} onClick={() => { play("nav"); nav.go("me"); }}><span style={{ background: backing(look) }}><Hero look={look} size={39} bust /></span><em className="me-lv"><b className="num">{lv.level}</b><i><u style={{ width: `${(lv.into / lv.need) * 100}%` }} /></i></em></button>
       <button className="stat" aria-label={`${streak} day streak`} onClick={() => { play("tap"); nav.open({ quests: true }); }}><Streak size={22} off={!streak} /><b className="num">{streak}</b></button>
       <button ref={coins} className="stat" aria-label={`${g.cheddar} cheddar`} onClick={() => { play("tap"); nav.go("shop"); }}><motion.i key={g.cheddar} initial={{ scale: 1.5, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={pop}><Cheddar size={22} /></motion.i><b><Count to={g.cheddar} from={g.cheddar} /></b></button>
       <button ref={life} className="stat" aria-label={plus ? "Unlimited hearts" : `${hearts} hearts`} onClick={() => { play("tap"); nav.open({ hearts: true }); }}><motion.i key={hearts} initial={{ scale: 1.4 }} animate={{ scale: 1 }} transition={pop}><Heart size={22} empty={!plus && hearts === 0} /></motion.i><b className="num">{plus ? "∞" : hearts}</b></button>

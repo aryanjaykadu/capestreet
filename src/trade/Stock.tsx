@@ -38,7 +38,7 @@ function Stock({ s }: { s: string }) {
       <main><div className="tr-cols">
         <div className="tr-col">
           <div className="tr-title"><Mono s={s} size={60} /><div><h1>{name}</h1><p>{sectorOf(s) === "Other" ? regionOf(s) : sectorOf(s)}{q?.exchange ? `, ${q.exchange}` : ""}</p></div></div>
-          {q ? <div className="tr-quote"><strong className="num"><Flash v={q.price}>{money(q.price, q.currency, index)}</Flash></strong><b className={`num ${tone(move)}`}>{`${move < 0 ? "−" : "+"}${money(Math.abs(move), q.currency, true)}`} ({change(q.changePct)})</b><Badge q={q} /></div> : <p className="tr-dim">{missing ? "No price came back from the source" : "Fetching a real price"}</p>}
+          {q ? <div className="tr-quote"><strong className="num"><Flash v={q.price}>{money(q.price, q.currency, index)}</Flash></strong>{q.split ? <b className="tr-dim">Split today</b> : <b className={`num ${tone(move)}`}>{`${move < 0 ? "−" : "+"}${money(Math.abs(move), q.currency, true)}`} ({change(q.changePct)})</b>}<Badge q={q} />{q.split && <p className="tr-split">{q.split > 1 ? `Every share became ${+q.split.toFixed(2)} today, so each one costs less. Nobody got richer or poorer, and there's no fair change to show until tomorrow.` : "Shares were merged today, so each one costs more. There's no fair change to show until tomorrow."}</p>}</div> : <p className="tr-dim">{missing ? "No price came back from the source" : "Fetching a real price"}</p>}
           <Chart quote={q} symbol={s} lines={lines} />
           {q && <p className="tr-src">{freshness(q, stream).detail}. {q.live ? "Change is over 24 hours." : "Change is since the last close."}</p>}
         </div>

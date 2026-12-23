@@ -80,3 +80,5 @@ export function randomLook(suits: string[] = SUITS.filter((s) => !s.price && !s.
     cape: any(CAPES.slice(1)).id, capeColor: s.cape, extra: Math.random() < 0.7 ? "none" : any(EXTRAS.slice(1)).id, bg: any(BACKGROUNDS.slice(0, 7)), eyeColor: any(EYE_COLORS), volume: 0.3 + Math.random() * 0.5, freckles: Math.random() < 0.2, pose: any(POSES).id,
   };
 }
+/** The disc behind a small portrait: the card's colour, deepened with the suit's, so a pale card doesn't look like a bonnet. */
+export const backing = (l: Pick<HeroLook, "bg" | "suitColor">) => `color-mix(in oklab, ${l.bg} 38%, ${l.suitColor})`;

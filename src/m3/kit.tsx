@@ -49,12 +49,12 @@ export function SplitButton({ children, onClick, items, onPick, label, tone = "f
 
 /** Google's FAB menu: the button turns into a close button while the actions spring up above it, one after another. */
 export function FabMenu({ icon, label, items, onPick }: { icon: ReactNode; label: string; items: Choice[]; onPick: (id: string) => void }) {
-  const [open, set] = useState(false), box = useRef<HTMLDivElement>(null), [small, setSmall] = useState(false);
+  const [open, set] = useState(false), box = useRef<HTMLDivElement>(null), slim = innerWidth < 600, [small, setSmall] = useState(slim), [high, setHigh] = useState(slim && scrollY < 200);
   away(box, open, () => set(false));
-  // The label folds away while you scroll down and comes back when you scroll up.
-  useEffect(() => { let y = scrollY; const f = () => { if (Math.abs(scrollY - y) > 8) { setSmall(scrollY > y && scrollY > 80); y = scrollY; } }; addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
+  // On a phone it's only ever a small button, and it waits until you've scrolled past the first screen, which has the same shortcuts on it. Elsewhere the label folds away while you scroll down.
+  useEffect(() => { if (slim) { const f = () => setHigh(scrollY < 200); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); } let y = scrollY; const f = () => { if (Math.abs(scrollY - y) > 8) { setSmall(scrollY > y && scrollY > 80); y = scrollY; } }; addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
   return createPortal(
-    <div className={`m-fab ${open ? "open" : ""}`} ref={box} onKeyDown={roving}>
+    <div className={`m-fab ${open ? "open" : ""} ${high && !open ? "wait" : ""}`} ref={box} onKeyDown={roving}>
       <AnimatePresence>{open && <motion.div className="m-fab-items" role="menu" aria-label={label}>{items.map((i, k) => <motion.button key={i.id} role="menuitem" className="fab fab-md fab-primary-container ripple focus-ring-outer" initial={{ opacity: 0, scaleX: 0.3, y: 22 }} animate={{ opacity: 1, scaleX: 1, y: 0 }} exit={{ opacity: 0, scaleX: 0.5, y: 12, transition: { duration: 0.1, delay: k * 0.015 } }} transition={{ ...pop, delay: (items.length - 1 - k) * 0.035 }} onClick={() => { play("pop"); set(false); onPick(i.id); }}>{i.icon}<span>{i.label}</span></motion.button>)}</motion.div>}</AnimatePresence>
       <button className={`fab fab-md ${open ? "fab-primary" : "fab-tertiary-container"} ripple focus-ring-outer m-fab-main`} aria-haspopup="menu" aria-expanded={open} aria-label={open ? "Close menu" : label} onClick={() => { play(open ? "close" : "open"); set(!open); }}><motion.span animate={{ rotate: open ? 45 : 0 }} transition={pop}>{open ? <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.800" strokeLinecap="round" /></svg> : icon}</motion.span><b className={small || open ? "folded" : ""}>{label}</b></button>
     </div>, document.body);

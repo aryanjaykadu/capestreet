@@ -4,8 +4,11 @@ export interface Quote {
   /** True only when prices stream in as trades happen. */
   live: boolean;
   /** When a trade last streamed in for this one. */ flow?: number;
+  /** New shares for each old one, on the day a share splits. There's no fair change to show that day. */ split?: number;
   open?: boolean; opensAt?: number; /** Today's trading session. */ start?: number; end?: number; hi?: number; lo?: number; vol?: number; yhi?: number; ylo?: number; exchange?: string; spark?: number[];
 }
+/** How far a price has moved since the last close, in percent. */
+export const moved = (q: Pick<Quote, "prevClose" | "split">, price: number) => (q.split ? 0 : (price / q.prevClose - 1) * 100);
 export interface PriceBar { t: number; o: number; h: number; l: number; c: number; v: number; }
 export type Range = "1d" | "5d" | "1mo" | "6mo" | "1y" | "5y";
 

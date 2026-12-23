@@ -7,6 +7,7 @@ import { useNav } from "../nav";
 import { rivals, weekDays } from "../lib/rivals";
 import { play } from "../lib/juice";
 import { Hero } from "../hero/Hero";
+import { backing } from "../hero/types";
 import { useHero } from "../hero/store";
 import { cardPng } from "../hero/savePng";
 import { LEVEL_COUNT, TRACKS, parseLevelId } from "../tracks";
@@ -44,7 +45,7 @@ export function Profile() {
       <section className="pf">
         <div className="pf-top" style={{ background: SKY[who?.banner ?? 0] }}><i className="st-stars" /><div className="pf-row" aria-hidden="true">{(lit.length ? lit : TRACKS.slice(0, 5).map((t) => ({ t, n: 0, all: 1 }))).map((c) => <span key={c.t.id} style={hueVars(c.t.hue)}><Painted id={c.t.id} hue={c.t.hue} lit={Math.ceil((c.n / c.all) * 20)} size={92} /></span>)}</div>
           <div className="pf-acts"><IconBtn label="Edit profile" onClick={() => setEditing(true)}><Pen /></IconBtn><IconBtn label="Share my card" onClick={() => void share()}><Send size={21} /></IconBtn><span style={{ position: "relative" }}><IconBtn label="More" onClick={() => setMenu(!menu)}><Dots /></IconBtn><Menu open={menu} onClose={() => setMenu(false)} label="Profile menu" items={[{ id: "hero", label: "Change my hero", icon: <Cape size={20} /> }, { id: "settings", label: "Settings", icon: <Gear size={20} /> }, { id: "switch", label: "Switch profile", icon: <People size={20} /> }, { id: "out", label: "Sign out", icon: <Send size={20} style={{ rotate: "90deg" }} />, bad: true }]} onPick={(id) => { if (id === "hero") nav.go("hero"); else if (id === "settings") openSettings(); else if (!signOut()) nav.open({ toast: "This device is out of room, so nothing was changed." }); }} /></span></div></div>
-        <button className="pf-face" style={{ background: hero.look.bg }} aria-label="Change my hero" onClick={() => { play("pop"); nav.go("hero"); }}><Hero look={hero.look} size={124} bust mood="smug" /></button>
+        <button className="pf-face" style={{ background: backing(hero.look) }} aria-label="Change my hero" onClick={() => { play("pop"); nav.go("hero"); }}><Hero look={hero.look} size={104} bust mood="smug" /></button>
         <div className="pf-body"><h1 translate="no">{hero.name}</h1><span className="at" translate="no">@{who?.handle || "captain"}</span>{who?.bio && <p className="bio" translate="no">{who.bio}</p>}
           <div className="pf-lv"><b>Level {level}</b><Bar big value={into / need} label="Progress to next level" /><span className="num muted">{into}/{need}</span></div>
           <div className="pf-facts"><span>{titleFor(level)}</span>{tierOf(capeOf(g)) && <span><Cape size={16} style={{ display: "inline", verticalAlign: -3 }} /> {tierOf(capeOf(g))!.name}</span>}{who && <span>Joined {new Date(who.made).toLocaleDateString(undefined, { month: "long", year: "numeric" })}</span>}</div></div>

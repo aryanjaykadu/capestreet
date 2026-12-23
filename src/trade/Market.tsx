@@ -77,7 +77,7 @@ function Heat({ list, many }: { list: Listing[]; many: string }) {
 
 function Movers({ list }: { list: Listing[] }) {
   const [by, setBy] = useState<"up" | "down" | "busy">("up"), sig = useFeed((f) => list.map((l) => f.quotes[l.s]?.at ?? 0).join());
-  const top = useMemo(() => { const { quotes } = useFeed.getState(), a = list.filter((l) => quotes[l.s]), v = (l: Listing) => { const q = quotes[l.s]; return by === "up" ? q.changePct : by === "down" ? -q.changePct : q.price * (q.vol ?? 0); }; return a.sort((x, y) => v(y) - v(x)).slice(0, 5); }, [sig, by, list]);
+  const top = useMemo(() => { const { quotes } = useFeed.getState(), a = list.filter((l) => quotes[l.s] && !quotes[l.s].split), v = (l: Listing) => { const q = quotes[l.s]; return by === "up" ? q.changePct : by === "down" ? -q.changePct : q.price * (q.vol ?? 0); }; return a.sort((x, y) => v(y) - v(x)).slice(0, 5); }, [sig, by, list]);
   const quotes = useFeed((f) => f.quotes);
   return (
     <section className="card tr-list">

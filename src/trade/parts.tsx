@@ -48,7 +48,7 @@ export function Row({ s, l, star, note }: { s: string; l?: Listing; star?: boole
     <div className={`tr-row ${star ? "starred" : ""}`}>
       <button className="tr-hit ripple" onClick={() => openStock(s)}>
         <Mono s={s} /><span className="tr-id"><b>{it?.n ?? q?.name ?? short(s)}</b><small>{note ?? <>{short(s)}{it?.x ? `, ${it.x}` : ""}</>}</small></span>
-        {q ? <><Spark q={q} /><span className="tr-px"><b className="num"><Flash v={q.price}>{money(q.price, q.currency, s.startsWith("^"))}</Flash></b><small className={`num ${q.changePct >= 0 ? "tr-up" : "tr-down"}`}>{change(q.changePct)}</small></span></> : <span className="tr-dim">{missing ? "No price" : "Loading"}</span>}
+        {q ? <><Spark q={q} /><span className="tr-px"><b className="num"><Flash v={q.price}>{money(q.price, q.currency, s.startsWith("^"))}</Flash></b>{q.split ? <small className="tr-dim">Split today</small> : <small className={`num ${q.changePct >= 0 ? "tr-up" : "tr-down"}`}>{change(q.changePct)}</small>}</span></> : <span className="tr-dim">{missing ? "No price" : "Loading"}</span>}
       </button>
       {star && <StarBtn s={s} />}
     </div>);

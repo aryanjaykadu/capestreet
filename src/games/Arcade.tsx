@@ -29,7 +29,7 @@ export function Arcade() {
       <header className="page-head"><div><h1>Play</h1><p>Every game teaches one real idea with your hands.</p></div><div className="star-sum"><Star size={24} /><b className="num">{total}</b><small>of {GAMES.length * 3}</small></div></header>
       <ClashCard onOpen={() => { play("go"); nav.open({ play: "clash" }); }} />
       <section className="daily" style={artVars(day.game.hue)}>
-        <div><small>{done === undefined ? "Today's challenge. Double pay." : "Today's challenge"}</small><h2>{day.game.name}</h2><p>{done === undefined ? day.game.line : `You scored ${Math.round(done * 100)}. A new one lands at midnight.`}</p><Btn onClick={() => go(day.game.id, day.seed)}>{done === undefined ? "Take it on" : "Play it again"}</Btn></div>
+        <div><small>{done === undefined ? "Double pay today" : "Today's challenge"}</small><h2>{day.game.name}</h2><p>{done === undefined ? day.game.line : `You scored ${Math.round(done * 100)}. A new one lands at midnight.`}</p><Btn onClick={() => go(day.game.id, day.seed)}>{done === undefined ? "Take it on" : "Play it again"}</Btn></div>
         <motion.div initial={{ scale: 0.8, rotate: 6 }} animate={{ scale: 1, rotate: 0 }} transition={glide}><GameArt id={day.game.id} /></motion.div>
       </section>
       <section className="page cases" id="cases" style={{ padding: 0 }}><div><h2>Case files</h2><p className="muted">Real collapses. Read the evidence, then make the call.</p></div>

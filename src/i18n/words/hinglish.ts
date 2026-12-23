@@ -67,7 +67,7 @@ export default {
  "Try one of these": "Inme se koi try karo",
  "Quick play": "Quick play",
  "Today's challenge": "Aaj ka challenge",
- "Today's challenge. Double pay.": "Aaj ka challenge. Double inaam.",
+ "Double pay today": "Aaj double inaam",
  "Take it on": "Chalo khelte hain",
  "Quick review": "Quick revision",
  "Teach Pip": "Pip ko sikhao",
@@ -471,5 +471,10 @@ export default {
  "Next": "Aage",
  "Right.": "Sahi.",
  "Which moved the most today?": "Aaj sabse zyada kaun hila?",
- "Happy cash": "Happy cash"
+ "Happy cash": "Happy cash",
+ "skills fading": "skills fade ho rahi hain",
+ "skill fading": "skill fade ho rahi hai",
+ "32 games": "32 games",
+ "Real collapses": "Asli collapses",
+ "Split today": "Aaj split hua"
 } as Record<string, string>;

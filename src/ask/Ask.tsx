@@ -20,7 +20,7 @@ import { collect, sayLang, useAsk } from "./store";
 import "./ask.css";
 
 type Phase = "idle" | "listening" | "thinking" | "talking";
-export const STARTERS: Record<Say, string[]> = { en: ["What is money?", "Why do prices go up?", "How do I save?", "What is a share?", "What does a bank do?", "How do I spot a scam?"], hi: ["पैसा क्या है?", "दाम क्यों बढ़ते हैं? महंगाई", "बचत कैसे करें?", "शेयर क्या होता है?", "बैंक क्या करता है?", "ठगी कैसे पहचानें?"] };
+export const STARTERS: Record<Say, string[]> = { en: ["What is money?", "How do I save?", "Why do prices go up?", "What is a share?", "What does a bank do?", "How do I spot a scam?"], hi: ["पैसा क्या है?", "दाम क्यों बढ़ते हैं? महंगाई", "बचत कैसे करें?", "शेयर क्या होता है?", "बैंक क्या करता है?", "ठगी कैसे पहचानें?"] };
 const GROWN = ["What is an index fund?", "How does compounding work?", "What is a credit score?", "₹5000 a month for 20 years at 10%", "What is inflation?", "Difference between a share and a bond"];
 const CHIP: Record<Chip, [string, string]> = { simpler: ["Say it simpler", "आसान करो"], example: ["Give an example", "उदाहरण दो"], more: ["Tell me more", "और बताओ"], play: ["Play the level", "लेवल खेलो"], again: ["Say it again", "फिर से बोलो"], practice: ["Try with practice money", "नकली पैसे से आज़माओ"] };
 const T = { tap: ["Tap and talk", "दबाओ और बोलो"], listen: ["I'm listening", "मैं सुन रहा हूँ"], think: ["Let me think", "सोचने दो"], stop: ["Tap to stop", "रोकने के लिए दबाओ"], type: ["Type a question", "सवाल लिखो"], hello: ["Ask me anything about money.", "पैसे के बारे में कुछ भी पूछो।"], none: ["I didn't hear anything. Tap and try again.", "कुछ सुनाई नहीं दिया। फिर से दबाओ।"] } as const;

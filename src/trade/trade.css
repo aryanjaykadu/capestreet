@@ -1,5 +1,5 @@
 /* Trading. Colour does one job here: green is up, red is down, and the accent marks what you can act on. */
-.tr-root { padding-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; -webkit-text-size-adjust: 100%; }
+.tr-root { padding-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; -webkit-text-size-adjust: 100%; }
 .tr-root > .segments { margin-bottom: 2px; }
 .tr-up { color: var(--up); } .tr-down { color: var(--down); } .tr-dim { color: var(--mute); font-size: 15px; }
 .tr-src { color: var(--mute); font-size: 14px; line-height: 1.45; } .tr-foot { color: var(--mute); font-size: 14px; line-height: 1.45; padding: 0 6px; }

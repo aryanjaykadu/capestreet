@@ -3,13 +3,14 @@ export const RANGES = { "1d": "5m", "5d": "15m", "1mo": "60m", "6mo": "1d", "1y"
 export type RangeId = keyof typeof RANGES;
 export const okSymbol = (s: string) => /^[A-Z0-9^][A-Z0-9.&=-]{0,19}$/.test(s);
 
-export interface ApiQuote { symbol: string; name: string; price: number; prevClose: number; changePct: number; currency: string; at: number; source: string; live: boolean; open: boolean; opensAt?: number; start?: number; end?: number; hi?: number; lo?: number; vol?: number; yhi?: number; ylo?: number; exchange: string; spark: number[]; }
+export interface ApiQuote { symbol: string; name: string; price: number; prevClose: number; changePct: number; currency: string; at: number; source: string; live: boolean; open: boolean; opensAt?: number; start?: number; end?: number; hi?: number; lo?: number; vol?: number; yhi?: number; ylo?: number; exchange: string; spark: number[]; /** New shares for each old one, on the day a share splits. Yesterday's price means nothing that day. */ split?: number; }
 export interface ApiBar { t: number; o: number; h: number; l: number; c: number; v: number; }
 
 type Num = number | null | undefined;
 export interface YahooChart {
   meta: { symbol: string; currency?: string; shortName?: string; longName?: string; fullExchangeName?: string; regularMarketPrice?: number; regularMarketTime?: number; regularMarketDayHigh?: number; regularMarketDayLow?: number; regularMarketVolume?: number; fiftyTwoWeekHigh?: number; fiftyTwoWeekLow?: number; previousClose?: number; chartPreviousClose?: number; currentTradingPeriod?: { regular?: { start: number; end: number } } };
   timestamp?: number[];
+  events?: YahooEvents;
   indicators: { quote: { open?: Num[]; high?: Num[]; low?: Num[]; close?: Num[]; volume?: Num[] }[] };
 }
 
@@ -21,6 +22,13 @@ export function parseBars(r: YahooChart): ApiBar[] {
     return o && h && l && c ? [{ t, o, h, l, c, v: q.volume?.[i] ?? 0 }] : [];
   });
 }
+
+/** On a split, the source can take days to redo old prices. Until then a chart shows a crash that never happened, so everything before it is divided here. If the prices already line up, nothing is touched. */
+export function evenOut(bars: ApiBar[], splits: YahooEvents["splits"] = {}): ApiBar[] {
+  let out = bars; for (const s of Object.values(splits)) { const n = s.numerator / s.denominator, k = out.findIndex((b) => b.t >= s.date); if (!(n > 0) || n === 1 || k < 1) continue; const jump = out[k - 1].c / out[k].o, root = Math.sqrt(n); if (n > 1 ? jump > root : jump < root) out = out.map((b, i) => (i < k ? { t: b.t, o: b.o / n, h: b.h / n, l: b.l / n, c: b.c / n, v: b.v * n } : b)); } return out;
+}
+/** New shares for each old one if this share split in the session the quote is from. */
+export function splitIn(q: Pick<ApiQuote, "start" | "at">, splits: YahooEvents["splits"] = {}): number | undefined { const s = Object.values(splits).find((x) => Math.abs(x.date * 1000 - (q.start ?? q.at)) < 12 * 3_600_000 && x.numerator !== x.denominator); return s && s.numerator / s.denominator; }
 
 export function parseQuote(r: YahooChart, now = Date.now()): ApiQuote | null {
   const m = r.meta, price = m.regularMarketPrice, prev = m.previousClose ?? m.chartPreviousClose;
@@ -42,7 +50,7 @@ const cache = new Map<string, { at: number; r: YahooChart | null }>();
 export async function chart(symbol: string, range: string, interval: string, ttl: number): Promise<YahooChart | null> {
   const key = `${symbol}|${range}|${interval}`, hit = cache.get(key), now = Date.now();
   if (hit && now - hit.at < ttl) return hit.r;
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}&includePrePost=false`;
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}&includePrePost=false&events=split`;
   const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(7000) });
   if (!res.ok && res.status !== 404) throw new Error(`Price source answered ${res.status}`);
   const j = (await res.json()) as { chart?: { result?: YahooChart[] | null } };
@@ -63,6 +71,8 @@ export async function sparkQuotes(symbols: string[], ttl = 12_000): Promise<ApiQ
     const j = res?.ok ? ((await res.json().catch(() => null)) as { spark?: { result?: { symbol: string; response?: YahooChart[] }[] } } | null) : null;
     for (const x of j?.spark?.result ?? []) { const r = x.response?.[0], q = r && parseQuote(r); if (q) sparks.set(x.symbol, { at: now, q: { ...q, symbol: x.symbol } }); }
   }));
+  // A share that seems to jump or crash has often just been split. Those few are looked at again.
+  await Promise.all(need.map((s) => sparks.get(s)).filter((x) => x?.at === now && Math.abs(x.q.changePct) > 12 && !/^\^|=/.test(x.q.symbol)).slice(0, 12).map(async (x) => { const r = await chart(x!.q.symbol, "5d", "1d", 3_600_000).catch(() => null), n = r && splitIn(x!.q, r.events?.splits); if (n) x!.q = { ...x!.q, split: n, prevClose: x!.q.price, changePct: 0, spark: x!.q.spark }; }));
   // An older price is still a real one, and it carries its own time. After ten minutes it's left out.
   return symbols.flatMap((s) => { const hit = sparks.get(s); return hit && now - hit.at < 600_000 ? [hit.q] : []; });
 }

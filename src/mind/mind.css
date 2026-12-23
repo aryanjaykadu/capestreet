@@ -30,7 +30,7 @@
 .lesson .gut .gut-1 { background-color: color-mix(in srgb, var(--h) 42%, var(--hs)); border-radius: 8px; } .lesson .gut .gut-2 { color: var(--ht); background-color: var(--h); }
 .lesson .gut button:active { transform: scale(.95); } .lesson .gut button:disabled { opacity: .5; }
 .gut-note { margin-top: 6px; font-weight: 620; } .results-mind { display: flex; align-items: center; gap: 13px; text-align: left; width: min(100%, 430px); padding: 14px 18px; border-radius: 28px; background: var(--card); color: var(--ink); } .results-mind svg { color: var(--accent); } .results-mind p { font-size: 15.5px; font-weight: 600; } .results-mind p + p { margin-top: 3px; color: var(--mute); }
-@media (max-width: 560px) { .map-row { grid-template-columns: 1fr; gap: 6px; } .gut-row { grid-template-columns: 92px 1fr 48px; gap: 14px; } .recall-top { align-items: flex-end; } .map-read { align-items: flex-end; } }
+@media (max-width: 560px) { .map-row { grid-template-columns: 1fr; gap: 6px; } .gut-row { grid-template-columns: 92px 1fr 48px; gap: 14px; } .recall-top { display: grid; justify-content: stretch; } .recall-top .btn { width: 100%; } .map-read { align-items: flex-end; } }
 
 /* Teach Pip */
 .teach-dots { display: flex; gap: 8px; flex: 1; } .teach-dots i { flex: 1; height: 10px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 11%, transparent); } .teach-dots .now { background: color-mix(in srgb, var(--h) 50%, transparent); } .teach-dots .got { background: var(--he); } .teach-dots .missed { background: var(--down); }

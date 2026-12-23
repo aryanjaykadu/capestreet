@@ -1,4 +1,4 @@
-.lr-mode { margin: -6px 0 14px; font-size: 15px; font-weight: 650; color: var(--mute); }
+.lr-mode { margin: -6px 4px 14px; font-size: 15px; font-weight: 650; color: var(--mute); }
 
 /* Posters */
 .lr-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }

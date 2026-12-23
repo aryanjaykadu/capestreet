@@ -5,7 +5,7 @@ import { brief, cash, change, gain, money } from "../src/trade/format";
 import { checkUp, report, split, toCsv } from "../src/trade/review";
 import { LISTINGS, lotOf, search, sectorOf, short, tradable } from "../src/trade/symbols";
 import { treemap } from "../src/trade/treemap";
-import { okSymbol, parseEvents, parseHits } from "../api/_lib/market";
+import { evenOut, okSymbol, parseEvents, parseHits, splitIn, type ApiBar } from "../api/_lib/market";
 
 const S = "TCS.NS", T0 = 1_000_000;
 const at = (px: number, o: Partial<NonNullable<Marks[string]>> = {}, s = S): Marks => ({ [s]: { px, lp: px, at: T0, open: true, start: 0, end: 5_000_000, ...o } });
@@ -103,4 +103,12 @@ describe("money and markets", () => {
     expect(parseHits([{ symbol: "TCS.NS", longname: "Tata Consultancy Services", exchDisp: "NSE", quoteType: "EQUITY", sector: "Technology" }, { symbol: "BAD SYM", quoteType: "EQUITY" }, { symbol: "X", quoteType: "OPTION" }, { symbol: "GOLDCASE.NS", longname: "Zerodha Gold ETF", quoteType: "EQUITY" }])).toMatchObject([{ s: "TCS.NS", t: "Share", g: "Technology" }, { s: "GOLDCASE.NS", t: "Fund" }]);
     expect(parseEvents({ dividends: { a: { amount: 12, date: 200 } }, splits: { b: { date: 100, numerator: 2, denominator: 1 } } })).toEqual([{ t: 100_000, split: 2 }, { t: 200_000, cash: 12 }]); expect(parseEvents()).toEqual([]);
   });
+});
+
+describe("share splits", () => {
+  const b = (t: number, c: number, v = 10): ApiBar => ({ t, o: c, h: c + 1, l: c - 1, c, v }), five = { x: { date: 300, numerator: 5, denominator: 1 } };
+  it("turns a pretend crash back into a normal chart", () => { const out = evenOut([b(100, 11_300), b(200, 11_000), b(300, 2250), b(400, 2300)], five); expect(out.map((x) => x.c)).toEqual([2260, 2200, 2250, 2300]); expect(out[0].v).toBe(50); });
+  it("leaves prices alone when the source has already adjusted them", () => { const bars = [b(100, 2260), b(200, 2200), b(300, 2250)]; expect(evenOut(bars, five)).toEqual(bars); expect(evenOut(bars)).toEqual(bars); });
+  it("handles merged shares too", () => { expect(evenOut([b(100, 2), b(300, 21)], { x: { date: 300, numerator: 1, denominator: 10 } }).map((x) => x.c)).toEqual([20, 21]); });
+  it("only counts a split from the same session", () => { const start = 1_797_997_500_000; expect(splitIn({ start, at: start + 3_600_000 }, { x: { date: start / 1000, numerator: 5, denominator: 1 } })).toBe(5); expect(splitIn({ start: start + 86_400_000, at: 0 }, { x: { date: start / 1000, numerator: 5, denominator: 1 } })).toBeUndefined(); expect(splitIn({ start, at: 0 })).toBeUndefined(); });
 });

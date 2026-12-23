@@ -67,7 +67,7 @@ export default {
  "Try one of these": "इनमें से कोई आज़माओ",
  "Quick play": "झटपट खेल",
  "Today's challenge": "आज की चुनौती",
- "Today's challenge. Double pay.": "आज की चुनौती। दुगना इनाम।",
+ "Double pay today": "आज दुगना इनाम",
  "Take it on": "खेलते हैं",
  "Quick review": "जल्दी से दोहराओ",
  "Teach Pip": "पिप को सिखाओ",
@@ -471,5 +471,10 @@ export default {
  "Next": "आगे",
  "Right.": "सही।",
  "Which moved the most today?": "आज सबसे ज़्यादा कौन हिला?",
- "Happy cash": "मुस्कुराता कैश"
+ "Happy cash": "मुस्कुराता कैश",
+ "skills fading": "स्किल भूल रहे हो",
+ "skill fading": "स्किल भूल रहे हो",
+ "32 games": "32 गेम",
+ "Real collapses": "असली बर्बादियाँ",
+ "Split today": "आज बँटा शेयर"
 } as Record<string, string>;

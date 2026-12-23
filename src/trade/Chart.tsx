@@ -42,7 +42,9 @@ export function Chart({ quote, symbol, lines }: { quote?: Quote; symbol: string;
     return () => { watch.disconnect(); c.remove(); };
   }, []);
 
-  const paintLine = () => { const k = colours(), b = bars.current, up = (b[b.length - 1]?.c ?? 0) >= (b[0]?.o ?? 0), c = up ? k.up : k.down; area.current?.applyOptions({ lineColor: c, topColor: fade(c, 0.28), bottomColor: fade(c, 0.02) }); };
+  // Today's line is green above the last close and red below it. Longer ones compare with where they start.
+  const rising = () => { const b = bars.current, from = range === "1d" && quote?.symbol === symbol && !quote.split ? quote.prevClose : b[0]?.o ?? 0; return (b[b.length - 1]?.c ?? 0) >= from; }, painted = useRef<boolean | null>(null);
+  const paintLine = () => { const k = colours(), up = (painted.current = rising()), c = up ? k.up : k.down; area.current?.applyOptions({ lineColor: c, topColor: fade(c, 0.28), bottomColor: fade(c, 0.02) }); };
   useEffect(() => { candles.current?.applyOptions({ visible: look === "candles" }); area.current?.applyOptions({ visible: look === "line" }); localStorage.setItem("capestreet-chart", look); }, [look]);
   const paintVol = () => { const k = colours(); vol.current?.setData(bars.current.map((b) => ({ time: T(b.t), value: b.v, color: fade(b.c >= b.o ? k.up : k.down, 0.32) }))); };
   useEffect(() => {
@@ -80,7 +82,7 @@ export function Chart({ quote, symbol, lines }: { quote?: Quote; symbol: string;
     if (at < last.t) return;
     if (slot > last.t) b.push({ t: slot, o: last.c, h: quote.price, l: quote.price, c: quote.price, v: 0 });
     else { last.c = quote.price; last.h = Math.max(last.h, quote.price); last.l = Math.min(last.l, quote.price); }
-    const n = b[b.length - 1]; candles.current?.update({ time: T(n.t), open: n.o, high: n.h, low: n.l, close: n.c }); area.current?.update({ time: T(n.t), value: n.c });
+    const n = b[b.length - 1]; candles.current?.update({ time: T(n.t), open: n.o, high: n.h, low: n.l, close: n.c }); area.current?.update({ time: T(n.t), value: n.c }); if (painted.current !== rising()) paintLine();
   }, [quote?.price, quote?.at, state]);
 
   const sig = lines.map((l) => `${l.label}${l.price}`).join("|");

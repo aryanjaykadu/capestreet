@@ -5,7 +5,7 @@ import { PERKS } from "../data/capes";
 import { capeOf, dayKey, useGame } from "../store";
 import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";
-import { getEvents, getHistory, getQuotes, isCrypto, streamCrypto, type Quote } from "./feed";
+import { getEvents, getHistory, getQuotes, isCrypto, moved, streamCrypto, type Quote } from "./feed";
 import { listenTo } from "./stream";
 import { DEFAULT_WATCH, FOUND, isFx, isIndia, lotOf, short, tradable, type Listing } from "./symbols";
 import { charges, totalOf } from "./fees";
@@ -165,7 +165,7 @@ async function pull(symbols: string[]) {
   if (lost.length) for (const q of await getQuotes(lost.map((c) => `${c}=X`))) perUsd[q.symbol.slice(0, 3)] = q.price;
   // A streamed price is newer than anything a poll returns, so keep it.
   const quotes = { ...useFeed.getState().quotes };
-  for (const q of fresh) { const old = quotes[q.symbol]; quotes[q.symbol] = old && old.live && useFeed.getState().stream && old.at > q.at - 5000 ? { ...q, price: old.price, at: old.at, changePct: (old.price / q.prevClose - 1) * 100 } : old && !old.live && old.at > q.at ? { ...q, price: old.price, at: old.at, flow: old.flow, open: old.open, changePct: (old.price / q.prevClose - 1) * 100 } : { ...q, flow: old?.flow }; }
+  for (const q of fresh) { const old = quotes[q.symbol]; quotes[q.symbol] = old && old.live && useFeed.getState().stream && old.at > q.at - 5000 ? { ...q, price: old.price, at: old.at, changePct: moved(q, old.price) } : old && !old.live && old.at > q.at ? { ...q, price: old.price, at: old.at, flow: old.flow, open: old.open, changePct: moved(q, old.price) } : { ...q, flow: old?.flow }; }
   useFeed.setState((f) => ({ quotes, perUsd, loaded: true, missing: [...f.missing.filter((m) => !symbols.includes(m)), ...symbols.filter((s) => !fresh.some((q) => q.symbol === s) && !quotes[s])] }));
   run(fresh.map((q) => q.symbol), { quotes, perUsd });
   void catchUp();
@@ -185,14 +185,14 @@ export function useLiveFeed(symbols: string[]) {
       const q = buf.get(t.symbol)?.last ?? useFeed.getState().quotes[t.symbol]; if (!q || t.hours !== 1 || t.at < q.at || (q.end !== undefined && t.at > q.end + 60_000)) return;
       // A price that suddenly looks completely different is a mix-up, not a trade. The next full check decides.
       if (Math.abs(t.price / q.price - 1) > 0.25) return;
-      const last = { ...q, price: t.price, at: t.at, flow: Date.now(), open: true, changePct: (t.price / q.prevClose - 1) * 100, hi: Math.max(q.hi ?? t.price, t.price), lo: Math.min(q.lo ?? t.price, t.price), ...(t.vol ? { vol: t.vol } : {}) }, b = buf.get(t.symbol);
+      const last = { ...q, price: t.price, at: t.at, flow: Date.now(), open: true, changePct: moved(q, t.price), hi: Math.max(q.hi ?? t.price, t.price), lo: Math.min(q.lo ?? t.price, t.price), ...(t.vol ? { vol: t.vol } : {}) }, b = buf.get(t.symbol);
       buf.set(t.symbol, { last, lo: Math.min(b?.lo ?? t.price, t.price), hi: Math.max(b?.hi ?? t.price, t.price) });
     });
     // The day's opening price rolls forward, and this also covers for a dropped stream.
     const coinPoll = setInterval(() => { if (!document.hidden && (!useFeed.getState().stream || Date.now() % 60_000 < 10_000)) void pull(coins); }, 10_000);
     const stop = streamCrypto(coins, (t) => {
       const q = useFeed.getState().quotes[t.symbol]; if (!q) return;
-      const last = { ...q, price: t.price, at: t.at, changePct: (t.price / q.prevClose - 1) * 100 }, b = buf.get(t.symbol);
+      const last = { ...q, price: t.price, at: t.at, changePct: moved(q, t.price) }, b = buf.get(t.symbol);
       buf.set(t.symbol, { last, lo: Math.min(b?.lo ?? t.price, t.price), hi: Math.max(b?.hi ?? t.price, t.price) });
     }, (up) => { if (coins.length && useFeed.getState().stream !== up) useFeed.setState({ stream: up }); });
     // Trades arrive many times a second. Paint a few times a second, but test orders against the extremes too.

@@ -61,9 +61,9 @@ function Hub({ go }: { go: (v: View) => void }) {
     <>
       <Street lots={lots} start={track.id} onPlay={(l) => startLevel(l.next)} onEnter={(id) => go({ at: "track", id })} />
       <div className="trio">
-        <button className="t1" onClick={() => { play("go"); if (due) nav.start({ mode: "practice" }); else nav.go("mind"); }}><Brain size={28} /><span><b>{due ? `Review ${due}` : "Memory"}</b><small>{due ? (due === 1 ? "skill is fading" : "skills are fading") : "Nothing fading yet"}</small></span></button>
-        <button className="t2" onClick={() => { play("nav"); nav.go("arcade"); }}><Joystick size={28} /><span><b>Play</b><small>Mini games you learn from</small></span></button>
-        <button className="t3" onClick={() => { play("nav"); nav.open({ play: "cases" }); nav.go("arcade"); }}><Case size={28} /><span><b>Case files</b><small>Real collapses, your call</small></span></button>
+        <button className="t1" onClick={() => { play("go"); if (due) nav.start({ mode: "practice" }); else nav.go("mind"); }}><Brain size={28} /><span><b>{due ? `Review ${due}` : "Memory"}</b><small>{due ? (due === 1 ? "skill fading" : "skills fading") : "Nothing fading yet"}</small></span></button>
+        <button className="t2" onClick={() => { play("nav"); nav.go("arcade"); }}><Joystick size={28} /><span><b>Play</b><small>32 games</small></span></button>
+        <button className="t3" onClick={() => { play("nav"); nav.open({ play: "cases" }); nav.go("arcade"); }}><Case size={28} /><span><b>Case files</b><small>Real collapses</small></span></button>
       </div>
 
       <BellCard onOpen={() => nav.open({ bell: true })} />

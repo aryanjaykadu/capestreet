@@ -44,7 +44,7 @@ function wordFor(ch: number, rare: Bell["rare"], also: Bell["also"], movers: Mov
 }
 
 export function ring(home: Home, quotes: Quote[], bars: PriceBar[], day: number, now = Date.now()): Bell | null {
-  const by = new Map(quotes.filter((q) => q.price > 0 && q.prevClose > 0).map((q) => [q.symbol, q])), [sym, name] = POOL[home].index, ix = by.get(sym); if (!ix) return null;
+  const by = new Map(quotes.filter((q) => q.price > 0 && q.prevClose > 0 && !q.split).map((q) => [q.symbol, q])), [sym, name] = POOL[home].index, ix = by.get(sym); if (!ix) return null;
   const pct = (q: Quote) => (q.price / q.prevClose - 1) * 100, r = rng(`bell:${home}:${day}:cards`), extra = new Set(ALSO[home]), movers = [...by.values()].filter((q) => q.symbol !== sym && !extra.has(q.symbol) && Math.abs(pct(q)) < 40).map((q): Mover => ({ s: q.symbol, name: nameOf(q.symbol), ch: pct(q), spark: q.spark ?? [], price: money(q.price, q.currency) })); if (movers.length < 4) return null;
   // Four shares where one clearly moved the most, so the answer is never a coin toss.
   const big = [...movers].sort((a, b) => Math.abs(b.ch) - Math.abs(a.ch)), lead = big[0], rest = big.slice(1).filter((m) => Math.abs(lead.ch) - Math.abs(m.ch) >= 0.15), four = r.mix([lead, ...r.mix(rest.length >= 3 ? rest : big.slice(1)).slice(0, 3)]);
