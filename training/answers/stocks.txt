@@ -1,0 +1,70 @@
+# stocks.basics
+0|what the whole company is worth, all its shares multiplied by the price|take the stock price and times it by how many shares exist|the price of a single share of the company
+1|the shares that aren't locked up by insiders, so people can buy them|how many shares are really available for trading|every share the company has ever issued, including locked ones
+2|when a private company goes on the stock market for the first time|a business selling its stock to regular people for the very first time|when a public company buys back its shares and goes private
+3|your slice gets smaller because the company made more shares|you own a smaller percent after they issue new stock|you own a bigger percent because shares were cancelled
+4|one share becomes several cheaper ones and you're worth the same|they cut each share into pieces, the total doesn't change|the company gives you extra value by doubling your money
+5|the day the money and stock really swap over after the trade|when the trade is finalised and you officially own it|the moment you press the buy button
+# stocks.orders
+0|the most anyone will pay you for it right now|if I sell now, that's what I get|the lowest price sellers will accept
+1|the cheapest anyone is willing to sell it for right now|if I buy immediately, this is what I pay|the highest price a buyer is offering
+2|only fill me at my price or something nicer|I set the worst price I'll take and it won't go past that|buy it immediately whatever it costs
+3|just get it done now at whatever price is there|fills immediately but you don't control the price|only trade if the price reaches the number I choose
+4|when the price hits my level it sells at the next available price|a trigger that sends a sell order once it drops far enough|it guarantees that you sell at exactly that price
+5|you thought you'd pay 50 but it filled at 50.20|ending up with a worse price than the one on screen|the commission your broker charges for each trade
+# stocks.statements
+0|the top line, all the money customers paid before expenses|total sales, nothing taken off yet|what's left after paying all the costs
+1|sales less what it cost to make the stuff|what you keep from sales after paying for materials and production|sales minus every cost including tax
+2|what the core business earns before paying the bank and the taxman|profit from day to day operations, without interest or taxes|total money from sales before costs
+3|the bottom line, what's left when every bill is paid|final profit once costs, interest and tax are gone|profit before interest and tax are taken off
+4|assets minus liabilities, the shareholders' bit|what owners would have if the company sold everything and paid its debts|all the money the company has borrowed
+5|profit with interest, tax and write-downs added back|a rough measure of operating profit before financing and accounting charges|profit after interest, tax, depreciation and amortization
+# stocks.pe
+0|how many dollars you pay for one dollar of yearly profit|the stock price over the profit per share|the company's profit divided by its sales
+1|total profit split across every share|how much money the company made for each share|the dividend you're paid for each share
+2|the price against what analysts think it will earn next year|like a P/E but using future profit instead of past profit|the price compared with last year's profit
+3|flip the P/E upside down, profit over price|how much profit you get per dollar you pay for the stock|the share of profit that's paid out as dividends
+4|what it would cost to buy the entire business including its debt, less the cash|market value with borrowings added and cash taken off|market cap plus the cash minus the debt
+5|the P/E adjusted for how quickly profits are growing|take the P/E and divide it by growth to see if it's worth it|the growth rate divided by the dividend
+# stocks.dcf
+0|a hundred bucks in five years is worth less than a hundred now, and this is how much|future cash converted into today's money|what your money today will grow into later
+1|the percentage you use to shrink future money because waiting is risky|the return you'd want in exchange for risk and time|the percentage a shop takes off the price
+2|cash the business makes after paying for equipment|money left over after running and investing in the business|the total amount of sales in a year
+3|a lump number for everything after the years you forecast|what the business is worth from year six until forever|what the company's machines are worth when scrapped
+4|money spent on big long-lasting things like factories|buying equipment and property for the business|paying staff wages and rent every month
+5|the average rate a company pays to all the people funding it|mix the cost of loans and the cost of shareholders by weight|the interest rate on the company's bank loan only
+# stocks.cape
+0|a P/E that uses a decade of inflation-adjusted profits|compare price with the ten-year average of earnings so one weird year doesn't matter|the price compared with only this year's profit
+1|profits after taking out the effect of rising prices|what a company earned in constant dollars|profits that are not faked by accountants
+2|when something's stretched, it tends to go back to normal|very high or low values usually move back to the typical level|once something rises, it keeps on rising
+3|when stocks keep going up for ages|a long run where the market climbs|a long period when prices keep falling
+4|when the market has dropped at least a fifth from its high|stocks down twenty percent or worse from the top|when prices have gone up 20% or more
+5|a smaller drop, ten percent off the top|the market slipping by a tenth or so from its high|when the market gains ten percent
+# stocks.dividends
+0|how much cash it pays you a year compared with the price|a 100 dollar stock paying 3 a year gives three percent|the percent of profits the company pays out
+1|how much of the earnings goes to shareholders in cash|if it makes 10 and pays out 4 that's forty percent|the yearly dividend compared to the share price
+2|buy on or after this day and you don't get the upcoming payment|the cut-off, you need to own it before then to get paid|the day the dividend money arrives in your account
+3|the company uses its cash to purchase its own stock|they repurchase shares so there are fewer left|the company selling new shares to raise money
+4|instead of taking the cash, it buys you more of the stock|your payouts get put straight back into shares|taking all your dividends out as cash
+5|the price gain and the payouts added together|everything you made, including dividends|just how much the share price went up
+# stocks.candles
+0|the skinny lines above and below the body, how far the price went|shows the extremes the price reached that day|the thick part between the open and the close
+1|a floor where the price tends to stop falling because people buy|a level it keeps bouncing up from|a ceiling the price struggles to break above
+2|a ceiling where it keeps getting pushed back down|a level where lots of people sell so it struggles to go higher|a floor the price keeps bouncing up from
+3|take the last fifty closes, average them, and roll it forward each day|a smooth line of recent average prices|the highest price over the last fifty days
+4|the number of shares traded that day|how busy the trading was, counted in shares|how high the price went during the day
+5|it opened way higher or lower than it finished yesterday|a jump in price overnight that leaves an empty space on the chart|a day when the price didn't move at all
+# stocks.short
+0|borrow stock, sell it now, hope to buy it cheaper and give it back|a way to profit when the price falls by selling shares you don't own|buying shares and holding them for a short time
+1|a loan from your broker so you can buy more|trading with borrowed cash|the profit you make on a trade
+2|the broker tells you to add money or they'll sell your stuff|when your account drops too low and you have to top it up|the broker offering to lend you more because you're winning
+3|people betting against it panic and buy, which sends it flying|the price shoots up because short sellers have to cover|the price crashing because too many people short it
+4|what you pay to rent the stock you're shorting|a charge for borrowing someone's shares|the interest you receive when you lend cash to a broker
+5|the minimum of your own money that has to stay in the account|fall under this level and you get a margin call|the most money a broker will lend you
+# stocks.beta
+0|if the market goes up 1% and it goes up 2%, that's two|how jumpy a stock is compared with the overall market|how much a stock makes above the market
+1|the extra you made that can't be put down to taking risk|beating what you'd expect for the risk you took|how closely a stock follows the market
+2|the danger you can't diversify away, like a recession|risk that affects basically every stock at once|risk that only affects a single company
+3|problems just one business has, like its factory burning down|risk you can get rid of by holding lots of stocks|a market crash that hits all stocks
+4|whether they go up and down at the same time|how much two investments move in step|how much one investment causes the price of another
+5|the bonus return you want for holding something dangerous|what stocks pay above safe bonds because they're riskier|the fee you pay an insurer to remove risk

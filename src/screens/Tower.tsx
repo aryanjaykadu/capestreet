@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { STOPS, UNITS, questionsOf, stopsFor, type Stop, type Unit } from "../data/course";
 import { heartsNow, isPlus, nextStop, useGame } from "../store";
 import { useNav } from "../nav";
-import { PALETTES } from "../theme";
 import { confetti, play } from "../lib/juice";
 import { Pip, Skyline } from "../components/Pip";
 import { Cast } from "../components/Cast";
@@ -20,7 +19,6 @@ const yOf = (i: number) => { const u = Math.floor(i / 5), j = i % 5; return HEIG
 
 export function Tower() {
   const done = useGame((g) => g.done), chests = useGame((g) => g.chests);
-  const palette = useGame((g) => g.settings.palette);
   const next = nextStop(done, chests);
   const now = next === -1 ? STOPS.length : next;
   const [open, setOpen] = useState<string | null>(null);
@@ -40,13 +38,13 @@ export function Tower() {
 
   return (
     <div className="climb" ref={root} style={{ height: HEIGHT }} onClick={(e) => { if (!(e.target as Element).closest(".stop")) setOpen(null); }}>
-      <div className="sky" aria-hidden="true" style={{ backgroundImage: `linear-gradient(to top, ${PALETTES[palette].sky.join(", ")})` }}>
+      <div className="sky" aria-hidden="true" style={{ background: "var(--pc)" }}>
         <div className="stars" />
         {Array.from({ length: 13 }, (_, i) => <Cloud key={i} i={i} />)}
         <div className="skyline">{[0, 1, 2, 3, 4].map((i) => <svg key={i} viewBox="0 0 400 260"><Skyline tone="soft" /></svg>)}</div>
       </div>
       <svg className="priceline" viewBox={`0 0 400 ${HEIGHT}`} height={HEIGHT} width="400" aria-hidden="true">
-        <path d={line.all} stroke="#fff" strokeWidth="18" opacity=".85" /><path d={line.all} stroke="var(--ink)" strokeWidth="4" strokeDasharray="1 14" opacity=".28" />
+        <path d={line.all} stroke="var(--card)" strokeWidth="18" /><path d={line.all} stroke="var(--ink)" strokeWidth="4" strokeDasharray="1 14" opacity=".28" />
         <motion.path d={line.done} stroke="var(--accent)" strokeWidth="9" initial={{ pathLength: 0.6 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9, ease: "easeOut" }} />
       </svg>
       <div className="summit"><Cast who="sigma" size={110} /><div><b>The top of the tower</b><p>{now >= STOPS.length ? "You made it. Nobody up here is faking it, you included." : "Get here and you can stop pretending."}</p></div></div>

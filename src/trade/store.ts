@@ -1,28 +1,41 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { dayKey, isPlus, useGame } from "../store";
 import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";
-import { getQuotes, isCrypto, streamCrypto, type Quote } from "./feed";
-import { DEFAULT_WATCH, short, tradable } from "./symbols";
-import { PACK, PACK_PRICE, book, equity, fillPrice, marginCall, newAccount, plot, reduces, settle, spendToken, toUsd, type Account, type Fill, type Mark, type Marks, type Order, type Tokens } from "./engine";
+import { getEvents, getHistory, getQuotes, isCrypto, streamCrypto, type Quote } from "./feed";
+import { DEFAULT_WATCH, FOUND, isFx, isIndia, lotOf, short, tradable, type Listing } from "./symbols";
+import { charges, totalOf } from "./fees";
+import { currency, minor, money } from "./format";
+import { LIMITS, PACK, PACK_PRICE, after, book, closeDay, convert, corporate, endedDays, equity, fillPrice, marginCall, newAccount, plot, reduces, runPlans, settle, spendToken, symOf, type Account, type FeeOf, type Fill, type Mark, type Marks, type Order, type Plan, type Tokens } from "./engine";
 
 interface FeedState { quotes: Record<string, Quote>; perUsd: Record<string, number>; stream: boolean; loaded: boolean; missing: string[]; }
 /** Prices are never saved. After a reload nothing shows until a real one arrives. */
 export const useFeed = create<FeedState>()(() => ({ quotes: {}, perUsd: {}, stream: false, loaded: false, missing: [] }));
 
-export function markOf(q: Quote | undefined, perUsd: Record<string, number>): Mark | undefined {
-  const px = q && toUsd(q.price, q.currency, perUsd);
-  return q && px ? { px, at: q.at, open: q.open !== false } : undefined;
+export function markOf(q: Quote | undefined, perUsd: Record<string, number>, cur = "USD"): Mark | undefined {
+  const px = q && convert(q.price, q.currency, cur, perUsd);
+  return q && px ? { px, at: q.at, open: q.open !== false, lp: q.price, start: q.start, end: q.end } : undefined;
 }
-export const marksOf = (f: Pick<FeedState, "quotes" | "perUsd">): Marks => Object.fromEntries(Object.entries(f.quotes).map(([s, q]) => [s, markOf(q, f.perUsd)]));
+export const marksOf = (f: Pick<FeedState, "quotes" | "perUsd">, cur = "USD", only?: string[]): Marks => Object.fromEntries((only ?? Object.keys(f.quotes)).map((s) => [s, markOf(f.quotes[s], f.perUsd, cur)]));
+export const curOf = (a: Account) => a.cur ?? "USD";
+export const heldSyms = (a: Account) => [...new Set([...Object.keys(a.pos).map(symOf), ...a.orders.map((o) => o.sym), ...(a.plans ?? []).map((p) => p.sym)])];
 
+/** Charges for a trade, in the account's currency. Accounts that opted out pay none. */
+export const feeOf: FeeOf = (a, o, value, k) => {
+  if (!a.fees || !k.lp) return 0;
+  const rate = k.px / k.lp, q = useFeed.getState().quotes[o.sym];
+  return totalOf(charges(o.sym, o.side, value / rate, !!o.day, !!q && minor(q.currency)[0] !== curOf(a))) * rate;
+};
+
+export interface Alert { id: string; sym: string; at: number; up: boolean; }
 interface TradeState {
-  accounts: Account[]; active: string; watch: string[]; sym: string; tokens: Tokens;
-  open: (name: string, start: number) => boolean; close: (id: string) => void; pick: (id: string) => void;
-  look: (sym: string) => void; star: (sym: string) => void;
+  accounts: Account[]; active: string; watch: string[]; tokens: Tokens; known: Record<string, Listing>; alerts: Alert[];
+  open: (name: string, start: number, cur?: string, fees?: boolean) => boolean; close: (id: string) => void; pick: (id: string) => void; tune: (id: string, p: Partial<Pick<Account, "name" | "fees">>) => void;
+  star: (sym: string) => void; learnName: (l: Listing) => void;
   place: (o: Omit<Order, "id" | "placed">) => string | null; cancel: (id: string) => void; buyTokens: () => boolean;
+  plan: (p: Omit<Plan, "id" | "made">) => void; unplan: (id: string) => void; warn: (sym: string, at: number, up: boolean) => void; unwarn: (id: string) => void;
 }
 let seq = 0;
 const id = () => `${Date.now().toString(36)}${(seq++).toString(36)}`;
@@ -36,31 +49,35 @@ const cheer = (fs: Fill[]) => {
 export const useTrade = create<TradeState>()(persist((set, get) => {
   const edit = (accId: string, f: (a: Account) => Account) => set((s) => ({ accounts: s.accounts.map((a) => (a.id === accId ? f(a) : a)) }));
   return {
-    accounts: [], active: "", watch: DEFAULT_WATCH, sym: "BTC-USD", tokens: { day: "", used: 0, extra: 0 },
-    open: (name, start) => {
-      const plus = isPlus(useGame.getState());
-      if (get().accounts.length >= (plus ? 3 : 1) || start < 1000 || start > (plus ? 1e7 : 1e5)) return false;
-      const a = newAccount(id(), name, start);
+    accounts: [], active: "", watch: DEFAULT_WATCH, tokens: { day: "", used: 0, extra: 0 }, known: {}, alerts: [],
+    open: (name, start, cur = "USD", fees = true) => {
+      const l = LIMITS[isPlus(useGame.getState()) ? "plus" : "free"], k = currency(cur).scale;
+      if (get().accounts.length >= l.accounts || start < l.min * k || start > l.max * k) return false;
+      const a = newAccount(id(), name, start, Date.now(), cur, fees);
       set((s) => ({ accounts: [...s.accounts, a], active: a.id }));
       return true;
     },
     close: (x) => set((s) => { const accounts = s.accounts.filter((a) => a.id !== x); return { accounts, active: s.active === x ? accounts[0]?.id ?? "" : s.active }; }),
     pick: (active) => set({ active }),
-    look: (sym) => set({ sym }),
-    star: (sym) => set((s) => ({ watch: s.watch.includes(sym) ? s.watch.filter((x) => x !== sym) : [...s.watch, sym].slice(0, 30) })),
+    tune: (x, p) => edit(x, (a) => ({ ...a, ...p })),
+    star: (sym) => set((s) => ({ watch: s.watch.includes(sym) ? s.watch.filter((x) => x !== sym) : [sym, ...s.watch].slice(0, 60) })),
+    learnName: (l) => { FOUND.set(l.s, l); if (!get().known[l.s]) set((s) => ({ known: { ...s.known, [l.s]: l } })); },
     place: (o) => {
-      const s = get(), acc = s.accounts.find((a) => a.id === s.active), marks = marksOf(useFeed.getState()), k = marks[o.sym];
+      const s = get(), f = useFeed.getState(), acc = s.accounts.find((a) => a.id === s.active);
       if (!acc) return "Open an account first.";
+      const marks = marksOf(f, curOf(acc)), k = marks[o.sym];
       if (!tradable(o.sym)) return "This one can only be watched, not traded.";
       if (!k) return "There's no real price for this right now, so the order wasn't placed.";
       if (k.open && Date.now() - k.at > (isCrypto(o.sym) ? 150_000 : 45 * 60_000)) return "That price is too old to trade on. Wait for a fresh one.";
       const exit = reduces(acc, o), free = isPlus(useGame.getState()) || exit, tokens = free ? s.tokens : spendToken(s.tokens, dayKey());
+      if (!exit && o.side === "sell" && isIndia(o.sym) && !o.day) return "Indian rules only let you short within one day. Switch to Same day.";
+      if (o.day && !exit && !k.open) return "Same-day trades need the market to be open.";
       if (!tokens) return "You're out of orders for today.";
-      const order: Order = { ...o, id: id(), placed: Date.now(), ...(exit ? { exit } : {}) };
+      const order: Order = { ...o, id: id(), placed: Date.now(), lot: lotOf(o.sym), ...(exit ? { exit, target: undefined, stop: undefined } : {}) };
       if (o.type === "market" && k.open) {
-        const done = book(acc, order, fillPrice(o.side, k.px), Date.now(), marks);
+        const price = fillPrice(o.side, k.px), done = book(acc, order, price, Date.now(), marks, undefined, feeOf(acc, o, o.qty * price, k));
         if (!done) return "That's more than your fund can carry.";
-        set({ tokens }); edit(acc.id, () => plot(done, equity(done, marks), Date.now(), 0)); paid(1); cheer([done.fills[0]]);
+        set({ tokens }); edit(acc.id, () => plot(after(done, order, o.qty, Date.now()), equity(done, marks), Date.now(), 0)); paid(1); cheer([done.fills[0]]);
         return null;
       }
       set({ tokens }); edit(acc.id, (a) => ({ ...a, orders: [order, ...a.orders] })); play("tick"); buzz(10);
@@ -73,39 +90,80 @@ export const useTrade = create<TradeState>()(persist((set, get) => {
       set((s) => ({ tokens: { ...s.tokens, extra: s.tokens.extra + PACK } }));
       return true;
     },
+    plan: (p) => edit(get().active, (a) => ({ ...a, plans: [...(a.plans ?? []), { ...p, id: id(), made: 0 }] })),
+    unplan: (x) => edit(get().active, (a) => ({ ...a, plans: (a.plans ?? []).filter((p) => p.id !== x) })),
+    warn: (sym, at, up) => set((s) => ({ alerts: [{ id: id(), sym, at, up }, ...s.alerts].slice(0, 30) })),
+    unwarn: (x) => set((s) => ({ alerts: s.alerts.filter((a) => a.id !== x) })),
   };
-}, { name: "capestreet-trade" }));
+}, { name: "capestreet-trade", onRehydrateStorage: () => (s) => { for (const l of Object.values(s?.known ?? {})) FOUND.set(l.s, l); } }));
 
-/** Runs resting orders and margin checks against prices that just arrived. */
-export function run(symbols: string[], marks: Marks) {
-  const s = useTrade.getState(); let changed = false; const all: Fill[] = [];
+/** Runs resting orders, regular buys, alerts and margin checks against prices that just arrived. */
+export function run(symbols: string[], f: Pick<FeedState, "quotes" | "perUsd">, now = Date.now()) {
+  const s = useTrade.getState(); let changed = false; const all: Fill[] = [], by = new Map<string, Marks>();
   const accounts = s.accounts.map((a) => {
+    const cur = curOf(a), mine = heldSyms(a); if (!mine.length) return a;
+    const marks = by.get(cur) ?? marksOf(f, cur); by.set(cur, marks);
     let acc = a;
-    for (const sym of symbols) { const r = settle(acc, sym, marks); acc = r.account; all.push(...r.filled); }
+    for (const sym of symbols) { const r = settle(acc, sym, marks, feeOf); acc = r.account; all.push(...r.filled); }
+    if (acc.plans?.length) { const r = runPlans(acc, marks, now, lotOf, feeOf); acc = r.account; all.push(...r.filled); }
+    for (const e of endedDays(acc, marks, now)) if (e.same) { const k = marks[symOf(e.key)]!; acc = closeDay(acc, e.key, k.px, k.at, marks, feeOf); useNav.getState().open({ toast: `Market closed, so your same-day ${short(symOf(e.key))} trade is closed too.` }); }
     const called = marginCall(acc, marks);
     if (called) { acc = called; useNav.getState().open({ toast: "Margin call. Your shorts were bought back." }); play("growl"); }
-    if (Object.keys(acc.pos).every((p) => marks[p])) acc = plot(acc, equity(acc, marks), Date.now(), acc === a ? 60_000 : 0);
+    if (Object.keys(acc.pos).every((p) => marks[symOf(p)])) acc = plot(acc, equity(acc, marks), now, acc === a ? 60_000 : 0);
     if (acc !== a) changed = true;
     return acc;
   });
-  if (changed) useTrade.setState({ accounts });
+  const rang = s.alerts.filter((x) => { const q = symbols.includes(x.sym) && f.quotes[x.sym]; return q && (x.up ? q.price >= x.at : q.price <= x.at); });
+  if (changed || rang.length) useTrade.setState({ ...(changed ? { accounts } : {}), ...(rang.length ? { alerts: s.alerts.filter((x) => !rang.includes(x)) } : {}) });
+  if (rang.length) { const x = rang[0]; play("bell"); buzz([30, 60, 30]); useNav.getState().open({ toast: `${short(x.sym)} ${x.up ? "rose to" : "fell to"} ${money(x.at, f.quotes[x.sym].currency, x.sym.startsWith("^"))}.` }); }
   if (all.length) { paid(all.length); cheer(all); }
 }
 
-const FX: Record<string, string> = { INR: "INR=X", GBP: "GBP=X", GBp: "GBP=X", JPY: "JPY=X", EUR: "EUR=X" };
+/** Things that happened while the app was closed: same-day trades that should have ended, splits and dividends. */
+const busy = new Set<string>();
+async function catchUp() {
+  const now = Date.now(), f = useFeed.getState();
+  const edit = (accId: string, g: (a: Account) => Account) => useTrade.setState((s) => ({ accounts: s.accounts.map((a) => (a.id === accId ? g(a) : a)) }));
+  for (const a of useTrade.getState().accounts) {
+    const cur = curOf(a), marks = marksOf(f, cur, heldSyms(a));
+    for (const e of endedDays(a, marks, now)) {
+      const sym = symOf(e.key), job = `${a.id}${e.key}`; if (e.same || busy.has(job)) continue;
+      busy.add(job);
+      const day = new Date(e.on).toDateString(), old = now - e.on < 4.5 * 86_400_000 ? "5d" : "1mo", bars = (await getHistory(sym, old)).filter((b) => new Date(b.t * 1000).toDateString() === day), last = bars[bars.length - 1], k = marks[sym]!;
+      edit(a.id, (x) => closeDay(x, e.key, last && k.lp ? last.c * (k.px / k.lp) : k.px, last ? last.t * 1000 : k.at, marks, feeOf));
+      busy.delete(job);
+    }
+    for (const sym of Object.keys(a.pos)) {
+      if (sym.includes("~") || isCrypto(sym) || isFx(sym) || sym.endsWith("=F")) continue;
+      const seen = a.seen?.[sym] ?? Math.min(now, ...a.fills.filter((x) => x.sym === sym && !x.dead).map((x) => x.when)), job = `${a.id}${sym}ev`, k = marks[sym];
+      if (!k?.lp || now - (a.seen?.[sym] ?? 0) < 6 * 3_600_000 || busy.has(job)) continue;
+      busy.add(job);
+      try {
+        const ev = (await getEvents(sym)).filter((e) => e.t > seen && e.t <= now), rate = k.px / k.lp;
+        edit(a.id, (x) => ({ ...ev.reduce((y, e) => corporate(y, sym, e, rate, lotOf(sym)), x), seen: { ...x.seen, [sym]: now } }));
+        if (ev.length) useNav.getState().open({ toast: `${short(sym)} ${ev[ev.length - 1].split ? "split its shares. Your holding is adjusted" : "paid you a dividend"}.` });
+      } catch { /* The source didn't answer. It's tried again with the next prices. */ }
+      busy.delete(job);
+    }
+  }
+}
+
 async function pull(symbols: string[]) {
   if (!symbols.length) return;
-  const have = useFeed.getState().quotes;
-  const fx = new Set(symbols.map((s) => (s.endsWith(".NS") ? "INR" : have[s]?.currency)).filter((c): c is string => !!c && c in FX));
-  const got = await getQuotes([...symbols, ...[...fx].map((c) => FX[c])]);
-  const perUsd = { ...useFeed.getState().perUsd };
-  for (const c of fx) { const q = got.find((x) => x.symbol === FX[c]); if (q) perUsd[c === "GBp" ? "GBP" : c] = q.price; }
-  const fresh = got.filter((q) => !q.symbol.endsWith("=X"));
+  const have = useFeed.getState();
+  // Every currency on screen needs its dollar rate: the ones prices are quoted in, and the ones accounts are held in.
+  const fx = new Set([...symbols.map((s) => (isIndia(s) ? "INR" : have.quotes[s] && minor(have.quotes[s].currency)[0])), ...useTrade.getState().accounts.map(curOf)].filter((c): c is string => !!c && c !== "USD"));
+  const got = await getQuotes([...symbols, ...[...fx].map((c) => `${c}=X`)]);
+  const perUsd = { ...useFeed.getState().perUsd }, rates = got.filter((q) => /^[A-Z]{3}=X$/.test(q.symbol)), fresh = got.filter((q) => !/^[A-Z]{3}=X$/.test(q.symbol));
+  for (const q of rates) perUsd[q.symbol.slice(0, 3)] = q.price;
+  const lost = [...new Set(fresh.map((q) => minor(q.currency)[0]))].filter((c) => c !== "USD" && !perUsd[c]);
+  if (lost.length) for (const q of await getQuotes(lost.map((c) => `${c}=X`))) perUsd[q.symbol.slice(0, 3)] = q.price;
   // A streamed price is newer than anything a poll returns, so keep it.
   const quotes = { ...useFeed.getState().quotes };
-  for (const q of fresh) { const old = quotes[q.symbol]; quotes[q.symbol] = old && old.live && useFeed.getState().stream && old.at > q.at - 5000 ? { ...q, price: old.price, at: old.at, changePct: (old.price / q.prevClose - 1) * 100 } : q; }
+  for (const q of fresh) { const old = quotes[q.symbol]; quotes[q.symbol] = old && old.live && useFeed.getState().stream && old.at > q.at - 5000 ? { ...q, price: old.price, at: old.at, changePct: (old.price / q.prevClose - 1) * 100 } : old && !old.live && old.at > q.at ? old : q; }
   useFeed.setState((f) => ({ quotes, perUsd, loaded: true, missing: [...f.missing.filter((m) => !symbols.includes(m)), ...symbols.filter((s) => !fresh.some((q) => q.symbol === s) && !quotes[s])] }));
-  run(fresh.map((q) => q.symbol), marksOf({ quotes, perUsd }));
+  run(fresh.map((q) => q.symbol), { quotes, perUsd });
+  void catchUp();
 }
 
 /** Keeps every symbol on screen, held or on order supplied with real prices while the page is visible. */
@@ -115,24 +173,32 @@ export function useLiveFeed(symbols: string[]) {
     const list = key.split(",").filter(Boolean), coins = list.filter(isCrypto), rest = list.filter((s) => !isCrypto(s));
     let dead = false; const buf = new Map<string, { last: Quote; lo: number; hi: number }>();
     void pull(list).then(() => !dead && useFeed.setState({ loaded: true }));
-    const slow = setInterval(() => { if (!document.hidden) void pull(rest); }, 20_000);
+    const slow = setInterval(() => { if (!document.hidden) void pull(rest); }, 15_000);
     // The day's opening price rolls forward, and this also covers for a dropped stream.
     const coinPoll = setInterval(() => { if (!document.hidden && (!useFeed.getState().stream || Date.now() % 60_000 < 10_000)) void pull(coins); }, 10_000);
     const stop = streamCrypto(coins, (t) => {
       const q = useFeed.getState().quotes[t.symbol]; if (!q) return;
       const last = { ...q, price: t.price, at: t.at, changePct: (t.price / q.prevClose - 1) * 100 }, b = buf.get(t.symbol);
       buf.set(t.symbol, { last, lo: Math.min(b?.lo ?? t.price, t.price), hi: Math.max(b?.hi ?? t.price, t.price) });
-    }, (up) => { if (useFeed.getState().stream !== up) useFeed.setState({ stream: up }); });
-    // Trades arrive many times a second. Paint four times a second, but test orders against the extremes too.
+    }, (up) => { if (coins.length && useFeed.getState().stream !== up) useFeed.setState({ stream: up }); });
+    // Trades arrive many times a second. Paint a few times a second, but test orders against the extremes too.
     const paint = setInterval(() => {
       if (!buf.size) return;
       const now = [...buf.entries()]; buf.clear();
-      const quotes = { ...useFeed.getState().quotes }; for (const [s, b] of now) quotes[s] = b.last;
+      const f = useFeed.getState(), quotes = { ...f.quotes }; for (const [s, b] of now) quotes[s] = b.last;
       useFeed.setState({ quotes });
-      const marks = marksOf({ quotes, perUsd: useFeed.getState().perUsd }), accounts = useTrade.getState().accounts;
-      for (const [s, b] of now) for (const px of accounts.some((a) => a.orders.some((o) => o.sym === s)) ? [b.lo, b.hi] : []) run([s], { ...marks, [s]: { ...marks[s]!, px } });
-      run(now.map(([s]) => s), marks);
-    }, 250);
+      const accounts = useTrade.getState().accounts;
+      for (const [s, b] of now) if (accounts.some((a) => a.orders.some((o) => o.sym === s))) for (const price of [b.lo, b.hi]) run([s], { perUsd: f.perUsd, quotes: { ...quotes, [s]: { ...quotes[s], price } } });
+      run(now.map(([s]) => s), { quotes, perUsd: f.perUsd });
+    }, 400);
     return () => { dead = true; clearInterval(slow); clearInterval(coinPoll); clearInterval(paint); stop(); };
   }, [key]);
+}
+
+/** The open account with its live prices, redrawn only when one of its own prices moves. */
+export function useAccount() {
+  const acc = useTrade((s) => s.accounts.find((a) => a.id === s.active)), cur = acc ? curOf(acc) : "USD";
+  const syms = acc ? heldSyms(acc) : [], sig = useFeed((f) => syms.map((s) => f.quotes[s]?.price ?? "").join() + (f.perUsd[cur] ?? ""));
+  const marks = useMemo(() => marksOf(useFeed.getState(), cur, syms), [sig, acc, cur]);
+  return { acc, cur, marks, value: acc ? equity(acc, marks) : 0 };
 }

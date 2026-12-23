@@ -1,0 +1,6 @@
+/* Loaded first, so everything from Google's kit and from us sits on top of this reset. */
+@layer reset {
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: default; }
+}

@@ -1,5 +1,6 @@
 import type { Exercise, Hue } from "../data/course";
 import type { Quote } from "../trade/feed";
+import { ASK, gameFor } from "../games/ids";
 import { PCT2, USD2, ask, m, nn, pc, rng, show, type Gen, type Rng, type SkillDef, type TrackDef } from "./kit";
 import { money } from "./money";
 import { stocks } from "./stocks";
@@ -20,6 +21,12 @@ export const TRACKS: Track[] = DEFS.map(({ skills, ...t }) => ({ ...t, skills: s
 export const LEVEL_COUNT = TRACKS.reduce((n, t) => n + t.skills.reduce((k, s) => k + s.levels, 0), 0);
 /** Hand-made question templates: concept questions, term questions and number generators. Teaching cards are not counted. */
 export const TEMPLATE_COUNT = [...SKILLS.values()].reduce((n, s) => n + s.myths.length + s.facts.length + s.gens.length + 3, 0);
+
+export const SKILL_NAMES: Record<string, string> = Object.fromEntries([...SKILLS.values()].map((s) => [s.id, s.name]));
+/** Every term the app teaches, with its meaning. The learner explains these to Pip, and the judge model was trained on them. */
+export interface Idea { id: string; skillId: string; term: string; meaning: string; }
+export const IDEAS: Idea[] = [...SKILLS.values()].flatMap((s) => s.terms.map(([term, meaning], i) => ({ id: `${s.id}/${i}`, skillId: s.id, term, meaning })));
+export const ideasIn = (skillId: string) => IDEAS.filter((i) => i.skillId === skillId);
 
 export function parseLevelId(id: string): { skillId: string; level: number } | null {
   const [, skillId, n] = id.match(/^([a-z]+\.[a-z]+):(\d+)$/) ?? [];
@@ -65,6 +72,8 @@ export function buildLevel(skillId: string, level: number, seed = 0): Level {
   const soft = take(r.mix([...myths, ...glossary(s.terms), ...s.facts]), concepts), hard = take(s.gens, total - soft.length);
   // Alternate ideas and arithmetic so no level feels like a worksheet.
   while (soft.length || hard.length) { if (soft.length) ex.push(soft.shift()!); if (hard.length) ex.push(hard.shift()!); }
+  const game = gameFor(skillId, lv);
+  if (game) ex.push({ t: "play", game, skill: skillId, level: lv, seed, q: ASK[game], why: "This one lives in Play too, with longer and harder rounds." });
   return { id: `${skillId}:${lv}`, title: levelTitle(skillId, lv), ex };
 }
 

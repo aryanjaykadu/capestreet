@@ -88,8 +88,8 @@ const rest = (ms: number) => new Promise((r) => setTimeout(r, ms));
 function Gauge({ n, live }: { n: number; live: boolean }) {
   return (
     <div className="lr-gauge" role="meter" aria-label="Bluff meter" aria-valuenow={n} aria-valuemin={0} aria-valuemax={100}>
-      <svg viewBox="0 0 120 66" aria-hidden><defs><linearGradient id="lrArc"><stop stopColor="#6DBB9D" /><stop offset=".45" stopColor="#F0D28C" /><stop offset=".74" stopColor="#DE7FA2" /><stop offset="1" stopColor="#B5527F" /></linearGradient></defs>
-        <path d="M12 60a48 48 0 0 1 96 0" fill="none" stroke="rgba(255,255,255,.24)" strokeWidth="18" strokeLinecap="round" /><path d="M12 60a48 48 0 0 1 96 0" fill="none" stroke="url(#lrArc)" strokeWidth="12" strokeLinecap="round" /></svg>
+      <svg viewBox="0 0 120 66" aria-hidden>
+        {[["#6FCF8F", 0], ["#F8B21C", 34], ["#FF7A93", 68]].map(([c, at]) => <path key={c} d="M12 60a48 48 0 0 1 96 0" pathLength={100} fill="none" stroke={c as string} strokeWidth="13" strokeDasharray="32 100" strokeDashoffset={-(at as number)} />)}</svg>
       <motion.i animate={{ rotate: (n - 50) * 1.7 }} transition={{ type: "spring", stiffness: 90, damping: 6 }} />
       <b className="num">{live ? `${n}%` : "?"}</b><small>{live ? meterWord(n) : "Bluff meter"}</small>
     </div>
@@ -200,8 +200,8 @@ function Stage({ scene, custom, onClose }: Live & { onClose: () => void }) {
           <motion.section className="card verdict lr-verdict" initial={{ scale: 0.8, opacity: 0, rotateX: 40 }} animate={{ scale: 1, opacity: 1, rotateX: 0 }} transition={pop}>
             <small>Review by {CAST[scene.who].name}</small><h2>{bluff}% bluff</h2><p className="verdict-head">“{verdict.headline}”</p>
             <div className="results-extra"><span><Bolt size={22} /> +25 XP</span><span><Cheddar size={22} /> +15</span></div>
-            {verdict.nailed.length > 0 && <><h3>You really know</h3><ul>{verdict.nailed.map((n) => <li key={n}><Check size={20} color="#5BAF90" /> {n}</li>)}</ul></>}
-            {verdict.gaps.length > 0 && <><h3>You were bluffing on</h3><ul>{verdict.gaps.map((x) => <li key={x.topic}><Close size={18} color="#C2587F" /><span><b>{x.topic}.</b> {x.why}</span></li>)}</ul></>}
+            {verdict.nailed.length > 0 && <><h3>You really know</h3><ul>{verdict.nailed.map((n) => <li key={n}><Check size={20} color="var(--up)" /> {n}</li>)}</ul></>}
+            {verdict.gaps.length > 0 && <><h3>You were bluffing on</h3><ul>{verdict.gaps.map((x) => <li key={x.topic}><Close size={18} color="var(--down)" /><span><b>{x.topic}.</b> {x.why}</span></li>)}</ul></>}
             {lv && <Btn full onClick={drill}><Dumbbell size={22} /> Drill this: {skill}</Btn>}
             <Btn full tone="ghost" onClick={onClose}>Take a bow</Btn>
             {scene.id === "custom" && <p className="muted center">Reviewed by {CHAT_MODEL.name}, a small model on this device. It can be wrong.</p>}

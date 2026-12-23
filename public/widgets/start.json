@@ -1,0 +1,8 @@
+{
+  "deck": [
+    { "q": "Prices rose 6% this year and your savings paid 4%. What happened to your buying power?", "opts": ["It shrank about 2%", "It grew about 4%", "It stayed the same", "It grew about 10%"], "a": 0, "why": "4% earned minus 6% lost to prices is about −2%. The number went up, but it buys less.", "skill": "Inflation", "key": "money.inflation" },
+    { "q": "About how many years does money take to double at 8% a year?", "opts": ["5 years", "9 years", "14 years", "20 years"], "a": 1, "why": "The rule of 72: 72 ÷ 8 = 9.", "skill": "Compound growth", "key": "money.compound" }
+  ],
+  "ideas": [{ "skill": "Compound growth", "term": "Rule of 72", "meaning": "A shortcut for doubling time" }],
+  "at": 0, "picked": null, "due": 0, "streak": 0, "log": []
+}

@@ -1,0 +1,210 @@
+# economy.bonds
+0|the payments you get every six months or so for holding it|like the bond's paycheck to you|the discount you get when you buy the bond
+1|the 1000 you get back when it's over|what they owe you when it ends|what the bond is trading at today
+2|when you get your money back|the day it ends and they pay you|how good the borrower is at paying
+3|what you'd earn per year if you never sold it|total yearly return counting coupons and the price you paid|just the coupon as a percent
+4|you pay 800 now and get 1000 later with nothing in between|no payments, you just buy it cheap|a bond from a company that went bust
+5|trading at exactly 100% of what it pays back|price = face value|when the price is above face value
+# economy.duration
+0|if rates go up 1% how much does the bond drop|tells you how badly a bond gets hit when yields change|how many years the bond has existed
+1|25 of them is a quarter of a percent|so 25 of them is a quarter of a percent|one whole percent
+2|price doesn't move in a straight line when yields move, it bends|why the bond gains more than it loses for the same size move|when the bond price falls to zero
+3|how many dollars you make or lose if yields go up 0.01%|money at stake per tiny tick in yield|the dividend a bond pays each day
+4|rates go up and my bond is worth less|getting hurt because interest rates changed|the chance the company won't pay you back
+5|line up your bonds with your bills so rate changes wash out|making assets and debts equally sensitive to rates|selling all your bonds before rates go up
+# economy.curve
+0|a chart of what you earn for 1 year, 5 years, 30 years|line showing rates for each length of loan|a chart of bond prices over the last year
+1|2 year pays more than the 10 year|curve flips upside down, short beats long|when long bonds pay much more than short ones
+2|30 year minus 2 year is getting bigger|long rates pulling away from short rates|short and long yields getting closer together
+3|bonus for locking money up for ages|you want more to lend for 30 years than for 1|the fee for cashing a bond in early
+4|what the market is saying rates will be next year|you can work out next year's rate from the 1 and 2 year ones|the rate that was charged last year
+5|short IOU from uncle sam, a few months to a year|t-bill, lending to the government for under a year|a 30 year loan to the government
+# economy.central
+0|the interest rate the fed sets|the overnight rate they move up and down|the rate banks charge on credit cards
+1|wants to raise rates to fight inflation|tough on inflation, ok with rates going up|wants to cut rates to help jobs
+2|prefers cutting rates|soft on rates, wants money to be cheap|wants to push rates up
+3|fed prints money and buys loads of bonds|buying bonds so long term borrowing gets cheaper|the central bank selling its bonds
+4|keep inflation low and people in jobs|jobs and prices, the fed's two things|balancing the budget and cutting taxes
+5|telling everyone what they'll probably do with rates later|dropping hints so markets aren't shocked|a rule that tells banks what to charge
+# economy.cpi
+0|tracks what a normal family's shopping costs|same basket of stuff priced every month|how much families earn
+1|inflation if you ignore groceries and gas|strips out food and energy because they jump around|inflation of just food and fuel
+2|the fed's favourite inflation number|the other inflation index, the one the fed aims at 2% with|the price factories get for their goods
+3|what factories and farms get paid for their stuff|what factories charge going up|what shoppers pay at the till
+4|prices still going up just not as fast|inflation goes from 8 to 4 percent|prices actually dropping
+5|everything costs more and the economy is stuck|bad growth and rising prices together|fast growth with falling prices
+# economy.gdp
+0|add up everything made in the country in a year|add up everything a country makes and sells in a year|how much the government spends
+1|economy shrinks for months, people lose jobs|things go down for a good while, not just one bad month|when the stock market drops 10%
+2|out of everyone who wants to work how many can't find it|people without a job who are looking, as a percent|everyone who doesn't work, kids and retired too
+3|the jobs report that comes out on a friday|how many jobs got added last month not counting farms|how much farm workers get paid
+4|how much stuff one worker makes in an hour|getting more done in the same time|how many hours people work
+5|something that goes down before the economy does, like building permits|gives you an early warning|a number that changes after a recession is over
+# economy.fx
+0|today's price for swapping dollars to euros|what you'd get if you changed money this second|the rate you agree now for next year
+1|0.0001 in most pairs|the smallest usual move in eurusd|a one percent move
+2|borrow yen at nothing and park it in something paying 8%|you pocket the gap between two countries' rates|flying cash across borders
+3|the dollar gets stronger, buys more euros|one currency goes up vs another one|when a currency buys less abroad
+4|the government fixes it, like 3.67 dirhams to a dollar|locked to the dollar|letting the market decide the rate
+5|you get the foreign stocks without the exchange rate messing it up|cancels out the euro going up or down|a share in a hedge fund
+# economy.credit
+0|how much more a risky company pays than the treasury|junk pays 8, government pays 4, so it's 4|the gap between the buy and sell price
+1|they didn't pay what they owed|borrower misses payments|paying a loan back early
+2|company goes bust and you still get 40 cents per dollar|what's left for lenders after it goes wrong|how fast a company grows back
+3|safe-ish companies, BBB or higher|a decent rating so pension funds can buy it|bonds with ratings like BB and B
+4|shaky company so they have to offer you 9 percent|pays more because the company might not pay you|the safest bonds that pay a lot
+5|pay someone every year and they cover you if the company goes under|you get paid if they default|a savings account for companies
+# economy.crises
+0|people keep paying silly prices because it keeps going up|like tulips or 1999 tech stocks|when prices drop below what it's worth
+1|everybody wants their cash on the same day and the bank doesn't have it|queue outside the bank because people panic|a bank lending too much too fast
+2|trading stops for 15 minutes when it drops 7%|a forced time out in a crash|a rule that stops one person trading too much
+3|one bank fails and then the others start wobbling|a problem that catches on like a cold|when only one country has a crisis
+4|taxpayers save a company that's about to collapse|the government steps in with cash|a company saving itself by selling assets
+5|even the stubborn ones give up and dump it|everyone finally throws in the towel|buyers rushing in at the top
+# economy.commod
+0|agree today to buy oil in march for 80 bucks|locks the price now, you swap later|the right but not the duty to buy later
+1|december costs more than today|future prices go up the further out you look|later months being cheaper
+2|now is dearer than later|people pay extra to get it right away|when the later price is higher
+3|good faith money you put down to start|you only put up like 5 to 10 percent|the whole price of the contract
+4|your account goes up or down each night with the price|they square up the winnings every day|settling everything at the very end
+5|sell the march one and buy the june one|move to the next month so you don't get barrels delivered|letting the contract expire and taking delivery
+# money.inflation
+0|bank says 5%, that's it, ignoring prices going up|the number on the label|what's left after prices went up
+1|5% interest minus 3% inflation = 2|what you really gained in stuff|the return before you take off inflation
+2|what 100 bucks gets you at the shop|if it drops your cash buys fewer things|how much cash you have in the bank
+3|stuff gets cheaper everywhere|the opposite of inflation|prices going up more slowly
+4|rent, food, bus fare, all that|how much you need to get by|how much you earn a month
+5|bread costs double by next week|money becomes basically worthless paper|prices rising 5% in a year
+# money.compound
+0|the first 1000 you put in|the original money, no interest|the total you end up with after ten years
+1|interest earns interest, snowball|money you made last year makes more money this year|getting the same amount each year
+2|10 a year on 100, every year, never more|only the original earns|interest that builds on itself
+3|smooths a bumpy ride into one yearly number|if it grew the same every year what would that be|the best year out of all of them
+4|the real yearly rate once interest on interest is counted|a bit higher than the plain rate because it compounds monthly|the rate with compounding left out
+5|72 divided by the rate gives you years to double|at 8% it takes 9 years|you need 72% to double
+# money.debt
+0|yearly interest on your card|what the loan costs you in a year as a percent|what the bank pays you on savings
+1|the smallest bit they'll let you get away with|pay that and you won't get a late fee|the full amount you owe
+2|pay the full bill in time and there's no interest|like 3 weeks where it's free|extra time after you miss a payment, no matter what
+3|kill the 25% card before the 6% loan|most expensive debt goes first|smallest debt first so you feel good
+4|wipe out the tiny one first for a quick win|start small, then roll into the next one|highest rate first
+5|owe 300 on a 1000 limit is 30%|how maxed out your card is|how many cards you own
+# money.budget
+0|salary minus tax and deductions|salary minus taxes|the salary in your contract
+1|rent, same every month|doesn't change however much you do|groceries, because they go up and down
+2|3 months of expenses for when the car dies or you lose your job|rainy day money|money for a holiday
+3|save 200 out of 1000, that's 20%|the part of your pay you don't spend|the interest your bank gives you
+4|house plus savings minus all your loans|add up your stuff, take off your debts|your yearly salary
+5|50 a month so christmas doesn't hurt|saving bit by bit for something you know is coming|money for things you can't predict
+# money.index
+0|like the s&p 500, just a list with rules|a basket of companies picked by a rule|a fund run by a star manager
+1|buys everything on the list, nobody picks|just owns the whole s&p|a manager choosing the best stocks
+2|a fund you buy like a stock any time of day|basket of stocks with a ticker|a fund you can only buy once a day
+3|index did 10, fund did 9.7|how closely it follows what it copies|how often the fund makes a mistake picking stocks
+4|100 bucks every month no matter what|same amount regularly so you don't have to time it|putting it all in on the best day
+5|stocks grew to 80% so sell some to get back to 60|putting the mix back how you wanted it|buying more of what's going up
+# money.fees
+0|0.03% or 1% they skim every year|what the fund takes yearly for running it|a one time charge when you buy
+1|5% off the top when you buy the fund|they skim a cut just for letting you buy in|the yearly running cost
+2|20% of whatever they make for you|manager only gets it when you profit|a flat charge even if you lose
+3|100% means they swapped everything in a year|how often the manager buys and sells|how many people leave the fund
+4|5 dollars per trade|what the broker takes when you buy|the yearly fee of a fund
+5|they need to make over 8% before they get their cut|the bar the manager has to clear|the most a fund is allowed to earn
+# money.tax
+0|bought at 10 sold at 15, the 5|what you made by selling it|the dividends you got
+1|the price you bought it for so the taxman knows your profit|original price plus fees|what it's worth now
+2|you actually sold so the gain is real|not just on paper any more|the gain you have before selling
+3|what they'd take off one more dollar you earn|your top bracket|your total tax divided by income
+4|sell the losers so you pay less on the winners|using a loss to shrink the tax bill|selling winners first to pay tax early
+5|pay tax when you retire instead of now|the money that would be tax keeps growing for now|never paying any tax on it
+# money.retire
+0|take 40k a year from a million|rough limit so you don't run out|you'll earn 4% every year
+1|you put in 5% and your boss puts in 5% too|free money from work for saving|a loan from your company
+2|market crashes the year you retire and you're stuck selling low|bad years at the start hurt way more|living longer than you planned
+3|stay 3 years and the company's part is yours|you can leave and keep it|when you're allowed to take the money out at 65
+4|give an insurer a lump sum and they pay you for life|pays you every month like a pension|a pot you can take from whenever you like
+5|2055 fund, more bonds as you get older|it shifts to safer stuff by itself|a fund that gets riskier near the end
+# money.loans
+0|each payment covers interest plus a bit of the loan until it's gone|chipping away at it monthly|only paying the interest forever
+1|20% you pay yourself when you buy the house|the money you bring on day one|the first monthly payment
+2|borrow 80k on a 100k house = 80%|loan divided by what the home is worth|how much of the house you've paid off
+3|stays 5% for all 30 years|your payment never moves|a rate that follows the market
+4|they take the house if you stop paying|the thing you put up as a promise|a person who promises to pay for you
+5|house worth 300, owe 200, so 100|the bit that's actually yours|how much you still owe the bank
+# money.behave
+0|losing 50 hurts more than winning 50 feels good|we hate losing more than we like winning|being scared to take any risk at all
+1|you saw it at 200 so 120 feels cheap|stuck on the first price|changing your mind too quickly
+2|everyone's getting rich off it so I jump in|scared of missing the party|selling because everyone's scared
+3|googling reasons to keep a stock you already own|ignoring anything that disagrees|copying what everyone else does
+4|already paid for it, can't get it back, so forget it|money that's gone whatever you do next|money you can still get back if you sell
+5|thinking you're better than the market when you're not|too sure of yourself|not trusting your own ideas
+# options.calls
+0|I can buy it at 50 even if it goes to 80|you pay for the option to buy later at a set price|you have to buy it at the set price
+1|the price written in the deal|where you get to buy or sell|what the stock costs right now
+2|the cost of the option itself|2 bucks a share you pay up front|the profit you make on it
+3|after that friday it's worthless|the deadline to use it|the day you bought it
+4|1 contract = 100 shares|times it by 100 to get the real cost|how many times your money can grow
+5|actually using it to buy the shares|telling the broker yes, sell me the shares at the strike|selling the option to someone else
+# options.puts
+0|I can sell at 50 even if it crashes to 20|makes money when the stock falls|lets you buy at a set price
+1|insurance on stock you already have|if my shares tank the put covers me|selling a put to earn some money
+2|get paid to promise to buy, with the money sitting there|you sell a put and keep cash ready in case|buying a put with your savings
+3|someone used their option and now you have to hand over the shares|you sold it, they called on it, you're on the hook|choosing to use the option you bought
+4|you think it's going down|expecting a drop|thinking it'll go up
+5|you paid for it so you get to choose|you're the one holding it, not the one who sold it|holding it for more than a year
+# options.value
+0|a 50 call when the stock is 60|worth something if you used it today|when you've made a profit overall
+1|a 50 call when the stock is at 40|no point using it now|when the option has expired
+2|stock's 50, strike's 50|right on the line|when the option costs nothing
+3|60 minus 50 so 10|the bit that's real if you cash in today|the whole price of the option
+4|what you pay for the chance it still moves|the rest of the price, melts by expiry|how long you've owned it
+5|you have to wait till the last day|no using it early|you can use it any day you want
+# options.parity
+0|call minus put equals stock minus the discounted strike|if you know three of them you know the fourth|calls and puts always cost the same
+1|buy it for 10 here sell it for 11 there at the same time|free money from a price mistake|betting a cheap thing goes up
+2|buy a call sell a put, acts just like the stock|fake stock made of options|buying the call and the put together
+3|what the strike is worth in today's money|100 next year is about 95 now|what the stock will be worth at the end
+4|only on the last day|you can't cash it in early|options traded in london
+5|own the stock, buy a put, sell a call, all locked|a trio that leaves no risk, just collects a mispricing|swapping your option for a bond
+# options.greeks
+0|stock goes up a dollar, option goes up 50 cents|how much the option follows the stock|how much it loses each day
+1|how quickly delta itself moves|delta's delta|how much the option moves when the stock moves
+2|bleeds a little every day|time decay|what you gain by waiting
+3|if vol goes up one point how much is it worth|how sensitive it is to iv|how it reacts to interest rates
+4|what happens to the option if the fed raises rates|the interest rate one|the volatility one
+5|small stock moves don't matter to you either way|the stock can wiggle a bit and you don't make or lose|you make money when it goes up
+# options.iv
+0|work backwards from the price to see how wild people think it'll be|how jumpy the market expects it to get|how jumpy it was last month
+1|how bouncy it actually was|measured from past prices|what the options market expects
+2|the fear index|goes up when traders are scared about the s&p|how much the s&p fell today
+3|after earnings the options deflate even if you were right|the uncertainty's gone so options get cheaper overnight|when volatility shoots up before the news
+4|downside puts have higher vol than calls|iv changes depending on strike|every strike having the same vol
+5|stock could go about 5 either way by friday|roughly the range the options price in|exactly where the stock will end
+# options.spreads
+0|costs you money up front|buy the pricey one, sell the cheap one|you collect cash when you open it
+1|you get cash at the start and hope to keep it|sell the pricey one, buy the cheap one|you pay to get in
+2|50 and 55 strikes so 5|how far apart they are|how much you paid for it
+3|buy both at 100, need a big move either way|don't care which way as long as it moves|a call at 110 and a put at 90
+4|like a straddle but cheaper and needs an even bigger move|110 call and 90 put|both at the same strike
+5|win if it stays in a range|sell a spread on each side and collect|win if the stock makes a huge move
+# options.hedge
+0|rent out your shares, you get paid but cap the upside|own 100 shares and sell someone the right to buy them|buying a call on shares you own
+1|put protects you and the call you sold pays for it|stuck between a floor and a ceiling|a call and a put with no shares
+2|if one loses the other wins|like insurance for a trade|doubling down on the same bet
+3|price went over the strike so someone took my shares|sold your covered call and now the stock's gone|the option expiring worthless
+4|whatever happens I can still sell at 45|the worst it can get|the most you can make
+5|sold a call without owning it, could lose anything|no shares to hand over if it rockets|a call you bought that expired
+# options.pricing
+0|put in price, strike, time, rate, vol and it gives you the option price|the famous options formula|a way to predict the stock price
+1|pretend probabilities you use for pricing, not real ones|the odds where nobody gets paid extra for risk|the real odds the stock goes up
+2|up or down at each step, then work backwards|a branching diagram of prices|a chart of past prices
+3|crashes happen way more than they should|big moves aren't as rare as the normal curve claims|extreme moves almost never happen
+4|can't go negative, longer tail on the up side|the log of it is a bell curve|a bell curve that goes below zero
+5|buy and sell the stock as delta changes to stay flat|keeps you from caring which way it goes|holding one put for each share until expiry
+# options.risk
+0|how many contracts are out there that nobody closed|total positions still running|how many traded today
+1|expires today|same day option, super risky|an option with a year left
+2|using it before the last day, usually for a dividend|cashing in ahead of time|selling the option early
+3|buy back this month's, sell next month's|push it out to a later date|letting it expire
+4|it closes right on 100 and you don't know if you own shares on monday|stuck guessing at expiry|the risk that you typed the wrong strike
+5|100 shares at 50 is 5000 even if you paid 200|the big number behind the small bet|what you paid for the option

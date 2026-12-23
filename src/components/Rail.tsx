@@ -24,7 +24,7 @@ export function Quests() {
         const got = Math.min(x.goal, (q.got as Record<string, number>)[x.kind] ?? 0), done = got >= x.goal, paid = q.claimed.includes(x.id);
         return (
           <div key={x.id} className={`quest ${paid ? "paid" : ""}`}>
-            <div><b>{x.name}</b><Bar value={got / x.goal} color={done ? "#5BAF90" : "#DDA93F"} label={x.name} /></div>
+            <div><b>{x.name}</b><Bar value={got / x.goal} color={done ? "var(--up)" : "var(--ter)"} label={x.name} /></div>
             {done && !paid ? <Btn small tone="good" onClick={() => { if (g.claimQuest(x.id)) { play("coin"); confetti(0.35); } }}>Claim <Price n={x.pay} /></Btn> : paid ? <span className="muted">Claimed</span> : <span className="quest-pay"><Price n={x.pay} /><small>{got}/{x.goal}</small></span>}
           </div>
         );

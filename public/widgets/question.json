@@ -1,0 +1,29 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "ColumnSet",
+      "columns": [
+        { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "${skill}", "isSubtle": true, "size": "Small" }] },
+        { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "${note}", "isSubtle": true, "size": "Small" }] }
+      ]
+    },
+    { "type": "TextBlock", "text": "${q}", "wrap": true, "weight": "Bolder", "maxLines": 4, "spacing": "Small" },
+    {
+      "type": "Container",
+      "$data": "${opts}",
+      "style": "emphasis",
+      "spacing": "Small",
+      "selectAction": { "type": "Action.Execute", "title": "${text}", "verb": "${verb}" },
+      "items": [{ "type": "TextBlock", "text": "${text}", "wrap": true }]
+    },
+    { "type": "TextBlock", "$when": "${told}", "text": "${verdict}", "wrap": true, "weight": "Bolder", "color": "${color}" },
+    { "type": "TextBlock", "$when": "${told}", "text": "${why}", "wrap": true, "spacing": "Small" }
+  ],
+  "actions": [
+    { "type": "Action.Execute", "$when": "${told}", "title": "Next question", "verb": "next" },
+    { "type": "Action.Execute", "title": "Open the app", "verb": "open" }
+  ]
+}

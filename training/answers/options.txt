@@ -1,0 +1,70 @@
+# options.calls
+0|you can buy the stock at a set price later, but you don't have to|a contract that lets me purchase shares at an agreed price|the right to sell a stock at a set price
+1|the price written in the contract that you can buy or sell at|the agreed price you're allowed to trade the shares for|the price you pay to buy the option
+2|the cost of buying the option itself|the upfront money you hand over for the contract|the price you're allowed to buy the shares at
+3|the date the contract runs out|after this day the option is dead|the first day you're allowed to use the option
+4|one option is for a hundred shares, so you times by 100|the number that turns a per-share price into the cost of the whole contract|the number of contracts you're allowed to buy
+5|actually going ahead and buying or selling the shares through the option|cashing in your right to trade at the strike|selling the option to someone else before it ends
+# options.puts
+0|you can sell your shares at an agreed price even if they crash|a contract that lets me sell at a set price|the right to buy a stock at a set price
+1|owning the stock and buying a put in case it drops|insurance on your shares, it limits how much you can lose|selling a put to earn income on your shares
+2|you sell a put and keep the money ready in case you have to buy the stock|promising to buy shares lower down with the cash already set aside|buying a put using borrowed money
+3|you sold the option and now you've got to hold up your end|when the buyer uses it and the seller must hand over or take the shares|when the option buyer decides to let it expire
+4|thinking the stock is headed down|you reckon it's going to drop|thinking that prices will go up
+5|you paid for the contract so you get to decide whether to use it|being the buyer of an option rather than the seller|you sold the option and have the obligation
+# options.value
+0|if you used it this second you'd make something|a call where the stock is above the strike|using it now would be worth nothing
+1|using it right now would be pointless|a call with the stock still under the strike|if you used it now you'd get money
+2|the stock is sitting right around the strike|strike 50, stock 50, basically the same|the option is deep in profit
+3|the real cash value if you used it now|stock at 60 with a strike of 50 means ten dollars of it|the part of the price that comes from time left
+4|the bit you pay for the chance it still moves|option price minus what it's worth if used now|what the option pays if you use it immediately
+5|you can't use it early, only on the final day|an option that locks you in until the end date|an option you can use on any day before it expires
+# options.parity
+0|calls and puts at the same strike have to line up with the stock price or there's free money|a rule tying call, put, share and cash prices together|calls and puts always cost exactly the same
+1|buying cheap in one place and selling higher in another at the same time with no risk|free money because two prices don't agree|taking a big risk for a big reward
+2|buy a call, sell a put, and it acts just like owning the stock|using options to copy holding shares|selling a call and buying a put to act like owning the shares
+3|what the strike price is worth in today's dollars|the amount you'd need in the bank now to have the strike at the end|what the strike will grow to by expiry
+4|you can only use it on the last day|you have to wait until the end to exercise|you can exercise whenever you like
+5|you own the shares, buy a put, sell a call, and lock in the price|stock plus put minus call, so the result is fixed|short the stock, buy a call and sell a put
+# options.greeks
+0|how much the option moves when the stock moves a dollar|if the share goes up 1 and the option goes up 0.50, it's 0.5|how much the option loses every day
+1|how fast delta itself is changing|the speed at which delta shifts when the stock moves|how much the option price moves when volatility changes
+2|the daily bleed as expiry gets closer|how much an option loses just because a day went by|how much the option gains when the stock rises
+3|what happens to the price when implied volatility changes a point|how sensitive the option is to volatility|how much an option loses every day
+4|how much interest rates affect the option|the change in the option when rates go up one point|how sensitive the option is to volatility
+5|balanced so a little move in the stock doesn't matter to you|your deltas add up to zero|fully exposed to the stock going up
+# options.iv
+0|how much movement the option price is betting on|work backwards from the premium to see how wild people expect it to be|how much the stock actually moved last month
+1|how bumpy the stock turned out to be|the movement that actually happened|how much movement the option market expects
+2|the fear gauge, what people expect the S&P to swing over the next month|a number for expected choppiness in the US market|a measure of how much the S&P 500 went up this year
+3|after earnings come out, options suddenly lose value because the uncertainty is gone|the expected movement drops once the news is known|volatility shooting up right before earnings
+4|puts far below cost more in volatility terms than others|implied volatility isn't the same for every strike|every strike having the same implied volatility
+5|roughly how far options think the stock could go by a date|the typical swing priced in by the market|the exact price the stock will reach
+# options.spreads
+0|the options I buy cost more than the ones I sell, so money leaves my account|you pay up front to put it on|you receive money when you open it
+1|I collect money on day one because what I sold is worth more|you get paid to put it on|you have to pay money to open it
+2|how far apart the strikes are, like 50 and 55 is five|the distance between the two strikes in a spread|how long until the spread expires
+3|you buy both a call and a put with one strike, betting on a big move|makes money if the stock moves a lot either way|a call and a put at two different strikes
+4|like a straddle but the strikes are apart, so it's cheaper|a call above and a put below the price|a call and a put at the exact same strike
+5|sell a spread on each side and hope the stock stays in the middle|you win if the price doesn't go too far up or down|a bet that the stock will make a huge move
+# options.hedge
+0|you hold the stock and sell someone the right to buy it, for income|earning a premium on shares you have, but capping the upside|selling a call without owning the stock
+1|own the stock, buy a put for protection and sell a call to pay for it|puts a floor and a ceiling around your shares|buying a call and a put at the same time
+2|something that makes money when your main bet loses|taking the other side to reduce how much you can get hurt|adding more of the same bet to win bigger
+3|your stock gets taken off you at the strike price|the call buyer uses it so you have to sell your shares|you get to keep the shares and the premium
+4|the worst price you'd get, because your put covers you below it|your loss stops there|the highest price you can sell your shares for
+5|selling a call when you don't own the stock, losses can be huge|unprotected call, you'd have to buy shares at any price|selling a call on shares that you already own
+# options.pricing
+0|the famous equation for what an option should cost|you plug in price, strike, time, rates and volatility and get a fair value|a formula that predicts where the stock will go
+1|pretend chances where the share just grows at the safe rate, used for pricing|not the real odds, the ones that make option prices fair|the true chance that the stock goes up
+2|a diagram where the price goes up or down at each step and you work backwards|break time into steps, each one up or down, then price it from the end|a chart showing every past price of a stock
+3|big crashes and spikes come along more often than the normal curve predicts|extreme days aren't as rare as you'd think|extreme moves are rarer than the bell curve says
+4|prices are skewed, can go up loads but not under zero|the log of the price follows a bell curve|a shape where prices can fall below zero
+5|buying and selling shares so you don't care which way the stock goes|keep adjusting stock to offset the option|buying more options to increase your direction bet
+# options.risk
+0|how many contracts are out there that nobody has closed yet|the total number of live positions|how many contracts traded today
+1|an option that dies today|zero days left until it expires|an option with no fee
+2|using it before the final date|cashing in an American option ahead of time|letting the option run until its last day
+3|shut the one that's about to end and start a new one further out|push your position to a later date|holding the option until it expires worthless
+4|the stock ends right at the strike and you don't know whether you'll get shares|uncertainty about assignment when price sits on the strike at expiry|the risk that someone learns your password
+5|the real size of what you control, shares times price|one contract on a 50 dollar stock is five thousand dollars' worth|the amount you paid for the option

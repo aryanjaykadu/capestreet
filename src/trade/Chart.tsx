@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CandlestickSeries, ColorType, CrosshairMode, HistogramSeries, LineStyle, createChart, type IChartApi, type IPriceLine, type ISeriesApi, type UTCTimestamp } from "lightweight-charts";
+import { AreaSeries, CandlestickSeries, ColorType, CrosshairMode, HistogramSeries, LineStyle, createChart, type IChartApi, type IPriceLine, type ISeriesApi, type UTCTimestamp } from "lightweight-charts";
 import { getHistory, isCrypto, type PriceBar, type Quote, type Range } from "./feed";
 import { money } from "./format";
 import { buzz, play } from "../lib/juice";
@@ -20,8 +20,9 @@ const group = (b: PriceBar[], step: number) => b.reduce<PriceBar[]>((out, x) => 
 const T = (t: number) => t as UTCTimestamp;
 
 export function Chart({ quote, symbol, lines }: { quote?: Quote; symbol: string; lines: { price: number; label: string; tone: "avg" | "buy" | "sell" }[] }) {
-  const el = useRef<HTMLDivElement>(null), chart = useRef<IChartApi>(null), candles = useRef<ISeriesApi<"Candlestick">>(null), vol = useRef<ISeriesApi<"Histogram">>(null);
-  const bars = useRef<PriceBar[]>([]), drawn = useRef<IPriceLine[]>([]);
+  const el = useRef<HTMLDivElement>(null), chart = useRef<IChartApi>(null), candles = useRef<ISeriesApi<"Candlestick">>(null), vol = useRef<ISeriesApi<"Histogram">>(null), area = useRef<ISeriesApi<"Area">>(null);
+  const [look, setLook] = useState<"line" | "candles">(() => (localStorage.getItem("capestreet-chart") === "candles" ? "candles" : "line"));
+  const bars = useRef<PriceBar[]>([]), drawn = useRef<[ISeriesApi<"Area"> | ISeriesApi<"Candlestick">, IPriceLine][]>([]);
   const [range, setRange] = useState<Range>("1d");
   const [state, setState] = useState<"loading" | "ready" | "empty">("loading");
   const [hover, setHover] = useState<PriceBar | null>(null);
@@ -31,6 +32,7 @@ export function Chart({ quote, symbol, lines }: { quote?: Quote; symbol: string;
   useEffect(() => {
     const c = createChart(el.current!, { autoSize: true, handleScale: { mouseWheel: false }, handleScroll: { mouseWheel: false, vertTouchDrag: false }, layout: { attributionLogo: true, background: { type: ColorType.Solid, color: "transparent" }, fontFamily: getComputedStyle(document.body).fontFamily, fontSize: 11 }, crosshair: { mode: CrosshairMode.Magnet }, rightPriceScale: { borderVisible: false, scaleMargins: { top: 0.08, bottom: 0.24 } }, timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 2 } });
     candles.current = c.addSeries(CandlestickSeries, { borderVisible: false });
+    area.current = c.addSeries(AreaSeries, { lineWidth: 3, priceLineVisible: false, lastValueVisible: false });
     vol.current = c.addSeries(HistogramSeries, { priceFormat: { type: "volume" }, priceScaleId: "v", lastValueVisible: false, priceLineVisible: false });
     c.priceScale("v").applyOptions({ scaleMargins: { top: 0.84, bottom: 0 } });
     c.subscribeCrosshairMove((p) => { const b = p.time === undefined ? undefined : bars.current.find((x) => x.t === (p.time as number)); setHover(b ?? null); });
@@ -40,12 +42,14 @@ export function Chart({ quote, symbol, lines }: { quote?: Quote; symbol: string;
     return () => { watch.disconnect(); c.remove(); };
   }, []);
 
+  const paintLine = () => { const k = colours(), b = bars.current, up = (b[b.length - 1]?.c ?? 0) >= (b[0]?.o ?? 0), c = up ? k.up : k.down; area.current?.applyOptions({ lineColor: c, topColor: fade(c, 0.28), bottomColor: fade(c, 0.02) }); };
+  useEffect(() => { candles.current?.applyOptions({ visible: look === "candles" }); area.current?.applyOptions({ visible: look === "line" }); localStorage.setItem("capestreet-chart", look); }, [look]);
   const paintVol = () => { const k = colours(); vol.current?.setData(bars.current.map((b) => ({ time: T(b.t), value: b.v, color: fade(b.c >= b.o ? k.up : k.down, 0.32) }))); };
   useEffect(() => {
     const k = colours();
     chart.current?.applyOptions({ layout: { textColor: k.ink }, grid: { vertLines: { visible: false }, horzLines: { color: k.line } }, crosshair: { vertLine: { color: k.accent, width: 1, style: LineStyle.Dashed, labelBackgroundColor: k.accent }, horzLine: { color: k.accent, width: 1, style: LineStyle.Dashed, labelBackgroundColor: k.accent } } });
     candles.current?.applyOptions({ upColor: k.up, downColor: k.down, wickUpColor: k.up, wickDownColor: k.down });
-    paintVol();
+    paintVol(); paintLine();
   }, [skin]);
 
   useEffect(() => {
@@ -59,8 +63,8 @@ export function Chart({ quote, symbol, lines }: { quote?: Quote; symbol: string;
         localization: { priceFormatter: (v: number) => (v < 0 ? "" : money(v, cur, index)), timeFormatter: (t: number) => new Date(t * 1000).toLocaleString([], long ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) },
         timeScale: { tickMarkFormatter: (t: number) => new Date(t * 1000).toLocaleString([], range === "1d" ? { hour: "numeric", minute: "2-digit" } : range === "5y" ? { month: "short", year: "2-digit" } : { day: "numeric", month: "short" }) },
       });
-      candles.current?.applyOptions({ priceFormat: { type: "price", precision, minMove: 10 ** -precision } });
-      candles.current?.setData(b.map((x) => ({ time: T(x.t), open: x.o, high: x.h, low: x.l, close: x.c }))); paintVol();
+      for (const x of [candles, area]) x.current?.applyOptions({ priceFormat: { type: "price", precision, minMove: 10 ** -precision } });
+      candles.current?.setData(b.map((x) => ({ time: T(x.t), open: x.o, high: x.h, low: x.l, close: x.c }))); area.current?.setData(b.map((x) => ({ time: T(x.t), value: x.c }))); paintVol(); paintLine();
       if (first) chart.current?.timeScale().fitContent();
     });
     setState("loading"); void load(true);
@@ -76,22 +80,24 @@ export function Chart({ quote, symbol, lines }: { quote?: Quote; symbol: string;
     if (at < last.t) return;
     if (slot > last.t) b.push({ t: slot, o: last.c, h: quote.price, l: quote.price, c: quote.price, v: 0 });
     else { last.c = quote.price; last.h = Math.max(last.h, quote.price); last.l = Math.min(last.l, quote.price); }
-    const n = b[b.length - 1]; candles.current?.update({ time: T(n.t), open: n.o, high: n.h, low: n.l, close: n.c });
+    const n = b[b.length - 1]; candles.current?.update({ time: T(n.t), open: n.o, high: n.h, low: n.l, close: n.c }); area.current?.update({ time: T(n.t), value: n.c });
   }, [quote?.price, quote?.at, state]);
 
   const sig = lines.map((l) => `${l.label}${l.price}`).join("|");
   useEffect(() => {
     const k = colours();
-    for (const l of drawn.current) candles.current?.removePriceLine(l);
-    drawn.current = lines.map((l) => candles.current!.createPriceLine({ price: l.price, title: l.label, color: l.tone === "avg" ? k.accent : l.tone === "buy" ? k.up : k.down, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: false }));
-  }, [sig, skin]);
+    const host = look === "line" ? area.current! : candles.current!;
+    for (const [on, l] of drawn.current) on.removePriceLine(l);
+    drawn.current = lines.map((l) => [host, host.createPriceLine({ price: l.price, title: l.label, color: l.tone === "avg" ? k.accent : l.tone === "buy" ? k.up : k.down, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: false })]);
+  }, [sig, skin, look]);
 
   const b = hover ?? bars.current[bars.current.length - 1];
   return (
     <div className="tr-chart">
-      <div className="tr-ohlc num" aria-live="off">{state === "ready" && b ? (["o", "h", "l", "c"] as const).map((x) => <span key={x}><i>{{ o: "Open", h: "High", l: "Low", c: "Close" }[x]}</i>{b[x] >= 10_000 ? money(Math.round(b[x]), cur, index).replace(/\.00$/, "") : money(b[x], cur, index)}</span>) : <span>&nbsp;</span>}</div>
-      <div className="tr-canvas"><div ref={el} className="tr-plot" />{state !== "ready" && <p className="tr-veil">{state === "loading" ? "Loading real prices" : "No chart data came back for this one. Try another range."}</p>}</div>
-      <div className="tr-ranges" role="tablist" aria-label="Chart range">{RANGES.map((r) => <button key={r.id} role="tab" aria-selected={range === r.id} onClick={() => { play("tick"); buzz(5); setRange(r.id); }}>{r.label}</button>)}</div>
+      {look === "candles" && <div className="tr-ohlc num" aria-live="off">{state === "ready" && b ? (["o", "h", "l", "c"] as const).map((x) => <span key={x}><i>{{ o: "Open", h: "High", l: "Low", c: "Close" }[x]}</i>{b[x] >= 10_000 ? money(Math.round(b[x]), cur, index).replace(/\.00$/, "") : money(b[x], cur, index)}</span>) : <span>&nbsp;</span>}</div>}
+      <div className="tr-canvas"><div ref={el} className="tr-plot" />{look === "line" && hover && <span className="tr-hover num"><b>{money(hover.c, cur, index)}</b>{new Date(hover.t * 1000).toLocaleString([], range === "1d" ? { hour: "numeric", minute: "2-digit" } : { day: "numeric", month: "short", year: "numeric" })}</span>}{state !== "ready" && <p className="tr-veil">{state === "loading" ? "Loading real prices" : "No chart data came back for this one. Try another range."}</p>}</div>
+      <div className="tr-ranges"><div role="tablist" aria-label="Chart range">{RANGES.map((r) => <button key={r.id} role="tab" aria-selected={range === r.id} onClick={() => { play("tick"); buzz(5); setRange(r.id); }}>{r.label}</button>)}</div>
+        <button className="tr-look" aria-pressed={look === "candles"} aria-label="Show candles" onClick={() => { play("tick"); buzz(5); setLook(look === "line" ? "candles" : "line"); }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3v3m0 10v5M17 3v5m0 8v4" /><rect x="4.500" y="6" width="5" height="10" rx="1.500" /><rect x="14.500" y="8" width="5" height="8" rx="1.500" fill="currentColor" /></svg></button></div>
     </div>
   );
 }

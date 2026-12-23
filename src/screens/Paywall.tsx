@@ -14,6 +14,7 @@ const ROWS: [string, string, string][] = [
   ["Every lesson and boss", "Yes", "Yes"],
   ["Hearts", "5, refill over time", "Unlimited"],
   ["Live market orders", "10 a day", "Unlimited"],
+  ["Practice accounts", "2", "6"],
   ["LARP Room and lab", "Yes", "Yes"],
   ["Holo foil and Blue Chip suits", "No", "Yes"],
   ["Daily chest", "Normal", "Double"],

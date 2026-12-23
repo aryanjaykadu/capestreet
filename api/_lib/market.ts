@@ -3,12 +3,12 @@ export const RANGES = { "1d": "5m", "5d": "15m", "1mo": "60m", "6mo": "1d", "1y"
 export type RangeId = keyof typeof RANGES;
 export const okSymbol = (s: string) => /^[A-Z0-9^][A-Z0-9.&=-]{0,19}$/.test(s);
 
-export interface ApiQuote { symbol: string; name: string; price: number; prevClose: number; changePct: number; currency: string; at: number; source: string; live: boolean; open: boolean; opensAt?: number; exchange: string; spark: number[]; }
+export interface ApiQuote { symbol: string; name: string; price: number; prevClose: number; changePct: number; currency: string; at: number; source: string; live: boolean; open: boolean; opensAt?: number; start?: number; end?: number; hi?: number; lo?: number; vol?: number; yhi?: number; ylo?: number; exchange: string; spark: number[]; }
 export interface ApiBar { t: number; o: number; h: number; l: number; c: number; v: number; }
 
 type Num = number | null | undefined;
 export interface YahooChart {
-  meta: { symbol: string; currency?: string; shortName?: string; longName?: string; fullExchangeName?: string; regularMarketPrice?: number; regularMarketTime?: number; previousClose?: number; chartPreviousClose?: number; currentTradingPeriod?: { regular?: { start: number; end: number } } };
+  meta: { symbol: string; currency?: string; shortName?: string; longName?: string; fullExchangeName?: string; regularMarketPrice?: number; regularMarketTime?: number; regularMarketDayHigh?: number; regularMarketDayLow?: number; regularMarketVolume?: number; fiftyTwoWeekHigh?: number; fiftyTwoWeekLow?: number; previousClose?: number; chartPreviousClose?: number; currentTradingPeriod?: { regular?: { start: number; end: number } } };
   timestamp?: number[];
   indicators: { quote: { open?: Num[]; high?: Num[]; low?: Num[]; close?: Num[]; volume?: Num[] }[] };
 }
@@ -28,11 +28,12 @@ export function parseQuote(r: YahooChart, now = Date.now()): ApiQuote | null {
   const s = now / 1000, reg = m.currentTradingPeriod?.regular;
   // The schedule alone would call a holiday "open", so the last trade has to be recent too.
   const open = !!reg && s >= reg.start && s < reg.end && s - m.regularMarketTime < 2400;
-  const closes = parseBars(r).map((b) => b.c), step = Math.max(1, Math.ceil(closes.length / 36));
+  const closes = (r.indicators.quote[0]?.close ?? []).filter((c): c is number => !!c), step = Math.max(1, Math.ceil(closes.length / 36));
   return {
     symbol: m.symbol, name: m.shortName || m.longName || m.symbol, price, prevClose: prev, changePct: (price / prev - 1) * 100,
     currency: m.currency ?? "USD", at: m.regularMarketTime * 1000, source: "Yahoo Finance", live: false, open,
-    ...(reg && s < reg.start ? { opensAt: reg.start * 1000 } : {}), exchange: m.fullExchangeName ?? "",
+    ...(reg && s < reg.start ? { opensAt: reg.start * 1000 } : {}), ...(reg ? { start: reg.start * 1000, end: reg.end * 1000 } : {}),
+    ...(m.regularMarketDayHigh && m.regularMarketDayLow ? { hi: m.regularMarketDayHigh, lo: m.regularMarketDayLow } : {}), ...(m.regularMarketVolume ? { vol: m.regularMarketVolume } : {}), ...(m.fiftyTwoWeekHigh && m.fiftyTwoWeekLow ? { yhi: m.fiftyTwoWeekHigh, ylo: m.fiftyTwoWeekLow } : {}), exchange: m.fullExchangeName ?? "",
     spark: closes.filter((_, i) => i % step === 0 || i === closes.length - 1),
   };
 }
@@ -49,6 +50,43 @@ export async function chart(symbol: string, range: string, interval: string, ttl
   if (cache.size > 600) cache.clear();
   cache.set(key, { at: now, r });
   return r;
+}
+
+const HEAD = { headers: { "user-agent": "Mozilla/5.0" } };
+const sparks = new Map<string, { at: number; q: ApiQuote }>();
+/** Prices for many symbols at once, twenty to a request, kept for a few seconds so visitors share them. */
+export async function sparkQuotes(symbols: string[], ttl = 12_000): Promise<ApiQuote[]> {
+  const now = Date.now(), need = symbols.filter((s) => now - (sparks.get(s)?.at ?? 0) > ttl), packs = Array.from({ length: Math.ceil(need.length / 20) }, (_, i) => need.slice(i * 20, i * 20 + 20));
+  if (sparks.size > 3000) sparks.clear();
+  await Promise.all(packs.map(async (p) => {
+    const res = await fetch(`https://query1.finance.yahoo.com/v7/finance/spark?symbols=${p.map(encodeURIComponent).join(",")}&range=1d&interval=15m`, { ...HEAD, signal: AbortSignal.timeout(8000) }).catch(() => null);
+    const j = res?.ok ? ((await res.json().catch(() => null)) as { spark?: { result?: { symbol: string; response?: YahooChart[] }[] } } | null) : null;
+    for (const x of j?.spark?.result ?? []) { const r = x.response?.[0], q = r && parseQuote(r); if (q) sparks.set(x.symbol, { at: now, q: { ...q, symbol: x.symbol } }); }
+  }));
+  // An older price is still a real one, and it carries its own time. After ten minutes it's left out.
+  return symbols.flatMap((s) => { const hit = sparks.get(s); return hit && now - hit.at < 600_000 ? [hit.q] : []; });
+}
+
+export interface ApiHit { s: string; n: string; x: string; t: string; g?: string; }
+const TYPES: Record<string, string> = { EQUITY: "Share", ETF: "Fund", INDEX: "Index", CURRENCY: "Currency" };
+export const parseHits = (rows: { symbol?: string; longname?: string; shortname?: string; exchDisp?: string; quoteType?: string; sector?: string }[]): ApiHit[] =>
+  rows.flatMap((r) => (r.symbol && okSymbol(r.symbol) && TYPES[r.quoteType ?? ""] ? [{ s: r.symbol, n: r.longname || r.shortname || r.symbol, x: r.exchDisp ?? "", t: /\bETF\b|BeES|Index Fund/i.test(r.longname || r.shortname || "") ? "Fund" : TYPES[r.quoteType!], ...(r.sector ? { g: r.sector } : {}) }] : []));
+export async function findHits(q: string): Promise<ApiHit[]> {
+  const res = await fetch(`https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(q)}&quotesCount=20&newsCount=0`, { ...HEAD, signal: AbortSignal.timeout(7000) });
+  if (!res.ok) throw new Error(`Search answered ${res.status}`);
+  return parseHits(((await res.json()) as { quotes?: [] }).quotes ?? []);
+}
+
+export interface ApiEvent { t: number; cash?: number; split?: number; }
+export interface YahooEvents { dividends?: Record<string, { amount: number; date: number }>; splits?: Record<string, { date: number; numerator: number; denominator: number }>; }
+export const parseEvents = (e: YahooEvents = {}): ApiEvent[] => [
+  ...Object.values(e.dividends ?? {}).flatMap((d) => (d.amount > 0 ? [{ t: d.date * 1000, cash: d.amount }] : [])),
+  ...Object.values(e.splits ?? {}).flatMap((s) => (s.numerator > 0 && s.denominator > 0 ? [{ t: s.date * 1000, split: s.numerator / s.denominator }] : [])),
+].sort((a, b) => a.t - b.t);
+export async function findEvents(symbol: string): Promise<ApiEvent[]> {
+  const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1y&interval=1d&events=div%2Csplit`, { ...HEAD, signal: AbortSignal.timeout(7000) });
+  if (!res.ok) throw new Error(`Price source answered ${res.status}`);
+  return parseEvents(((await res.json()) as { chart?: { result?: { events?: YahooEvents }[] } }).chart?.result?.[0]?.events);
 }
 
 export const reply = (data: unknown, status = 200, maxAge = 0) =>

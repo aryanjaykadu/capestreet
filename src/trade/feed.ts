@@ -3,13 +3,13 @@ export interface Quote {
   symbol: string; name: string; price: number; prevClose: number; changePct: number; currency: string; at: number; source: string;
   /** True only when prices stream in as trades happen. */
   live: boolean;
-  open?: boolean; opensAt?: number; exchange?: string; spark?: number[];
+  open?: boolean; opensAt?: number; /** Today's trading session. */ start?: number; end?: number; hi?: number; lo?: number; vol?: number; yhi?: number; ylo?: number; exchange?: string; spark?: number[];
 }
 export interface PriceBar { t: number; o: number; h: number; l: number; c: number; v: number; }
 export type Range = "1d" | "5d" | "1mo" | "6mo" | "1y" | "5y";
 
 export const CRYPTO: Record<string, string> = {
-  "BTC-USD": "Bitcoin", "ETH-USD": "Ethereum", "SOL-USD": "Solana", "XRP-USD": "XRP", "DOGE-USD": "Dogecoin", "ADA-USD": "Cardano", "AVAX-USD": "Avalanche", "LINK-USD": "Chainlink", "LTC-USD": "Litecoin",
+  "BTC-USD": "Bitcoin", "ETH-USD": "Ethereum", "SOL-USD": "Solana", "XRP-USD": "XRP", "DOGE-USD": "Dogecoin", "ADA-USD": "Cardano", "AVAX-USD": "Avalanche", "LINK-USD": "Chainlink", "LTC-USD": "Litecoin", "BCH-USD": "Bitcoin Cash", "DOT-USD": "Polkadot", "SUI-USD": "Sui", "NEAR-USD": "NEAR", "UNI-USD": "Uniswap", "AAVE-USD": "Aave", "SHIB-USD": "Shiba Inu",
 };
 export const isCrypto = (s: string) => s in CRYPTO;
 const CB = "https://api.exchange.coinbase.com";
@@ -18,10 +18,10 @@ const get = async (url: string) => { const r = await fetch(url, { signal: AbortS
 /** Coinbase sends candles newest first as [time, low, high, open, close, volume]. */
 export const parseCandles = (rows: number[][]): PriceBar[] => rows.map(([t, l, h, o, c, v]) => ({ t, o, h, l, c, v })).sort((a, b) => a.t - b.t);
 
-export function parseCryptoStats(symbol: string, s: { open: string; last: string }, candles: number[][] = [], now = Date.now()): Quote | null {
+export function parseCryptoStats(symbol: string, s: { open: string; last: string; high?: string; low?: string; volume?: string }, candles: number[][] = [], now = Date.now()): Quote | null {
   const price = +s.last, prevClose = +s.open;
   if (!(price > 0) || !(prevClose > 0)) return null;
-  return { symbol, name: CRYPTO[symbol] ?? symbol, price, prevClose, changePct: (price / prevClose - 1) * 100, currency: "USD", at: now, source: "Coinbase", live: true, open: true, exchange: "Coinbase", spark: parseCandles(candles).slice(-48).filter((_, i) => i % 2 === 0).map((b) => b.c) };
+  return { symbol, name: CRYPTO[symbol] ?? symbol, price, prevClose, changePct: (price / prevClose - 1) * 100, currency: "USD", at: now, source: "Coinbase", live: true, open: true, exchange: "Coinbase", ...(s.high && s.low ? { hi: +s.high, lo: +s.low } : {}), ...(s.volume ? { vol: +s.volume } : {}), spark: parseCandles(candles).slice(-48).filter((_, i) => i % 2 === 0).map((b) => b.c) };
 }
 
 async function cryptoQuote(symbol: string) {
@@ -41,6 +41,12 @@ export async function getQuotes(symbols: string[]): Promise<Quote[]> {
   const by = new Map([...a, ...b].filter((q): q is Quote => !!q).map((q) => [q.symbol, q]));
   return list.flatMap((s) => by.get(s) ?? []);
 }
+
+export interface Hit { s: string; n: string; x: string; t: string; g?: string; }
+/** Looks a name up across every exchange the price source covers. */
+export const findSymbols = (q: string): Promise<Hit[]> => get(`/api/search?q=${encodeURIComponent(q)}`).then((r) => r.hits as Hit[]);
+export interface CorpEvent { t: number; /** Cash paid per share, in the share's own currency. */ cash?: number; /** New shares for each old one. */ split?: number; }
+export const getEvents = (symbol: string): Promise<CorpEvent[]> => get(`/api/events?symbol=${encodeURIComponent(symbol)}`).then((r) => r.events as CorpEvent[]);
 
 const CB_RANGE: Record<Range, [days: number, step: number]> = { "1d": [1, 300], "5d": [5, 3600], "1mo": [30, 21600], "6mo": [182, 86400], "1y": [365, 86400], "5y": [1825, 86400] };
 

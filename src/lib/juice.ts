@@ -55,7 +55,7 @@ export function buzz(pattern: number | number[] = 8) {
   taptic.click();
 }
 
-const COLORS = ["#E58FAE", "#6B9BD1", "#B5527F", "#E0B04C", "#62B597", "#9A86CF"];
+const COLORS = ["#D6246E", "#2F62D9", "#F0AE1B", "#0B7A8A", "#22834E", "#E0561F"];
 export function confetti(power = 1) {
   if (isCalm()) return;
   const c = document.createElement("canvas");

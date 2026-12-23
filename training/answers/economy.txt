@@ -1,0 +1,70 @@
+# economy.bonds
+0|the regular payment you get for lending the money|yearly interest the bond hands you|the amount you get back when the bond ends
+1|the thousand dollars you get back when the bond finishes|the principal written on the bond|the interest paid out every year
+2|the day you get your money back|when the loan ends|the day the first interest payment arrives
+3|what you'd earn per year in total if you keep it until it's repaid|your overall yearly return counting the price you paid and all the coupons|just the coupon divided by the face value
+4|no payments along the way, you buy it cheap and get the full amount at the end|you pay 80 now and get 100 later, with no coupons|a bond that pays the highest interest
+5|the bond costs exactly what it will pay back|trading at 100 percent of face value|when a bond is cheaper than its face value
+# economy.duration
+0|how much the bond drops when rates go up|a duration of 7 means about a 7% fall if yields rise one point|how many years until the bond is repaid, nothing more
+1|0.01%|a hundred of these make one percent|one percent
+2|the relationship isn't a straight line, so price moves bend|why duration alone gets less accurate for big moves|the price and yield relationship being a straight line
+3|how many dollars you win or lose if yields move 0.01%|the money value of one basis point|how much the price moves when yields change by one percent
+4|if rates climb, my bonds lose value|the chance that changing rates hurt your bond's price|the risk the borrower doesn't pay you back
+5|set things up so rates going up or down doesn't change whether you can pay|line up the timing of assets and debts so moves cancel|bet everything on interest rates falling
+# economy.curve
+0|a chart of interest rates from short loans to long loans|what the government pays for 3 months, 2 years, 10 years and so on|a chart of one bond's price over time
+1|short-term rates are higher than long-term ones, often seen before recessions|the curve slopes down instead of up|when long rates are higher than short rates
+2|long rates pulling further above short rates|the difference between ten-year and two-year yields getting bigger|the gap between long and short yields shrinking
+3|the bonus you get for locking your money up for ages|extra compensation for the risk of a long loan|the extra yield for lending to a risky company
+4|what the curve says rates will be later on|the rate for a future period baked into prices now|the interest rate that applies today
+5|a short government IOU that matures within twelve months|lending to the US government for a few months|a thirty-year government bond
+# economy.central
+0|the main interest rate the Fed sets|the overnight rate that everything else follows|the interest rate on a thirty-year mortgage
+1|wanting to raise rates to fight inflation|the tough on inflation side|wanting to cut rates to help growth
+2|wanting to cut rates or keep them low|more worried about jobs than inflation|wanting to raise rates to fight inflation
+3|creating money to purchase bonds and push long rates down|the central bank buys loads of bonds to make borrowing cheaper|selling bonds to push long rates up
+4|keep inflation low and keep people in work|the Fed has to look after prices and jobs|the goal of making the stock market go up
+5|telling people in advance what they'll probably do with rates|talking about future moves to steer expectations|publishing data about what happened last year
+# economy.cpi
+0|tracks how much a normal shopping basket costs over time|an index of what households pay for everyday things|the average wage that households earn
+1|leaves out groceries and fuel because they jump around|inflation with the volatile bits removed|inflation of only food and energy
+2|the measure the Federal Reserve actually aims at two percent|another inflation index, based on what people spend, that the Fed prefers|the inflation measure the Fed ignores
+3|what factories and wholesalers get for their goods|inflation from the seller's side, before it hits shops|the prices shoppers pay at the till
+4|prices are still going up, just not as quickly|the inflation rate dropping from 8 to 4 percent|prices going down across the economy
+5|prices shooting up while the economy is stuck|the worst of both, no growth and rising costs|low inflation with strong growth
+# economy.gdp
+0|the total of all goods and services made in a year|the size of the economy|the total amount the government owes
+1|the economy shrinks across the board for months|when business falls and jobs are lost for a while|when the economy grows more slowly than last year
+2|people who want a job but haven't got one, as a percent of the workforce|out of everyone working or looking, how many can't find work|the percent of all people, kids and retirees included, without a job
+3|how many jobs America added last month, not counting farms|the big jobs report that comes out each month|the total wages paid to farm workers each month
+4|how much a worker makes in an hour|getting more stuff done with the same time|the total number of hours that people work
+5|something that moves first and hints at what's coming|building permits falling before a slowdown|data that only confirms a change after it has happened
+# economy.fx
+0|today's price for swapping one currency into another right away|what you'd get at the exchange this minute|a rate agreed today for a swap next year
+1|the smallest usual move, the fourth decimal place|0.0001 on euro dollar|one full cent of movement
+2|borrow yen at almost nothing and put it in something paying five percent|earning the difference between two countries' interest rates|borrowing a high-rate currency to invest in a low-rate one
+3|the currency gets stronger so it buys more of the other|one dollar gets you more euros than before|when a currency gets weaker against others
+4|a government locks its money to the dollar at a set rate|the exchange rate is held fixed on purpose|letting the currency float freely
+5|owning overseas stocks but cancelling out exchange rate changes|a foreign fund where only the stocks matter, not the currency|a foreign fund that bets on currency moves
+# economy.credit
+0|the extra interest a risky company pays compared to the government|how much more you get for taking the chance they don't pay|the gap between the bid and the ask
+1|they don't pay what they owe|missing an interest payment or not returning the money|paying off a loan early
+2|if they go bust, how much of your money you still get|forty cents on the dollar comes back|how often companies manage to avoid default
+3|bonds from solid borrowers that are unlikely to default|the safer half of the ratings|bonds with ratings below BBB that pay more
+4|junk bonds, riskier companies paying more interest|debt with a poor rating|the safest bonds with the best ratings
+5|you pay a fee and get paid out if a company can't pay its debt|a contract that protects a lender from default|insurance against stock prices falling
+# economy.crises
+0|everyone piles in and the price gets way beyond what it's worth|prices driven by hype instead of value|prices falling far below what something is worth
+1|people panic and all pull their cash out the same day|customers queue to take out their money because they think the bank will fail|a bank lending out too much money to customers
+2|trading stops for a bit when the market drops too fast|a forced time-out after a big fall|a rule that stops prices from ever falling
+3|one bank failing and dragging others down|problems in one country infecting others|trouble that stays contained in one place
+4|the government uses taxpayers' cash to save a company|rescuing a failing bank with public funds|letting a failing company go bankrupt
+5|the final wave of panic selling when people lose hope|even the stubborn investors dump everything|when everyone gets greedy and buys at the top
+# economy.commod
+0|agreeing now on the price for something delivered in the future|locking in today's price for oil you get in March|buying something and getting it right away
+1|the later months are pricier than today's price|futures prices sloping upward with time|when later contracts are cheaper than today
+2|the further-out contracts are cheaper than right now|people pay more to have it today than later|when later contracts cost more than today
+3|the money you put down to start the trade|a good faith deposit, a small part of the contract's value|the total price of everything in the contract
+4|your profit or loss gets added or taken from your account daily|each evening they square up based on the closing price|settling everything once when the contract ends
+5|selling the one that's about to expire and buying the next month|moving your position forward so you don't get barrels of oil|holding the contract and taking delivery

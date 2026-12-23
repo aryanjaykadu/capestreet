@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import Slider from "@mui/material/Slider";
+import { Slider } from "../m3/Slider";
 import { AnimatePresence, motion } from "motion/react";
 import { useGame } from "../store";
 import { useNav, type Tab } from "../nav";
@@ -26,14 +26,15 @@ export function Onboarding() {
   const pace = goal < 20 ? 0 : goal < 45 ? 1 : goal < 75 ? 2 : 3;
   const looks = useMemo(() => [roll ? randomLook() : DEFAULT_LOOK, ...Array.from({ length: 5 }, () => randomLook())], [roll]);
 
-  const finish = (tab: Tab) => {
+  const finish = (tab: Tab, place = false) => {
     const first = TRACKS.find((t) => t.id === track)?.skills[0].id ?? TRACKS[0].skills[0].id;
     if (!hero.name.trim()) hero.rename("Captain Compound");
     g.set({ onboarded: true, why: track, fund: hero.name.slice(0, 16) }); g.tune({ goal });
-    play("bell"); confetti(1.2); burst(innerWidth / 2, innerHeight / 2, "SUIT UP!", 2);
+    play("bell"); if (!place) { confetti(1.2); burst(innerWidth / 2, innerHeight / 2, "SUIT UP!", 2); }
     const nav = useNav.getState();
     nav.go(tab);
-    if (tab === "learn") setTimeout(() => nav.start({ mode: "lesson", id: `${first}:1` }), 500);
+    if (place) setTimeout(() => nav.open({ place: track }), 500);
+    else if (tab === "learn") setTimeout(() => nav.start({ mode: "lesson", id: `${first}:1` }), 500);
   };
   const next = () => { play("whoosh"); if (step < 2) setStep(step + 1); else finish("learn"); };
 
@@ -41,9 +42,9 @@ export function Onboarding() {
     <div className="onboard">
       {step > 0 && <div className="onboard-bar"><Bar value={(step + 1) / 3} label="Setup progress" color="var(--accent)" /></div>}
       <AnimatePresence mode="wait">
-        <motion.form key={step} className="onboard-step" onSubmit={(e) => { e.preventDefault(); next(); }} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ type: "spring", stiffness: 420, damping: 36 }}>
+        <motion.form key={step} className="onboard-step" onSubmit={(e) => { e.preventDefault(); next(); }} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ type: "spring", stiffness: 380, damping: 32 }}>
           {step === 0 && <div className="splash">
-            <div className="splash-fan">{[looks[1], looks[0], looks[2]].map((l, i) => <motion.div key={i} className="splash-card" style={{ background: `linear-gradient(170deg, ${l.bg}, #fff)`, zIndex: i === 1 ? 2 : 1 }} initial={{ y: 180, rotate: 0, x: 0, opacity: 0 }} animate={{ y: i === 1 ? 0 : 26, x: (i - 1) * 104, rotate: (i - 1) * 11, opacity: 1 }} transition={{ type: "spring", stiffness: 170, damping: 15, delay: 0.12 + i * 0.09 }}><Tilt max={12} foil><div className="splash-in"><Hero look={l} size={196} mood={i === 1 ? "happy" : "smug"} /></div></Tilt></motion.div>)}</div>
+            <div className="splash-fan">{[looks[1], looks[0], looks[2]].map((l, i) => <motion.div key={i} className="splash-card" style={{ background: ["var(--pink-b)", "var(--blue-b)", "var(--butter-b)"][i], zIndex: i === 1 ? 2 : 1 }} initial={{ y: 180, rotate: 0, x: 0, opacity: 0 }} animate={{ y: i === 1 ? 0 : 26, x: (i - 1) * 104, rotate: (i - 1) * 11, opacity: 1 }} transition={{ type: "spring", stiffness: 170, damping: 15, delay: 0.12 + i * 0.09 }}><Tilt max={12}><div className="splash-in"><Hero look={l} size={196} mood={i === 1 ? "happy" : "smug"} /></div></Tilt></motion.div>)}</div>
             <div className="splash-brand"><Mark size={58} /><h1>Cape Street</h1></div>
             <p>Everyone in finance is wearing a costume. Earn yours. Learn the real thing, trade live prices with practice money, and find out where you're bluffing.</p>
           </div>}
@@ -61,6 +62,7 @@ export function Onboarding() {
             <p>{LEVEL_COUNT.toLocaleString("en-US")} levels across six tracks. You can switch any time.</p>
           </>}
           <Btn full type="submit" quiet>{["Suit up", "This is me", "Start level 1"][step]}</Btn>
+          {step === 2 && <Btn full tone="white" quiet type="button" onClick={() => finish("learn", true)}>I know some of this already</Btn>}
           {step === 0 && <p className="muted">Practice money only. It teaches ideas and isn't financial advice.</p>}
         </motion.form>
       </AnimatePresence>

@@ -9,3 +9,5 @@ video
 src/**/_*
 src/trade/dev.*
 tests/zz_*
+# Python caches
+__pycache__

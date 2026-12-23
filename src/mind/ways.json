@@ -1,0 +1,2162 @@
+{
+"money.inflation/0": [
+"what you made before you take price rises into account",
+"the raw percentage on your statement, ignoring that things got pricier",
+"bank says 5%, that's it, ignoring prices going up",
+"the number on the label"
+],
+"money.inflation/1": [
+"how much more stuff you can actually buy after your gain",
+"your gain with rising prices subtracted",
+"5% interest minus 3% inflation = 2",
+"what you really gained in stuff"
+],
+"money.inflation/2": [
+"what your cash can actually get you at the shop",
+"the amount of groceries fifty bucks buys",
+"what 100 bucks gets you at the shop",
+"if it drops your cash buys fewer things"
+],
+"money.inflation/3": [
+"when stuff gets cheaper overall year after year",
+"the general level of prices going down",
+"stuff gets cheaper everywhere",
+"the opposite of inflation"
+],
+"money.inflation/4": [
+"roughly what you need for rent, food, transport and bills",
+"how much it takes to get by where you live",
+"rent, food, bus fare, all that",
+"how much you need to get by"
+],
+"money.inflation/5": [
+"prices going crazy, doubling every few weeks so cash is useless",
+"when a currency loses value so quickly nobody wants to hold it",
+"bread costs double by next week",
+"money becomes basically worthless paper"
+],
+"money.compound/0": [
+"the original pile of cash before any growth",
+"the money you first put in or borrowed",
+"the first 1000 you put in",
+"the original money, no interest"
+],
+"money.compound/1": [
+"your gains start making gains of their own",
+"last year's interest also earns interest this year",
+"interest earns interest, snowball",
+"money you made last year makes more money this year"
+],
+"money.compound/2": [
+"you only ever get interest on what you first put in",
+"the same dollar amount each year because gains don't earn anything",
+"10 a year on 100, every year, never more",
+"only the original earns"
+],
+"money.compound/3": [
+"the smoothed annual growth that gets you from the first number to the last",
+"if it grew by the same percent every year, that's the percent",
+"smooths a bumpy ride into one yearly number",
+"if it grew the same every year what would that be"
+],
+"money.compound/4": [
+"the annual rate once you count interest on interest",
+"what you really earn in a year with compounding baked in",
+"the real yearly rate once interest on interest is counted",
+"a bit higher than the plain rate because it compounds monthly"
+],
+"money.compound/5": [
+"divide 72 by the return and you get the years it takes to double",
+"a quick mental trick for how long until your money is twice as big",
+"72 divided by the rate gives you years to double",
+"at 8% it takes 9 years"
+],
+"money.debt/0": [
+"what a loan or card costs you per year, as a percentage",
+"the annual interest rate you pay on money you owe",
+"yearly interest on your card",
+"what the loan costs you in a year as a percent"
+],
+"money.debt/1": [
+"the smallest amount the card company will accept this month",
+"pay at least this or you get a late fee",
+"the smallest bit they'll let you get away with",
+"pay that and you won't get a late fee"
+],
+"money.debt/2": [
+"the window where you owe no interest as long as you clear the bill",
+"buy now, pay it all by the due date, and it costs nothing extra",
+"pay the full bill in time and there's no interest",
+"like 3 weeks where it's free"
+],
+"money.debt/3": [
+"attack the debt with the biggest rate before the others",
+"put extra money on whichever loan charges the most interest",
+"kill the 25% card before the 6% loan",
+"most expensive debt goes first"
+],
+"money.debt/4": [
+"knock out the tiniest debt first to build momentum",
+"clear small balances one by one, whatever their rates",
+"wipe out the tiny one first for a quick win",
+"start small, then roll into the next one"
+],
+"money.debt/5": [
+"what percent of your available credit you've used up",
+"if my limit is 1000 and I owe 300, it's thirty percent",
+"owe 300 on a 1000 limit is 30%",
+"how maxed out your card is"
+],
+"money.budget/0": [
+"the paycheck after the government has had its share",
+"what actually hits your bank on payday",
+"salary minus tax and deductions",
+"salary minus taxes"
+],
+"money.budget/1": [
+"something like rent that doesn't change from month to month",
+"a bill where you know the exact amount every time",
+"rent, same every month",
+"doesn't change however much you do"
+],
+"money.budget/2": [
+"a stash for when the car breaks or you lose your job",
+"savings you only touch when something goes wrong",
+"3 months of expenses for when the car dies or you lose your job",
+"rainy day money"
+],
+"money.budget/3": [
+"how much of what you earn you manage to put away",
+"if I make 100 and save 20, it's twenty percent",
+"save 200 out of 1000, that's 20%",
+"the part of your pay you don't spend"
+],
+"money.budget/4": [
+"add up everything you own and take away your debts",
+"your assets less your loans",
+"house plus savings minus all your loans",
+"add up your stuff, take off your debts"
+],
+"money.budget/5": [
+"putting a bit aside each month for something you know is coming, like car insurance",
+"saving up ahead for a planned expense",
+"50 a month so christmas doesn't hurt",
+"saving bit by bit for something you know is coming"
+],
+"money.index/0": [
+"a rulebook list of stocks, like the biggest 500 companies",
+"a basket defined by rules that tracks part of the market",
+"like the s&p 500, just a list with rules",
+"a basket of companies picked by a rule"
+],
+"money.index/1": [
+"it just buys everything on the list, nobody chooses winners",
+"a fund that mirrors the market rather than trying to beat it",
+"buys everything on the list, nobody picks",
+"just owns the whole s&p"
+],
+"money.index/2": [
+"a basket of investments you can buy and sell all day on the stock market",
+"a fund with a ticker that trades like any stock",
+"a fund you buy like a stock any time of day",
+"basket of stocks with a ticker"
+],
+"money.index/3": [
+"the gap between what the fund did and what the list did",
+"how closely or badly a fund follows the thing it copies",
+"index did 10, fund did 9.7",
+"how closely it follows what it copies"
+],
+"money.index/4": [
+"put in 200 every month no matter what the price is",
+"buying a fixed dollar amount regularly so you don't have to time it",
+"100 bucks every month no matter what",
+"same amount regularly so you don't have to time it"
+],
+"money.index/5": [
+"selling some of what grew and buying what lagged to get back to 60/40",
+"resetting your portfolio to the percentages you picked",
+"stocks grew to 80% so sell some to get back to 60",
+"putting the mix back how you wanted it"
+],
+"money.fees/0": [
+"the slice of your money the fund takes each year to run itself",
+"if it's 0.5% you pay five dollars a year per thousand invested",
+"0.03% or 1% they skim every year",
+"what the fund takes yearly for running it"
+],
+"money.fees/1": [
+"a fee you get hit with when you buy into or sell out of a fund",
+"a sales commission on a fund purchase",
+"5% off the top when you buy the fund",
+"they skim a cut just for letting you buy in"
+],
+"money.fees/2": [
+"the manager keeps part of whatever they make for you",
+"twenty percent of the gains goes to them",
+"20% of whatever they make for you",
+"manager only gets it when you profit"
+],
+"money.fees/3": [
+"how often the manager swaps out holdings during the year",
+"the portion of the portfolio that gets bought and sold annually",
+"100% means they swapped everything in a year",
+"how often the manager buys and sells"
+],
+"money.fees/4": [
+"what the broker charges you each time you buy or sell",
+"a per-trade fee",
+"5 dollars per trade",
+"what the broker takes when you buy"
+],
+"money.fees/5": [
+"they only earn their profit share after beating a minimum return",
+"the bar a manager must clear before taking a cut",
+"they need to make over 8% before they get their cut",
+"the bar the manager has to clear"
+],
+"money.tax/0": [
+"you sold it for more than you paid, and that's the difference",
+"the money you make when you sell something at a higher price",
+"bought at 10 sold at 15, the 5",
+"what you made by selling it"
+],
+"money.tax/1": [
+"the original price you use to work out how much tax you owe",
+"what it cost you to buy, so you can calculate the gain",
+"the price you bought it for so the taxman knows your profit",
+"original price plus fees"
+],
+"money.tax/2": [
+"you actually sold, so the gain or loss is final",
+"it isn't just on paper any more because you closed it",
+"you actually sold so the gain is real",
+"not just on paper any more"
+],
+"money.tax/3": [
+"how much of one extra dollar of income goes to tax",
+"the rate on the top slice of what you earn",
+"what they'd take off one more dollar you earn",
+"your top bracket"
+],
+"money.tax/4": [
+"dump your losing investments so they cancel out taxes on winners",
+"using losses to shrink your tax bill",
+"sell the losers so you pay less on the winners",
+"using a loss to shrink the tax bill"
+],
+"money.tax/5": [
+"you put off the tax bill so the whole amount keeps compounding",
+"not paying tax now but when you take the money out",
+"pay tax when you retire instead of now",
+"the money that would be tax keeps growing for now"
+],
+"money.retire/0": [
+"take out about four percent of your savings in year one and it should last around thirty years",
+"a rule of thumb for how much you can safely spend from your nest egg",
+"take 40k a year from a million",
+"rough limit so you don't run out"
+],
+"money.retire/1": [
+"free money from your job when you put into your pension",
+"if I save 5% my company also adds 5%",
+"you put in 5% and your boss puts in 5% too",
+"free money from work for saving"
+],
+"money.retire/2": [
+"a crash right after you stop working hurts way more than one later",
+"getting bad years at the start while you're withdrawing",
+"market crashes the year you retire and you're stuck selling low",
+"bad years at the start hurt way more"
+],
+"money.retire/3": [
+"you have to stay a few years before the company's contributions are really yours",
+"the point when you'd keep the match even if you quit",
+"stay 3 years and the company's part is yours",
+"you can leave and keep it"
+],
+"money.retire/4": [
+"you hand an insurer a lump sum and they pay you every month for life",
+"a deal that turns savings into a regular paycheck",
+"give an insurer a lump sum and they pay you for life",
+"pays you every month like a pension"
+],
+"money.retire/5": [
+"it shifts from stocks to bonds automatically as you get older",
+"a set and forget fund that gets more careful near retirement",
+"2055 fund, more bonds as you get older",
+"it shifts to safer stuff by itself"
+],
+"money.loans/0": [
+"each payment covers interest and chips away at what you owe until it's zero",
+"how a loan gets gradually paid off by a schedule",
+"each payment covers interest plus a bit of the loan until it's gone",
+"chipping away at it monthly"
+],
+"money.loans/1": [
+"the chunk you pay yourself before the bank lends the rest",
+"like putting 20% of the house price down at the start",
+"20% you pay yourself when you buy the house",
+"the money you bring on day one"
+],
+"money.loans/2": [
+"how much of the house is borrowed, like 80%",
+"loan size divided by what the house is worth",
+"borrow 80k on a 100k house = 80%",
+"loan divided by what the home is worth"
+],
+"money.loans/3": [
+"your interest stays the same for the whole loan",
+"the payment doesn't move even if interest rates go up",
+"stays 5% for all 30 years",
+"your payment never moves"
+],
+"money.loans/4": [
+"the thing the bank takes if you stop paying, like the house",
+"something valuable you put up to back a loan",
+"they take the house if you stop paying",
+"the thing you put up as a promise"
+],
+"money.loans/5": [
+"the house's value minus what you still owe",
+"the bit of the home that's yours and not the bank's",
+"house worth 300, owe 200, so 100",
+"the bit that's actually yours"
+],
+"money.behave/0": [
+"losing twenty dollars hurts more than finding twenty feels good",
+"people hate losses about twice as much as they like wins",
+"losing 50 hurts more than winning 50 feels good",
+"we hate losing more than we like winning"
+],
+"money.behave/1": [
+"getting stuck on an initial price, like what you paid for it",
+"your brain sticks to the first figure and judges everything against that",
+"you saw it at 200 so 120 feels cheap",
+"stuck on the first price"
+],
+"money.behave/2": [
+"jumping in because all your friends are making money",
+"scared of being left out so you buy the hype",
+"everyone's getting rich off it so I jump in",
+"scared of missing the party"
+],
+"money.behave/3": [
+"only reading stuff that says you're right",
+"ignoring news that goes against what you already think",
+"googling reasons to keep a stock you already own",
+"ignoring anything that disagrees"
+],
+"money.behave/4": [
+"you can't get that cash back so it shouldn't affect your decision",
+"what's already spent and shouldn't matter any more",
+"already paid for it, can't get it back, so forget it",
+"money that's gone whatever you do next"
+],
+"money.behave/5": [
+"thinking you're a better stock picker than you really are",
+"being way too certain that you're right",
+"thinking you're better than the market when you're not",
+"too sure of yourself"
+],
+"stocks.basics/0": [
+"what the whole company is worth, all its shares multiplied by the price",
+"take the stock price and times it by how many shares exist",
+"10 dollar price, a million shares, so 10 million",
+"what the whole company costs"
+],
+"stocks.basics/1": [
+"the shares that aren't locked up by insiders, so people can buy them",
+"how many shares are really available for trading",
+"shares not locked up by the founders",
+"what's really out there to buy"
+],
+"stocks.basics/2": [
+"when a private company goes on the stock market for the first time",
+"a business selling its stock to regular people for the very first time",
+"company goes public",
+"first time you can buy it on the exchange"
+],
+"stocks.basics/3": [
+"your slice gets smaller because the company made more shares",
+"you own a smaller percent after they issue new stock",
+"they print more shares so my slice shrinks",
+"same pizza, more slices, I've still got one"
+],
+"stocks.basics/4": [
+"one share becomes several cheaper ones and you're worth the same",
+"they cut each share into pieces, the total doesn't change",
+"1 share at 100 becomes 2 at 50",
+"cut the pizza in more slices"
+],
+"stocks.basics/5": [
+"the day the money and stock really swap over after the trade",
+"when the trade is finalised and you officially own it",
+"a day later the shares are really yours",
+"money and stock swap hands after the trade"
+],
+"stocks.orders/0": [
+"the most anyone will pay you for it right now",
+"if I sell now, that's what I get",
+"what buyers will pay right now",
+"the lower of the two prices"
+],
+"stocks.orders/1": [
+"the cheapest anyone is willing to sell it for right now",
+"if I buy immediately, this is what I pay",
+"what I pay if I buy now",
+"the cheapest anyone will sell for"
+],
+"stocks.orders/2": [
+"only fill me at my price or something nicer",
+"I set the worst price I'll take and it won't go past that",
+"only buy if it's 50 or less",
+"I name the price and wait"
+],
+"stocks.orders/3": [
+"just get it done now at whatever price is there",
+"fills immediately but you don't control the price",
+"just get it done now whatever the price is",
+"fast but you take what you get"
+],
+"stocks.orders/4": [
+"when the price hits my level it sells at the next available price",
+"a trigger that sends a sell order once it drops far enough",
+"if it falls to 45 sell it",
+"sits there until the price hits then fires"
+],
+"stocks.orders/5": [
+"you thought you'd pay 50 but it filled at 50.20",
+"ending up with a worse price than the one on screen",
+"wanted 100 got 100.20",
+"got a worse price than I saw"
+],
+"stocks.statements/0": [
+"the top line, all the money customers paid before expenses",
+"total sales, nothing taken off yet",
+"all the sales",
+"top line, before costs"
+],
+"stocks.statements/1": [
+"sales less what it cost to make the stuff",
+"what you keep from sales after paying for materials and production",
+"sold for 10, cost 6 to make, so 4",
+"sales minus what the stuff cost"
+],
+"stocks.statements/2": [
+"what the core business earns before paying the bank and the taxman",
+"profit from day to day operations, without interest or taxes",
+"profit from the actual business before the bank and the taxman",
+"after rent and wages, not interest or tax"
+],
+"stocks.statements/3": [
+"the bottom line, what's left when every bill is paid",
+"final profit once costs, interest and tax are gone",
+"what the owners actually made that year",
+"what's really left at the end"
+],
+"stocks.statements/4": [
+"assets minus liabilities, the shareholders' bit",
+"what owners would have if the company sold everything and paid its debts",
+"assets minus what they owe",
+"sell everything, pay the debts, that's what we get"
+],
+"stocks.statements/5": [
+"profit with interest, tax and write-downs added back",
+"a rough measure of operating profit before financing and accounting charges",
+"profit before interest tax and the wear and tear stuff",
+"rough cash profit ignoring how it's financed"
+],
+"stocks.pe/0": [
+"how many dollars you pay for one dollar of yearly profit",
+"the stock price over the profit per share",
+"paying 20 dollars for each 1 of profit",
+"price over earnings"
+],
+"stocks.pe/1": [
+"total profit split across every share",
+"how much money the company made for each share",
+"profit divided by number of shares",
+"my share's slice of the profit"
+],
+"stocks.pe/2": [
+"the price against what analysts think it will earn next year",
+"like a P/E but using future profit instead of past profit",
+"p/e using what they should make next year",
+"based on guesses about future profit"
+],
+"stocks.pe/3": [
+"flip the P/E upside down, profit over price",
+"how much profit you get per dollar you pay for the stock",
+"what the company earns per dollar you pay for the share",
+"earn 5 on a 100 dollar stock so 5%"
+],
+"stocks.pe/4": [
+"what it would cost to buy the entire business including its debt, less the cash",
+"market value with borrowings added and cash taken off",
+"what it costs to buy the whole thing, debts and all",
+"you take on the debt but get the cash"
+],
+"stocks.pe/5": [
+"the P/E adjusted for how quickly profits are growing",
+"take the P/E and divide it by growth to see if it's worth it",
+"p/e of 30 growing 30% is 1",
+"p/e but fair to fast growers"
+],
+"stocks.dcf/0": [
+"a hundred bucks in five years is worth less than a hundred now, and this is how much",
+"future cash converted into today's money",
+"100 in a year is like 95 now",
+"bring future cash back to today"
+],
+"stocks.dcf/1": [
+"the percentage you use to shrink future money because waiting is risky",
+"the return you'd want in exchange for risk and time",
+"I want 10% a year or I'm not interested",
+"the rate you shrink future cash by"
+],
+"stocks.dcf/2": [
+"cash the business makes after paying for equipment",
+"money left over after running and investing in the business",
+"cash left after they pay for the new factories",
+"real money they could hand out"
+],
+"stocks.dcf/3": [
+"a lump number for everything after the years you forecast",
+"what the business is worth from year six until forever",
+"everything after year 10 rolled into one number",
+"usually most of the total"
+],
+"stocks.dcf/4": [
+"money spent on big long-lasting things like factories",
+"buying equipment and property for the business",
+"new trucks and factories",
+"money put into long lasting stuff"
+],
+"stocks.dcf/5": [
+"the average rate a company pays to all the people funding it",
+"mix the cost of loans and the cost of shareholders by weight",
+"average cost of borrowing plus what shareholders want",
+"what it costs the firm to get money, all mixed"
+],
+"stocks.cape/0": [
+"a P/E that uses a decade of inflation-adjusted profits",
+"compare price with the ten-year average of earnings so one weird year doesn't matter",
+"p/e but using 10 years of profits",
+"shiller's one, smooths out good and bad years"
+],
+"stocks.cape/1": [
+"profits after taking out the effect of rising prices",
+"what a company earned in constant dollars",
+"profits with inflation taken out",
+"earnings in today's dollars"
+],
+"stocks.cape/2": [
+"when something's stretched, it tends to go back to normal",
+"very high or low values usually move back to the typical level",
+"what goes way up tends to come back down to normal",
+"rubber band back to average"
+],
+"stocks.cape/3": [
+"when stocks keep going up for ages",
+"a long run where the market climbs",
+"stocks going up for years",
+"good times, prices climbing"
+],
+"stocks.cape/4": [
+"when the market has dropped at least a fifth from its high",
+"stocks down twenty percent or worse from the top",
+"down 20 or more",
+"a big long slide"
+],
+"stocks.cape/5": [
+"a smaller drop, ten percent off the top",
+"the market slipping by a tenth or so from its high",
+"drops 10% ish, happens a lot",
+"smaller than a bear market"
+],
+"stocks.dividends/0": [
+"how much cash it pays you a year compared with the price",
+"a 100 dollar stock paying 3 a year gives three percent",
+"pays 3 a year on a 100 stock, 3%",
+"how much cash you get for the price"
+],
+"stocks.dividends/1": [
+"how much of the earnings goes to shareholders in cash",
+"if it makes 10 and pays out 4 that's forty percent",
+"made 10 paid out 4 so 40%",
+"how much of the profit goes to shareholders"
+],
+"stocks.dividends/2": [
+"buy on or after this day and you don't get the upcoming payment",
+"the cut-off, you need to own it before then to get paid",
+"buy on that day and you're too late for the dividend",
+"you had to own it before then"
+],
+"stocks.dividends/3": [
+"the company uses its cash to purchase its own stock",
+"they repurchase shares so there are fewer left",
+"company buys its own stock so there's fewer shares",
+"gives cash back without a dividend"
+],
+"stocks.dividends/4": [
+"instead of taking the cash, it buys you more of the stock",
+"your payouts get put straight back into shares",
+"dividends buy more stock by themselves",
+"never see the cash, just more shares"
+],
+"stocks.dividends/5": [
+"the price gain and the payouts added together",
+"everything you made, including dividends",
+"stock up 5 plus 3 in dividends is 8",
+"everything you made, not just the price"
+],
+"stocks.candles/0": [
+"the skinny lines above and below the body, how far the price went",
+"shows the extremes the price reached that day",
+"the skinny bit sticking out",
+"how far it went before coming back"
+],
+"stocks.candles/1": [
+"a floor where the price tends to stop falling because people buy",
+"a level it keeps bouncing up from",
+"it keeps bouncing off 50",
+"floor where people buy"
+],
+"stocks.candles/2": [
+"a ceiling where it keeps getting pushed back down",
+"a level where lots of people sell so it struggles to go higher",
+"can't get past 60, sellers show up every time",
+"the ceiling"
+],
+"stocks.candles/3": [
+"take the last fifty closes, average them, and roll it forward each day",
+"a smooth line of recent average prices",
+"average of the last 50 days, smooths it out",
+"a line that follows the price slowly"
+],
+"stocks.candles/4": [
+"the number of shares traded that day",
+"how busy the trading was, counted in shares",
+"how busy trading was",
+"number of shares traded today"
+],
+"stocks.candles/5": [
+"it opened way higher or lower than it finished yesterday",
+"a jump in price overnight that leaves an empty space on the chart",
+"closed at 50 opened at 55",
+"jumps overnight and leaves a hole in the chart"
+],
+"stocks.short/0": [
+"borrow stock, sell it now, hope to buy it cheaper and give it back",
+"a way to profit when the price falls by selling shares you don't own",
+"borrow it, sell it at 100, buy it back at 70",
+"betting it goes down"
+],
+"stocks.short/1": [
+"a loan from your broker so you can buy more",
+"trading with borrowed cash",
+"trading with the broker's money",
+"a loan against your shares"
+],
+"stocks.short/2": [
+"the broker tells you to add money or they'll sell your stuff",
+"when your account drops too low and you have to top it up",
+"broker says add cash or we sell your stuff",
+"you've lost too much of the borrowed position"
+],
+"stocks.short/3": [
+"people betting against it panic and buy, which sends it flying",
+"the price shoots up because short sellers have to cover",
+"gamestop, shorts had to buy back and it went nuts",
+"price goes up so they panic buy, so it goes up more"
+],
+"stocks.short/4": [
+"what you pay to rent the stock you're shorting",
+"a charge for borrowing someone's shares",
+"what you pay to rent the shares you're shorting",
+"goes up when everybody wants to short it"
+],
+"stocks.short/5": [
+"the minimum of your own money that has to stay in the account",
+"fall under this level and you get a margin call",
+"the minimum you have to keep in there or you get a call",
+"like 25% has to stay yours"
+],
+"stocks.beta/0": [
+"if the market goes up 1% and it goes up 2%, that's two",
+"how jumpy a stock is compared with the overall market",
+"market drops 1 this drops 1.5",
+"how much it swings vs the market"
+],
+"stocks.beta/1": [
+"the extra you made that can't be put down to taking risk",
+"beating what you'd expect for the risk you took",
+"beating the market after you count the risk",
+"skill, basically, extra return"
+],
+"stocks.beta/2": [
+"the danger you can't diversify away, like a recession",
+"risk that affects basically every stock at once",
+"a crash hits everything, can't diversify it away",
+"recession, rates, stuff everyone feels"
+],
+"stocks.beta/3": [
+"problems just one business has, like its factory burning down",
+"risk you can get rid of by holding lots of stocks",
+"the ceo gets arrested, only that stock drops",
+"goes away if you own lots of stocks"
+],
+"stocks.beta/4": [
+"whether they go up and down at the same time",
+"how much two investments move in step",
+"when one goes up does the other",
+"from -1 to 1 how much they match"
+],
+"stocks.beta/5": [
+"the bonus return you want for holding something dangerous",
+"what stocks pay above safe bonds because they're riskier",
+"why stocks pay more than savings",
+"what you get for putting up with the risk"
+],
+"options.calls/0": [
+"you can buy the stock at a set price later, but you don't have to",
+"a contract that lets me purchase shares at an agreed price",
+"I can buy it at 50 even if it goes to 80",
+"you pay for the option to buy later at a set price"
+],
+"options.calls/1": [
+"the price written in the contract that you can buy or sell at",
+"the agreed price you're allowed to trade the shares for",
+"the price written in the deal",
+"where you get to buy or sell"
+],
+"options.calls/2": [
+"the cost of buying the option itself",
+"the upfront money you hand over for the contract",
+"the cost of the option itself",
+"2 bucks a share you pay up front"
+],
+"options.calls/3": [
+"the date the contract runs out",
+"after this day the option is dead",
+"after that friday it's worthless",
+"the deadline to use it"
+],
+"options.calls/4": [
+"one option is for a hundred shares, so you times by 100",
+"the number that turns a per-share price into the cost of the whole contract",
+"1 contract = 100 shares",
+"times it by 100 to get the real cost"
+],
+"options.calls/5": [
+"actually going ahead and buying or selling the shares through the option",
+"cashing in your right to trade at the strike",
+"actually using it to buy the shares",
+"telling the broker yes, sell me the shares at the strike"
+],
+"options.puts/0": [
+"you can sell your shares at an agreed price even if they crash",
+"a contract that lets me sell at a set price",
+"I can sell at 50 even if it crashes to 20",
+"makes money when the stock falls"
+],
+"options.puts/1": [
+"owning the stock and buying a put in case it drops",
+"insurance on your shares, it limits how much you can lose",
+"insurance on stock you already have",
+"if my shares tank the put covers me"
+],
+"options.puts/2": [
+"you sell a put and keep the money ready in case you have to buy the stock",
+"promising to buy shares lower down with the cash already set aside",
+"get paid to promise to buy, with the money sitting there",
+"you sell a put and keep cash ready in case"
+],
+"options.puts/3": [
+"you sold the option and now you've got to hold up your end",
+"when the buyer uses it and the seller must hand over or take the shares",
+"someone used their option and now you have to hand over the shares",
+"you sold it, they called on it, you're on the hook"
+],
+"options.puts/4": [
+"thinking the stock is headed down",
+"you reckon it's going to drop",
+"you think it's going down",
+"expecting a drop"
+],
+"options.puts/5": [
+"you paid for the contract so you get to decide whether to use it",
+"being the buyer of an option rather than the seller",
+"you paid for it so you get to choose",
+"you're the one holding it, not the one who sold it"
+],
+"options.value/0": [
+"if you used it this second you'd make something",
+"a call where the stock is above the strike",
+"a 50 call when the stock is 60",
+"worth something if you used it today"
+],
+"options.value/1": [
+"using it right now would be pointless",
+"a call with the stock still under the strike",
+"a 50 call when the stock is at 40",
+"no point using it now"
+],
+"options.value/2": [
+"the stock is sitting right around the strike",
+"strike 50, stock 50, basically the same",
+"stock's 50, strike's 50",
+"right on the line"
+],
+"options.value/3": [
+"the real cash value if you used it now",
+"stock at 60 with a strike of 50 means ten dollars of it",
+"60 minus 50 so 10",
+"the bit that's real if you cash in today"
+],
+"options.value/4": [
+"the bit you pay for the chance it still moves",
+"option price minus what it's worth if used now",
+"what you pay for the chance it still moves",
+"the rest of the price, melts by expiry"
+],
+"options.value/5": [
+"you can't use it early, only on the final day",
+"an option that locks you in until the end date",
+"you have to wait till the last day",
+"no using it early"
+],
+"options.parity/0": [
+"calls and puts at the same strike have to line up with the stock price or there's free money",
+"a rule tying call, put, share and cash prices together",
+"call minus put equals stock minus the discounted strike",
+"if you know three of them you know the fourth"
+],
+"options.parity/1": [
+"buying cheap in one place and selling higher in another at the same time with no risk",
+"free money because two prices don't agree",
+"buy it for 10 here sell it for 11 there at the same time",
+"free money from a price mistake"
+],
+"options.parity/2": [
+"buy a call, sell a put, and it acts just like owning the stock",
+"using options to copy holding shares",
+"buy a call sell a put, acts just like the stock",
+"fake stock made of options"
+],
+"options.parity/3": [
+"what the strike price is worth in today's dollars",
+"the amount you'd need in the bank now to have the strike at the end",
+"what the strike is worth in today's money",
+"100 next year is about 95 now"
+],
+"options.parity/4": [
+"you can only use it on the last day",
+"you have to wait until the end to exercise",
+"only on the last day",
+"you can't cash it in early"
+],
+"options.parity/5": [
+"you own the shares, buy a put, sell a call, and lock in the price",
+"stock plus put minus call, so the result is fixed",
+"own the stock, buy a put, sell a call, all locked",
+"a trio that leaves no risk, just collects a mispricing"
+],
+"options.greeks/0": [
+"how much the option moves when the stock moves a dollar",
+"if the share goes up 1 and the option goes up 0.50, it's 0.5",
+"stock goes up a dollar, option goes up 50 cents",
+"how much the option follows the stock"
+],
+"options.greeks/1": [
+"how fast delta itself is changing",
+"the speed at which delta shifts when the stock moves",
+"how quickly delta itself moves",
+"delta's delta"
+],
+"options.greeks/2": [
+"the daily bleed as expiry gets closer",
+"how much an option loses just because a day went by",
+"bleeds a little every day",
+"time decay"
+],
+"options.greeks/3": [
+"what happens to the price when implied volatility changes a point",
+"how sensitive the option is to volatility",
+"if vol goes up one point how much is it worth",
+"how sensitive it is to iv"
+],
+"options.greeks/4": [
+"how much interest rates affect the option",
+"the change in the option when rates go up one point",
+"what happens to the option if the fed raises rates",
+"the interest rate one"
+],
+"options.greeks/5": [
+"balanced so a little move in the stock doesn't matter to you",
+"your deltas add up to zero",
+"small stock moves don't matter to you either way",
+"the stock can wiggle a bit and you don't make or lose"
+],
+"options.iv/0": [
+"how much movement the option price is betting on",
+"work backwards from the premium to see how wild people expect it to be",
+"work backwards from the price to see how wild people think it'll be",
+"how jumpy the market expects it to get"
+],
+"options.iv/1": [
+"how bumpy the stock turned out to be",
+"the movement that actually happened",
+"how bouncy it actually was",
+"measured from past prices"
+],
+"options.iv/2": [
+"the fear gauge, what people expect the S&P to swing over the next month",
+"a number for expected choppiness in the US market",
+"the fear index",
+"goes up when traders are scared about the s&p"
+],
+"options.iv/3": [
+"after earnings come out, options suddenly lose value because the uncertainty is gone",
+"the expected movement drops once the news is known",
+"after earnings the options deflate even if you were right",
+"the uncertainty's gone so options get cheaper overnight"
+],
+"options.iv/4": [
+"puts far below cost more in volatility terms than others",
+"implied volatility isn't the same for every strike",
+"downside puts have higher vol than calls",
+"iv changes depending on strike"
+],
+"options.iv/5": [
+"roughly how far options think the stock could go by a date",
+"the typical swing priced in by the market",
+"stock could go about 5 either way by friday",
+"roughly the range the options price in"
+],
+"options.spreads/0": [
+"the options I buy cost more than the ones I sell, so money leaves my account",
+"you pay up front to put it on",
+"costs you money up front",
+"buy the pricey one, sell the cheap one"
+],
+"options.spreads/1": [
+"I collect money on day one because what I sold is worth more",
+"you get paid to put it on",
+"you get cash at the start and hope to keep it",
+"sell the pricey one, buy the cheap one"
+],
+"options.spreads/2": [
+"how far apart the strikes are, like 50 and 55 is five",
+"the distance between the two strikes in a spread",
+"50 and 55 strikes so 5",
+"how far apart they are"
+],
+"options.spreads/3": [
+"you buy both a call and a put with one strike, betting on a big move",
+"makes money if the stock moves a lot either way",
+"buy both at 100, need a big move either way",
+"don't care which way as long as it moves"
+],
+"options.spreads/4": [
+"like a straddle but the strikes are apart, so it's cheaper",
+"a call above and a put below the price",
+"like a straddle but cheaper and needs an even bigger move",
+"110 call and 90 put"
+],
+"options.spreads/5": [
+"sell a spread on each side and hope the stock stays in the middle",
+"you win if the price doesn't go too far up or down",
+"win if it stays in a range",
+"sell a spread on each side and collect"
+],
+"options.hedge/0": [
+"you hold the stock and sell someone the right to buy it, for income",
+"earning a premium on shares you have, but capping the upside",
+"rent out your shares, you get paid but cap the upside",
+"own 100 shares and sell someone the right to buy them"
+],
+"options.hedge/1": [
+"own the stock, buy a put for protection and sell a call to pay for it",
+"puts a floor and a ceiling around your shares",
+"put protects you and the call you sold pays for it",
+"stuck between a floor and a ceiling"
+],
+"options.hedge/2": [
+"something that makes money when your main bet loses",
+"taking the other side to reduce how much you can get hurt",
+"if one loses the other wins",
+"like insurance for a trade"
+],
+"options.hedge/3": [
+"your stock gets taken off you at the strike price",
+"the call buyer uses it so you have to sell your shares",
+"price went over the strike so someone took my shares",
+"sold your covered call and now the stock's gone"
+],
+"options.hedge/4": [
+"the worst price you'd get, because your put covers you below it",
+"your loss stops there",
+"whatever happens I can still sell at 45",
+"the worst it can get"
+],
+"options.hedge/5": [
+"selling a call when you don't own the stock, losses can be huge",
+"unprotected call, you'd have to buy shares at any price",
+"sold a call without owning it, could lose anything",
+"no shares to hand over if it rockets"
+],
+"options.pricing/0": [
+"the famous equation for what an option should cost",
+"you plug in price, strike, time, rates and volatility and get a fair value",
+"put in price, strike, time, rate, vol and it gives you the option price",
+"the famous options formula"
+],
+"options.pricing/1": [
+"pretend chances where the share just grows at the safe rate, used for pricing",
+"not the real odds, the ones that make option prices fair",
+"pretend probabilities you use for pricing, not real ones",
+"the odds where nobody gets paid extra for risk"
+],
+"options.pricing/2": [
+"a diagram where the price goes up or down at each step and you work backwards",
+"break time into steps, each one up or down, then price it from the end",
+"up or down at each step, then work backwards",
+"a branching diagram of prices"
+],
+"options.pricing/3": [
+"big crashes and spikes come along more often than the normal curve predicts",
+"extreme days aren't as rare as you'd think",
+"crashes happen way more than they should",
+"big moves aren't as rare as the normal curve claims"
+],
+"options.pricing/4": [
+"prices are skewed, can go up loads but not under zero",
+"the log of the price follows a bell curve",
+"can't go negative, longer tail on the up side",
+"the log of it is a bell curve"
+],
+"options.pricing/5": [
+"buying and selling shares so you don't care which way the stock goes",
+"keep adjusting stock to offset the option",
+"buy and sell the stock as delta changes to stay flat",
+"keeps you from caring which way it goes"
+],
+"options.risk/0": [
+"how many contracts are out there that nobody has closed yet",
+"the total number of live positions",
+"how many contracts are out there that nobody closed",
+"total positions still running"
+],
+"options.risk/1": [
+"an option that dies today",
+"zero days left until it expires",
+"expires today",
+"same day option, super risky"
+],
+"options.risk/2": [
+"using it before the final date",
+"cashing in an American option ahead of time",
+"using it before the last day, usually for a dividend",
+"cashing in ahead of time"
+],
+"options.risk/3": [
+"shut the one that's about to end and start a new one further out",
+"push your position to a later date",
+"buy back this month's, sell next month's",
+"push it out to a later date"
+],
+"options.risk/4": [
+"the stock ends right at the strike and you don't know whether you'll get shares",
+"uncertainty about assignment when price sits on the strike at expiry",
+"it closes right on 100 and you don't know if you own shares on monday",
+"stuck guessing at expiry"
+],
+"options.risk/5": [
+"the real size of what you control, shares times price",
+"one contract on a 50 dollar stock is five thousand dollars' worth",
+"100 shares at 50 is 5000 even if you paid 200",
+"the big number behind the small bet"
+],
+"quant.ev/0": [
+"what you'd get on average if you played it a million times",
+"multiply each outcome by its chance and add them up",
+"win 10 half the time lose 6 half the time so +2",
+"what a bet is worth on average per go"
+],
+"quant.ev/1": [
+"how much you're ahead per bet on average",
+"the small advantage that makes you money in the long run",
+"I make 2 cents a bet on average, the casino has it not you",
+"being on the right side of the odds"
+],
+"quant.ev/2": [
+"the price where neither of us expects to make money",
+"pay this and you break even on average",
+"pay 3.50 to roll a die that pays its number",
+"you'd break even in the long run"
+],
+"quant.ev/3": [
+"how much money you get if a certain thing happens",
+"the amount won or lost for each result",
+"heads I get 10, tails I get 0",
+"what lands in your pocket for each result"
+],
+"quant.ev/4": [
+"knowing how the first one went doesn't help you guess the second",
+"one flip has no effect on the next",
+"coin doesn't remember",
+"last roll doesn't matter for this one"
+],
+"quant.ev/5": [
+"the more times you try, the closer you get to the true average",
+"short runs are wild but long runs even out",
+"flip 10 times and you might get 8 heads, flip 10000 and it's about half",
+"more tries, less weird"
+],
+"quant.prob/0": [
+"one happening doesn't change the chance of the other",
+"like two separate coin flips",
+"rain in tokyo and my coin toss",
+"you can just multiply them"
+],
+"quant.prob/1": [
+"the chance it doesn't happen, one minus the probability",
+"all the other outcomes",
+"if it's 30% to rain it's 70% not to",
+"1 minus p"
+],
+"quant.prob/2": [
+"picking a group where the order you pick doesn't matter",
+"choosing three friends out of ten, any order",
+"pizza toppings, order doesn't matter",
+"pick 3 from 10 and don't care who's first"
+],
+"quant.prob/3": [
+"counting line-ups, so ABC and CBA are different",
+"ordering matters when you arrange them",
+"gold silver bronze, who's where counts",
+"a password, abc isn't cba"
+],
+"quant.prob/4": [
+"the odds of something once you already know something else happened",
+"the probability of rain given that it's cloudy",
+"chance of rain given it's cloudy",
+"odds once you already know something"
+],
+"quant.prob/5": [
+"if one happens the other one can't",
+"a coin can't be heads and tails at once",
+"can't roll a 2 and a 5 on one die",
+"if one happens the other is out"
+],
+"quant.bayes/0": [
+"your starting guess before seeing any new info",
+"how likely you thought it was at the beginning",
+"my guess before I saw anything",
+"starting odds"
+],
+"quant.bayes/1": [
+"your updated belief once the data is in",
+"what you think now, having seen the new information",
+"updated guess once the news is in",
+"prior plus evidence"
+],
+"quant.bayes/2": [
+"how often it happens in general, before looking at this case",
+"the background frequency in the population",
+"only 1 in 1000 people even have it",
+"how rare it is in the first place"
+],
+"quant.bayes/3": [
+"the test says yes but it's really no",
+"being told you're sick when you're healthy",
+"test says yes but you're fine",
+"car alarm with no thief"
+],
+"quant.bayes/4": [
+"the chance of seeing this data assuming the theory is right",
+"how well the idea predicts what you saw",
+"if it were true how likely would I be to see this",
+"how well the idea explains the evidence"
+],
+"quant.bayes/5": [
+"out of people who really have it, how many the test finds",
+"the true positive rate",
+"out of 100 sick people it finds 95",
+"how good it is at not missing sick people"
+],
+"quant.stats/0": [
+"add everything up and divide by how many there are",
+"the ordinary average",
+"add them all up and divide",
+"the normal average"
+],
+"quant.stats/1": [
+"line them up and take the one in the centre",
+"half are above it and half are below",
+"line them up and pick the middle one",
+"half are above half below"
+],
+"quant.stats/2": [
+"how spread out the numbers are, using squared gaps from the average",
+"the mean of the squared differences",
+"how spread out it is, before you take the root",
+"take the distances, square them, average"
+],
+"quant.stats/3": [
+"the typical distance from the average",
+"a measure of how spread out things are, in the original units",
+"how spread out the numbers usually are",
+"how spread out numbers are, in normal units"
+],
+"quant.stats/4": [
+"how unusual a value is, counted in standard deviations",
+"two means it's two deviations above average",
+"2 means it's 2 sds above average",
+"2 means two sigmas above normal"
+],
+"quant.stats/5": [
+"lopsided data, more extreme values on one side",
+"the distribution leans so one side stretches out",
+"lopsided, like incomes with a few super rich",
+"not symmetrical, tail on one side"
+],
+"quant.sharpe/0": [
+"how much extra return you got for each bit of risk",
+"return over the risk-free rate, divided by how bumpy it was",
+"return per unit of risk",
+"how much you got paid for the bumps"
+],
+"quant.sharpe/1": [
+"like Sharpe but only counts the bad swings",
+"reward per unit of downside",
+"doesn't punish you for big up days, just the drops",
+"doesn't punish you for going up a lot"
+],
+"quant.sharpe/2": [
+"what you made on top of what a safe government bond pays",
+"the return over and above cash",
+"made 8, t-bills paid 3, so 5",
+"what you got on top of the safe option"
+],
+"quant.sharpe/3": [
+"how much the returns jump around",
+"how bumpy the ride is",
+"how much it jumps around",
+"wild or calm"
+],
+"quant.sharpe/4": [
+"scale a daily or monthly figure up to a year",
+"convert it so you can compare on a yearly basis",
+"monthly to yearly, multiply vol by root 12",
+"scale it to a year so you can compare"
+],
+"quant.sharpe/5": [
+"how consistently you beat your benchmark for the risk of straying from it",
+"active return over active risk",
+"how much you beat the index for how far you strayed",
+"sharpe but against a benchmark"
+],
+"quant.corr/0": [
+"how much two things move together, one is perfect and minus one is opposite",
+"a number between minus one and one for moving in step",
+"1 means they move together, -1 opposite",
+"do they go up at the same time"
+],
+"quant.corr/1": [
+"like correlation but not scaled, so the units are messy",
+"how two things vary together before standardising",
+"like correlation but not scaled so hard to read",
+"whether they move together, in raw numbers"
+],
+"quant.corr/2": [
+"for every extra x you get this much more y",
+"how steep the line is",
+"how much y goes up when x goes up by one",
+"x goes up 1, y goes up 3, so 3"
+],
+"quant.corr/3": [
+"how much of the ups and downs the model accounts for",
+"the percent of variation the line captures",
+"0.8 means the line explains 80% of it",
+"how well the line fits"
+],
+"quant.corr/4": [
+"how far off the prediction was for one point",
+"the leftover the line didn't explain",
+"how far off the line that point is",
+"what the model got wrong"
+],
+"quant.corr/5": [
+"drawing the line that comes closest to all the dots",
+"finding how one variable depends on another with a line",
+"draw the line that's closest to all the dots",
+"predict y from x with a line"
+],
+"quant.kelly/0": [
+"the ideal share of your money to bet so it grows fastest",
+"bet more than this and you grow slower",
+"edge over odds, how much to bet",
+"the best size for growing long term"
+],
+"quant.kelly/1": [
+"bet half of what the formula says so the swings are gentler",
+"give up a bit of growth for a lot less stress",
+"bet half of what the formula says, less scary",
+"slower but a lot calmer"
+],
+"quant.kelly/2": [
+"the profit you make for each dollar you put at risk",
+"two to one means you win two for every one risked",
+"bet 1 win 3 so it's 3",
+"what you get back per dollar if you win"
+],
+"quant.kelly/3": [
+"the odds that you go totally broke",
+"the probability of hitting zero",
+"how likely you go broke",
+"chance you bust before you get rich"
+],
+"quant.kelly/4": [
+"the pot you've decided you can gamble with",
+"your total betting money",
+"my poker money, not my rent",
+"total stake you play with"
+],
+"quant.kelly/5": [
+"how fast your wealth multiplies over many bets",
+"the compound growth rate of your money",
+"how fast it snowballs over many bets",
+"average growth per bet once you compound"
+],
+"quant.mm/0": [
+"somebody always ready to buy or sell and living off the spread",
+"they post a bid and an ask and earn the gap",
+"always there offering to buy and to sell, lives off the spread",
+"posts both prices all day"
+],
+"quant.mm/1": [
+"the people trading with you know something you don't",
+"you only get filled when it's bad for you",
+"the ones who trade with you know something you don't",
+"you buy right before it drops"
+],
+"quant.mm/2": [
+"being stuck with a pile of stock that might drop",
+"you bought more than you sold and now you're exposed",
+"you bought loads and now it's falling",
+"stuck with a pile you didn't want"
+],
+"quant.mm/3": [
+"what you honestly think it's worth right now",
+"the price in your head that you quote around",
+"what I honestly think it's worth",
+"the middle I quote around"
+],
+"quant.mm/4": [
+"moving your prices so people take the extra stock off you",
+"shading your bid and ask lower when you own too much",
+"got too much so I lower both my prices to sell some off",
+"nudging quotes so people take it off me"
+],
+"quant.mm/5": [
+"the exchange pays you a tiny bit for posting orders",
+"a bonus for providing liquidity",
+"the exchange gives you a bit back for posting orders",
+"paid for sitting there waiting"
+],
+"quant.strategy/0": [
+"run your rules on old prices to see how they would have done",
+"simulating the strategy on history",
+"see how it would've done from 2010 to 2020",
+"replay it on old prices"
+],
+"quant.strategy/1": [
+"the strategy memorised quirks of the old data and won't work on new data",
+"too many tweaks so it only fits the past",
+"works great on old data, falls apart live",
+"you tuned it so much it just memorised the past"
+],
+"quant.strategy/2": [
+"your test accidentally peeked at tomorrow's data",
+"using numbers you wouldn't have known at the time",
+"using tomorrow's close to trade today",
+"cheating by accident with data you wouldn't have had"
+],
+"quant.strategy/3": [
+"you forgot about the companies that went bust, so results look too good",
+"only looking at the winners that are still around",
+"only looked at companies still around, forgot the dead ones",
+"the bankrupt ones aren't in the data"
+],
+"quant.strategy/4": [
+"test it on fresh data you didn't use to build it",
+"a chunk of data kept hidden until the end",
+"the bit you kept hidden to test on",
+"new data it wasn't tuned on"
+],
+"quant.strategy/5": [
+"two stocks usually move together, so when they split you bet they'll come back",
+"buy the cheap one and short the expensive one",
+"coke and pepsi drift apart, bet they come back",
+"long one short the other"
+],
+"quant.infer/0": [
+"how much the average would wobble if you collected the data again",
+"the typical error in your estimate of the mean",
+"how much your average would wobble if you did it again",
+"gets smaller with more data"
+],
+"quant.infer/1": [
+"how many standard errors the result is away from zero",
+"the size of the effect compared to its noise",
+"how many standard errors from zero",
+"bigger than 2 usually means something"
+],
+"quant.infer/2": [
+"if it was all just luck, how often you'd see something this extreme",
+"small means luck is an unlikely explanation",
+"if it's all luck how often would you see this",
+"small means hard to blame on chance"
+],
+"quant.infer/3": [
+"a range that should contain the real value 95% of the time you do this",
+"the estimate plus or minus some wiggle room",
+"we're pretty sure it's between 2 and 5",
+"average give or take a bit"
+],
+"quant.infer/4": [
+"the assumption that there's no effect until proven otherwise",
+"starting off by assuming it's just chance",
+"assume there's no effect until shown otherwise",
+"innocent until proven guilty"
+],
+"quant.infer/5": [
+"how many data points you collected",
+"the number of trades or people in your test",
+"100 trades is better than 10",
+"how many people you asked"
+],
+"economy.bonds/0": [
+"the regular payment you get for lending the money",
+"yearly interest the bond hands you",
+"the payments you get every six months or so for holding it",
+"like the bond's paycheck to you"
+],
+"economy.bonds/1": [
+"the thousand dollars you get back when the bond finishes",
+"the principal written on the bond",
+"the 1000 you get back when it's over",
+"what they owe you when it ends"
+],
+"economy.bonds/2": [
+"the day you get your money back",
+"when the loan ends",
+"when you get your money back",
+"the day it ends and they pay you"
+],
+"economy.bonds/3": [
+"what you'd earn per year in total if you keep it until it's repaid",
+"your overall yearly return counting the price you paid and all the coupons",
+"what you'd earn per year if you never sold it",
+"total yearly return counting coupons and the price you paid"
+],
+"economy.bonds/4": [
+"no payments along the way, you buy it cheap and get the full amount at the end",
+"you pay 80 now and get 100 later, with no coupons",
+"you pay 800 now and get 1000 later with nothing in between",
+"no payments, you just buy it cheap"
+],
+"economy.bonds/5": [
+"the bond costs exactly what it will pay back",
+"trading at 100 percent of face value",
+"trading at exactly 100% of what it pays back",
+"price = face value"
+],
+"economy.duration/0": [
+"how much the bond drops when rates go up",
+"a duration of 7 means about a 7% fall if yields rise one point",
+"if rates go up 1% how much does the bond drop",
+"tells you how badly a bond gets hit when yields change"
+],
+"economy.duration/1": [
+"0.01%",
+"a hundred of these make one percent",
+"25 of them is a quarter of a percent",
+"so 25 of them is a quarter of a percent"
+],
+"economy.duration/2": [
+"the relationship isn't a straight line, so price moves bend",
+"why duration alone gets less accurate for big moves",
+"price doesn't move in a straight line when yields move, it bends",
+"why the bond gains more than it loses for the same size move"
+],
+"economy.duration/3": [
+"how many dollars you win or lose if yields move 0.01%",
+"the money value of one basis point",
+"how many dollars you make or lose if yields go up 0.01%",
+"money at stake per tiny tick in yield"
+],
+"economy.duration/4": [
+"if rates climb, my bonds lose value",
+"the chance that changing rates hurt your bond's price",
+"rates go up and my bond is worth less",
+"getting hurt because interest rates changed"
+],
+"economy.duration/5": [
+"set things up so rates going up or down doesn't change whether you can pay",
+"line up the timing of assets and debts so moves cancel",
+"line up your bonds with your bills so rate changes wash out",
+"making assets and debts equally sensitive to rates"
+],
+"economy.curve/0": [
+"a chart of interest rates from short loans to long loans",
+"what the government pays for 3 months, 2 years, 10 years and so on",
+"a chart of what you earn for 1 year, 5 years, 30 years",
+"line showing rates for each length of loan"
+],
+"economy.curve/1": [
+"short-term rates are higher than long-term ones, often seen before recessions",
+"the curve slopes down instead of up",
+"2 year pays more than the 10 year",
+"curve flips upside down, short beats long"
+],
+"economy.curve/2": [
+"long rates pulling further above short rates",
+"the difference between ten-year and two-year yields getting bigger",
+"30 year minus 2 year is getting bigger",
+"long rates pulling away from short rates"
+],
+"economy.curve/3": [
+"the bonus you get for locking your money up for ages",
+"extra compensation for the risk of a long loan",
+"bonus for locking money up for ages",
+"you want more to lend for 30 years than for 1"
+],
+"economy.curve/4": [
+"what the curve says rates will be later on",
+"the rate for a future period baked into prices now",
+"what the market is saying rates will be next year",
+"you can work out next year's rate from the 1 and 2 year ones"
+],
+"economy.curve/5": [
+"a short government IOU that matures within twelve months",
+"lending to the US government for a few months",
+"short IOU from uncle sam, a few months to a year",
+"t-bill, lending to the government for under a year"
+],
+"economy.central/0": [
+"the main interest rate the Fed sets",
+"the overnight rate that everything else follows",
+"the interest rate the fed sets",
+"the overnight rate they move up and down"
+],
+"economy.central/1": [
+"wanting to raise rates to fight inflation",
+"the tough on inflation side",
+"wants to raise rates to fight inflation",
+"tough on inflation, ok with rates going up"
+],
+"economy.central/2": [
+"wanting to cut rates or keep them low",
+"more worried about jobs than inflation",
+"prefers cutting rates",
+"soft on rates, wants money to be cheap"
+],
+"economy.central/3": [
+"creating money to purchase bonds and push long rates down",
+"the central bank buys loads of bonds to make borrowing cheaper",
+"fed prints money and buys loads of bonds",
+"buying bonds so long term borrowing gets cheaper"
+],
+"economy.central/4": [
+"keep inflation low and keep people in work",
+"the Fed has to look after prices and jobs",
+"keep inflation low and people in jobs",
+"jobs and prices, the fed's two things"
+],
+"economy.central/5": [
+"telling people in advance what they'll probably do with rates",
+"talking about future moves to steer expectations",
+"telling everyone what they'll probably do with rates later",
+"dropping hints so markets aren't shocked"
+],
+"economy.cpi/0": [
+"tracks how much a normal shopping basket costs over time",
+"an index of what households pay for everyday things",
+"tracks what a normal family's shopping costs",
+"same basket of stuff priced every month"
+],
+"economy.cpi/1": [
+"leaves out groceries and fuel because they jump around",
+"inflation with the volatile bits removed",
+"inflation if you ignore groceries and gas",
+"strips out food and energy because they jump around"
+],
+"economy.cpi/2": [
+"the measure the Federal Reserve actually aims at two percent",
+"another inflation index, based on what people spend, that the Fed prefers",
+"the fed's favourite inflation number",
+"the other inflation index, the one the fed aims at 2% with"
+],
+"economy.cpi/3": [
+"what factories and wholesalers get for their goods",
+"inflation from the seller's side, before it hits shops",
+"what factories and farms get paid for their stuff",
+"what factories charge going up"
+],
+"economy.cpi/4": [
+"prices are still going up, just not as quickly",
+"the inflation rate dropping from 8 to 4 percent",
+"prices still going up just not as fast",
+"inflation goes from 8 to 4 percent"
+],
+"economy.cpi/5": [
+"prices shooting up while the economy is stuck",
+"the worst of both, no growth and rising costs",
+"everything costs more and the economy is stuck",
+"bad growth and rising prices together"
+],
+"economy.gdp/0": [
+"the total of all goods and services made in a year",
+"the size of the economy",
+"add up everything made in the country in a year",
+"add up everything a country makes and sells in a year"
+],
+"economy.gdp/1": [
+"the economy shrinks across the board for months",
+"when business falls and jobs are lost for a while",
+"economy shrinks for months, people lose jobs",
+"things go down for a good while, not just one bad month"
+],
+"economy.gdp/2": [
+"people who want a job but haven't got one, as a percent of the workforce",
+"out of everyone working or looking, how many can't find work",
+"out of everyone who wants to work how many can't find it",
+"people without a job who are looking, as a percent"
+],
+"economy.gdp/3": [
+"how many jobs America added last month, not counting farms",
+"the big jobs report that comes out each month",
+"the jobs report that comes out on a friday",
+"how many jobs got added last month not counting farms"
+],
+"economy.gdp/4": [
+"how much a worker makes in an hour",
+"getting more stuff done with the same time",
+"how much stuff one worker makes in an hour",
+"getting more done in the same time"
+],
+"economy.gdp/5": [
+"something that moves first and hints at what's coming",
+"building permits falling before a slowdown",
+"something that goes down before the economy does, like building permits",
+"gives you an early warning"
+],
+"economy.fx/0": [
+"today's price for swapping one currency into another right away",
+"what you'd get at the exchange this minute",
+"today's price for swapping dollars to euros",
+"what you'd get if you changed money this second"
+],
+"economy.fx/1": [
+"the smallest usual move, the fourth decimal place",
+"0.0001 on euro dollar",
+"0.0001 in most pairs",
+"the smallest usual move in eurusd"
+],
+"economy.fx/2": [
+"borrow yen at almost nothing and put it in something paying five percent",
+"earning the difference between two countries' interest rates",
+"borrow yen at nothing and park it in something paying 8%",
+"you pocket the gap between two countries' rates"
+],
+"economy.fx/3": [
+"the currency gets stronger so it buys more of the other",
+"one dollar gets you more euros than before",
+"the dollar gets stronger, buys more euros",
+"one currency goes up vs another one"
+],
+"economy.fx/4": [
+"a government locks its money to the dollar at a set rate",
+"the exchange rate is held fixed on purpose",
+"the government fixes it, like 3.67 dirhams to a dollar",
+"locked to the dollar"
+],
+"economy.fx/5": [
+"owning overseas stocks but cancelling out exchange rate changes",
+"a foreign fund where only the stocks matter, not the currency",
+"you get the foreign stocks without the exchange rate messing it up",
+"cancels out the euro going up or down"
+],
+"economy.credit/0": [
+"the extra interest a risky company pays compared to the government",
+"how much more you get for taking the chance they don't pay",
+"how much more a risky company pays than the treasury",
+"junk pays 8, government pays 4, so it's 4"
+],
+"economy.credit/1": [
+"they don't pay what they owe",
+"missing an interest payment or not returning the money",
+"they didn't pay what they owed",
+"borrower misses payments"
+],
+"economy.credit/2": [
+"if they go bust, how much of your money you still get",
+"forty cents on the dollar comes back",
+"company goes bust and you still get 40 cents per dollar",
+"what's left for lenders after it goes wrong"
+],
+"economy.credit/3": [
+"bonds from solid borrowers that are unlikely to default",
+"the safer half of the ratings",
+"safe-ish companies, BBB or higher",
+"a decent rating so pension funds can buy it"
+],
+"economy.credit/4": [
+"junk bonds, riskier companies paying more interest",
+"debt with a poor rating",
+"shaky company so they have to offer you 9 percent",
+"pays more because the company might not pay you"
+],
+"economy.credit/5": [
+"you pay a fee and get paid out if a company can't pay its debt",
+"a contract that protects a lender from default",
+"pay someone every year and they cover you if the company goes under",
+"you get paid if they default"
+],
+"economy.crises/0": [
+"everyone piles in and the price gets way beyond what it's worth",
+"prices driven by hype instead of value",
+"people keep paying silly prices because it keeps going up",
+"like tulips or 1999 tech stocks"
+],
+"economy.crises/1": [
+"people panic and all pull their cash out the same day",
+"customers queue to take out their money because they think the bank will fail",
+"everybody wants their cash on the same day and the bank doesn't have it",
+"queue outside the bank because people panic"
+],
+"economy.crises/2": [
+"trading stops for a bit when the market drops too fast",
+"a forced time-out after a big fall",
+"trading stops for 15 minutes when it drops 7%",
+"a forced time out in a crash"
+],
+"economy.crises/3": [
+"one bank failing and dragging others down",
+"problems in one country infecting others",
+"one bank fails and then the others start wobbling",
+"a problem that catches on like a cold"
+],
+"economy.crises/4": [
+"the government uses taxpayers' cash to save a company",
+"rescuing a failing bank with public funds",
+"taxpayers save a company that's about to collapse",
+"the government steps in with cash"
+],
+"economy.crises/5": [
+"the final wave of panic selling when people lose hope",
+"even the stubborn investors dump everything",
+"even the stubborn ones give up and dump it",
+"everyone finally throws in the towel"
+],
+"economy.commod/0": [
+"agreeing now on the price for something delivered in the future",
+"locking in today's price for oil you get in March",
+"agree today to buy oil in march for 80 bucks",
+"locks the price now, you swap later"
+],
+"economy.commod/1": [
+"the later months are pricier than today's price",
+"futures prices sloping upward with time",
+"december costs more than today",
+"future prices go up the further out you look"
+],
+"economy.commod/2": [
+"the further-out contracts are cheaper than right now",
+"people pay more to have it today than later",
+"now is dearer than later",
+"people pay extra to get it right away"
+],
+"economy.commod/3": [
+"the money you put down to start the trade",
+"a good faith deposit, a small part of the contract's value",
+"good faith money you put down to start",
+"you only put up like 5 to 10 percent"
+],
+"economy.commod/4": [
+"your profit or loss gets added or taken from your account daily",
+"each evening they square up based on the closing price",
+"your account goes up or down each night with the price",
+"they square up the winnings every day"
+],
+"economy.commod/5": [
+"selling the one that's about to expire and buying the next month",
+"moving your position forward so you don't get barrels of oil",
+"sell the march one and buy the june one",
+"move to the next month so you don't get barrels delivered"
+],
+"risk.sizing/0": [
+"how big your trade is",
+"the number of shares or dollars you put in one thing",
+"50 shares, or 5% of my account",
+"how big the bet is"
+],
+"risk.sizing/1": [
+"how far the price can go against you before you get out",
+"entry at 50 and stop at 47 makes it three dollars",
+"bought at 100 get out at 95 so 5",
+"how far it can go against me"
+],
+"risk.sizing/2": [
+"if I risked 100 and made 300 that's 3",
+"your gain counted in multiples of the amount you put at risk",
+"risked 100 made 300 so 3R",
+"how many times my risk I made"
+],
+"risk.sizing/3": [
+"the most of your account you'd lose if this trade fails, like 1%",
+"what percentage of your money is on the line",
+"only lose 1% if this goes wrong",
+"how much of my pot is on the line per trade"
+],
+"risk.sizing/4": [
+"how much you've got riding on the market right now",
+"if I have 10k and 6k is in stocks, that's 60 percent",
+"80% in stocks, 20% cash, so 80",
+"how much I've got riding on it"
+],
+"risk.sizing/5": [
+"how sure you are about the idea",
+"how confident you feel in a position",
+"how sure I am",
+"bigger bet when I really believe it"
+],
+"risk.drawdown/0": [
+"how far down you are from your peak",
+"the account hit 100 and now it's 80, so twenty percent",
+"down 20% from my best",
+"how far under the top I am right now"
+],
+"risk.drawdown/1": [
+"the worst drop from top to bottom you ever had",
+"the biggest peak to trough loss over some time",
+"the worst drop it ever had",
+"peak to bottom, the biggest one"
+],
+"risk.drawdown/2": [
+"how many months until you're back to your old high",
+"the time it takes to dig yourself out of the hole",
+"took 5 years to get back to even",
+"time to climb out of the hole"
+],
+"risk.drawdown/3": [
+"up 50 then down 50 leaves you worse off, bumps cost you",
+"big swings make your compound return smaller than the average",
+"up 50 down 50 isn't zero, you're down 25",
+"bouncing eats your growth"
+],
+"risk.drawdown/4": [
+"the best your account has ever been",
+"the record peak you measure losses from",
+"the best my account's ever been",
+"the peak they measure from"
+],
+"risk.drawdown/5": [
+"how much you earn per year compared with your worst drop",
+"annual return over the deepest loss",
+"made 20 a year, worst drop was 10, so 2",
+"return for each bit of worst pain"
+],
+"risk.var/0": [
+"a line you should only cross on really bad days, like 5% of the time",
+"on 95 days out of 100 I'd lose less than this",
+"95% of days I won't lose more than 1000",
+"a bad day line you rarely cross"
+],
+"risk.var/1": [
+"when things do go past the line, how bad it is on average",
+"the mean loss in the worst few percent of days",
+"when it goes past var how bad is it usually",
+"the mean of the worst 5%"
+],
+"risk.var/2": [
+"how sure you want to be, like 95 or 99 percent",
+"the percentage of days that shouldn't break the limit",
+"how often the loss should stay inside the number",
+"how sure you want to be you stay under"
+],
+"risk.var/3": [
+"imagine 2008 happens again and see what you'd lose",
+"testing your portfolio against a nightmare scenario",
+"what if 2008 happened again",
+"run the portfolio through a crash"
+],
+"risk.var/4": [
+"the unlikely but huge losses out at the edges",
+"getting wiped out by something super rare",
+"the crazy stuff that almost never happens but kills you",
+"rare huge losses"
+],
+"risk.var/5": [
+"sort your old daily returns and look at the bad end",
+"using actual history instead of a formula to find the cut-off",
+"sort old returns and read off the 5th worst percent",
+"use the real past instead of a formula"
+],
+"risk.leverage/0": [
+"borrowing to make your bet larger than your own cash",
+"with 1000 of mine I control 5000, so wins and losses are five times bigger",
+"10k of mine controls 50k",
+"borrow to bet bigger, wins and losses both grow"
+],
+"risk.leverage/1": [
+"the exchange force-closes you because you can't cover the losses",
+"your margin ran out so they sold your position",
+"the exchange closes you automatically when you're almost out",
+"margin ran out so they sold it for you"
+],
+"risk.leverage/2": [
+"a fund that gives you two or three times what the index does each day",
+"it resets daily, so 3x is only for one day",
+"3x the s&p each day",
+"if it goes up 1 it goes up 2 or 3"
+],
+"risk.leverage/3": [
+"paying back borrowed money, usually by dumping assets",
+"reducing how much you owe",
+"everyone paying down loans so they dump stuff",
+"getting your borrowing down"
+],
+"risk.leverage/4": [
+"the stuff you hand over as security for borrowing",
+"crypto or cash you lock up so they'll lend to you",
+"the coins I lock up to borrow",
+"what they grab if I don't pay"
+],
+"risk.leverage/5": [
+"a 2x fund losing money when the market just goes up and down",
+"the slow leak in daily leveraged funds in a choppy market",
+"index ends flat but the 3x fund is down",
+"loses from daily up and down"
+],
+"risk.bitcoin/0": [
+"the password that lets you spend the coins, lose it and they're gone",
+"whoever has it owns the bitcoin",
+"whoever has it owns the coins",
+"the password you never share"
+],
+"risk.bitcoin/1": [
+"miners get half as many new coins from then on",
+"every four years or so the new supply is cut by 50%",
+"every 4 years miners get half as much",
+"new coins come out slower"
+],
+"risk.bitcoin/2": [
+"the tiniest piece of a bitcoin",
+"there are a hundred million of them in one coin",
+"the smallest piece of a bitcoin",
+"like a cent but for btc, way smaller"
+],
+"risk.bitcoin/3": [
+"computers doing work to confirm transactions and getting paid in new coins",
+"using electricity to protect the network for a reward",
+"computers racing to add the next block and get paid",
+"using electricity to secure it and earn btc"
+],
+"risk.bitcoin/4": [
+"storing your crypto on a device that isn't connected to the internet",
+"keeping the secret off the web so hackers can't reach it",
+"on a usb thing not connected to the internet",
+"a usb thing in a drawer with your keys on it"
+],
+"risk.bitcoin/5": [
+"a page of the ledger with a bunch of payments on it",
+"a group of confirmed transactions linked to the one before",
+"a page in the ledger",
+"a bundle of payments about every 10 minutes"
+],
+"risk.crypto/0": [
+"code on the blockchain that runs automatically when conditions are met",
+"an agreement that carries itself out without a middleman",
+"code that pays out when the rules are met",
+"no middleman, the program does it"
+],
+"risk.crypto/1": [
+"what you pay the network to process your transaction",
+"a cost that goes up when the chain is busy",
+"what you pay to get your transaction through on ethereum",
+"goes up when the network is busy"
+],
+"risk.crypto/2": [
+"you lock up your tokens to help validate and earn a reward",
+"putting coins down as a promise to behave while securing the chain",
+"lock up your eth and earn a bit",
+"put coins at stake to help run the chain"
+],
+"risk.crypto/3": [
+"a coin that tries to always be worth one dollar",
+"crypto pegged to a normal currency",
+"usdc, always about a dollar",
+"crypto that doesn't bounce around"
+],
+"risk.crypto/4": [
+"a pot of two tokens that traders swap against",
+"people deposit coins and earn fees when others trade",
+"a pot of two coins people swap against",
+"people chip in tokens so others can trade, they earn fees"
+],
+"risk.crypto/5": [
+"the founders run off with everybody's cash",
+"developers drain the project and disappear",
+"devs drain the money and disappear",
+"they hype the coin then run"
+],
+"risk.exec/0": [
+"being able to buy or sell loads without pushing the price",
+"lots of buyers and sellers so it's easy to get out",
+"can sell loads fast and the price barely moves",
+"always lots of buyers and sellers"
+],
+"risk.exec/1": [
+"your huge order pushes the price against you",
+"buying so much that you make it more expensive for yourself",
+"my big buy pushed it up",
+"moving the price against yourself"
+],
+"risk.exec/2": [
+"the day's average price, counting bigger trades more",
+"total dollars traded divided by total shares",
+"average price today but big trades count more",
+"total money traded over total shares"
+],
+"risk.exec/3": [
+"split it into equal chunks through the day and average the price",
+"a simple time-based average, ignoring volume",
+"split the day in chunks and average those",
+"spread the order evenly by the clock"
+],
+"risk.exec/4": [
+"what you pay when your order sits there waiting",
+"the cost for adding liquidity",
+"what you pay for posting a limit order that waits",
+"cheaper one, you're adding to the book"
+],
+"risk.exec/5": [
+"what you pay for trading right away against an existing order",
+"the cost for removing liquidity",
+"you want it now so you pay a bit more",
+"cost of a market order"
+],
+"risk.hedging/0": [
+"how much protection compared to what you're protecting",
+"if you hedge half your position it's 0.5",
+"short 0.8 futures for every 1 I own",
+"how much protection per dollar"
+],
+"risk.hedging/1": [
+"the thing you hedged with doesn't move exactly like the thing you own",
+"your protection doesn't match, so a gap opens up",
+"my hedge didn't move the same as my stuff",
+"hedged jet fuel with crude and they split apart"
+],
+"risk.hedging/2": [
+"making money whether the market goes up or down",
+"longs and shorts balanced so the overall market doesn't matter",
+"long some short some so the market doesn't matter",
+"make money whether it's up or down"
+],
+"risk.hedging/3": [
+"insurance that's worthless most of the time but pays big in a disaster",
+"spending a little on far-away puts in case of a crash",
+"cheap puts that do nothing until everything blows up",
+"small cost each month, huge payoff in a crash"
+],
+"risk.hedging/4": [
+"your costs and income are in the same currency so they cancel out",
+"two exposures in your business that already offset",
+"I earn dollars and spend dollars so it cancels",
+"already balanced without buying anything"
+],
+"risk.hedging/5": [
+"you've got more insurance than you need so now you're betting the other way",
+"the hedge is bigger than the thing it protects",
+"too much insurance so now I'm betting the other way",
+"shorted more than I own"
+],
+"risk.scams/0": [
+"paying people with money from newer victims instead of real profits",
+"it collapses when new people stop joining",
+"pays you with the next guy's money until it collapses",
+"there's no real investment, just new people's cash"
+],
+"risk.scams/1": [
+"they buy it, talk it up everywhere, and dump it on everyone who believed them",
+"fake excitement so insiders can sell at the top",
+"tell everyone it's going to the moon then dump it on them",
+"talk up a cheap coin and sell"
+],
+"risk.scams/2": [
+"a fake email or site that gets you to type your login",
+"pretending to be your bank to steal your details",
+"fake email from your bank asking you to log in",
+"pretend site that steals your password"
+],
+"risk.scams/3": [
+"a separate company that looks after the assets",
+"the bank that actually keeps your investments safe",
+"keeps your shares safe for you, not the fund manager",
+"a bank that looks after the assets"
+],
+"risk.scams/4": [
+"a con that works because it comes from someone in your church or community",
+"using shared background to win trust and cheat people",
+"someone from church ripping off the church",
+"people trust him because he's one of them"
+],
+"risk.scams/5": [
+"buying shares because you know about a merger before the public does",
+"using private company info to make money, which is illegal",
+"buying because my cousin on the board told me before the news",
+"using secrets nobody else has"
+],
+"risk.plan/0": [
+"why you think this trade will work",
+"the argument for owning it",
+"why I bought it",
+"the story I'm betting on"
+],
+"risk.plan/1": [
+"the thing that would tell you you're wrong and should get out",
+"if it falls under this level, my reason is dead",
+"if it closes under 90 I was wrong",
+"the thing that would make me admit it"
+],
+"risk.plan/2": [
+"getting angry after a loss and jumping straight back in",
+"making bad trades to try to get your money back",
+"lost 200 and now I'm doubling up to get it back",
+"trading angry"
+],
+"risk.plan/3": [
+"win rate times average win minus loss rate times average loss",
+"your average profit per trade over the long run",
+"win rate times average win minus the losses",
+"on average I make 20 a trade"
+],
+"risk.plan/4": [
+"trading with fake cash to learn",
+"practising without risking real money",
+"fake money, real prices",
+"practice before you use real cash"
+],
+"risk.plan/5": [
+"how often your trades end up in profit",
+"if 6 out of 10 make money it's sixty percent",
+"6 out of 10 were winners",
+"how often I'm right"
+]
+}

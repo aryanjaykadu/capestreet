@@ -1,23 +1,22 @@
-.br-card { position: relative; display: flex; gap: 18px; align-items: center; padding: 20px; border-radius: 28px; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--card) 86%, transparent), color-mix(in srgb, var(--card) 56%, transparent)); border: 1px solid var(--glass-line); box-shadow: inset 0 1.5px 0 var(--glass-line), 0 22px 44px -28px rgba(44, 33, 80, .5); text-align: left; color: var(--ink); }
-.br-card::before { content: ""; position: absolute; inset: 0; background: var(--foil); background-size: 220% 100%; opacity: .16; pointer-events: none; }
+.br-card { position: relative; display: flex; gap: 18px; align-items: center; padding: 20px; border-radius: 28px; overflow: hidden; background-color: var(--card); text-align: left; color: var(--ink); width: 100%; }
 .br-ready::before { opacity: .38; }
 .br-card > * { position: relative; }
-.br-orb { width: 84px; height: 84px; flex: none; border-radius: 50%; display: grid; place-items: center; padding: 17px; background: conic-gradient(#C4527F calc(var(--p) * 1turn), color-mix(in srgb, var(--ink) 10%, transparent) 0); box-shadow: 0 14px 24px -14px rgba(44, 33, 80, .6); isolation: isolate; }
-.br-orb::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; z-index: -1; background: radial-gradient(circle at 34% 24%, #fff 0 9%, transparent 34%), linear-gradient(160deg, #F4DDEA, #CFE0F6); box-shadow: inset 0 -6px 14px rgba(154, 134, 207, .4), inset 0 2px 3px #fff; }
-.br-lobe { fill: #C9A9D9; stroke: #4A3564; stroke-width: 2.6; stroke-linejoin: round; transition: fill .6s; }
-.br-fold { fill: none; stroke: #4A3564; stroke-width: 2.4; stroke-linecap: round; opacity: .7; }
-.br-orb.on .br-lobe { fill: #F19DBB; }
+.br-orb { width: 84px; height: 84px; flex: none; clip-path: var(--shape-cookie9); display: grid; place-items: center; padding: 17px; background: conic-gradient(var(--accent) calc(var(--p) * 1turn), var(--pc) 0); isolation: isolate; }
+.br-orb::before { content: ""; position: absolute; width: 66px; height: 66px; z-index: -1; clip-path: var(--shape-cookie9); background: var(--pc); }
+.br-lobe { fill: var(--card); stroke: var(--onpc); stroke-width: 2.6; stroke-linejoin: round; transition: fill .6s; }
+.br-fold { fill: none; stroke: var(--onpc); stroke-width: 2.4; stroke-linecap: round; opacity: .7; }
+.br-orb.on .br-lobe { fill: var(--butter-b); }
 .br-orb.on svg, .br-orb.busy svg { animation: br-beat 1.7s ease-in-out infinite; }
 @keyframes br-beat { 50% { transform: scale(1.09); } }
 .br-body { flex: 1; min-width: 0; display: grid; gap: 8px; justify-items: start; }
-.br-body h3 { font: 400 19px/1.15 var(--display); word-spacing: .12em; }
+.br-body h3 { font-size: 19px; line-height: 1.2; }
 .br-body p { color: var(--mute); font-size: 15px; line-height: 1.42; }
 .br-load { width: 100%; display: grid; gap: 5px; }
 .br-load small { display: flex; justify-content: space-between; color: var(--mute); font-size: 13.5px; }
-.br-bar { height: 14px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--ink) 10%, transparent); box-shadow: inset 0 1.5px 3px rgba(44, 33, 80, .16); }
-.br-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35); }
+.br-bar { height: 8px; border-radius: 4px; overflow: hidden; background: var(--well); }
+.br-bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
 .br-facts { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
-.br-facts li { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 650; padding: 5px 10px; border-radius: 99px; background: color-mix(in srgb, var(--card) 80%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent); }
+.br-facts li { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 10px; background: var(--card2); }
 .br-facts svg { color: var(--up); }
 .br-compact { padding: 14px 16px; gap: 14px; border-radius: 24px; }
 .br-compact .br-orb { width: 58px; height: 58px; padding: 12px; }

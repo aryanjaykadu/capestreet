@@ -1,0 +1,70 @@
+# money.inflation
+0|what you made before you take price rises into account|the raw percentage on your statement, ignoring that things got pricier|the return you get once inflation has been taken off
+1|how much more stuff you can actually buy after your gain|your gain with rising prices subtracted|the return before you adjust for prices
+2|what your cash can actually get you at the shop|the amount of groceries fifty bucks buys|how much money you have in total
+3|when stuff gets cheaper overall year after year|the general level of prices going down|when prices keep going up more slowly
+4|roughly what you need for rent, food, transport and bills|how much it takes to get by where you live|how much money people earn where you live
+5|prices going crazy, doubling every few weeks so cash is useless|when a currency loses value so quickly nobody wants to hold it|when prices fall so fast that money becomes valuable
+# money.compound
+0|the original pile of cash before any growth|the money you first put in or borrowed|the interest you've earned so far
+1|your gains start making gains of their own|last year's interest also earns interest this year|earning the same fixed dollar amount every year
+2|you only ever get interest on what you first put in|the same dollar amount each year because gains don't earn anything|interest that is earned on earlier interest too
+3|the smoothed annual growth that gets you from the first number to the last|if it grew by the same percent every year, that's the percent|the best single year of growth over the period
+4|the annual rate once you count interest on interest|what you really earn in a year with compounding baked in|the yearly rate before any compounding is counted
+5|divide 72 by the return and you get the years it takes to double|a quick mental trick for how long until your money is twice as big|it tells you that your money doubles every 72 years
+# money.debt
+0|what a loan or card costs you per year, as a percentage|the annual interest rate you pay on money you owe|the interest a bank pays you every year on savings
+1|the smallest amount the card company will accept this month|pay at least this or you get a late fee|the amount that clears your whole balance
+2|the window where you owe no interest as long as you clear the bill|buy now, pay it all by the due date, and it costs nothing extra|the time when you can skip payments and nothing happens to your debt
+3|attack the debt with the biggest rate before the others|put extra money on whichever loan charges the most interest|pay off the smallest debt first for quick wins
+4|knock out the tiniest debt first to build momentum|clear small balances one by one, whatever their rates|pay the debt with the highest interest rate first
+5|what percent of your available credit you've used up|if my limit is 1000 and I owe 300, it's thirty percent|the total credit limit you've been given
+# money.budget
+0|the paycheck after the government has had its share|what actually hits your bank on payday|your full salary before tax comes out
+1|something like rent that doesn't change from month to month|a bill where you know the exact amount every time|spending that goes up and down depending on what you do
+2|a stash for when the car breaks or you lose your job|savings you only touch when something goes wrong|money you invest in risky stocks for quick growth
+3|how much of what you earn you manage to put away|if I make 100 and save 20, it's twenty percent|the interest rate your savings account pays
+4|add up everything you own and take away your debts|your assets less your loans|how much you earn in a year
+5|putting a bit aside each month for something you know is coming, like car insurance|saving up ahead for a planned expense|a pile of cash for surprises you can't predict
+# money.index
+0|a rulebook list of stocks, like the biggest 500 companies|a basket defined by rules that tracks part of the market|a fund manager who chooses the best shares
+1|it just buys everything on the list, nobody chooses winners|a fund that mirrors the market rather than trying to beat it|a fund where experts try to pick winning stocks
+2|a basket of investments you can buy and sell all day on the stock market|a fund with a ticker that trades like any stock|a fund you can only buy once a day straight from the company
+3|the gap between what the fund did and what the list did|how closely or badly a fund follows the thing it copies|the yearly fee that a fund charges you
+4|put in 200 every month no matter what the price is|buying a fixed dollar amount regularly so you don't have to time it|waiting for a dip and then investing everything at once
+5|selling some of what grew and buying what lagged to get back to 60/40|resetting your portfolio to the percentages you picked|moving all your money into whatever went up most
+# money.fees
+0|the slice of your money the fund takes each year to run itself|if it's 0.5% you pay five dollars a year per thousand invested|the percentage of profit the fund paid you this year
+1|a fee you get hit with when you buy into or sell out of a fund|a sales commission on a fund purchase|a yearly fee for managing the fund
+2|the manager keeps part of whatever they make for you|twenty percent of the gains goes to them|a fixed yearly fee even if the fund loses money
+3|how often the manager swaps out holdings during the year|the portion of the portfolio that gets bought and sold annually|how much money a fund makes in sales
+4|what the broker charges you each time you buy or sell|a per-trade fee|a yearly percentage charged on all your money
+5|they only earn their profit share after beating a minimum return|the bar a manager must clear before taking a cut|the highest return a fund is allowed to make
+# money.tax
+0|you sold it for more than you paid, and that's the difference|the money you make when you sell something at a higher price|the dividends a stock pays while you hold it
+1|the original price you use to work out how much tax you owe|what it cost you to buy, so you can calculate the gain|the price you sold the asset for
+2|you actually sold, so the gain or loss is final|it isn't just on paper any more because you closed it|a gain you have on paper but haven't sold yet
+3|how much of one extra dollar of income goes to tax|the rate on the top slice of what you earn|the average tax rate across all your income
+4|dump your losing investments so they cancel out taxes on winners|using losses to shrink your tax bill|selling your winners early to avoid losses
+5|you put off the tax bill so the whole amount keeps compounding|not paying tax now but when you take the money out|never having to pay any tax on the money
+# money.retire
+0|take out about four percent of your savings in year one and it should last around thirty years|a rule of thumb for how much you can safely spend from your nest egg|your savings are guaranteed to grow four percent every year
+1|free money from your job when you put into your pension|if I save 5% my company also adds 5%|your company taking money out of your pay for tax
+2|a crash right after you stop working hurts way more than one later|getting bad years at the start while you're withdrawing|the risk that you retire too late
+3|you have to stay a few years before the company's contributions are really yours|the point when you'd keep the match even if you quit|when you take your own savings out of the plan
+4|you hand an insurer a lump sum and they pay you every month for life|a deal that turns savings into a regular paycheck|a one-time payout when you retire
+5|it shifts from stocks to bonds automatically as you get older|a set and forget fund that gets more careful near retirement|a fund that takes more risk as you near retirement
+# money.loans
+0|each payment covers interest and chips away at what you owe until it's zero|how a loan gets gradually paid off by a schedule|the loan growing bigger as interest is added
+1|the chunk you pay yourself before the bank lends the rest|like putting 20% of the house price down at the start|the first monthly payment on a mortgage
+2|how much of the house is borrowed, like 80%|loan size divided by what the house is worth|the total interest you'll pay over the loan
+3|your interest stays the same for the whole loan|the payment doesn't move even if interest rates go up|a rate that goes up and down with the market
+4|the thing the bank takes if you stop paying, like the house|something valuable you put up to back a loan|a fee you pay to get a loan
+5|the house's value minus what you still owe|the bit of the home that's yours and not the bank's|the amount you still owe on the mortgage
+# money.behave
+0|losing twenty dollars hurts more than finding twenty feels good|people hate losses about twice as much as they like wins|people love taking losses because it saves tax
+1|getting stuck on an initial price, like what you paid for it|your brain sticks to the first figure and judges everything against that|changing your mind every time the price moves
+2|jumping in because all your friends are making money|scared of being left out so you buy the hype|selling because you're scared of a crash
+3|only reading stuff that says you're right|ignoring news that goes against what you already think|looking for evidence that proves you wrong
+4|you can't get that cash back so it shouldn't affect your decision|what's already spent and shouldn't matter any more|money you'll have to pay in the future
+5|thinking you're a better stock picker than you really are|being way too certain that you're right|not trusting yourself enough to make a trade

@@ -1,3 +1,5 @@
+import type { GameId } from "../games/ids";
+
 /** The curriculum. Every exercise carries a `why`, because being told "wrong" teaches nothing. */
 
 export type CurveId =
@@ -14,7 +16,9 @@ export type Exercise =
   | { t: "match"; pairs: [string, string][]; why: string }
   | { t: "build"; q: string; lead: string; tiles: string[]; a: string[]; why: string }
   | { t: "tap"; q: string; candles: Candle[]; level?: number; a: number; why: string }
-  | { t: "num"; q: string; a: number; tol?: number; pre?: string; post?: string; why: string };
+  | { t: "num"; q: string; a: number; tol?: number; pre?: string; post?: string; why: string }
+  /** A hands-on game. Always the last card of a level, so older saved mistakes still point at the right question. */
+  | { t: "play"; game: GameId; skill: string; level: number; seed: number; q: string; why: string };
 
 export type Hue = "pink" | "blue" | "butter" | "magenta" | "mint" | "lilac" | "navy";
 

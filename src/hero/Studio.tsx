@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
-import Slider from "@mui/material/Slider";
+import { Slider } from "../m3/Slider";
 import { motion } from "motion/react";
 import { Btn, Price, Segments, Sheet } from "../components/ui";
 import { Check, Chip } from "../components/Icons";

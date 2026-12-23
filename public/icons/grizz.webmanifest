@@ -1,0 +1,143 @@
+{
+  "id": "/",
+  "name": "Cape Street",
+  "short_name": "Cape Street",
+  "description": "Learn money, markets and quant like a game. It remembers what you forget and tells you when you're bluffing.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3F4FA",
+  "theme_color": "#F3F4FA",
+  "categories": [
+    "education",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "/icons/grizz-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/grizz-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/grizz-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Review now",
+      "short_name": "Review",
+      "description": "Eight questions on what you're about to forget",
+      "url": "/#review",
+      "icons": [
+        {
+          "src": "/icons/classic-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Teach Pip",
+      "short_name": "Teach",
+      "description": "Explain an idea in your own words",
+      "url": "/#teach",
+      "icons": [
+        {
+          "src": "/icons/pip-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Trade",
+      "description": "Live prices, practice money",
+      "url": "/#trade",
+      "icons": [
+        {
+          "src": "/icons/green-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "LARP Room",
+      "short_name": "LARP",
+      "description": "Bluff your way through a scene",
+      "url": "/#larp",
+      "icons": [
+        {
+          "src": "/icons/grizz-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "name": "One question",
+      "short_name": "Question",
+      "description": "A question on something you're about to forget. Answer it right on the board.",
+      "tag": "question",
+      "template": "question",
+      "ms_ac_template": "/widgets/question.json",
+      "data": "/widgets/start.json",
+      "type": "application/json",
+      "multiple": false,
+      "update": 3600,
+      "icons": [
+        {
+          "src": "/icons/classic-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "/widgets/question.png",
+          "sizes": "600x600",
+          "label": "A question with four answers"
+        }
+      ]
+    },
+    {
+      "name": "Idea of the day",
+      "short_name": "Idea",
+      "description": "One finance idea in plain words, new every day.",
+      "tag": "idea",
+      "template": "idea",
+      "ms_ac_template": "/widgets/idea.json",
+      "data": "/widgets/start.json",
+      "type": "application/json",
+      "multiple": false,
+      "update": 43200,
+      "icons": [
+        {
+          "src": "/icons/bell-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "/widgets/idea.png",
+          "sizes": "600x600",
+          "label": "Today's idea and what it means"
+        }
+      ]
+    }
+  ]
+}

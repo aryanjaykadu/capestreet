@@ -1,12 +1,12 @@
 /** A small simulated market. The companies are invented and so are the prices. */
 export interface Ticker { sym: string; name: string; start: number; vol: number; beta: number; drift: number; hue: string; line: string; }
 export const TICKERS: Ticker[] = [
-  { sym: "NEST", name: "Nest Egg 500 Fund", start: 120, vol: 0.0008, beta: 1, drift: 0.00006, hue: "#6B9BD1", line: "An index fund. Boring on purpose." },
-  { sym: "CHDR", name: "Cheddar Holdings", start: 64, vol: 0.0018, beta: 0.7, drift: 0.00004, hue: "#D9A53C", line: "Steady demand. People like cheese." },
-  { sym: "BLUE", name: "Blue Chip Bank", start: 88, vol: 0.002, beta: 1.1, drift: 0.00004, hue: "#5468A8", line: "Earns more when rates rise." },
-  { sym: "QNTM", name: "Quantum Acorn", start: 210, vol: 0.0042, beta: 1.7, drift: 0.00009, hue: "#9A86CF", line: "Big profits, promised for 2035." },
-  { sym: "PUFF", name: "Puffin Airlines", start: 32, vol: 0.0034, beta: 1.3, drift: 0.00002, hue: "#62B597", line: "Hates expensive fuel." },
-  { sym: "MOON", name: "Lunar Dairy", start: 9, vol: 0.0085, beta: 1.6, drift: 0, hue: "#B5527F", line: "No revenue. Great memes." },
+  { sym: "NEST", name: "Nest Egg 500 Fund", start: 120, vol: 0.0008, beta: 1, drift: 0.00006, hue: "#2F62D9", line: "An index fund. Boring on purpose." },
+  { sym: "CHDR", name: "Cheddar Holdings", start: 64, vol: 0.0018, beta: 0.7, drift: 0.00004, hue: "#F0AE1B", line: "Steady demand. People like cheese." },
+  { sym: "BLUE", name: "Blue Chip Bank", start: 88, vol: 0.002, beta: 1.1, drift: 0.00004, hue: "#0B7A8A", line: "Earns more when rates rise." },
+  { sym: "QNTM", name: "Quantum Acorn", start: 210, vol: 0.0042, beta: 1.7, drift: 0.00009, hue: "#E0561F", line: "Big profits, promised for 2035." },
+  { sym: "PUFF", name: "Puffin Airlines", start: 32, vol: 0.0034, beta: 1.3, drift: 0.00002, hue: "#22834E", line: "Hates expensive fuel." },
+  { sym: "MOON", name: "Lunar Dairy", start: 9, vol: 0.0085, beta: 1.6, drift: 0, hue: "#D6246E", line: "No revenue. Great memes." },
 ];
 
 export interface NewsItem { text: string; hits: Record<string, number>; lesson: string; }

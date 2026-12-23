@@ -5,8 +5,9 @@ import { useGame } from "../store";
 import { BADGES, levelOf, titleFor } from "../data/items";
 import { buzz, play } from "../lib/juice";
 import { Bolt, Send, Star } from "../components/Icons";
-import { Btn, IconBtn, Sheet, pop, usd } from "../components/ui";
+import { Btn, IconBtn, Sheet, pop } from "../components/ui";
 import { useTrade } from "../trade/store";
+import { cash, money } from "../trade/format";
 import { short } from "../trade/symbols";
 import { EMOJI, LIMITS, MOODS, MOOD_LINE, type Chat as Msg, type ShareCard } from "./protocol";
 import { challenge, react, remove, sendMessage, typing } from "./net";
@@ -21,9 +22,9 @@ const time = (t: number) => new Date(t).toLocaleTimeString(undefined, { hour: "n
 export function useShareables(): ShareCard[] {
   const xp = useGame((s) => s.xp), badges = useGame((s) => s.badges), acct = useTrade((s) => s.accounts.find((a) => a.id === s.active));
   return useMemo(() => {
-    const trades = (acct?.fills ?? []).filter((f) => !f.dead).slice(0, 5).map((f): ShareCard => ({
+    const trades = (acct?.fills ?? []).filter((f) => !f.dead && !f.paid).slice(0, 5).map((f): ShareCard => ({
       type: "trade", title: `${f.side === "buy" ? "Bought" : "Sold"} ${Number(f.qty.toFixed(4))} ${short(f.sym)}`,
-      line: f.gain === undefined ? `Paper trade at ${usd(f.px)}` : `${f.gain >= 0 ? "Made" : "Lost"} ${usd(Math.abs(f.gain))} on paper at ${usd(f.px)}`, tone: f.gain === undefined ? "none" : f.gain >= 0 ? "up" : "down",
+      line: f.gain === undefined ? `Paper trade at ${money(f.px, acct?.cur)}` : `${f.gain >= 0 ? "Made" : "Lost"} ${cash(Math.abs(f.gain), acct?.cur)} on paper at ${money(f.px, acct?.cur)}`, tone: f.gain === undefined ? "none" : f.gain >= 0 ? "up" : "down",
     }));
     const lvl = levelOf(xp).level;
     return [...trades, ...BADGES.filter((b) => badges[b.id]).map((b): ShareCard => ({ type: "badge", title: b.name, line: b.line, tone: "none" })), { type: "level", title: `Level ${lvl}`, line: `${titleFor(lvl)} with ${xp.toLocaleString("en-US")} XP`, tone: "none" }];

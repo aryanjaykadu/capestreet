@@ -1,0 +1,70 @@
+# risk.sizing
+0|how big your trade is|the number of shares or dollars you put in one thing|how much profit you made on the trade
+1|how far the price can go against you before you get out|entry at 50 and stop at 47 makes it three dollars|how far the price has to go to hit your profit target
+2|if I risked 100 and made 300 that's 3|your gain counted in multiples of the amount you put at risk|the percent of trades that you win
+3|the most of your account you'd lose if this trade fails, like 1%|what percentage of your money is on the line|the total amount of money you have in the account
+4|how much you've got riding on the market right now|if I have 10k and 6k is in stocks, that's 60 percent|how much cash you're keeping out of the market
+5|how sure you are about the idea|how confident you feel in a position|how much money the trade has made so far
+# risk.drawdown
+0|how far down you are from your peak|the account hit 100 and now it's 80, so twenty percent|how far up you are from your lowest point
+1|the worst drop from top to bottom you ever had|the biggest peak to trough loss over some time|the average loss across all your bad days
+2|how many months until you're back to your old high|the time it takes to dig yourself out of the hole|how long the fall lasted from top to bottom
+3|up 50 then down 50 leaves you worse off, bumps cost you|big swings make your compound return smaller than the average|big swings make your compound return larger
+4|the best your account has ever been|the record peak you measure losses from|the lowest value the account has reached
+5|how much you earn per year compared with your worst drop|annual return over the deepest loss|yearly return divided by volatility
+# risk.var
+0|a line you should only cross on really bad days, like 5% of the time|on 95 days out of 100 I'd lose less than this|the most you could ever possibly lose
+1|when things do go past the line, how bad it is on average|the mean loss in the worst few percent of days|the smallest loss you'd see on a bad day
+2|how sure you want to be, like 95 or 99 percent|the percentage of days that shouldn't break the limit|how much money you're prepared to lose
+3|imagine 2008 happens again and see what you'd lose|testing your portfolio against a nightmare scenario|checking how you do on a normal day
+4|the unlikely but huge losses out at the edges|getting wiped out by something super rare|the risk of small everyday losses
+5|sort your old daily returns and look at the bad end|using actual history instead of a formula to find the cut-off|using a bell curve formula to guess the loss
+# risk.leverage
+0|borrowing to make your bet larger than your own cash|with 1000 of mine I control 5000, so wins and losses are five times bigger|using only your own money to invest
+1|the exchange force-closes you because you can't cover the losses|your margin ran out so they sold your position|choosing to take your profits and close
+2|a fund that gives you two or three times what the index does each day|it resets daily, so 3x is only for one day|a fund that triples your return over a whole year
+3|paying back borrowed money, usually by dumping assets|reducing how much you owe|borrowing more money to buy assets
+4|the stuff you hand over as security for borrowing|crypto or cash you lock up so they'll lend to you|the interest you pay on a loan
+5|a 2x fund losing money when the market just goes up and down|the slow leak in daily leveraged funds in a choppy market|value gained when a leveraged fund chops around
+# risk.bitcoin
+0|the password that lets you spend the coins, lose it and they're gone|whoever has it owns the bitcoin|the address you share so people can send you coins
+1|miners get half as many new coins from then on|every four years or so the new supply is cut by 50%|when the price of bitcoin drops by half
+2|the tiniest piece of a bitcoin|there are a hundred million of them in one coin|one thousandth of a bitcoin
+3|computers doing work to confirm transactions and getting paid in new coins|using electricity to protect the network for a reward|digging up physical coins from the ground
+4|storing your crypto on a device that isn't connected to the internet|keeping the secret off the web so hackers can't reach it|leaving your coins on an exchange's website
+5|a page of the ledger with a bunch of payments on it|a group of confirmed transactions linked to the one before|one single coin on the network
+# risk.crypto
+0|code on the blockchain that runs automatically when conditions are met|an agreement that carries itself out without a middleman|a legal document signed online by two people
+1|what you pay the network to process your transaction|a cost that goes up when the chain is busy|the reward you get for holding a token
+2|you lock up your tokens to help validate and earn a reward|putting coins down as a promise to behave while securing the chain|lending your coins to a friend for interest
+3|a coin that tries to always be worth one dollar|crypto pegged to a normal currency|a coin whose price goes up steadily every year
+4|a pot of two tokens that traders swap against|people deposit coins and earn fees when others trade|a pool where people bet on prices
+5|the founders run off with everybody's cash|developers drain the project and disappear|when a project fails even though the team tried
+# risk.exec
+0|being able to buy or sell loads without pushing the price|lots of buyers and sellers so it's easy to get out|how much cash a company has in the bank
+1|your huge order pushes the price against you|buying so much that you make it more expensive for yourself|the effect news has on the price of a stock
+2|the day's average price, counting bigger trades more|total dollars traded divided by total shares|the average price ignoring how much traded
+3|split it into equal chunks through the day and average the price|a simple time-based average, ignoring volume|an average price that counts big trades more
+4|what you pay when your order sits there waiting|the cost for adding liquidity|the charge for grabbing an order that's already there
+5|what you pay for trading right away against an existing order|the cost for removing liquidity|the charge for leaving an order waiting on the book
+# risk.hedging
+0|how much protection compared to what you're protecting|if you hedge half your position it's 0.5|how much profit the hedge makes
+1|the thing you hedged with doesn't move exactly like the thing you own|your protection doesn't match, so a gap opens up|the risk that the whole market crashes
+2|making money whether the market goes up or down|longs and shorts balanced so the overall market doesn't matter|going all in on the market rising
+3|insurance that's worthless most of the time but pays big in a disaster|spending a little on far-away puts in case of a crash|protection that pays out on normal days
+4|your costs and income are in the same currency so they cancel out|two exposures in your business that already offset|buying options to protect your position
+5|you've got more insurance than you need so now you're betting the other way|the hedge is bigger than the thing it protects|having too little protection for your risk
+# risk.scams
+0|paying people with money from newer victims instead of real profits|it collapses when new people stop joining|an investment that makes steady profits from trading
+1|they buy it, talk it up everywhere, and dump it on everyone who believed them|fake excitement so insiders can sell at the top|a stock that rises because the business is doing well
+2|a fake email or site that gets you to type your login|pretending to be your bank to steal your details|hacking into a server by guessing the password
+3|a separate company that looks after the assets|the bank that actually keeps your investments safe|the person who picks your investments for you
+4|a con that works because it comes from someone in your church or community|using shared background to win trust and cheat people|a scam aimed at random strangers online
+5|buying shares because you know about a merger before the public does|using private company info to make money, which is illegal|trading based on news that everyone has read
+# risk.plan
+0|why you think this trade will work|the argument for owning it|the price at which you'll sell for a profit
+1|the thing that would tell you you're wrong and should get out|if it falls under this level, my reason is dead|the evidence that shows your idea was right
+2|getting angry after a loss and jumping straight back in|making bad trades to try to get your money back|carefully planning your next trade after a loss
+3|win rate times average win minus loss rate times average loss|your average profit per trade over the long run|the biggest win you ever made
+4|trading with fake cash to learn|practising without risking real money|trading bonds and other paper assets with real money
+5|how often your trades end up in profit|if 6 out of 10 make money it's sixty percent|how much you make on each winning trade

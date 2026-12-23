@@ -92,6 +92,8 @@ describe("small helpers", () => {
     expect(progressNote("Loading GPU shader modules[2/60]", 0.9)).toContain("graphics");
   });
   it("finds built files to save, but not the big workers", () => {
+    // The build writes a screen with no shared files as "./Name.js", and those have to be saved too.
+    expect(assetsIn('import("./Mind-c3.js"),import(`./Teach-d4.js`),import("./sense.worker-e5.js")')).toEqual(["assets/Mind-c3.js", "assets/Teach-d4.js"]);
     expect(assetsIn('["assets/Trade-a1.js","assets/Trade-b2.css"],"/assets/chat.worker-zz.js","assets/Trade-a1.js"')).toEqual(["assets/Trade-a1.js", "assets/Trade-b2.css"]);
   });
   it("compares unit vectors", () => { expect(similar([1, 0], [1, 0])).toBe(1); expect(similar([1, 0], [0, 1])).toBe(0); });

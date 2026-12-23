@@ -28,7 +28,7 @@ function Foe({ foe, size, mood }: { foe: string; size: number; mood?: Mood }) {
   return card ? <Face look={card.look} size={size} mood={mood} /> : <Bot size={size} />;
 }
 export const Bot = ({ size }: { size: number }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Practice bot"><path d="M50 22V11" stroke="#5B5470" strokeWidth="4" strokeLinecap="round" /><circle cx="50" cy="9" r="5" fill="#E79AB8" /><rect x="8" y="42" width="10" height="22" rx="5" fill="#B9B4CC" /><rect x="82" y="42" width="10" height="22" rx="5" fill="#B9B4CC" /><rect x="16" y="20" width="68" height="62" rx="20" fill="#DAD6E8" stroke="#5B5470" strokeWidth="4" /><rect x="25" y="34" width="50" height="26" rx="13" fill="#3B3453" /><circle cx="39" cy="47" r="5" fill="#A9E3CF" /><circle cx="61" cy="47" r="5" fill="#A9E3CF" /><path d="M38 70h24" stroke="#5B5470" strokeWidth="4" strokeLinecap="round" strokeDasharray="4 6" /></svg>
+  <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Practice bot"><path d="M50 22V11" stroke="#574D77" strokeWidth="4" strokeLinecap="round" /><circle cx="50" cy="9" r="5" fill="#F489B6" /><rect x="8" y="42" width="10" height="22" rx="5" fill="#B3ADD1" /><rect x="82" y="42" width="10" height="22" rx="5" fill="#B3ADD1" /><rect x="16" y="20" width="68" height="62" rx="20" fill="#D1CDE7" stroke="#574D77" strokeWidth="4" /><rect x="25" y="34" width="50" height="26" rx="13" fill="#372D5C" /><circle cx="39" cy="47" r="5" fill="#83E0C4" /><circle cx="61" cy="47" r="5" fill="#83E0C4" /><path d="M38 70h24" stroke="#574D77" strokeWidth="4" strokeLinecap="round" strokeDasharray="4 6" /></svg>
 );
 
 const pane = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } };

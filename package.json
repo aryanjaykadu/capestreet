@@ -8,14 +8,18 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "icons": "node scripts/icons/make.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fontsource-variable/google-sans-flex": "^5.3.5",
     "@fontsource-variable/onest": "^5.3.2",
     "@fontsource/dela-gothic-one": "^5.3.1",
     "@huggingface/transformers": "^4.3.2",
+    "@material/material-color-utilities": "^0.4.0",
+    "@material/web": "^2.5.0",
     "@mediapipe/tasks-vision": "^1.5.0",
     "@mlc-ai/web-llm": "^0.2.89",
     "@mui/material": "^9.6.0",
@@ -24,6 +28,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "trystero": "^0.27.0",
+    "ts-fsrs": "^5.4.2",
     "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },

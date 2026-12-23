@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Slider from "@mui/material/Slider";
+import { Slider } from "../m3/Slider";
 import { isPlus, useGame } from "../store";
 import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";

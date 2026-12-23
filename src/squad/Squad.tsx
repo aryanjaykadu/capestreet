@@ -6,7 +6,7 @@ import { useHero } from "../hero/store";
 import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";
 import { Shield, Streak } from "../components/Icons";
-import { Btn, Segments, Sheet, pop } from "../components/ui";
+import { Btn, Segments, Sheet, pop, hueVars } from "../components/ui";
 import { readCode } from "./protocol";
 import { accept, addFriend, cancelAsk, challenge, decline, sendMessage, start, unblock } from "./net";
 import { useSquad } from "./store";
@@ -78,7 +78,7 @@ function InviteCard({ empty }: { empty: boolean }) {
   return (
     <section className="sq-invitecard">
       {empty && <header><h2>Bring a friend</h2><p className="muted">Send them this card. They open the link, you accept, and you can chat and duel.</p></header>}
-      <Tilt className="sq-holo"><div className="sq-holo-top"><b className="display">Cape Street</b><span>Level {levelOf(xp).level}</span></div><div className="sq-holo-hero"><MyFace size={190} mood="smug" /></div><div className="sq-holo-name"><strong>{name}</strong><small>{streak ? `${streak} day streak` : "New in town"}</small></div><output className="num" aria-label="Your friend code">{code}</output></Tilt>
+      <Tilt className="sq-holo" style={hueVars("blue")}><div className="sq-holo-top"><b className="display">Cape Street</b><span>Level {levelOf(xp).level}</span></div><div className="sq-holo-hero"><MyFace size={190} mood="smug" /></div><div className="sq-holo-name"><strong>{name}</strong><small>{streak ? `${streak} day streak` : "New in town"}</small></div><output className="num" aria-label="Your friend code">{code}</output></Tilt>
       <div className="sq-pair"><Btn full onClick={() => void share()}><Share size={19} /> Share invite</Btn><Btn full tone="white" onClick={() => void copy()}><Copy size={19} /> {copied ? "Copied" : "Copy link"}</Btn></div>
     </section>
   );

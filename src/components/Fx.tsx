@@ -14,8 +14,8 @@ export function Tilt({ children, className = "", style, max = 9, foil }: { child
   );
 }
 
-const INK = ["#DE7FA2", "#6B9BD1", "#DDA93F", "#9A86CF", "#5BAF90"];
-/** A small comic burst: rays, dots and an optional word. */
+const INK = ["#D6246E", "#2F62D9", "#F0AE1B", "#0B7A8A", "#E0561F"];
+/** A small burst: rays, dots and an optional word. */
 export function burst(x: number, y: number, word = "", power = 1) {
   if (isCalm()) return;
   const el = document.createElement("div");

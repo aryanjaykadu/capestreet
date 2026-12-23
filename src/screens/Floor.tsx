@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import Slider from "@mui/material/Slider";
+import { Slider } from "../m3/Slider";
 import { AnimatePresence, motion } from "motion/react";
 import { NEWS, START_CASH, TICKERS, TICK_MS, biggestShare, last, newBook, step, worth, type Market } from "../lib/market";
 import { useGame } from "../store";
@@ -73,7 +73,7 @@ export function Floor() {
 
       <section className="card"><h2>Floor missions</h2>
         {MISSIONS.map((x) => { const paid = g.missions.includes(x.id), ok = x.ok(g); return (
-          <div key={x.id} className={`quest ${paid ? "paid" : ""}`}><div><b>{x.name}</b></div>{paid ? <Check size={22} color="#5BAF90" /> : ok ? <Btn small tone="good" onClick={() => { g.claimMission(x.id, x.pay); play("coin"); confetti(0.35); }}>Claim <Price n={x.pay} /></Btn> : <Price n={x.pay} />}</div>); })}
+          <div key={x.id} className={`quest ${paid ? "paid" : ""}`}><div><b>{x.name}</b></div>{paid ? <Check size={22} color="var(--up)" /> : ok ? <Btn small tone="good" onClick={() => { g.claimMission(x.id, x.pay); play("coin"); confetti(0.35); }}>Claim <Price n={x.pay} /></Btn> : <Price n={x.pay} />}</div>); })}
       </section>
 
       <section className="card grizz-review"><Cast who="grizz" size={92} mad={big.share > 0.5} /><div><h2>Get roasted by a professional</h2><p>Grizz reads your actual positions and trades, then tells you which habit will hurt you first.</p>
@@ -113,8 +113,8 @@ function PriceChart({ m, sym, cost }: { m: Market; sym: string; cost?: number })
   return (
     <div className="chart"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${sym} price, now ${usd(p[n - 1])}, low ${usd(lo0)}, high ${usd(hi0)}`}
       onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setAt(Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) / r.width) * (n - 1))))); }} onPointerLeave={() => setAt(null)}>
-      <defs><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop stopColor="var(--h)" stopOpacity=".32" /><stop offset="1" stopColor="var(--h)" stopOpacity="0" /></linearGradient></defs>
-      <path d={`${line}L${X(n - 1)} ${H}L4 ${H}Z`} fill="url(#pc)" />
+      
+      <path d={`${line}L${X(n - 1)} ${H}L4 ${H}Z`} fill="var(--h)" opacity=".14" />
       {m.news.map((x) => { const k = n - 1 - (m.tick - x.tick); return k > 0 && NEWS[x.i].hits[sym] ? <g key={x.tick}><path d={`M${X(k)} 0V${H}`} stroke="var(--mute)" strokeWidth="2" strokeDasharray="3 7" /><circle cx={X(k)} cy={Y(p[k])} r="7" fill="var(--card)" stroke="var(--h)" strokeWidth="4" /></g> : null; })}
       {inside && <path d={`M0 ${Y(cost!)}H${W}`} stroke="var(--ink)" strokeWidth="2" strokeDasharray="8 7" opacity=".5" />}
       <path d={line} fill="none" stroke="var(--h)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />

@@ -1,0 +1,70 @@
+# quant.ev
+0|what you'd get on average if you played it a million times|multiply each outcome by its chance and add them up|the most likely single result
+1|how much you're ahead per bet on average|the small advantage that makes you money in the long run|how much you could win on your best bet
+2|the price where neither of us expects to make money|pay this and you break even on average|a price where the buyer has the advantage
+3|how much money you get if a certain thing happens|the amount won or lost for each result|the chance that each result happens
+4|knowing how the first one went doesn't help you guess the second|one flip has no effect on the next|one result changes the odds of the next one
+5|the more times you try, the closer you get to the true average|short runs are wild but long runs even out|after a few losses you're due a win
+# quant.prob
+0|one happening doesn't change the chance of the other|like two separate coin flips|two things that can't happen at the same time
+1|the chance it doesn't happen, one minus the probability|all the other outcomes|the chance that both events happen
+2|picking a group where the order you pick doesn't matter|choosing three friends out of ten, any order|arranging things where the order is important
+3|counting line-ups, so ABC and CBA are different|ordering matters when you arrange them|choosing a group without caring about order
+4|the odds of something once you already know something else happened|the probability of rain given that it's cloudy|the odds of something when you know nothing else
+5|if one happens the other one can't|a coin can't be heads and tails at once|two events that have no effect on each other
+# quant.bayes
+0|your starting guess before seeing any new info|how likely you thought it was at the beginning|your belief after you've seen the evidence
+1|your updated belief once the data is in|what you think now, having seen the new information|what you believed before seeing anything
+2|how often it happens in general, before looking at this case|the background frequency in the population|how accurate the test is
+3|the test says yes but it's really no|being told you're sick when you're healthy|the test says no when it's really yes
+4|the chance of seeing this data assuming the theory is right|how well the idea predicts what you saw|the chance that the idea is true given the data
+5|out of people who really have it, how many the test finds|the true positive rate|how often healthy people test negative
+# quant.stats
+0|add everything up and divide by how many there are|the ordinary average|the number in the middle when you line them up
+1|line them up and take the one in the centre|half are above it and half are below|add them all up and divide by how many
+2|how spread out the numbers are, using squared gaps from the average|the mean of the squared differences|the square root of the standard deviation
+3|the typical distance from the average|a measure of how spread out things are, in the original units|the average of all the numbers
+4|how unusual a value is, counted in standard deviations|two means it's two deviations above average|the average of all the values
+5|lopsided data, more extreme values on one side|the distribution leans so one side stretches out|when both sides of the curve are perfectly balanced
+# quant.sharpe
+0|how much extra return you got for each bit of risk|return over the risk-free rate, divided by how bumpy it was|volatility divided by the return
+1|like Sharpe but only counts the bad swings|reward per unit of downside|it divides the return by the upside swings only
+2|what you made on top of what a safe government bond pays|the return over and above cash|the total return including the safe rate
+3|how much the returns jump around|how bumpy the ride is|the average return each year
+4|scale a daily or monthly figure up to a year|convert it so you can compare on a yearly basis|turn a yearly number into a daily one
+5|how consistently you beat your benchmark for the risk of straying from it|active return over active risk|total return divided by the market's return
+# quant.corr
+0|how much two things move together, one is perfect and minus one is opposite|a number between minus one and one for moving in step|how much one thing causes the other
+1|like correlation but not scaled, so the units are messy|how two things vary together before standardising|a number that's always between minus one and one
+2|for every extra x you get this much more y|how steep the line is|where the line crosses the axis
+3|how much of the ups and downs the model accounts for|the percent of variation the line captures|how steep the line is
+4|how far off the prediction was for one point|the leftover the line didn't explain|the value the line predicts
+5|drawing the line that comes closest to all the dots|finding how one variable depends on another with a line|showing that one variable causes the other
+# quant.kelly
+0|the ideal share of your money to bet so it grows fastest|bet more than this and you grow slower|the bet that wins the most often
+1|bet half of what the formula says so the swings are gentler|give up a bit of growth for a lot less stress|bet twice what the formula says to grow faster
+2|the profit you make for each dollar you put at risk|two to one means you win two for every one risked|the chance of winning the bet
+3|the odds that you go totally broke|the probability of hitting zero|the most money you can win
+4|the pot you've decided you can gamble with|your total betting money|the amount you put on one bet
+5|how fast your wealth multiplies over many bets|the compound growth rate of your money|the amount you win on a single bet
+# quant.mm
+0|somebody always ready to buy or sell and living off the spread|they post a bid and an ask and earn the gap|someone who predicts the direction and bets big on it
+1|the people trading with you know something you don't|you only get filled when it's bad for you|choosing only the best trades for yourself
+2|being stuck with a pile of stock that might drop|you bought more than you sold and now you're exposed|the danger that you run out of customers
+3|what you honestly think it's worth right now|the price in your head that you quote around|the last price that somebody traded at
+4|moving your prices so people take the extra stock off you|shading your bid and ask lower when you own too much|raising your bid to buy more of what you already have
+5|the exchange pays you a tiny bit for posting orders|a bonus for providing liquidity|a fee you pay for taking orders from the book
+# quant.strategy
+0|run your rules on old prices to see how they would have done|simulating the strategy on history|testing the strategy with real money today
+1|the strategy memorised quirks of the old data and won't work on new data|too many tweaks so it only fits the past|the strategy is too simple to fit the past
+2|your test accidentally peeked at tomorrow's data|using numbers you wouldn't have known at the time|only testing on companies that survived
+3|you forgot about the companies that went bust, so results look too good|only looking at the winners that are still around|using data from the future by accident
+4|test it on fresh data you didn't use to build it|a chunk of data kept hidden until the end|the data you used to tune the strategy
+5|two stocks usually move together, so when they split you bet they'll come back|buy the cheap one and short the expensive one|buying two stocks that you think will both go up
+# quant.infer
+0|how much the average would wobble if you collected the data again|the typical error in your estimate of the mean|how spread out the individual data points are
+1|how many standard errors the result is away from zero|the size of the effect compared to its noise|the probability that your result is true
+2|if it was all just luck, how often you'd see something this extreme|small means luck is an unlikely explanation|the chance that your theory is correct
+3|a range that should contain the real value 95% of the time you do this|the estimate plus or minus some wiggle room|the range where all of the data points fall
+4|the assumption that there's no effect until proven otherwise|starting off by assuming it's just chance|the theory that you're hoping to prove
+5|how many data points you collected|the number of trades or people in your test|how big the effect is

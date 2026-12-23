@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import Slider from "@mui/material/Slider";
+import { Slider } from "../m3/Slider";
 import { AnimatePresence, motion, useMotionValue, useTransform } from "motion/react";
 import { CURVES, type Candle, type Exercise } from "../data/course";
 import { buzz, play } from "../lib/juice";
 import { pop } from "./ui";
+import { GameCard } from "../games/GameCard";
 
-export type Answer = number | string | string[] | { errors: number } | null;
+export type Answer = number | string | string[] | { errors: number } | { score: number; note: string } | null;
 type Of<T extends Exercise["t"]> = Extract<Exercise, { t: T }>;
 interface V<T extends Exercise["t"]> { ex: Of<T>; value: Answer; set: (v: Answer, submit?: boolean) => void; locked: boolean; ok: boolean | null; }
 
@@ -17,6 +18,7 @@ export function grade(ex: Exercise, v: Answer): boolean {
     case "num": return v !== null && v !== "" && Math.abs(Number(v) - ex.a) <= (ex.tol ?? 0.005);
     case "build": return Array.isArray(v) && v.length === ex.a.length && v.every((x, i) => x === ex.a[i]);
     case "match": return !!v && typeof v === "object" && "errors" in v && v.errors <= 1;
+    case "play": return !!v && typeof v === "object" && "score" in v && v.score >= 0.55;
   }
 }
 export function isReady(ex: Exercise, v: Answer) {
@@ -28,7 +30,7 @@ export function isReady(ex: Exercise, v: Answer) {
 export function answerText(ex: Exercise): string {
   switch (ex.t) {
     case "pick": return ex.opts[ex.a];
-    case "swipe": return (ex.a === "l" ? ex.l : ex.r) ?? "";
+    case "swipe": return ex.a === "l" ? ex.l ?? "No" : ex.r ?? "Yes";
     case "slide": return CURVES[ex.curve].x(ex.a);
     case "num": return `${ex.pre ?? ""}${ex.a}${ex.post ? (ex.post.length > 1 ? " " : "") + ex.post : ""}`;
     case "build": return ex.a.join(" ");
@@ -38,10 +40,11 @@ export function answerText(ex: Exercise): string {
 }
 export function givenText(ex: Exercise, v: Answer): string {
   if (ex.t === "pick" && typeof v === "number") return ex.opts[v];
-  if (ex.t === "swipe") return (v === "l" ? ex.l : ex.r) ?? "";
+  if (ex.t === "swipe") return v === "l" ? ex.l ?? "No" : ex.r ?? "Yes";
   if (ex.t === "slide" && typeof v === "number") return CURVES[ex.curve].x(v);
   if (ex.t === "tap" && typeof v === "number") return `Candle ${v + 1}`;
   if (ex.t === "match") return "Mixed up some pairs";
+  if (ex.t === "play") return v && typeof v === "object" && "score" in v ? `Scored ${Math.round(v.score * 100)} out of 100` : "";
   return Array.isArray(v) ? v.join(" ") : String(v);
 }
 export const promptOf = (ex: Exercise) => ex.t === "teach" ? ex.title : ex.t === "swipe" ? ex.card : ex.t === "match" ? "Match the pairs." : ex.q;
@@ -55,6 +58,7 @@ export function ExerciseView(p: { ex: Exercise; value: Answer; set: (v: Answer, 
     case "build": return <Build {...p} ex={p.ex} />;
     case "tap": return <Tap {...p} ex={p.ex} />;
     case "num": return <Num {...p} ex={p.ex} />;
+    case "play": return <GameCard ex={p.ex} done={p.value && typeof p.value === "object" && "score" in p.value ? p.value.score : null} onEnd={(score, note) => p.set({ score, note }, true)} />;
     default: return null;
   }
 }
@@ -126,21 +130,20 @@ function Slide({ ex, value, set, locked, ok }: V<"slide">) {
   }, [ex]);
   const y = c.f(v);
   const zero = geo.lo < -0.01 && geo.hi > 0;
-  const tick = useRef(0);
   return (
     <div className="slide">
       <div className={`slide-read ${ok === null ? "" : ok ? "right" : "wrong"}`}><small>{c.yLabel}</small><b className="num">{c.y(y)}</b></div>
       <svg viewBox={`0 0 ${W} ${H}`} className="curve" aria-hidden="true">
         <defs><clipPath id="under"><rect x="0" y="0" width={geo.X(v)} height={H} /></clipPath></defs>
-        <path d={geo.area} fill="var(--hs)" /><path d={geo.area} fill="var(--h)" opacity=".34" clipPath="url(#under)" />
+        <path d={geo.area} fill="var(--hs)" /><path d={geo.area} fill="var(--h)" opacity=".3" clipPath="url(#under)" />
         {zero && <path d={`M0 ${geo.Y(0)}H${W}`} stroke="var(--mute)" strokeWidth="2" strokeDasharray="3 7" strokeLinecap="round" />}
         <path d={geo.line} fill="none" stroke="var(--h)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        {locked && ok === false && <g><path d={`M${geo.X(ex.a)} 0V${H}`} stroke="#3F8A6F" strokeWidth="3" strokeDasharray="5 6" /><circle cx={geo.X(ex.a)} cy={geo.Y(c.f(ex.a))} r="8" fill="#5BAF90" /></g>}
-        <path d={`M${geo.X(v)} ${geo.Y(y)}V${H}`} stroke="var(--hd)" strokeWidth="3" />
-        <circle cx={geo.X(v)} cy={geo.Y(y)} r="13" fill="#fff" stroke="var(--hd)" strokeWidth="6" />
+        {locked && ok === false && <g><path d={`M${geo.X(ex.a)} 0V${H}`} stroke="var(--up)" strokeWidth="3" strokeDasharray="5 6" /><circle cx={geo.X(ex.a)} cy={geo.Y(c.f(ex.a))} r="8" fill="var(--up)" /></g>}
+        <path d={`M${geo.X(v)} ${geo.Y(y)}V${H}`} stroke="var(--h)" strokeWidth="3" />
+        <circle cx={geo.X(v)} cy={geo.Y(y)} r="13" fill="var(--card)" stroke="var(--h)" strokeWidth="6" />
       </svg>
-      <Slider aria-label={ex.q} value={v} min={ex.min} max={ex.max} step={ex.step} disabled={locked} sx={{ color: "var(--h)", mx: "2.9%", width: "94.2%", "&.Mui-disabled": { color: "var(--h)" } }}
-        getAriaValueText={c.x} onChange={(_, n) => { const now = performance.now(); if (now - tick.current > 45) { tick.current = now; play("tick"); buzz(3); } set(n as number); }} />
+      <Slider aria-label={ex.q} value={v} min={ex.min} max={ex.max} step={ex.step} disabled={locked} size="s" bubble={false} color="var(--h)" style={{ margin: "0 2.9%", width: "94.2%" }}
+        getAriaValueText={c.x} onChange={(_, n) => set(n)} />
       <div className="slide-x">{c.x(v)}</div>
     </div>
   );
@@ -207,7 +210,7 @@ function Tap({ ex, value, set, locked, ok }: V<"tap">) {
   );
 }
 function CandleShape({ c: [o, h, l, cl], i, x, w, Y, H, slot, on, state, onTap }: { c: Candle; i: number; x: number; w: number; Y: (n: number) => number; H: number; slot: number; on: boolean; state: string; onTap: () => void }) {
-  const up = cl >= o, fill = up ? "#6B9BD1" : "#DE7FA2", edge = up ? "#4B79AF" : "#B95C80";
+  const up = cl >= o, fill = up ? "var(--up)" : "var(--down)", edge = fill;
   const top = Y(Math.max(o, cl)), h2 = Math.max(6, Math.abs(Y(o) - Y(cl)));
   return (
     <g className={`tapcandle ${on ? "on" : ""} ${state}`} role="button" tabIndex={0} aria-pressed={on} aria-label={`Candle ${i + 1}: open ${o}, high ${h}, low ${l}, close ${cl}`}
@@ -215,7 +218,7 @@ function CandleShape({ c: [o, h, l, cl], i, x, w, Y, H, slot, on, state, onTap }
       <rect className="hit" x={x - slot / 2 + 3} y="3" width={slot - 6} height={H - 6} rx="16" />
       <motion.g initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ ...pop, delay: i * 0.06 }} style={{ transformOrigin: `${x}px ${Y((o + cl) / 2)}px`, transformBox: "view-box" as never }}>
         <path d={`M${x} ${Y(h)}V${Y(l)}`} stroke={edge} strokeWidth="6" strokeLinecap="round" />
-        <rect x={x - w / 2} y={top} width={w} height={h2} rx="7" fill={fill} stroke={edge} strokeWidth="3" />
+        <rect x={x - w / 2} y={top} width={w} height={h2} rx="6" fill={fill} />
       </motion.g>
     </g>
   );

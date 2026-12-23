@@ -1,5 +1,5 @@
 /** Every file name a built script mentions. Big AI workers are left out: they are saved when they are first used. */
-export const assetsIn = (code: string) => [...new Set(code.match(/assets\/[\w.-]+\.(?:js|css|woff2)/g) ?? [])].filter((a) => !/worker/i.test(a));
+export const assetsIn = (code: string) => [...new Set([...code.matchAll(/(?:assets|["'`]\.)\/([\w.-]+\.(?:js|css|woff2))/g)].map((m) => `assets/${m[1]}`))].filter((a) => !/worker/i.test(a));
 
 /** Saves the tabs you haven't opened yet, so all of them work without a connection. */
 async function stock() {

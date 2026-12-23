@@ -34,12 +34,12 @@ export const itemById = (id: string) => ITEMS.find((i) => i.id === id)!;
 export const FREE_ITEMS = ITEMS.filter((i) => i.price === 0 && !i.plus).map((i) => i.id);
 
 export const FUR: Record<string, { base: string; dark: string; light: string; inner: string }> = {
-  sky: { base: "#A9C1E2", dark: "#8AA5CC", light: "#E6EEF9", inner: "#F0A9C0" },
-  rose: { base: "#EDB4C6", dark: "#D493A9", light: "#FCEAF0", inner: "#C96F92" },
-  mint: { base: "#A6D6C3", dark: "#82B8A3", light: "#E6F6F0", inner: "#F0A9C0" },
-  butter: { base: "#F0D28C", dark: "#D3B062", light: "#FDF5DD", inner: "#EB9FB4" },
-  plum: { base: "#C27398", dark: "#A1567B", light: "#F6DEE9", inner: "#F4BFD0" },
-  ink: { base: "#6E6A8F", dark: "#555174", light: "#CFCBE4", inner: "#E296B4" },
+  sky: { base: "#8DBDF7", dark: "#69A1E6", light: "#E6EEF9", inner: "#FF98BD" },
+  rose: { base: "#FDA4C3", dark: "#E780A7", light: "#FCEAF0", inner: "#E15092" },
+  mint: { base: "#7CD7B9", dark: "#4CBA98", light: "#E6F6F0", inner: "#FF98BD" },
+  butter: { base: "#F4C752", dark: "#DBA711", light: "#FDF5DD", inner: "#FF8BAF" },
+  plum: { base: "#D8589C", dark: "#B5397F", light: "#F7D2E5", inner: "#FFB2CD" },
+  ink: { base: "#6861A3", dark: "#4F4887", light: "#C8C4EF", inner: "#F87FB5" },
 };
 
 export const TITLES = [
@@ -68,6 +68,8 @@ export const BADGES: { id: string; name: string; line: string }[] = [
   { id: "forge", name: "Blacksmith", line: "Forge your own lesson" },
   { id: "dressed", name: "Dressed for it", line: "Own 3 wardrobe items you bought" },
   { id: "rich", name: "Big cheese", line: "Hold 500 cheddar" },
+  { id: "teacher", name: "Professor", line: "Teach Pip 10 ideas" },
+  { id: "caller", name: "Forecaster", line: "Settle 20 calls and beat a coin" },
   { id: "quant", name: "Honorary frog", line: "Beat the quant floor" },
 ];
 
@@ -80,7 +82,7 @@ const QUESTS: Quest[] = [
   { id: "per1", kind: "perfect", goal: 1, name: "Finish a lesson with no mistakes", pay: 25 },
   { id: "com5", kind: "combo", goal: 5, name: "Get 5 right in a row", pay: 15 },
   { id: "tra2", kind: "trade", goal: 2, name: "Make 2 paper trades", pay: 15 },
-  { id: "pra1", kind: "practice", goal: 1, name: "Finish a practice drill", pay: 15 },
+  { id: "pra1", kind: "practice", goal: 1, name: "Finish a review", pay: 15 },
 ];
 /** Three quests a day, the same for everyone on a given date. */
 export function questsFor(day: string): Quest[] {

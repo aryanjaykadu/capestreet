@@ -2,6 +2,8 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { FREE_ITEMS, ITEMS, PRICES, itemById, levelOf, questsFor, type QuestKind, type Slot } from "./data/items";
 import { STOPS, type Lesson } from "./data/course";
+import { gradeOf, remember, type Answered, type Gut, type Mems, type Sure } from "./mind/engine";
+import { COIN, record, type Call } from "./calls/engine";
 import { newBook, newMarket, trade, type Book, type Market } from "./lib/market";
 
 export const MAX_HEARTS = 5;
@@ -14,10 +16,13 @@ export const dayKey = (t = Date.now()) => {
 };
 export const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 
-export type PaletteId = "sorbet" | "blueberry" | "magenta" | "pistachio" | "butter";
+export type PaletteId = "sorbet" | "blueberry" | "magenta" | "pistachio" | "butter" | "own";
 export interface LarpRecord { scene: string; title: string; bluff: number; at: number; }
-export interface MistakeRef { lesson: string; i: number; }
-export interface Settings { palette: PaletteId; mode: "auto" | "light" | "dark"; volume: number; haptics: boolean; calm: boolean; goal: number; }
+/** A question someone got wrong. `seed` rebuilds a freshly made one, and `sure` is how confident they were. */
+export interface MistakeRef { lesson: string; i: number; seed?: number; sure?: Sure; }
+/** Enough to compare your latest answers with your first ones for a long time. About 35 kB. */
+const KEEP_GUT = 1000;
+export interface Settings { palette: PaletteId; /** The hue behind the "own" palette, 0 to 360. */ own: number; mode: "auto" | "light" | "dark"; volume: number; haptics: boolean; calm: boolean; goal: number; /** Ask how sure you are before each answer. */ gut: boolean; icon: string; }
 
 interface Data {
   onboarded: boolean; fund: string; why: string;
@@ -33,6 +38,11 @@ interface Data {
   plusUntil: number; plusVia: "" | "trial" | "stripe"; trialUsed: boolean; claimed: string[];
   badges: Record<string, number>;
   mistakes: MistakeRef[];
+  /** How well each skill is sticking, what Pip has been taught, and confidence against results. */
+  mem: Mems; taught: Mems; gut: Gut[];
+  calls: Call[];
+  /** The tiles on the Learn page, in order. */
+  widgets: string[];
   book: Book; market: Market; missions: string[];
   larps: LarpRecord[]; forged: Lesson[];
   ai: { day: string; larp: number; forge: number };
@@ -56,6 +66,16 @@ interface Actions {
   grant: (session: string, kind: string, cheddar: number) => boolean;
   miss: (m: MistakeRef) => void;
   fixed: (m: MistakeRef) => void;
+  /** Files one sitting's first tries into memory. */
+  study: (answers: Answered[]) => void;
+  /** Files an explanation given to Pip. */
+  teach: (idea: string, grade: 1 | 2 | 3 | 4) => void;
+  /** Skips the levels a placement check says are already known. */
+  place: (rows: { id: string; skip: number }[], shots: { right: boolean; sure: Sure }[]) => void;
+  /** Locks in a forecast. One per market per day. */
+  addCall: (c: Call) => boolean;
+  /** Files settled forecasts and pays for the ones that beat a coin. */
+  closeCalls: (settled: Call[]) => void;
   doTrade: (side: "buy" | "sell", sym: string, qty: number, price: number) => boolean;
   claimMission: (id: string, pay: number) => void;
   spendAi: (kind: "larp" | "forge") => boolean;
@@ -67,7 +87,7 @@ interface Actions {
   reset: () => void;
 }
 
-const fresh = (): Data => ({
+export const fresh = (): Data => ({
   onboarded: false, fund: "", why: "",
   xp: 0, cheddar: 50, hearts: MAX_HEARTS, heartsAt: Date.now(),
   streak: 0, bestStreak: 0, lastDay: "", stopLoss: 1, boostUntil: 0,
@@ -75,9 +95,10 @@ const fresh = (): Data => ({
   quest: { day: "", got: {}, claimed: [] }, chestDay: "",
   owned: [...FREE_ITEMS], outfit: { head: "horns", eyes: "noeyes", neck: "tie", fur: "sky", back: "office" },
   body: { ears: 50, horns: 50, cheeks: 50 },
-  settings: { palette: "sorbet", mode: "light", volume: 0.6, haptics: true, calm: false, goal: 30 },
+  settings: { palette: "sorbet", own: 300, mode: "light", volume: 0.6, haptics: true, calm: false, goal: 30, gut: true, icon: "classic" },
   plusUntil: 0, plusVia: "", trialUsed: false, claimed: [],
-  badges: {}, mistakes: [],
+  badges: {}, mistakes: [], mem: {}, taught: {}, gut: [], calls: [],
+  widgets: ["ask", "recall", "goal", "call", "idea", "gut", "pip", "market"],
   book: newBook(), market: newMarket(), missions: [],
   larps: [], forged: [], ai: { day: "", larp: 0, forge: 0 },
 });
@@ -102,6 +123,7 @@ export function streakNow(s: Pick<Data, "streak" | "lastDay" | "stopLoss">, toda
 export const nextStop = (done: Record<string, number>, chests: Record<string, true>) =>
   STOPS.findIndex((s) => (s.kind === "chest" ? !chests[s.id] : !(s.id in done)));
 
+const same = (a: MistakeRef, b: MistakeRef) => a.lesson === b.lesson && a.i === b.i && (a.seed ?? 0) === (b.seed ?? 0);
 const todayQuest = (q: Data["quest"]) => (q.day === dayKey() ? q : { day: dayKey(), got: {}, claimed: [] });
 const bump = (q: Data["quest"], add: Partial<Record<QuestKind, number>>, best: Partial<Record<QuestKind, number>> = {}) => {
   const now = todayQuest(q);
@@ -237,8 +259,39 @@ export const useGame = create<Data & Actions>()(
           return true;
         },
 
-        miss: (m) => set((s) => ({ mistakes: [m, ...s.mistakes.filter((x) => x.lesson !== m.lesson || x.i !== m.i)].slice(0, 40) })),
-        fixed: (m) => set((s) => ({ mistakes: s.mistakes.filter((x) => x.lesson !== m.lesson || x.i !== m.i) })),
+        miss: (m) => set((s) => ({ mistakes: [m, ...s.mistakes.filter((x) => !same(x, m))].slice(0, 40) })),
+        fixed: (m) => set((s) => ({ mistakes: s.mistakes.filter((x) => !same(x, m)) })),
+        study: (answers) => set((s) => {
+          const now = Date.now(), mem = { ...s.mem };
+          for (const key of new Set(answers.map((a) => a.key))) if (key) mem[key] = remember(mem[key], gradeOf(answers.filter((a) => a.key === key)), now);
+          const gut = answers.flatMap((a): Gut[] => (a.sure === undefined ? [] : [{ s: a.sure, ok: a.right ? 1 : 0, at: now }]));
+          return { mem, gut: [...s.gut, ...gut].slice(-KEEP_GUT) };
+        }),
+        place: (rows, shots) => set((s) => {
+          const now = Date.now(), done = { ...s.done }, mem = { ...s.mem };
+          for (const r of rows) {
+            // Placed levels count as cleared, never as perfect, and earn nothing.
+            for (let i = 1; i <= r.skip; i++) done[`${r.id}:${i}`] ??= 0.8;
+            if (r.skip && !mem[r.id]) mem[r.id] = remember(undefined, r.skip === 10 ? 3 : 2, now);
+          }
+          return { done, mem, gut: [...s.gut, ...shots.map((x): Gut => ({ s: x.sure, ok: x.right ? 1 : 0, at: now }))].slice(-KEEP_GUT) };
+        }),
+        teach: (idea, grade) => set((s) => ({ taught: { ...s.taught, [idea]: remember(s.taught[idea], grade, Date.now()) } })),
+
+        addCall: (c) => {
+          const s = get();
+          if (s.calls.some((x) => x.id === c.id)) return false;
+          set({ calls: [c, ...s.calls].slice(0, 200) });
+          get().reward({ xp: 5 });
+          return true;
+        },
+        closeCalls: (settled) => {
+          const s = get(), by = new Map(settled.map((c) => [c.id, c]));
+          const pay = s.calls.reduce((n, c) => { const d = by.get(c.id); return d?.score !== undefined && c.score === undefined ? n + Math.max(0, Math.round((d.score - COIN) / 2.5)) : n; }, 0);
+          set({ calls: s.calls.map((c) => (c.score === undefined ? by.get(c.id) ?? c : c)), cheddar: s.cheddar + pay });
+          const r = record(get().calls);
+          if (r.n >= 20 && r.score > COIN) award(["caller"]);
+        },
 
         doTrade: (side, sym, qty, price) => {
           const s = get();

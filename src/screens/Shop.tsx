@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Slider from "@mui/material/Slider";
+import { Slider } from "../m3/Slider";
 import { motion } from "motion/react";
 import { ITEMS, PACKS, PRICES, type Item, type Slot } from "../data/items";
 import { MAX_HEARTS, heartsNow, isPlus, useGame } from "../store";
@@ -44,7 +44,7 @@ function Dressing() {
       </section>
       <section className="card sliders">
         {([["ears", "Ears", ["Discreet", "Satellite dish"]], ["horns", "Horns", ["Stubby", "Fire hazard"]], ["cheeks", "Cheeks", ["Pale", "Very flattered"]]] as const).map(([k, name, [a, b]]) => (
-          <label key={k}><b>{name}</b><Slider size="small" aria-label={`${name} size`} value={g.body[k]} onChange={(_, v) => body(k, v as number)} /><small><span>{a}</span><span>{b}</span></small></label>
+          <label key={k}><b>{name}</b><Slider bubble={false} aria-label={`${name} size`} value={g.body[k]} onChange={(_, v) => body(k, v as number)} /><small><span>{a}</span><span>{b}</span></small></label>
         ))}
       </section>
       <Segments id="slot" value={slot} onChange={(s) => { setSlot(s); setTryOn(null); }} options={SLOTS} />
@@ -82,8 +82,8 @@ function Supplies() {
       </section>
       <section className="card"><h2>Get more cheddar</h2>
         <DailyChest />
-        <Row icon={<Dumbbell size={36} color="#5BAF90" />} name="Practice drill" line="Six questions, aimed at your mistakes. Earns cheddar and a heart."><Btn small tone="good" onClick={() => nav.start({ mode: "practice" })}>Drill</Btn></Row>
-        <Row icon={<Check size={36} color="#DDA93F" />} name="Daily quests" line="Three new ones every morning."><Btn small tone="white" onClick={() => nav.open({ quests: true })}>View</Btn></Row>
+        <Row icon={<Dumbbell size={36} color="var(--up)" />} name="Review" line="Eight questions on what you're about to forget. Earns cheddar and a heart."><Btn small tone="good" onClick={() => nav.start({ mode: "practice" })}>Review</Btn></Row>
+        <Row icon={<Check size={36} color="var(--ter)" />} name="Daily quests" line="Three new ones every morning."><Btn small tone="white" onClick={() => nav.open({ quests: true })}>View</Btn></Row>
       </section>
       {paid && <section className="card"><h2>Buy cheddar</h2>{nav.status!.pay === "test" && <p className="muted">Stripe test mode. No real money moves.</p>}<div className="packs">{PACKS.map((p, i) => <div key={p.id} className="pack"><span className={`pile pile-${i}`}>{Array.from({ length: i + 1 }, (_, k) => <Cheddar key={k} size={34} />)}</span><b className="num">{p.cheddar}</b><small>{p.name}</small><Btn small full disabled={!!busy} onClick={() => void pay(p.id)}>{busy === p.id ? "Opening" : `$${p.usd}`}</Btn></div>)}</div></section>}
       {!plus && <section className="card promo"><Pip bust size={96} gaze={false} mood="smug" look={{ outfit: { ...g.outfit, head: "crown" }, body: g.body }} /><div><h2>Never run out of hearts</h2><p>Blue Chip members don't get margin calls.</p><Btn small tone="blue" onClick={() => nav.open({ paywall: true })}><Chip size={20} /> See Blue Chip</Btn></div></section>}

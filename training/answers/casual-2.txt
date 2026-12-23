@@ -1,0 +1,210 @@
+# quant.ev
+0|win 10 half the time lose 6 half the time so +2|what a bet is worth on average per go|what will happen on your next try
+1|I make 2 cents a bet on average, the casino has it not you|being on the right side of the odds|being lucky a few times in a row
+2|pay 3.50 to roll a die that pays its number|you'd break even in the long run|the cheapest price you can find
+3|heads I get 10, tails I get 0|what lands in your pocket for each result|how likely each result is
+4|coin doesn't remember|last roll doesn't matter for this one|two things that move together
+5|flip 10 times and you might get 8 heads, flip 10000 and it's about half|more tries, less weird|if it's been red 5 times black is due
+# quant.prob
+0|rain in tokyo and my coin toss|you can just multiply them|one makes the other more likely
+1|if it's 30% to rain it's 70% not to|1 minus p|the chance of two things together
+2|pizza toppings, order doesn't matter|pick 3 from 10 and don't care who's first|a race podium
+3|gold silver bronze, who's where counts|a password, abc isn't cba|picking a team where order is ignored
+4|chance of rain given it's cloudy|odds once you already know something|the chance of it before you know anything
+5|can't roll a 2 and a 5 on one die|if one happens the other is out|two things that don't affect each other
+# quant.bayes
+0|my guess before I saw anything|starting odds|what I think after the test
+1|updated guess once the news is in|prior plus evidence|the guess I started with
+2|only 1 in 1000 people even have it|how rare it is in the first place|how likely it is once you've seen the evidence
+3|test says yes but you're fine|car alarm with no thief|the test missing someone who's sick
+4|if it were true how likely would I be to see this|how well the idea explains the evidence|how likely the idea is now I've seen the evidence
+5|out of 100 sick people it finds 95|how good it is at not missing sick people|how many healthy people it clears
+# quant.stats
+0|add them all up and divide|the normal average|the one in the middle
+1|line them up and pick the middle one|half are above half below|the one that shows up most
+2|how spread out it is, before you take the root|take the distances, square them, average|the biggest minus the smallest
+3|how spread out the numbers usually are|how spread out numbers are, in normal units|the gap between the biggest and smallest number
+4|2 means it's 2 sds above average|2 means two sigmas above normal|the percent chance that it happens
+5|lopsided, like incomes with a few super rich|not symmetrical, tail on one side|how tall the middle is
+# quant.sharpe
+0|return per unit of risk|how much you got paid for the bumps|just the return
+1|doesn't punish you for big up days, just the drops|doesn't punish you for going up a lot|sharpe but counting only the good days
+2|made 8, t-bills paid 3, so 5|what you got on top of the safe option|the total return
+3|how much it jumps around|wild or calm|how much it went up
+4|monthly to yearly, multiply vol by root 12|scale it to a year so you can compare|taking the average of a few years
+5|how much you beat the index for how far you strayed|sharpe but against a benchmark|how much information the fund publishes
+# quant.corr
+0|1 means they move together, -1 opposite|do they go up at the same time|one causes the other
+1|like correlation but not scaled so hard to read|whether they move together, in raw numbers|a number always between -1 and 1
+2|how much y goes up when x goes up by one|x goes up 1, y goes up 3, so 3|where the line hits the axis
+3|0.8 means the line explains 80% of it|how well the line fits|how likely it is that one causes the other
+4|how far off the line that point is|what the model got wrong|the line itself
+5|draw the line that's closest to all the dots|predict y from x with a line|joining the dots one by one
+# quant.kelly
+0|edge over odds, how much to bet|the best size for growing long term|bet everything when you have an edge
+1|bet half of what the formula says, less scary|slower but a lot calmer|betting every other time
+2|bet 1 win 3 so it's 3|what you get back per dollar if you win|how likely you are to win
+3|how likely you go broke|chance you bust before you get rich|how much you lose on a bad day
+4|my poker money, not my rent|total stake you play with|how much you bet each hand
+5|how fast it snowballs over many bets|average growth per bet once you compound|the profit from a single bet
+# quant.mm
+0|always there offering to buy and to sell, lives off the spread|posts both prices all day|someone who sets the price they like
+1|the ones who trade with you know something you don't|you buy right before it drops|picking bad stocks yourself
+2|you bought loads and now it's falling|stuck with a pile you didn't want|running out of shares to sell
+3|what I honestly think it's worth|the middle I quote around|the last traded price, always
+4|got too much so I lower both my prices to sell some off|nudging quotes so people take it off me|cancelling every quote
+5|the exchange gives you a bit back for posting orders|paid for sitting there waiting|what you pay for taking an order
+# quant.strategy
+0|see how it would've done from 2010 to 2020|replay it on old prices|trying it with real money for a month
+1|works great on old data, falls apart live|you tuned it so much it just memorised the past|a model that's too simple
+2|using tomorrow's close to trade today|cheating by accident with data you wouldn't have had|not looking far enough ahead
+3|only looked at companies still around, forgot the dead ones|the bankrupt ones aren't in the data|only testing on small companies
+4|the bit you kept hidden to test on|new data it wasn't tuned on|the data you built it with
+5|coke and pepsi drift apart, bet they come back|long one short the other|buying two stocks that both look good
+# quant.infer
+0|how much your average would wobble if you did it again|gets smaller with more data|how spread out the raw data is
+1|how many standard errors from zero|bigger than 2 usually means something|the chance you're wrong
+2|if it's all luck how often would you see this|small means hard to blame on chance|the chance the idea is true
+3|we're pretty sure it's between 2 and 5|average give or take a bit|the lowest and highest numbers you saw
+4|assume there's no effect until shown otherwise|innocent until proven guilty|the idea you hope is true
+5|100 trades is better than 10|how many people you asked|how big each number is
+# risk.sizing
+0|50 shares, or 5% of my account|how big the bet is|how much you made
+1|bought at 100 get out at 95 so 5|how far it can go against me|how far it is to my target
+2|risked 100 made 300 so 3R|how many times my risk I made|profit as a percent of the account
+3|only lose 1% if this goes wrong|how much of my pot is on the line per trade|how much of my pot is invested
+4|80% in stocks, 20% cash, so 80|how much I've got riding on it|how much I could lose on one trade
+5|how sure I am|bigger bet when I really believe it|how long I've held it
+# risk.drawdown
+0|down 20% from my best|how far under the top I am right now|how much I'm down today
+1|the worst drop it ever had|peak to bottom, the biggest one|the average drop
+2|took 5 years to get back to even|time to climb out of the hole|how long the fall took
+3|up 50 down 50 isn't zero, you're down 25|bouncing eats your growth|fees eating your returns
+4|the best my account's ever been|the peak they measure from|the price I bought at
+5|made 20 a year, worst drop was 10, so 2|return for each bit of worst pain|return divided by volatility
+# risk.var
+0|95% of days I won't lose more than 1000|a bad day line you rarely cross|the most you can ever lose
+1|when it goes past var how bad is it usually|the mean of the worst 5%|the single worst day
+2|how often the loss should stay inside the number|how sure you want to be you stay under|how confident you feel in the trade
+3|what if 2008 happened again|run the portfolio through a crash|checking last year's average return
+4|the crazy stuff that almost never happens but kills you|rare huge losses|normal day to day wiggles
+5|sort old returns and read off the 5th worst percent|use the real past instead of a formula|assume a bell curve and compute it
+# risk.leverage
+0|10k of mine controls 50k|borrow to bet bigger, wins and losses both grow|spreading money over more stocks
+1|the exchange closes you automatically when you're almost out|margin ran out so they sold it for you|cashing out your profits
+2|3x the s&p each day|if it goes up 1 it goes up 2 or 3|triple the return over a year, guaranteed
+3|everyone paying down loans so they dump stuff|getting your borrowing down|borrowing more to buy the dip
+4|the coins I lock up to borrow|what they grab if I don't pay|the interest on the loan
+5|index ends flat but the 3x fund is down|loses from daily up and down|the fund's yearly fee
+# risk.bitcoin
+0|whoever has it owns the coins|the password you never share|the address you give people to get paid
+1|every 4 years miners get half as much|new coins come out slower|your coins get split in two
+2|the smallest piece of a bitcoin|like a cent but for btc, way smaller|a whole bitcoin
+3|computers racing to add the next block and get paid|using electricity to secure it and earn btc|digging coins out of a file
+4|on a usb thing not connected to the internet|a usb thing in a drawer with your keys on it|leaving coins on the exchange
+5|a page in the ledger|a bundle of payments about every 10 minutes|a single payment
+# risk.crypto
+0|code that pays out when the rules are met|no middleman, the program does it|a pdf contract you sign online
+1|what you pay to get your transaction through on ethereum|goes up when the network is busy|the interest you earn on coins
+2|lock up your eth and earn a bit|put coins at stake to help run the chain|selling coins short
+3|usdc, always about a dollar|crypto that doesn't bounce around|a coin that only goes up slowly
+4|a pot of two coins people swap against|people chip in tokens so others can trade, they earn fees|a savings account at a bank
+5|devs drain the money and disappear|they hype the coin then run|the price dropping because of bad news
+# risk.exec
+0|can sell loads fast and the price barely moves|always lots of buyers and sellers|how much profit it makes
+1|my big buy pushed it up|moving the price against yourself|news moving the price
+2|average price today but big trades count more|total money traded over total shares|the closing price
+3|split the day in chunks and average those|spread the order evenly by the clock|average weighted by how much traded
+4|what you pay for posting a limit order that waits|cheaper one, you're adding to the book|the cost of buying right away
+5|you want it now so you pay a bit more|cost of a market order|what you pay for waiting in the book
+# risk.hedging
+0|short 0.8 futures for every 1 I own|how much protection per dollar|how much the protection costs
+1|my hedge didn't move the same as my stuff|hedged jet fuel with crude and they split apart|the hedge costing too much
+2|long some short some so the market doesn't matter|make money whether it's up or down|only holding cash
+3|cheap puts that do nothing until everything blows up|small cost each month, huge payoff in a crash|selling insurance to earn money every month
+4|I earn dollars and spend dollars so it cancels|already balanced without buying anything|buying a put to protect yourself
+5|too much insurance so now I'm betting the other way|shorted more than I own|not enough protection
+# risk.scams
+0|pays you with the next guy's money until it collapses|there's no real investment, just new people's cash|selling people a stock that goes down
+1|tell everyone it's going to the moon then dump it on them|talk up a cheap coin and sell|paying old people with new people's money
+2|fake email from your bank asking you to log in|pretend site that steals your password|guessing someone's password
+3|keeps your shares safe for you, not the fund manager|a bank that looks after the assets|the person who picks the investments
+4|someone from church ripping off the church|people trust him because he's one of them|a scam done by total strangers
+5|buying because my cousin on the board told me before the news|using secrets nobody else has|an employee owning shares in their company
+# risk.plan
+0|why I bought it|the story I'm betting on|the price I'll sell at
+1|if it closes under 90 I was wrong|the thing that would make me admit it|when the trade makes money
+2|lost 200 and now I'm doubling up to get it back|trading angry|copying a trade that beat you
+3|win rate times average win minus the losses|on average I make 20 a trade|how much I hope to make
+4|fake money, real prices|practice before you use real cash|buying shares on paper certificates
+5|6 out of 10 were winners|how often I'm right|how much I make when I win
+# stocks.basics
+0|10 dollar price, a million shares, so 10 million|what the whole company costs|how much cash the company has
+1|shares not locked up by the founders|what's really out there to buy|every share that exists
+2|company goes public|first time you can buy it on the exchange|a company buying another one
+3|they print more shares so my slice shrinks|same pizza, more slices, I've still got one|the share price dropping
+4|1 share at 100 becomes 2 at 50|cut the pizza in more slices|you end up with double the money
+5|a day later the shares are really yours|money and stock swap hands after the trade|the moment you press buy
+# stocks.orders
+0|what buyers will pay right now|the lower of the two prices|what sellers want
+1|what I pay if I buy now|the cheapest anyone will sell for|the most a buyer will pay
+2|only buy if it's 50 or less|I name the price and wait|buy now whatever it costs
+3|just get it done now whatever the price is|fast but you take what you get|wait for your price
+4|if it falls to 45 sell it|sits there until the price hits then fires|sells at exactly the price you set, guaranteed
+5|wanted 100 got 100.20|got a worse price than I saw|the broker's fee
+# stocks.statements
+0|all the sales|top line, before costs|what's left after costs
+1|sold for 10, cost 6 to make, so 4|sales minus what the stuff cost|the cash sitting in the company's bank
+2|profit from the actual business before the bank and the taxman|after rent and wages, not interest or tax|the very last line
+3|what the owners actually made that year|what's really left at the end|all the money coming in
+4|assets minus what they owe|sell everything, pay the debts, that's what we get|how much the company borrowed
+5|profit before interest tax and the wear and tear stuff|rough cash profit ignoring how it's financed|profit after everything
+# stocks.pe
+0|paying 20 dollars for each 1 of profit|price over earnings|price over sales
+1|profit divided by number of shares|my share's slice of the profit|the dividend on each share
+2|p/e using what they should make next year|based on guesses about future profit|using last year's profit
+3|what the company earns per dollar you pay for the share|earn 5 on a 100 dollar stock so 5%|the dividend as a percent
+4|what it costs to buy the whole thing, debts and all|you take on the debt but get the cash|just the value of the shares
+5|p/e of 30 growing 30% is 1|p/e but fair to fast growers|price over sales growth
+# stocks.dcf
+0|100 in a year is like 95 now|bring future cash back to today|what your money will grow into
+1|I want 10% a year or I'm not interested|the rate you shrink future cash by|the sale price cut
+2|cash left after they pay for the new factories|real money they could hand out|profit on paper
+3|everything after year 10 rolled into one number|usually most of the total|what the assets sell for as scrap
+4|new trucks and factories|money put into long lasting stuff|salaries and rent
+5|average cost of borrowing plus what shareholders want|what it costs the firm to get money, all mixed|the interest on its loans only
+# stocks.cape
+0|p/e but using 10 years of profits|shiller's one, smooths out good and bad years|price over last quarter's profit
+1|profits with inflation taken out|earnings in today's dollars|profits that aren't made up
+2|what goes way up tends to come back down to normal|rubber band back to average|trends keep going forever
+3|stocks going up for years|good times, prices climbing|one really good day
+4|down 20 or more|a big long slide|a small dip of 5%
+5|drops 10% ish, happens a lot|smaller than a bear market|the broker fixing a wrong price
+# stocks.dividends
+0|pays 3 a year on a 100 stock, 3%|how much cash you get for the price|how much the stock went up
+1|made 10 paid out 4 so 40%|how much of the profit goes to shareholders|dividend divided by the stock price
+2|buy on that day and you're too late for the dividend|you had to own it before then|the day the cash arrives
+3|company buys its own stock so there's fewer shares|gives cash back without a dividend|the company selling new shares
+4|dividends buy more stock by themselves|never see the cash, just more shares|taking the dividend as cash
+5|stock up 5 plus 3 in dividends is 8|everything you made, not just the price|only the price going up
+# stocks.candles
+0|the skinny bit sticking out|how far it went before coming back|the open and close
+1|it keeps bouncing off 50|floor where people buy|a ceiling it can't break
+2|can't get past 60, sellers show up every time|the ceiling|the floor
+3|average of the last 50 days, smooths it out|a line that follows the price slowly|the highest price of the last 50 days
+4|how busy trading was|number of shares traded today|how much the price moved
+5|closed at 50 opened at 55|jumps overnight and leaves a hole in the chart|the difference between bid and ask
+# stocks.short
+0|borrow it, sell it at 100, buy it back at 70|betting it goes down|holding a stock only for a few days
+1|trading with the broker's money|a loan against your shares|the fee your broker charges on each order
+2|broker says add cash or we sell your stuff|you've lost too much of the borrowed position|the broker offering you a bigger loan
+3|gamestop, shorts had to buy back and it went nuts|price goes up so they panic buy, so it goes up more|short sellers pushing the price down
+4|what you pay to rent the shares you're shorting|goes up when everybody wants to short it|the commission on buying a stock
+5|the minimum you have to keep in there or you get a call|like 25% has to stay yours|the deposit to open the trade
+# stocks.beta
+0|market drops 1 this drops 1.5|how much it swings vs the market|how much it beats the market by
+1|beating the market after you count the risk|skill, basically, extra return|just moving with the market
+2|a crash hits everything, can't diversify it away|recession, rates, stuff everyone feels|the ceo quitting
+3|the ceo gets arrested, only that stock drops|goes away if you own lots of stocks|the whole market crashing
+4|when one goes up does the other|from -1 to 1 how much they match|how risky one stock is
+5|why stocks pay more than savings|what you get for putting up with the risk|the fee for insurance on a stock

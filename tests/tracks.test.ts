@@ -63,7 +63,7 @@ describe("the tracks", () => {
   for (const t of TRACKS) it(`${t.name}: every level is sound with several seeds`, () => {
     for (const s of t.skills) for (let lv = 1; lv <= s.levels; lv++) for (const seed of SEEDS) {
       const l = buildLevel(s.id, lv, seed), at = `${l.id} seed ${seed}`;
-      ok(l.id === `${s.id}:${lv}` && l.ex.length === 7, `${at}: ${l.ex.length} cards`);
+      ok(l.id === `${s.id}:${lv}` && l.ex.length === 8 && l.ex[7].t === "play", `${at}: ${l.ex.length} cards`);
       ok((l.ex[0].t === "teach") === ((lv - 1) % 5 === 0) && l.ex.slice(1).every((e) => e.t !== "teach"), `${at}: teach card`);
       const p = l.ex.map(prompt);
       ok(new Set(p).size === p.length, `${at}: repeated prompt ${p}`);
@@ -85,7 +85,7 @@ describe("the tracks", () => {
 
   it("use every kind of question", () => {
     const seen = new Set(levels.flatMap(({ skill, lv }) => buildLevel(skill.id, lv).ex.map((e) => e.t)));
-    expect([...seen].sort()).toEqual(["build", "match", "num", "pick", "slide", "swipe", "tap", "teach"]);
+    expect([...seen].sort()).toEqual(["build", "match", "num", "pick", "play", "slide", "swipe", "tap", "teach"]);
   });
 
   it("read level ids both ways", () => {

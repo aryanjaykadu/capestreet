@@ -48,7 +48,7 @@ export function MonteCarlo() {
       band(0, 4, 0.13); band(1, 3, 0.2);
       g.globalAlpha = 1; g.lineWidth = 3; g.lineJoin = "round"; g.strokeStyle = ink; g.beginPath(); fan.forEach((f, i) => g.lineTo(X(at[i]), Y(f[2]))); g.stroke();
       g.setLineDash([7, 6]); g.lineWidth = 2; g.strokeStyle = css("--lab-butter"); g.beginPath(); g.moveTo(0, Y(goal)); g.lineTo(W, Y(goal)); g.stroke(); g.setLineDash([]);
-      g.fillStyle = mute; g.font = '600 13px "Onest Variable", sans-serif'; g.fillText(`Goal ${money(goal)}`, 6, Y(goal) > 24 ? Y(goal) - 7 : Y(goal) + 17); g.fillText("Now", 4, H - 5); g.textAlign = "right"; g.fillText(`Year ${years}`, W - 4, H - 5); g.textAlign = "left";
+      g.fillStyle = mute; g.font = '600 13px "Google Sans Flex Variable", sans-serif'; g.fillText(`Goal ${money(goal)}`, 6, Y(goal) > 24 ? Y(goal) - 7 : Y(goal) + 17); g.fillText("Now", 4, H - 5); g.textAlign = "right"; g.fillText(`Year ${years}`, W - 4, H - 5); g.textAlign = "left";
       const e = fan[N]; setDone({ p5: e[0], p25: e[1], p50: e[2], p75: e[3], p95: e[4], paid: start + add * months, hit: hit / PATHS });
       if (!quiet) { play("win"); claim("monte"); }
     };
