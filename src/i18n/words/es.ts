@@ -470,5 +470,6 @@ export default {
  "Vibration patterns, from a tick to a slam": "Vibraciones, de un toque a un golpe",
  "Next": "Siguiente",
  "Right.": "Correcto.",
- "Which moved the most today?": "¿Cuál se movió más hoy?"
+ "Which moved the most today?": "¿Cuál se movió más hoy?",
+ "Happy cash": "Billetes felices"
 } as Record<string, string>;

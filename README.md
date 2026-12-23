@@ -24,7 +24,7 @@ In finance, being wrong costs less than being wrong and certain. So before you s
 - **Hero studio.** Drop in a photo and a face model running in your browser builds a matching hero. The photo is never uploaded. Then change the hair, eyes, glasses, suit, cape, emblem and more.
 - **Your page, your way.** Ten widgets to add, drag and drop on the home page. The question widget can float over your other windows in Chrome and Edge, and two widgets pin to the Windows 11 widgets board when you install from Edge.
 - **Legends.** Play as Sherlock Holmes, Birbal, the Monkey King, Captain Nemo and other classic characters whose stories are out of copyright, all drawn from scratch. An "Old film" switch turns the whole app into a 1920s reel.
-- **App icons.** Ten versions of the winking mask. Some have to be earned.
+- **App icons.** A smiling stack of cash, plus ten others to choose from. Some have to be earned.
 - **Profiles.** Everyone who shares a device gets their own progress, with an optional lock that uses the device's face, fingerprint or PIN. Cloud sign-in (email code, Google, Apple) switches on with a Supabase project.
 - **Languages.** Menus and buttons in English, Hindi, Hinglish and Spanish. Where the browser has its own on-device translator, lessons can be translated too, with the English one tap away.
 - **Sound and touch.** 41 effects modelled on real things: struck wood, glass, metal, plucked strings, drums and brass. They're recorded on the device in the first few seconds, so nothing downloads. Three styles to pick from, and every sound has a vibration that lands with it.

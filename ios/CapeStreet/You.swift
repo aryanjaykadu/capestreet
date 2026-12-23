@@ -11,7 +11,7 @@ struct You: View {
             ScrollView {
                 VStack(spacing: 18) {
                     VStack(spacing: 6) {
-                        Mask().fill(.primary).frame(width: 84, height: 46)
+                        Image("HappyCash").resizable().scaledToFit().frame(width: 84)
                         Text(game.now.name).font(.title.bold())
                         Text("Level \(game.now.level)").foregroundStyle(.secondary)
                         ProgressView(value: min(game.now.into, game.now.need), total: max(1, game.now.need)).frame(maxWidth: 220)

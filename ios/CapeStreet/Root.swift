@@ -101,42 +101,16 @@ private struct Nudge: View {
     }
 }
 
-/// The mask, drawn as a shape so it can wink while the page loads.
-struct Mask: Shape {
-    func path(in r: CGRect) -> Path {
-        var p = Path()
-        let s = r.width / 200
-        func at(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: r.minX + (x - 20) * s, y: r.minY + (y - 72) * s) }
-        p.move(to: at(24, 100))
-        p.addCurve(to: at(56, 73), control1: at(22, 82), control2: at(36, 70))
-        p.addCurve(to: at(120, 85), control1: at(81, 76), control2: at(98, 85))
-        p.addCurve(to: at(184, 73), control1: at(142, 85), control2: at(159, 76))
-        p.addCurve(to: at(216, 100), control1: at(204, 70), control2: at(218, 82))
-        p.addCurve(to: at(154, 180), control1: at(212, 146), control2: at(188, 180))
-        p.addCurve(to: at(120, 166), control1: at(136, 180), control2: at(132, 166))
-        p.addCurve(to: at(86, 180), control1: at(108, 166), control2: at(104, 180))
-        p.addCurve(to: at(24, 100), control1: at(52, 180), control2: at(28, 146))
-        p.closeSubpath()
-        return p
-    }
-}
-
+/// The app's icon, bouncing gently while the page loads.
 private struct Splash: View {
-    @State private var wink = false
+    @State private var up = false
     var body: some View {
         ZStack {
-            Color.accentColor.ignoresSafeArea()
-            Mask().fill(Color(red: 0.09, green: 0.07, blue: 0.17)).frame(width: 190, height: 104)
-                .overlay {
-                    HStack(spacing: 58) {
-                        Capsule().frame(width: 20, height: wink ? 5 : 34)
-                        Image(systemName: "chevron.up").font(.system(size: 34, weight: .black))
-                    }
-                    .foregroundStyle(.white).offset(y: -4)
-                }
-                .scaleEffect(wink ? 1.05 : 1)
+            Color("Launch").ignoresSafeArea()
+            Image("HappyCash").resizable().scaledToFit().frame(width: 200)
+                .rotationEffect(.degrees(up ? 3 : -3)).offset(y: up ? -10 : 6)
         }
-        .onAppear { withAnimation(.bouncy(duration: 0.5).repeatForever(autoreverses: true).delay(0.6)) { wink = true } }
+        .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) { up = true } }
         .accessibilityLabel("Cape Street is opening")
     }
 }

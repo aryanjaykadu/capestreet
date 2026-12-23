@@ -32,7 +32,7 @@ targets:
       path: CapeStreet/Info.plist
       properties:
         CFBundleDisplayName: Cape Street
-        UILaunchScreen: { UIColorName: AccentColor }
+        UILaunchScreen: { UIColorName: Launch }
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         "UISupportedInterfaceOrientations~ipad": [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         CFBundleURLTypes: [{ CFBundleURLName: app.capestreet, CFBundleURLSchemes: [capestreet] }]

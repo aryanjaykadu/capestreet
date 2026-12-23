@@ -469,3 +469,4 @@ Vibration patterns, from a tick to a slam|कंपन, हल्की टि�
 Next|आगे|Aage|Siguiente
 Right.|सही।|Sahi.|Correcto.
 Which moved the most today?|आज सबसे ज़्यादा कौन हिला?|Aaj sabse zyada kaun hila?|¿Cuál se movió más hoy?
+Happy cash|मुस्कुराता कैश|Happy cash|Billetes felices

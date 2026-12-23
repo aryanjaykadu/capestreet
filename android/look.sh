@@ -2,6 +2,8 @@
 # Installs the test build on a running emulator or phone, opens the app and the widget gallery, and saves pictures to ./shots.
 set -u; mkdir -p shots; APK=android/app/build/outputs/apk/debug/app-debug.apk
 adb install -r "$APK" || exit 1
+# A slow emulator complains about its own home screen. Those boxes would cover the pictures.
+adb shell settings put global hide_error_dialogs 1
 adb logcat -c; adb shell am start -W -n app.capestreet/.MainActivity; sleep 14; adb exec-out screencap -p > shots/app.png
 adb logcat -d -s Cape:V AndroidRuntime:E | tail -40 | tee shots/log.txt
 adb shell am start -W -n app.capestreet/.Gallery; sleep 9; adb exec-out screencap -p > shots/widgets-1.png

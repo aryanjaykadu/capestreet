@@ -8,5 +8,5 @@
         <ImageView android:id="@+id/bar" android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginTop="8dp" android:scaleType="fitXY" android:importantForAccessibility="no" />
         <TextView android:id="@+id/play" style="@style/Title" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginTop="10dp" android:background="@drawable/b_sunpill" android:gravity="center" android:paddingStart="20dp" android:paddingEnd="20dp" android:text="@string/play" android:textColor="@color/sun_text" android:textSize="14sp" />
     </LinearLayout>
-    <ImageView android:id="@+id/hero" android:layout_width="112dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:layout_marginTop="8dp" android:layout_marginBottom="6dp" android:scaleType="fitCenter" android:src="@drawable/mask" android:importantForAccessibility="no" />
+    <ImageView android:id="@+id/hero" android:layout_width="112dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:layout_marginTop="8dp" android:layout_marginBottom="6dp" android:scaleType="fitCenter" android:src="@drawable/icon_round" android:importantForAccessibility="no" />
 </LinearLayout>

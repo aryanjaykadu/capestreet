@@ -2,7 +2,8 @@ import { capeOf, useGame } from "../store";
 
 export interface AppIcon { id: string; name: string; line: string; /** A badge to earn first, or "plus" for members. */ need?: string; }
 export const ICONS: AppIcon[] = [
-  { id: "classic", name: "The mask", line: "The original" },
+  { id: "classic", name: "Happy cash", line: "Smiling since day one" },
+  { id: "mask", name: "The mask", line: "The original" },
   { id: "sorbet", name: "Bubblegum", line: "Loud and happy" },
   { id: "blueprint", name: "Blueprint", line: "For people with a plan" },
   { id: "green", name: "Green day", line: "Up and to the right" },

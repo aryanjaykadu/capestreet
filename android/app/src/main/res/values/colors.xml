@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#FFBE2E</color><color name="ink">#17122B</color>
+    <color name="brand">#EBDDFC</color><color name="ink">#17122B</color>
     <color name="card">#FFFDF8</color><color name="tile">#F1ECF6</color><color name="text">#17122B</color><color name="dim">#625C78</color>
     <color name="up">#0B7A45</color><color name="down">#C0273B</color><color name="accent">#5B3FD6</color><color name="on_accent">#FFFFFF</color>
     <color name="sun">#FFD23F</color><color name="sun_text">#2A1E00</color><color name="sun_dim">#5E4700</color><color name="sun_tile">#FFE58C</color>

@@ -66,7 +66,7 @@ class Refresh : JobService() {
 
         private fun say(c: Context, channel: String, id: Int, title: String, text: String, at: String) {
             val m = c.getSystemService(NotificationManager::class.java); if (!m.areNotificationsEnabled()) return
-            m.notify(id, android.app.Notification.Builder(c, channel).setSmallIcon(R.drawable.mono).setColor(c.getColor(R.color.accent)).setContentTitle(title).setContentText(text).setAutoCancel(true).setContentIntent(go(c, at)).build())
+            m.notify(id, android.app.Notification.Builder(c, channel).setSmallIcon(R.drawable.note).setColor(c.getColor(R.color.accent)).setContentTitle(title).setContentText(text).setAutoCancel(true).setContentIntent(go(c, at)).build())
         }
 
         /** Opens the app at a place, such as "stock=TCS.NS". */

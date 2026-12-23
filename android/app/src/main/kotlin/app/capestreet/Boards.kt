@@ -107,7 +107,7 @@ class MarketsWidget : Board() {
 class MoneyWidget : Board() {
     override fun draw(c: Context, w: Int, h: Int): RemoteViews {
         val v = views(c, R.layout.money); val a = Desk.state(c).optJSONObject("account"); v.setOnClickPendingIntent(R.id.root, Refresh.go(c, "trade"))
-        if (a == null) { v.setTextViewText(R.id.value, "Start with"); v.setTextViewText(R.id.change, "practice money, no risk"); return v }
+        if (a == null) { v.setTextViewText(R.id.value, "Try a trade"); v.setTextViewText(R.id.change, "Practice money, real prices"); return v }
         val quotes = Desk.quotes(c); var total = a.getDouble("cash"); var day = 0.0
         for (p in Desk.list(a.optJSONArray("pos"))) { val q = quotes.optJSONObject(p.getString("s")); val rate = p.getDouble("rate"); val n = p.getDouble("q"); if (q != null && rate > 0) { total += n * q.getDouble("price") * rate; day += n * (q.getDouble("price") - q.getDouble("prevClose")) * rate } else total += n * p.getDouble("avg") }
         val sign = a.getString("sign"); val gain = total - a.getDouble("start"); val shown = if (day != 0.0) day else gain; val color = c.getColor(if (abs(shown) < 0.005) R.color.dim else if (shown > 0) R.color.up else R.color.down)
@@ -133,11 +133,12 @@ class QuizWidget : Board() {
         val v = views(c, R.layout.quiz); val q = Desk.card(c); val pick = Desk.pick(c); val a = q.getInt("a"); val opts: JSONArray = q.getJSONArray("opts"); val (right, asked) = Desk.score(c)
         v.setTextViewText(R.id.skill, q.getString("skill")); v.setTextViewText(R.id.score, if (asked > 0) "$right of $asked today" else ""); v.setTextViewText(R.id.q, q.getString("q")); v.removeAllViews(R.id.opts)
         v.setViewVisibility(R.id.why, if (pick >= 0) View.VISIBLE else View.GONE); v.setTextViewText(R.id.why, (if (pick == a) "Right. " else "Not quite. ") + q.getString("why"))
-        for (i in 0 until opts.length()) {
-            // Once it's answered, only the right one and the picked one stay, which leaves room to say why.
-            if (pick >= 0 && i != a && i != pick) continue
-            val o = views(c, R.layout.opt); o.setTextViewText(R.id.opt, opts.getString(i)); if (pick >= 0) { o.setInt(R.id.opt, "setBackgroundResource", if (i == a) R.drawable.b_yes else R.drawable.b_no); o.setContentDescription(R.id.opt, "${opts.getString(i)}, ${if (i == a) "right" else "wrong"}") } else o.setOnClickPendingIntent(R.id.opt, Boards.tap(c, "answer", i)); v.addView(R.id.opts, o)
-        }
+        // Once it's answered, only the right one and the picked one stay, which leaves room to say why.
+        val shown = (0 until opts.length()).filter { pick < 0 || it == a || it == pick }
+        fun option(i: Int, layout: Int): RemoteViews { val o = views(c, layout); o.setTextViewText(R.id.opt, opts.getString(i)); if (pick >= 0) { o.setInt(R.id.opt, "setBackgroundResource", if (i == a) R.drawable.b_yes else R.drawable.b_no); o.setContentDescription(R.id.opt, "${opts.getString(i)}, ${if (i == a) "right" else "wrong"}") } else o.setOnClickPendingIntent(R.id.opt, Boards.tap(c, "answer", i)); return o }
+        // Short answers sit two to a row, so the question always has room.
+        val short = w >= 240 && shown.size % 2 == 0 && shown.all { opts.getString(it).length <= if (w >= 300) 17 else 12 }
+        if (short) for (two in shown.chunked(2)) { val row = views(c, R.layout.pair); row.removeAllViews(R.id.pair); two.forEach { row.addView(R.id.pair, option(it, R.layout.half)) }; v.addView(R.id.opts, row) } else for (i in shown) v.addView(R.id.opts, option(i, R.layout.opt))
         if (pick >= 0) { val o = views(c, R.layout.next); o.setOnClickPendingIntent(R.id.go, Boards.tap(c, "next")); v.addView(R.id.opts, o) }
         return v
     }

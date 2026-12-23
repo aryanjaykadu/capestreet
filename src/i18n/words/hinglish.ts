@@ -470,5 +470,6 @@ export default {
  "Vibration patterns, from a tick to a slam": "Vibration, halki tick se zordar slam tak",
  "Next": "Aage",
  "Right.": "Sahi.",
- "Which moved the most today?": "Aaj sabse zyada kaun hila?"
+ "Which moved the most today?": "Aaj sabse zyada kaun hila?",
+ "Happy cash": "Happy cash"
 } as Record<string, string>;

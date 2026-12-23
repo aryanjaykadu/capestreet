@@ -9,7 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "icons": "node scripts/icons/make.mjs",
+    "icons": "node scripts/icons/make.mjs && node scripts/icons/cash.mjs",
     "words": "node scripts/words.mjs",
     "ios": "npm run build && node scripts/ios.mjs",
     "android": "node scripts/android.mjs"
