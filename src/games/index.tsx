@@ -5,9 +5,14 @@ import type { GameProps } from "./kit";
 
 export interface GameDef { id: GameId; name: string; line: string; learn: string; track: string; hue: Hue; View: FC<GameProps>; }
 const from = <K extends string>(load: () => Promise<Record<K, FC<GameProps>>>, k: K) => lazy(() => load().then((m) => ({ default: m[k] })));
-const market = () => import("./market"), options = () => import("./options"), data = () => import("./data"), money = () => import("./money"), macro = () => import("./macro"), action = () => import("./action"), nerve = () => import("./nerve"), craft = () => import("./craft");
+const market = () => import("./market"), options = () => import("./options"), data = () => import("./data"), money = () => import("./money"), macro = () => import("./macro"), action = () => import("./action"), nerve = () => import("./nerve"), craft = () => import("./craft"), runner = () => import("./Runner"), snake = () => import("./Snake"), chef = () => import("./Chef"), typer = () => import("./Typer"), tug = () => import("./Tug");
 
 export const GAMES: GameDef[] = [
+  { id: "typer", name: "Alpha typer", line: "Type a trading idea out of the sky", learn: "Writing real trading signals", track: "alphas", hue: "rose", View: from(typer, "Typer") },
+  { id: "chef", name: "Portfolio kitchen", line: "Hungry customers, ten scoops, no time", learn: "Mixing shares, bonds, gold and cash", track: "risk", hue: "coral", View: from(chef, "Chef") },
+  { id: "snake", name: "Compound snake", line: "Your tail earns interest on itself", learn: "Compounding, fees and when to bank", track: "money", hue: "moss", View: from(snake, "Snake") },
+  { id: "runner", name: "Bull run", line: "Three lanes, angry bears, quick answers", learn: "Market words and quick sums, at a sprint", track: "stocks", hue: "sky", View: from(runner, "Runner") },
+  { id: "tug", name: "Tug of war", line: "Right answers pull. Wrong ones slip.", learn: "A bit of everything, in quick easy questions", track: "economy", hue: "violet", View: from(tug, "Tug") },
   { id: "flight", name: "Cape run", line: "Fly through the right answer", learn: "Quick money sums, without a calculator", track: "india", hue: "ember", View: from(action, "Flight") },
   { id: "bubble", name: "Ride the bubble", line: "Hold on, but not too long", learn: "Bubbles, greed and selling rules", track: "mindset", hue: "plum", View: from(nerve, "Bubble") },
   { id: "slice", name: "Slice", line: "Cut the extras in mid-air", learn: "Needs, wants and a budget that works", track: "money", hue: "pink", View: from(action, "Slicer") },

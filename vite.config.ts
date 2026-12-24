@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { Readable } from "node:stream";
+import site from "./vercel.json" with { type: "json" };
 
 /** Runs the Vercel functions in /api inside the Vite dev server, so `npm run dev` is the whole app. */
 function apiDev(): Plugin {
@@ -48,5 +49,5 @@ function ownRuntime(): Plugin {
 
 export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ["STRIPE_"]));
-  return { plugins: [react({ jsxImportSource: "@i18n" }), ownRuntime(), apiDev()], resolve: { alias: { "@i18n": `${import.meta.dirname.replace(/\\/g, "/")}/src/i18n` } }, server: { port: 5173 }, worker: { format: "es" } };
+  return { plugins: [react({ jsxImportSource: "@i18n" }), ownRuntime(), apiDev()], resolve: { alias: { "@i18n": `${import.meta.dirname.replace(/\\/g, "/")}/src/i18n` } }, server: { port: 5173 }, /* `npm run preview` sends the same security headers as the live site. */ preview: { headers: Object.fromEntries(site.headers[0].headers.map((h) => [h.key, h.value])) }, /* The colour engine ships files Node can't load by itself, so tests let Vite read it. */ test: { testTimeout: 30_000, server: { deps: { inline: ["@material/material-color-utilities"] } } }, worker: { format: "es" } };
 });

@@ -1,3 +1,4 @@
+import { kept } from "../lib/kept";
 import { useEffect, useMemo } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -97,7 +98,7 @@ export const useTrade = create<TradeState>()(persist((set, get) => {
     warn: (sym, at, up) => set((s) => ({ alerts: [{ id: id(), sym, at, up }, ...s.alerts].slice(0, 30) })),
     unwarn: (x) => set((s) => ({ alerts: s.alerts.filter((a) => a.id !== x) })),
   };
-}, { name: "capestreet-trade", onRehydrateStorage: () => (s) => { for (const l of Object.values(s?.known ?? {})) FOUND.set(l.s, l); } }));
+}, { name: "capestreet-trade", merge: kept, onRehydrateStorage: () => (s) => { for (const l of Object.values(s?.known ?? {})) FOUND.set(l.s, l); } }));
 
 /** Runs resting orders, regular buys, alerts and margin checks against prices that just arrived. */
 export function run(symbols: string[], f: Pick<FeedState, "quotes" | "perUsd">, now = Date.now()) {

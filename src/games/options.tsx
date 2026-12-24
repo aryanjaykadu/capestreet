@@ -4,13 +4,14 @@ import { Btn, Segments, pop } from "../components/ui";
 import { Slider } from "../m3/Slider";
 import { isCalm, play } from "../lib/juice";
 import { After, Board, Dock, Grip, Hud, cash, path, scale, staged, tall, useDrag, useLoop, type GameProps, type Rounds } from "./kit";
+import { cool, hit } from "./heat";
 import { CALL, PRICES, PUT, SHAPES, binom, cdf, clamp, expect, gauss, matches, mean, payoff, type Leg, type LegKind } from "./logic";
 
 /* ---- Payoff builder: stack option legs until your line covers the dotted one ---- */
 const LEGS: { id: LegKind; name: string }[] = [{ id: "buy call", name: "Buy call" }, { id: "sell call", name: "Sell call" }, { id: "buy put", name: "Buy put" }, { id: "sell put", name: "Sell put" }];
 export const Payoff = staged(PayoffRound, 2, 4);
 function PayoffRound({ r, lv, tag, brief, g }: GameProps & { g: Rounds }) {
-  const H = useMemo(() => tall(500, brief, 220, 400), []), goal = useMemo(() => { const reach = Math.max(4, lv + 2 + g.i), fits = SHAPES.filter((s) => s.lv <= reach), mine = fits.filter((s) => s.tags.includes(tag)), pool = g.i === 0 && mine.length ? mine : fits.slice(-6); return r.of(pool); }, []);
+  const H = useMemo(() => tall(500, brief, 220, 400), []), goal = useMemo(() => { const reach = lv < 3 && g.i < 2 ? 1 : Math.max(4, lv + 2 + g.i), fits = SHAPES.filter((s) => s.lv <= reach), mine = fits.filter((s) => s.tags.includes(tag)), pool = g.i === 0 && mine.length ? mine : fits.slice(-6); return r.of(pool); }, []);
   const [legs, setLegs] = useState<Leg[]>([]), [k, setK] = useState("100"), [moves, setMoves] = useState(0), won = matches(legs, goal.legs) && legs.length > 0;
   const X = scale(70, 130, 14, 346), Y = scale(-22, 22, H - 18, 14), target = path(PRICES.map((s) => [X(s), Y(clamp(payoff(goal.legs, s), -22, 22))])), mine = PRICES.map((s) => [X(s), Y(clamp(payoff(legs, s), -22, 22))] as [number, number]);
   useEffect(() => { if (won && !g.last) { play("pow"); const t = setTimeout(() => g.mark(clamp(1 - Math.max(0, moves - goal.legs.length) * 0.08, 0.6, 1), `${goal.name}. ${goal.note}`), 500); return () => clearTimeout(t); } }, [won]);
@@ -38,11 +39,11 @@ function PayoffRound({ r, lv, tag, brief, g }: GameProps & { g: Rounds }) {
 
 /* ---- Delta tightrope: keep a book of sold calls level while the price moves ---- */
 export function Tightrope({ r, lv, brief, onEnd }: GameProps) {
-  const H = useMemo(() => tall(430, brief, 250), []), more = H - 250, secs = brief ? 18 : 30, [on, setOn] = useState(false), [hedge, setHedge] = useState(500), sim = useRef({ s: 100, v: 0, t: 0, ok: 0, trail: [100] as number[] }), [, draw] = useState(0);
+  const H = useMemo(() => tall(430, brief, 250), []), more = H - 250, secs = brief ? 18 : 30, [on, setOn] = useState(false), [hedge, setHedge] = useState(500), sim = useRef({ s: 100, v: 0, t: 0, ok: 0, trail: [100] as number[], sec: 0 }), [, draw] = useState(0);
   const st = sim.current, left = Math.max(0.02, 1 - st.t / secs), vol = 0.1 + lv * 0.002, delta = cdf(Math.log(st.s / 100) / (vol * Math.sqrt(left)) + (vol * Math.sqrt(left)) / 2), need = Math.round(delta * 1000), net = hedge - need, tilt = clamp(net / 420, -1, 1) * 24, safe = Math.abs(net) < 110, over = st.t >= secs;
   useLoop((dt) => {
     const x = sim.current; if (x.t >= secs) return;
-    x.v += (gauss(r) * 13 - x.v * 0.9 - (x.s - 100) * 0.35) * dt * (1.7 + lv * 0.03); x.s = clamp(x.s + x.v * dt * 2.1, 80, 120); x.t += dt; if (safe) x.ok += dt;
+    x.v += (gauss(r) * 13 - x.v * 0.9 - (x.s - 100) * 0.35) * dt * (1.7 + lv * 0.03); x.s = clamp(x.s + x.v * dt * 2.1, 80, 120); x.t += dt; if (safe) x.ok += dt; const sec = Math.floor(x.t); if (sec > x.sec) { x.sec = sec; if (safe) hit(0.5); else cool(); }
     if (x.trail.length < x.t * 6) x.trail.push(x.s); draw((n) => n + 1); if (x.t >= secs) play("time");
   }, on && !over);
   const X = scale(0, secs * 6, 8, 352), Y = scale(84, 116, 104 + more, 10), share = st.ok / secs;

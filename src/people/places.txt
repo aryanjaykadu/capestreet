@@ -1,0 +1,243 @@
+IN 91 10 Asia/Calcutta Asia/Kolkata
+US 1 10 America/Adak America/Anchorage America/Boise America/Chicago America/Denver America/Detroit America/Indiana/Knox America/Indiana/Marengo America/Indiana/Petersburg America/Indiana/Tell_City America/Indiana/Vevay America/Indiana/Vincennes America/Indiana/Winamac America/Indianapolis America/Juneau America/Kentucky/Monticello America/Los_Angeles America/Louisville America/Menominee America/Metlakatla America/New_York America/Nome America/North_Dakota/Beulah America/North_Dakota/Center America/North_Dakota/New_Salem America/Phoenix America/Sitka America/Yakutat Pacific/Honolulu America/Indiana/Indianapolis America/Kentucky/Louisville
+CA 1 10 America/Blanc-Sablon America/Cambridge_Bay America/Coral_Harbour America/Creston America/Dawson America/Dawson_Creek America/Edmonton America/Fort_Nelson America/Glace_Bay America/Goose_Bay America/Halifax America/Inuvik America/Iqaluit America/Moncton America/Rankin_Inlet America/Regina America/Resolute America/St_Johns America/Swift_Current America/Toronto America/Vancouver America/Whitehorse America/Winnipeg America/Atikokan
+GB 44 10 Europe/London
+AU 61 9 Antarctica/Macquarie Australia/Adelaide Australia/Brisbane Australia/Broken_Hill Australia/Darwin Australia/Eucla Australia/Hobart Australia/Lindeman Australia/Lord_Howe Australia/Melbourne Australia/Perth Australia/Sydney
+AD 376 6-9 Europe/Andorra
+AE 971 9 Asia/Dubai
+AF 93 9 Asia/Kabul
+AG 1 10 America/Antigua
+AI 1 10 America/Anguilla
+AL 355 8-9 Europe/Tirane
+AM 374 8 Asia/Yerevan
+AO 244 9 Africa/Luanda
+AR 54 10-11 America/Argentina/La_Rioja America/Argentina/Rio_Gallegos America/Argentina/Salta America/Argentina/San_Juan America/Argentina/San_Luis America/Argentina/Tucuman America/Argentina/Ushuaia America/Buenos_Aires America/Catamarca America/Cordoba America/Jujuy America/Mendoza America/Argentina/Buenos_Aires America/Argentina/Catamarca America/Argentina/Cordoba America/Argentina/Jujuy America/Argentina/Mendoza
+AS 1 10 Pacific/Pago_Pago
+AT 43 7-13 Europe/Vienna
+AW 297 7 America/Aruba
+AZ 994 9 Asia/Baku
+BA 387 8-9 Europe/Sarajevo
+BB 1 10 America/Barbados
+BD 880 10 Asia/Dhaka
+BE 32 9 Europe/Brussels
+BF 226 8 Africa/Ouagadougou
+BG 359 8-9 Europe/Sofia
+BH 973 8 Asia/Bahrain
+BI 257 8 Africa/Bujumbura
+BJ 229 8-10 Africa/Porto-Novo
+GP 590 9 America/Guadeloupe
+BL 590 9 America/St_Barthelemy
+BM 1 10 Atlantic/Bermuda
+BN 673 7 Asia/Brunei
+BO 591 8 America/La_Paz
+CW 599 7-8 America/Curacao
+BQ 599 7 America/Kralendijk
+BR 55 10-11 America/Araguaina America/Bahia America/Belem America/Boa_Vista America/Campo_Grande America/Cuiaba America/Eirunepe America/Fortaleza America/Maceio America/Manaus America/Noronha America/Porto_Velho America/Recife America/Rio_Branco America/Santarem America/Sao_Paulo
+BS 1 10 America/Nassau
+BT 975 8 Asia/Thimphu
+BW 267 8 Africa/Gaborone
+BY 375 9 Europe/Minsk
+BZ 501 7 America/Belize
+CC 61 9 Indian/Cocos
+CD 243 9 Africa/Kinshasa Africa/Lubumbashi
+CF 236 8 Africa/Bangui
+CG 242 9 Africa/Brazzaville
+CH 41 9 Europe/Zurich
+CI 225 10 Africa/Abidjan
+CK 682 5 Pacific/Rarotonga
+CL 56 9 America/Coyhaique America/Punta_Arenas America/Santiago Pacific/Easter
+CM 237 9 Africa/Douala
+CN 86 11 Asia/Shanghai Asia/Urumqi Asia/Beijing
+CO 57 10 America/Bogota
+CR 506 8 America/Costa_Rica
+CU 53 8 America/Havana
+CV 238 7 Atlantic/Cape_Verde
+CX 61 9 Indian/Christmas
+CY 357 8 Asia/Famagusta Asia/Nicosia
+CZ 420 9 Europe/Prague
+DE 49 7-13 Europe/Berlin Europe/Busingen
+DJ 253 8 Africa/Djibouti
+DK 45 8 Europe/Copenhagen
+DM 1 10 America/Dominica
+DO 1 10 America/Santo_Domingo
+DZ 213 9 Africa/Algiers
+EC 593 9 America/Guayaquil Pacific/Galapagos
+EE 372 7-8 Europe/Tallinn
+EG 20 10 Africa/Cairo
+MA 212 9 Africa/Casablanca
+EH 212 9 Africa/El_Aaiun
+ER 291 7 Africa/Asmera Africa/Asmara
+ES 34 9 Africa/Ceuta Atlantic/Canary Europe/Madrid
+ET 251 9 Africa/Addis_Ababa
+FI 358 5-12 Europe/Helsinki
+FJ 679 7 Pacific/Fiji
+FK 500 5 Atlantic/Stanley
+FM 691 7 Pacific/Kosrae Pacific/Ponape Pacific/Truk Pacific/Pohnpei Pacific/Chuuk
+FO 298 6 Atlantic/Faeroe Atlantic/Faroe
+FR 33 9 Europe/Paris
+GA 241 7-8 Africa/Libreville
+GD 1 10 America/Grenada
+GE 995 9 Asia/Tbilisi
+GF 594 9 America/Cayenne
+GG 44 10 Europe/Guernsey
+GH 233 9 Africa/Accra
+GI 350 8 Europe/Gibraltar
+GL 299 6 America/Danmarkshavn America/Godthab America/Scoresbysund America/Thule America/Nuuk
+GM 220 7 Africa/Banjul
+GN 224 9 Africa/Conakry
+GQ 240 9 Africa/Malabo
+GR 30 10 Europe/Athens
+GT 502 8 America/Guatemala
+GU 1 10 Pacific/Guam
+GW 245 9 Africa/Bissau
+GY 592 7 America/Guyana
+HK 852 8 Asia/Hong_Kong
+HN 504 8 America/Tegucigalpa
+HR 385 8-9 Europe/Zagreb
+HT 509 8 America/Port-au-Prince
+HU 36 9 Europe/Budapest
+ID 62 8-12 Asia/Jakarta Asia/Jayapura Asia/Makassar Asia/Pontianak
+IE 353 9 Europe/Dublin
+IL 972 9 Asia/Jerusalem
+IM 44 10 Europe/Isle_of_Man
+IO 246 7 Indian/Chagos
+IQ 964 10 Asia/Baghdad
+IR 98 10 Asia/Tehran
+IS 354 7-9 Atlantic/Reykjavik
+IT 39 9-11 Europe/Rome
+JE 44 10 Europe/Jersey
+JM 1 10 America/Jamaica
+JO 962 9 Asia/Amman
+JP 81 10 Asia/Tokyo
+KE 254 9 Africa/Nairobi
+KG 996 9 Asia/Bishkek
+KH 855 8-9 Asia/Phnom_Penh
+KI 686 8 Pacific/Enderbury Pacific/Kiritimati Pacific/Tarawa
+KM 269 7 Indian/Comoro
+KN 1 10 America/St_Kitts
+KP 850 8-10 Asia/Pyongyang
+KR 82 8-10 Asia/Seoul
+KW 965 8 Asia/Kuwait
+KY 1 10 America/Cayman
+RU 7 10 Asia/Anadyr Asia/Barnaul Asia/Chita Asia/Irkutsk Asia/Kamchatka Asia/Khandyga Asia/Krasnoyarsk Asia/Magadan Asia/Novokuznetsk Asia/Novosibirsk Asia/Omsk Asia/Sakhalin Asia/Srednekolymsk Asia/Tomsk Asia/Ust-Nera Asia/Vladivostok Asia/Yakutsk Asia/Yekaterinburg Europe/Astrakhan Europe/Kaliningrad Europe/Kirov Europe/Moscow Europe/Samara Europe/Saratov Europe/Ulyanovsk Europe/Volgograd
+KZ 7 10 Asia/Almaty Asia/Aqtau Asia/Aqtobe Asia/Atyrau Asia/Oral Asia/Qostanay Asia/Qyzylorda
+LA 856 8-10 Asia/Vientiane
+LB 961 7-8 Asia/Beirut
+LC 1 10 America/St_Lucia
+LI 423 7-9 Europe/Vaduz
+LK 94 9 Asia/Colombo
+LR 231 7-9 Africa/Monrovia
+LS 266 8 Africa/Maseru
+LT 370 8 Europe/Vilnius
+LU 352 6-11 Europe/Luxembourg
+LV 371 8 Europe/Riga
+LY 218 9 Africa/Tripoli
+MC 377 8-9 Europe/Monaco
+MD 373 8 Europe/Chisinau
+ME 382 8-9 Europe/Podgorica
+MF 590 9 America/Marigot
+MG 261 9 Indian/Antananarivo
+MH 692 7 Pacific/Kwajalein Pacific/Majuro
+MK 389 8 Europe/Skopje
+ML 223 8 Africa/Bamako
+MM 95 7-10 Asia/Rangoon Asia/Yangon
+MN 976 8 Asia/Hovd Asia/Ulaanbaatar
+MO 853 8 Asia/Macau
+MP 1 10 Pacific/Saipan
+MQ 596 9 America/Martinique
+MR 222 8 Africa/Nouakchott
+MS 1 10 America/Montserrat
+MT 356 8 Europe/Malta
+MU 230 8 Indian/Mauritius
+MV 960 7 Indian/Maldives
+MW 265 9 Africa/Blantyre
+MX 52 10 America/Bahia_Banderas America/Cancun America/Chihuahua America/Ciudad_Juarez America/Hermosillo America/Matamoros America/Mazatlan America/Merida America/Mexico_City America/Monterrey America/Ojinaga America/Tijuana
+MY 60 9-10 Asia/Kuala_Lumpur Asia/Kuching
+MZ 258 9 Africa/Maputo
+NA 264 8-9 Africa/Windhoek
+NC 687 6 Pacific/Noumea
+NE 227 8 Africa/Niamey
+NF 672 5-6 Pacific/Norfolk
+NG 234 10 Africa/Lagos
+NI 505 8 America/Managua
+NL 31 9 Europe/Amsterdam
+NO 47 8 Europe/Oslo
+NP 977 10 Asia/Katmandu Asia/Kathmandu
+NR 674 7 Pacific/Nauru
+NU 683 4-7 Pacific/Niue
+NZ 64 8-10 Pacific/Auckland Pacific/Chatham
+OM 968 8 Asia/Muscat
+PA 507 8 America/Panama
+PE 51 9 America/Lima
+PF 689 8 Pacific/Gambier Pacific/Marquesas Pacific/Tahiti
+PG 675 8 Pacific/Bougainville Pacific/Port_Moresby
+PH 63 10 Asia/Manila
+PK 92 10 Asia/Karachi
+PL 48 9 Europe/Warsaw
+PM 508 6-9 America/Miquelon
+PR 1 10 America/Puerto_Rico
+PS 970 9 Asia/Gaza Asia/Hebron
+PT 351 9 Atlantic/Azores Atlantic/Madeira Europe/Lisbon
+PW 680 7 Pacific/Palau
+PY 595 9 America/Asuncion
+QA 974 8 Asia/Qatar
+RE 262 9 Indian/Reunion
+RO 40 9 Europe/Bucharest
+RS 381 8-10 Europe/Belgrade
+RW 250 9 Africa/Kigali
+SA 966 9 Asia/Riyadh
+SB 677 7 Pacific/Guadalcanal
+SC 248 7 Indian/Mahe
+SD 249 9 Africa/Khartoum
+SE 46 7-9 Europe/Stockholm
+SG 65 8 Asia/Singapore
+SH 290 5 Atlantic/St_Helena
+SI 386 8 Europe/Ljubljana
+SJ 47 8 Arctic/Longyearbyen
+SK 421 9 Europe/Bratislava
+SL 232 8 Africa/Freetown
+SM 378 6-10 Europe/San_Marino
+SN 221 9 Africa/Dakar
+SO 252 7-9 Africa/Mogadishu
+SR 597 7 America/Paramaribo
+SS 211 9 Africa/Juba
+ST 239 7 Africa/Sao_Tome
+SV 503 8 America/El_Salvador
+SX 1 10 America/Lower_Princes
+SY 963 9 Asia/Damascus
+SZ 268 8 Africa/Mbabane
+TC 1 10 America/Grand_Turk
+TD 235 8 Africa/Ndjamena
+TG 228 8 Africa/Lome
+TH 66 9 Asia/Bangkok
+TJ 992 9 Asia/Dushanbe
+TK 690 4-7 Pacific/Fakaofo
+TL 670 8 Asia/Dili
+TM 993 8 Asia/Ashgabat
+TN 216 8 Africa/Tunis
+TO 676 5-7 Pacific/Tongatapu
+TR 90 10 Europe/Istanbul
+TT 1 10 America/Port_of_Spain
+TV 688 5-7 Pacific/Funafuti
+TW 886 9 Asia/Taipei
+TZ 255 9 Africa/Dar_es_Salaam
+UA 380 9 Europe/Kiev Europe/Simferopol Europe/Kyiv
+UG 256 9 Africa/Kampala
+UY 598 8 America/Montevideo
+UZ 998 9 Asia/Samarkand Asia/Tashkent
+VA 39 9-11 Europe/Vatican
+VC 1 10 America/St_Vincent
+VE 58 10 America/Caracas
+VG 1 10 America/Tortola
+VI 1 10 America/St_Thomas
+VN 84 9 Asia/Saigon Asia/Ho_Chi_Minh
+VU 678 7 Pacific/Efate
+WF 681 6 Pacific/Wallis
+WS 685 5-7 Pacific/Apia
+XK 383 8
+YE 967 9 Asia/Aden
+YT 262 9 Indian/Mayotte
+ZA 27 9 Africa/Johannesburg
+ZM 260 9 Africa/Lusaka
+ZW 263 9 Africa/Harare
+AX 358 5-12 Europe/Mariehamn

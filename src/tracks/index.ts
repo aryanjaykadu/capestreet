@@ -14,15 +14,20 @@ import { charts } from "./charts";
 import { accounts } from "./accounts";
 import { startups } from "./startups";
 import { mindset } from "./mindset";
+import { trading } from "./trading";
+import { alphas } from "./alphas";
+import { life } from "./life";
+import { earn } from "./earn";
 import { handsFor } from "./hands";
+import { effort } from "./effort";
 
 export interface Skill { id: string; name: string; line: string; levels: number; real?: string; }
 export interface Track { id: string; name: string; line: string; hue: Hue; icon: string; skills: Skill[]; }
 export interface Level { id: string; title: string; ex: Exercise[]; }
 
 export const LEVELS_PER_SKILL = 20;
-const DEFS: TrackDef[] = [money, india, stocks, charts, options, accounts, quant, economy, risk, crypto, startups, mindset];
-const SKILLS = new Map<string, SkillDef>(DEFS.flatMap((t) => t.skills.map((s) => [s.id, s] as const)));
+const DEFS: TrackDef[] = [money, india, stocks, charts, trading, options, accounts, quant, alphas, economy, risk, crypto, startups, mindset, life, earn].filter((t) => t.skills.length);
+export const SKILLS = new Map<string, SkillDef>(DEFS.flatMap((t) => t.skills.map((s) => [s.id, s] as const)));
 
 export const TRACKS: Track[] = DEFS.map(({ skills, ...t }) => ({ ...t, skills: skills.map(({ id, name, line, real }) => ({ id, name, line, real, levels: LEVELS_PER_SKILL })) }));
 export const LEVEL_COUNT = TRACKS.reduce((n, t) => n + t.skills.reduce((k, s) => k + s.levels, 0), 0);
@@ -55,6 +60,19 @@ const glossary = (terms: SkillDef["terms"]): Gen[] => {
   ];
 };
 
+/** The same kind of question with other numbers. Worked examples and hints use these. */
+const KIN = new WeakMap<Exercise, () => Exercise[]>();
+export const kinOf = (e: Exercise): Exercise[] => KIN.get(e)?.() ?? [];
+/** A trimmed copy of a question is still the same kind of question. */
+export const alike = <T extends Exercise>(from: Exercise, to: T): T => { const f = KIN.get(from); if (f) KIN.set(to, f); return to; };
+
+const PLAIN = new Map<string, Gen[]>();
+/** A topic's sums from plainest to trickiest, judged by what they really ask of you. */
+function plainest(s: SkillDef): Gen[] {
+  let g = PLAIN.get(s.id); if (g) return g; const r = rng(`${s.id}:plain`), cost = (f: Gen) => { let n = 0; for (let i = 0; i < 6; i++) n += effort(f(r, 1)); return n; };
+  PLAIN.set(s.id, g = s.gens.map((f) => [cost(f), f] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1])); return g;
+}
+
 /** Builds one level. The same seed always gives the same questions. */
 export function buildLevel(skillId: string, level: number, seed = 0): Level {
   const s = SKILLS.get(skillId);
@@ -71,12 +89,14 @@ export function buildLevel(skillId: string, level: number, seed = 0): Level {
     for (let round = 0; out.length < n && round < 12; round++) for (const g of near(gs)) {
       if (out.length >= n) break;
       const e = g(r, lv), k = promptKey(e);
-      if (!used.has(k)) { used.add(k); out.push(e); }
+      if (used.has(k)) continue;
+      used.add(k); out.push(e);
+      KIN.set(e, () => { const all: Exercise[] = [], had = new Set([k]); for (let i = 1; i <= 30; i++) { const x = g(rng(`${skillId}:${lv}:${seed}:again${i}`), lv), p = promptKey(x); if (x.t === e.t && !had.has(p)) { had.add(p); all.push(x); } } return all; });
     }
     return out;
   };
   const myths: Gen[] = s.myths.map(([card, legit, why]) => () => ({ t: "swipe", card, l: "Myth", r: "Legit", a: legit ? "r" : "l", why }));
-  const soft = take(r.mix([...myths, ...glossary(s.terms), ...s.facts]), concepts), hard = take(s.gens, total - soft.length);
+  const soft = take(r.mix([...myths, ...glossary(s.terms), ...s.facts]), concepts), hard = take(lv <= 3 ? plainest(s).slice(0, lv + 1) : s.gens, total - soft.length);
   // Alternate ideas and arithmetic so no level feels like a worksheet.
   while (soft.length || hard.length) { if (soft.length) ex.push(soft.shift()!); if (hard.length) ex.push(hard.shift()!); }
   ex.push(...handsFor(skillId, lv));

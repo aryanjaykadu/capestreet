@@ -13,7 +13,7 @@ async function stripe(path: string, form?: Record<string, string>) {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: form ? "POST" : "GET",
     headers: { authorization: `Bearer ${key}`, ...(form ? { "content-type": "application/x-www-form-urlencoded" } : {}) },
-    body: form && new URLSearchParams(form),
+    body: form && new URLSearchParams(form), signal: AbortSignal.timeout(12_000),
   });
   const data = await res.json();
   if (!res.ok) { console.error("stripe", res.status, data?.error?.message); throw new HttpError(502, "Stripe couldn't open that checkout. Nothing was charged."); }
@@ -44,7 +44,9 @@ export async function GET(req: Request) {
     const id = new URL(req.url).searchParams.get("session_id") ?? "";
     if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) throw new HttpError(400, "That isn't a checkout session.");
     const s = await stripe(`checkout/sessions/${id}`);
-    const item = ITEMS[s.metadata?.item];
+    const bought = String(s.metadata?.item), item = Object.hasOwn(ITEMS, bought) ? ITEMS[bought] : undefined;
+    // People come back here seconds after paying. An old link is someone passing a receipt around.
+    if (s.payment_status === "paid" && !(typeof s.created === "number" && Date.now() / 1000 - s.created < 2 * 86_400)) throw new HttpError(410, "That payment link has run out. Nothing new was charged.", "old");
     return json({ paid: s.payment_status === "paid" && !!item, kind: item?.kind ?? "", cheddar: item?.cheddar ?? 0, cape: item?.cape });
   } catch (e) { return fail(e); }
 }

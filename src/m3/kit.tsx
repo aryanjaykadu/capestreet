@@ -35,18 +35,6 @@ export function Menu({ open, onClose, items, onPick, label, up, vibrant }: { ope
     </motion.div>)}</AnimatePresence>;
 }
 
-/** One button for the usual thing, and an arrow for the other ways to do it. */
-export function SplitButton({ children, onClick, items, onPick, label, tone = "filled" }: { children: ReactNode; onClick: () => void; items: Choice[]; onPick: (id: string) => void; label: string; tone?: "filled" | "tonal" | "hue" }) {
-  const [open, set] = useState(false), kind = tone === "hue" ? "btn-filled btn-hue" : `btn-${tone}`;
-  return (
-    <span className="split-btn m-split">
-      <button className={`btn btn-md ${kind} ripple focus-ring-outer`} onClick={() => { play("tap"); onClick(); }}>{children}</button>
-      <button className={`btn btn-md ${kind} ripple focus-ring-outer ${open ? "split-btn-selected" : ""}`} aria-haspopup="menu" aria-expanded={open} aria-label={label} onPointerDown={(e) => e.stopPropagation()} onClick={() => { play("tap"); set(!open); }}><svg viewBox="0 0 24 24" width="24" height="24" className="m-caret" aria-hidden="true"><path d="m6 9.500 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-      <Menu open={open} onClose={() => set(false)} items={items} onPick={onPick} label={label} up />
-    </span>
-  );
-}
-
 /** Google's FAB menu: the button turns into a close button while the actions spring up above it, one after another. */
 export function FabMenu({ icon, label, items, onPick }: { icon: ReactNode; label: string; items: Choice[]; onPick: (id: string) => void }) {
   const [open, set] = useState(false), box = useRef<HTMLDivElement>(null), slim = innerWidth < 600, [small, setSmall] = useState(slim), [high, setHigh] = useState(slim && scrollY < 200);

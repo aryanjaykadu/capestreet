@@ -4,14 +4,14 @@ export type Paper = "terms" | "privacy";
 const TEXT: Record<Paper, { title: string; parts: [string, string][] }> = {
   privacy: { title: "Privacy notes", parts: [
     ["What stays with you", "Your name, hero, progress, trades and chats are saved on this device. We don't have a copy unless you sign in with an account that syncs."],
-    ["If you sign in to sync", "Your email address and a copy of your progress are stored so another device can load them. Deleting your account deletes both."],
+    ["If you sign in to save online", "We store your email address or phone number and a copy of your progress, so another device can load it. If you use Google, Apple or another company, they also send us the name and picture on that account. Codes are sent through a messaging company. Delete my online data, in Settings, removes all of it from our database."],
     ["Children", "We ask for an age band, not a birthday. Under 13, everything stays on the device, no ads are loaded and nobody can message the player. A grown-up can set a daily time limit and decide whether voice input is on."],
     ["Voice", "Pip's voice comes from your device. When you talk to Pip, your browser turns speech into text. In Chrome and Edge that happens on Google's or Microsoft's servers. We never record or keep audio."],
     ["Photos", "A photo you use for your hero is read on this device and never uploaded."],
     ["AI", "Every AI model runs on this device. What you type to Pip or the coach isn't sent anywhere."],
     ["Prices", "Market prices come through our server, which sees which symbols you look at and not who you are."],
     ["Friends", "Chats and duels go straight between browsers. A friend you accept can see your network address."],
-    ["Ads", "Ads are only shown when you choose to watch one. Ours collect nothing. If we show ads from Google, Google handles them under its own policy and may use cookies."],
+    ["Ads", "Some ads only play when you choose to watch one. Companies can also pay for a few spaces, always marked Ad. We count how often an ad is shown, not who saw it. If we show ads from Google, Google handles them under its own policy and may use cookies."],
     ["Deleting", "Settings, then Profile, then Delete profile removes everything about you from this device."],
   ] },
   terms: { title: "Terms", parts: [

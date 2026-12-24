@@ -1,4 +1,6 @@
 import { useGame, dayKey, MAX_HEARTS, HEART_MS, heartsNow } from "../store";
+import { shell } from "../lib/haptics";
+import { googleMay } from "./zones";
 
 /** What watching one ad pays. */
 export type Reward = "hearts" | "cheddar" | "orders" | "boost";
@@ -25,24 +27,33 @@ export { HEART_MS };
 
 /* ---- Google's rewarded ads for web games (AdSense for Games, Ad Placement API) ----
    Set VITE_ADSENSE_CLIENT to your publisher id (ca-pub-…) and real ads take over from ours. Nothing from Google loads until someone taps Watch. */
-const CLIENT = import.meta.env?.VITE_ADSENSE_CLIENT as string | undefined;
-export const hasNetwork = () => !!CLIENT;
+const CLIENT = import.meta.env?.VITE_ADSENSE_CLIENT as string | undefined, SLOT = import.meta.env?.VITE_ADSENSE_SLOT as string | undefined;
+/** Google doesn't allow these ads inside an app's own web view, so the phone apps only play ours. */
+export const hasNetwork = () => !!CLIENT && !shell();
+/** Whether a small display ad may fill an empty space. It needs its own setting, and stays off where Google wants a consent tool first. */
+export const hasDisplay = (country: string) => hasNetwork() && !!SLOT && googleMay(country) && navigator.onLine;
+export const DISPLAY = { client: CLIENT, slot: SLOT };
 type AdBreak = (o: Record<string, unknown>) => void;
-interface AdWindow { adsbygoogle?: unknown[]; adBreak?: AdBreak; adConfig?: AdBreak; }
-let loading: Promise<boolean> | null = null;
-function load(): Promise<boolean> {
-  return (loading ??= new Promise((ok) => {
-    const w = window as unknown as AdWindow, s = document.createElement("script"); w.adsbygoogle ??= [];
+interface AdWindow { adsbygoogle?: unknown[] & { requestNonPersonalizedAds?: number }; adBreak?: AdBreak; adConfig?: AdBreak; }
+const win = () => window as unknown as AdWindow;
+let tag: Promise<boolean> | null = null, loading: Promise<boolean> | null = null;
+/** Google's script. It's told to use non-personalised ads before it can ask for any. */
+function loadTag(): Promise<boolean> {
+  return (tag ??= new Promise((ok) => {
+    const w = win(), s = document.createElement("script"); w.adsbygoogle ??= []; w.adsbygoogle.requestNonPersonalizedAds = 1;
     w.adBreak = w.adConfig = (o) => { w.adsbygoogle!.push(o); };
     s.async = true; s.crossOrigin = "anonymous"; s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}`; if (import.meta.env.DEV) s.dataset.adbreakTest = "on";
-    s.onload = () => { w.adConfig!({ preloadAdBreaks: "on", sound: "on" }); ok(true); }; s.onerror = () => { loading = null; ok(false); }; document.head.append(s);
+    s.onload = () => ok(true); s.onerror = () => { tag = null; ok(false); }; document.head.append(s);
   }));
 }
+const load = () => (loading ??= loadTag().then((ok) => { if (ok) win().adConfig!({ preloadAdBreaks: "on", sound: "on" }); else loading = null; return ok; }));
+/** Fills the display space that's on the page now. */
+export async function fillDisplay(): Promise<boolean> { if (!(await loadTag())) return false; try { win().adsbygoogle!.push({}); return true; } catch { return false; } }
 /** Shows one ad from Google. "none" means it had nothing to show, so ours plays. */
 export async function networkAd(): Promise<"watched" | "skipped" | "none"> {
-  if (!CLIENT || !navigator.onLine || !(await load())) return "none";
+  if (!hasNetwork() || !navigator.onLine || !(await load())) return "none";
   return new Promise((done) => {
     let out: "watched" | "skipped" | "none" = "none"; const late = setTimeout(() => done(out), 6000);
-    (window as unknown as AdWindow).adBreak!({ type: "reward", name: "refill", beforeReward: (show: () => void) => { clearTimeout(late); show(); }, adDismissed: () => { out = "skipped"; }, adViewed: () => { out = "watched"; }, adBreakDone: () => { clearTimeout(late); done(out); } });
+    win().adBreak!({ type: "reward", name: "refill", beforeReward: (show: () => void) => { clearTimeout(late); show(); }, adDismissed: () => { out = "skipped"; }, adViewed: () => { out = "watched"; }, adBreakDone: () => { clearTimeout(late); done(out); } });
   });
 }

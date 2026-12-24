@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Slider } from "../m3/Slider";
 import { AnimatePresence, motion, useMotionValue, useTransform } from "motion/react";
 import { CURVES, type Candle, type Exercise } from "../data/course";
@@ -56,9 +56,13 @@ export function givenText(ex: Exercise, v: Answer): string {
 }
 export const promptOf = (ex: Exercise) => ex.t === "teach" ? ex.title : ex.t === "swipe" ? ex.card : ex.t === "match" ? "Match the pairs." : ex.q;
 
-export function ExerciseView(p: { ex: Exercise; value: Answer; set: (v: Answer, submit?: boolean) => void; locked: boolean; ok: boolean | null }) {
+/** How many steps a card has. Picture stories, new words and worked examples open up one tap at a time. */
+export const stepsOf = (ex: Exercise) => (ex.t !== "teach" || !ex.prime ? 1 : ex.prime.k === "show" ? ex.prime.steps.length : ex.prime.k === "words" ? ex.prime.words.length : ex.prime.lines.length + 1);
+
+/** `out` holds answers already ruled out, by a wrong try or by a hint. */
+export function ExerciseView(p: { ex: Exercise; value: Answer; set: (v: Answer, submit?: boolean) => void; locked: boolean; ok: boolean | null; out?: number[] }) {
   switch (p.ex.t) {
-    case "pick": return <Pick {...p} ex={p.ex} />;
+    case "pick": return <Pick {...p} ex={p.ex} out={p.out ?? NONE} />;
     case "swipe": return <Swipe {...p} ex={p.ex} />;
     case "slide": return <Slide {...p} ex={p.ex} />;
     case "match": return <Match {...p} ex={p.ex} />;
@@ -72,17 +76,18 @@ export function ExerciseView(p: { ex: Exercise; value: Answer; set: (v: Answer, 
   }
 }
 
-function Pick({ ex, value, set, locked, ok }: V<"pick">) {
+const NONE: number[] = [];
+function Pick({ ex, value, set, locked, ok, out }: V<"pick"> & { out: number[] }) {
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { const i = Number(e.key) - 1; if (!locked && i >= 0 && i < ex.opts.length) { play("tick"); set(i); } };
+    const k = (e: KeyboardEvent) => { const i = Number(e.key) - 1; if (!locked && i >= 0 && i < ex.opts.length && !out.includes(i)) { play("tick"); set(i); } };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
-  }, [locked, ex]);
+  }, [locked, ex, out]);
   return (
     <div className="ex-stack" role="radiogroup" aria-label={ex.q}>
       {ex.opts.map((o, i) => {
         const state = locked && ok !== null ? (value === i ? (ok ? "right" : "wrong") : "") : value === i ? "on" : "";
         return (
-          <motion.button key={o} role="radio" aria-checked={value === i} className={`opt ${state}`} disabled={locked}
+          <motion.button key={o} role="radio" aria-checked={value === i} className={`opt ${state} ${out.includes(i) ? "out" : ""}`} disabled={locked || out.includes(i)}
             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ ...pop, delay: i * 0.045 }}
             onClick={() => { play("tick"); buzz(5); set(i); }}>
             <kbd>{i + 1}</kbd><span>{o}</span>
@@ -185,6 +190,8 @@ function Match({ ex, set, locked }: V<"match">) {
 }
 
 function Build({ ex, value, set, locked, ok }: V<"build">) {
+  /** Tiles fly within their own card only. When a card is asked again straight away, shared ids would leave the screen empty. */
+  const own = useId();
   const used = Array.isArray(value) ? value : [];
   const bag = ex.tiles.filter((t) => !used.includes(t));
   return (
@@ -192,12 +199,12 @@ function Build({ ex, value, set, locked, ok }: V<"build">) {
       <div className={`build-line ${ok === null ? "" : ok ? "right" : "wrong"}`}>
         <b>{ex.lead}</b>
         <AnimatePresence mode="popLayout">
-          {used.map((t) => <motion.button layoutId={`t-${t}`} key={t} className="tile on" disabled={locked} transition={pop} onClick={() => { play("tick"); set(used.filter((u) => u !== t)); }}>{t}</motion.button>)}
+          {used.map((t) => <motion.button layoutId={`${own}${t}`} key={t} className="tile on" disabled={locked} transition={pop} onClick={() => { play("tick"); set(used.filter((u) => u !== t)); }}>{t}</motion.button>)}
         </AnimatePresence>
         {!used.length && <span className="build-hint">Tap the tiles below</span>}
       </div>
       <div className="build-bag">
-        {bag.map((t) => <motion.button layoutId={`t-${t}`} key={t} className="tile" disabled={locked} transition={pop} onClick={() => { play("tick"); buzz(5); set([...used, t]); }}>{t}</motion.button>)}
+        {bag.map((t) => <motion.button layoutId={`${own}${t}`} key={t} className="tile" disabled={locked} transition={pop} onClick={() => { play("tick"); buzz(5); set([...used, t]); }}>{t}</motion.button>)}
       </div>
     </div>
   );

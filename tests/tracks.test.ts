@@ -50,10 +50,10 @@ function check(e: Exercise, at: string) {
 }
 
 describe("the tracks", () => {
-  it("cover twelve subjects and well over a thousand levels", () => {
-    expect(TRACKS.map((t) => t.id)).toEqual(["money", "india", "stocks", "charts", "options", "accounts", "quant", "economy", "risk", "crypto", "startups", "mindset"]);
+  it("cover sixteen subjects and well over two thousand levels", () => {
+    expect(TRACKS.map((t) => t.id)).toEqual(["money", "india", "stocks", "charts", "trading", "options", "accounts", "quant", "alphas", "economy", "risk", "crypto", "startups", "mindset", "life", "earn"]);
     expect(LEVEL_COUNT).toBe(levels.length);
-    expect(LEVEL_COUNT).toBeGreaterThan(1000);
+    expect(LEVEL_COUNT).toBeGreaterThan(2000);
     expect(TEMPLATE_COUNT).toBeGreaterThan(600);
     expect(new Set(skills.map((s) => s.id)).size).toBe(skills.length);
     for (const t of TRACKS) for (const s of t.skills) expect(s.id.startsWith(`${t.id}.`)).toBe(true);

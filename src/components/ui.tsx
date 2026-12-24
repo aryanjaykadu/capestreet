@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import Dialog from "@mui/material/Dialog";
-import SwipeableDrawer from "@mui/material/SwipeableDrawer";
-import useMediaQuery from "@mui/material/useMediaQuery";
 import { animate } from "motion/react";
 import type { Hue } from "../data/course";
 import { buzz, isCalm, play } from "../lib/juice";
-import { Cheddar, Close } from "./Icons";
+import { Cheddar } from "./Icons";
 
 /** Material's "fast spatial" spring: quick, with a little overshoot. */
 export const pop = { type: "spring", stiffness: 800, damping: 36, mass: 1 } as const;
@@ -38,19 +35,7 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 }
 
 /** A bottom sheet on phones, a dialog on larger screens. */
-export function Sheet({ open, onClose, children, title, wide }: { open: boolean; onClose: () => void; children: ReactNode; title?: string; wide?: boolean }) {
-  const desk = useMediaQuery("(min-width: 760px)");
-  const body = (
-    <div className="sheet">
-      {!desk && <span className="grabber" aria-hidden="true" />}
-      {title && <header className="sheet-head"><h2>{title}</h2><IconBtn label="Close" onClick={onClose}><Close size={20} /></IconBtn></header>}
-      {children}
-    </div>
-  );
-  return desk
-    ? <Dialog open={open} onClose={onClose} fullWidth maxWidth={wide ? "sm" : "xs"} aria-label={title}>{body}</Dialog>
-    : <SwipeableDrawer anchor="bottom" open={open} onClose={onClose} onOpen={() => {}} disableSwipeToOpen ModalProps={{ keepMounted: false }} aria-label={title}>{body}</SwipeableDrawer>;
-}
+export { Sheet } from "./Sheet";
 
 export function Count({ to, pre = "", post = "", from = 0, time = 0.9, digits = 0, locale = "en-US" }: { to: number; pre?: string; post?: string; from?: number; time?: number; digits?: number; locale?: string }) {
   const ref = useRef<HTMLSpanElement>(null);

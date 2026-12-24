@@ -3,6 +3,8 @@ import { AreaSeries, CandlestickSeries, ColorType, CrosshairMode, HistogramSerie
 import { getHistory, isCrypto, type PriceBar, type Quote, type Range } from "./feed";
 import { money } from "./format";
 import { buzz, play } from "../lib/juice";
+import { useShelf } from "./shelf";
+import { useDesk } from "./parts";
 
 export const RANGES: { id: Range; label: string }[] = [{ id: "1d", label: "1D" }, { id: "5d", label: "5D" }, { id: "1mo", label: "1M" }, { id: "6mo", label: "6M" }, { id: "1y", label: "1Y" }, { id: "5y", label: "5Y" }];
 const COIN_STEP: Record<Range, number> = { "1d": 900, "5d": 3600, "1mo": 21600, "6mo": 86400, "1y": 86400, "5y": 604800 };
@@ -23,7 +25,10 @@ export function Chart({ quote, symbol, lines }: { quote?: Quote; symbol: string;
   const el = useRef<HTMLDivElement>(null), chart = useRef<IChartApi>(null), candles = useRef<ISeriesApi<"Candlestick">>(null), vol = useRef<ISeriesApi<"Histogram">>(null), area = useRef<ISeriesApi<"Area">>(null);
   const [look, setLook] = useState<"line" | "candles">(() => (localStorage.getItem("capestreet-chart") === "candles" ? "candles" : "line"));
   const bars = useRef<PriceBar[]>([]), drawn = useRef<[ISeriesApi<"Area"> | ISeriesApi<"Candlestick">, IPriceLine][]>([]);
-  const [range, setRange] = useState<Range>("1d");
+  // Longer ranges are shared with the company list and Quick analysis. Opened from the list, the chart starts on the period chosen there.
+  const period = useShelf((s) => s.period), [today, setToday] = useState(() => useDesk.getState().room !== "names"), was = useRef(period), range: Range = today ? "1d" : period;
+  useEffect(() => { if (was.current !== period) { was.current = period; setToday(false); } }, [period]);
+  const setRange = (r: Range) => { setToday(r === "1d"); if (r !== "1d") useShelf.setState({ period: r }); };
   const [state, setState] = useState<"loading" | "ready" | "empty">("loading");
   const [hover, setHover] = useState<PriceBar | null>(null);
   const [skin, setSkin] = useState(0);

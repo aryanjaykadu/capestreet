@@ -1,0 +1,43 @@
+Picture stories for Trading for real. The format is explained at the top of ../easy.txt.
+
+# trading.session
+> A market is busy in the morning, sleepy at midday and busy again before it shuts. | bar Morning 9, Midday 3, Last hour 10
+> Before it opens, orders go into one pot. One first price comes out. | swap Pot of orders -> One first price
+> Some shares may only move so far in one day. That's a daily limit. | bar Yesterday ₹100, Highest today ₹110
+? When do the most shares change hands? = Near the start and the end | In the middle of the day :: People act on the night's news first, and finish their orders before the market shuts.
+? A ₹100 share has a 10% daily limit. What's the highest it can go today? = ₹110 | ₹200 | ₹101 :: 10% of ₹100 is ₹10, and ₹100 + ₹10 = ₹110.
+
+# trading.entries
+> Before you climb a tree, you plan how to get down. | list Way up, Way down
+> You buy at $50. You'll give up at $45 and cash in at $60. | bar Give up $45, Buy $50, Cash in $60
+> You can also sell in parts, a few now and a few later. | split 10 shares: Sell now 5, Sell later 5
+? You buy at $50 and plan to give up at $45. How much can each share lose, if all goes to plan? = $5 | $50 | $45 :: $50 − $45 = $5.
+? You sell half your shares at a profit. What about the other half? = It can still rise or fall | It can't lose any more :: Only the half you sold is finished.
+
+# trading.futures
+> You promise today to buy something next month, at a price you fix now. | swap Agree today -> Settle next month
+> You put down a small deposit, but you win or lose on the whole thing. | split ₹100: Your deposit 10, The rest 90
+> In India, about 88 in 100 people who traded futures and options lost money. | dots 100 88
+? You put down ₹10 for something worth ₹100. Its price falls by ₹10. What's left of your deposit? = Nothing | ₹90 | ₹9 :: The ₹10 loss comes straight out of your ₹10 deposit.
+? How do most people who trade futures and options end up? = They lose money | They make money :: India's regulator found that close to nine in ten lost in 2025-26.
+
+# trading.news
+> Everyone expects your friend to score 90. They score 90. Nobody is surprised. | scale Expected 90 = Got 90
+> Company news is the same. The price jumps when people didn't see it coming. | bar Expected 90, Got 60
+> News often comes at night, so the price can jump by morning. | bar Last night $100, This morning $88
+? A company makes good money, exactly as everyone expected. What does the price probably do? = Not much | It doubles :: People had already paid for that news.
+? Good news comes out, but people hoped for even better. What can the price do? = Fall | Only rise :: Good, but less than hoped, is still a letdown.
+
+# trading.journal
+> A runner writes down every run. That's how they see what works. | list Date, Distance, How it felt
+> Do the same with trades. Write why you bought and how it ended. | list Why, How much, What happened
+> Then count. Here, 6 trades out of 10 made money. | dots 10 6
+? 6 of your 10 trades made money. Are you ahead? = You can't tell yet | Yes, for sure :: Six wins of $1 don't cover four losses of $5. You need the sizes too.
+? When should you write down your reason? = Before you trade | A month later :: Later on, your memory changes the story.
+
+# trading.system
+> A good recipe makes the same cake, whoever is cooking. | swap Same recipe -> Same cake
+> A trading system is a recipe for when to buy, when to sell and how much. | list When to buy, When to sell, How much
+> Try it many times before you believe it. Three good tries could be luck. | dots 3 3
+? What makes a rule a good one? = Anyone can follow it the same way | Only you understand it :: A recipe that needs guessing isn't finished.
+? A rule worked 3 times out of 3. Is it good? = Too soon to say | Yes, it's perfect :: Three coin flips can all land heads.

@@ -1,3 +1,4 @@
+import { kept } from "../lib/kept";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { dayKey, isPlus, useGame } from "../store";
@@ -7,7 +8,7 @@ import { confetti, play } from "../lib/juice";
 export const FREE_RUNS = 3;
 export type SimId = "alpha" | "python" | "founder" | "options" | "monte" | "backtest" | "kelly" | "maker" | "portfolio" | "arena";
 interface LabState { paid: Partial<Record<SimId, string>>; runs: { day: string; n: number }; best: { maker?: number; arena?: number; kelly?: number }; }
-export const useLab = create<LabState>()(persist((): LabState => ({ paid: {}, runs: { day: "", n: 0 }, best: {} }), { name: "capestreet-lab" }));
+export const useLab = create<LabState>()(persist((): LabState => ({ paid: {}, runs: { day: "", n: 0 }, best: {} }), { name: "capestreet-lab", merge: kept }));
 
 /** One payout per simulator per day. Returns true when it paid. */
 export function claim(id: SimId, xp = 20, cheddar = 12) {

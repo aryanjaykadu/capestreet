@@ -18,6 +18,8 @@ import {
 import { nameOf, omit, useSquad, type Duel } from "./store";
 
 const APP = "cape-street-squad-v1";
+/** Named here so a library update can't move friends to different relays. vercel.json has to allow each one. */
+const RELAYS = ["wss://relay.dwadziesciajeden.pl", "wss://nostr-01.yakihonne.com", "wss://relay.snort.social", "wss://nostrelay.circum.space", "wss://relay.ditto.pub"];
 type Link = { room: Room; act: MessageAction; peers: Set<string> };
 let lib: typeof import("trystero") | null = null;
 let starting: Promise<void> | null = null;
@@ -33,7 +35,7 @@ export function myProfile(): Profile {
 
 /** Joins a room and hands over only messages that pass validation, at a sane rate. */
 function connect(id: string, password: string | undefined, on: { join?: (peer: string) => void; leave?: (peer: string) => void; wire: (w: Wire, peer: string, uid: string) => void }): Link {
-  const room = lib!.joinRoom({ appId: APP, ...(password ? { password } : {}) }, id);
+  const room = lib!.joinRoom({ appId: APP, relayConfig: { urls: RELAYS }, ...(password ? { password } : {}) }, id);
   const act = room.makeAction("m");
   const link: Link = { room, act, peers: new Set() };
   const rate = new Map<string, number[]>();

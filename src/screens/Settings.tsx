@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { create } from "zustand";
@@ -6,7 +6,8 @@ import { sweep } from "../components/Fly";
 import { Slider } from "../m3/Slider";
 import { Item, List } from "../m3/kit";
 import { useGame, type PaletteId } from "../store";
-import { PALETTES, lookOf, roles } from "../theme";
+import { SignInPanel } from "../people/SignIn";
+import { PALETTES, loadMix, lookOf, rolesFor } from "../theme";
 import { play, setJuice, startMusic, stopMusic } from "../lib/juice";
 import { canBuzz, feel, inAndroid } from "../lib/haptics";
 import { KITS, type Kit, type Sound as SoundName } from "../lib/foley/kits";
@@ -53,22 +54,23 @@ function Home({ go }: { go: (p: Page) => void }) {
 }
 
 function Account() {
-  const who = useMe(), nav = useNav(), [editing, setEditing] = useState(false), [sure, setSure] = useState(false), [can, setCan] = useState<boolean | null>(null), [busy, setBusy] = useState(false), s = session();
+  const who = useMe(), nav = useNav(), [editing, setEditing] = useState(false), [sure, setSure] = useState(false), [can, setCan] = useState<boolean | null>(null), s = session();
   if (can === null) void canLock().then(setCan);
   if (!who) return null;
   const out = async () => { if (s) { await push().catch(() => false); await leaveCloud(); } if (!signOut()) nav.open({ toast: "This device is out of room, so nothing was changed." }); };
   return <>
     <List><Item icon={<Gear size={22} />} label="Edit profile" line={<span translate="no">@{who.handle}</span>} end={Go} onClick={() => setEditing(true)} />
-      {(can || who.key) && <Item icon={<Lock size={20} />} label="Lock this profile" line="Ask for this device's face, fingerprint or PIN" end={<Toggle label="Lock this profile" checked={!!who.key} onChange={(v) => { if (!v) edit({ key: undefined }); else void lock().then((ok) => { if (!ok) nav.open({ toast: "The lock wasn't set up." }); }); }} />} />}
-      {s && <Item icon={<Shield size={22} />} label="Save to the cloud now" line={s.email} onClick={() => { setBusy(true); void push().then((ok) => nav.open({ toast: ok ? "Saved. Sign in anywhere to carry on." : "Couldn't save just now." })).catch(() => nav.open({ toast: "Couldn't save just now." })).finally(() => setBusy(false)); }} end={busy ? <small>Saving</small> : undefined} />}</List>
+      {(can || who.key) && <Item icon={<Lock size={20} />} label="Lock this profile" line="Ask for this device's face, fingerprint or PIN" end={<Toggle label="Lock this profile" checked={!!who.key} onChange={(v) => { if (!v) edit({ key: undefined }); else void lock().then((ok) => { if (!ok) nav.open({ toast: "The lock wasn't set up." }); }); }} />} />}</List>
+    <SignInPanel />
     <List><Item icon={<People size={22} />} label="Switch profile" line="Everyone keeps their own progress" onClick={() => void out()} /><Item icon={<Case size={22} />} label="Sign out" line="Your progress stays here for when you're back" onClick={() => void out()} /></List>
-    {sure ? <section className="lang-deep"><h3>Delete this profile?</h3><p>Every level, coin, trade and chat goes with it{s ? ", here and in the cloud" : ""}. It can't be undone.</p><div className="two"><Btn full tone="bad" onClick={() => void wipe().catch(() => {}).then(() => removePerson(who.id))}>Delete it</Btn><Btn full tone="white" onClick={() => setSure(false)}>Keep it</Btn></div></section> : <List><Item bad label="Delete profile" line="Removes everything about you from this device" onClick={() => setSure(true)} /></List>}
+    {sure ? <section className="lang-deep"><h3>Delete this profile?</h3><p>Every level, coin, trade and chat goes with it{s ? ", here and in the cloud" : ""}. It can't be undone.</p><div className="two"><Btn full tone="bad" onClick={() => void wipe().then(() => removePerson(who.id)).catch((e) => nav.open({ toast: (e as Error).message }))}>Delete it</Btn><Btn full tone="white" onClick={() => setSure(false)}>Keep it</Btn></div></section> : <List><Item bad label="Delete profile" line="Removes everything about you from this device" onClick={() => setSure(true)} /></List>}
     <EditProfile open={editing} onClose={() => setEditing(false)} /></>;
 }
 
 function Look() {
-  const g = useGame(), s = g.settings;
-  return <><section><div className="palettes">{([...Object.keys(PALETTES), "own"] as PaletteId[]).map((id) => { const p = lookOf(id, s.own), c = roles(p, false); return <button key={id} className={s.palette === id ? "on" : ""} aria-pressed={s.palette === id} onClick={() => { play("pop"); sweep(() => flushSync(() => g.tune({ palette: id }))); }}><span className="dye"><i style={{ background: c.primary }} /><i style={{ background: c.primaryContainer }} /><i style={{ background: c.tertiaryContainer }} /></span>{p.name}</button>; })}</div>
+  const g = useGame(), s = g.settings, [, ready] = useState(false);
+  useEffect(() => { void loadMix().then(() => ready(true)); }, []);
+  return <><section><div className="palettes">{([...Object.keys(PALETTES), "own"] as PaletteId[]).map((id) => { const p = lookOf(id, s.own), c = rolesFor(id, s.own, false); return <button key={id} className={s.palette === id ? "on" : ""} aria-pressed={s.palette === id} onClick={() => { play("pop"); sweep(() => flushSync(() => g.tune({ palette: id }))); }}><span className="dye"><i style={{ background: c.primary }} /><i style={{ background: c.primaryContainer }} /><i style={{ background: c.tertiaryContainer }} /></span>{p.name}</button>; })}</div>
     {s.palette === "own" && <div className="hue-pick"><Slider size="m" aria-label="Your colour" value={s.own} min={0} max={359} bubble={false} onChange={(_, own) => g.tune({ own })} /><p className="muted">Drag to mix your own. Google's colour engine works out every shade from this one hue, and keeps the text readable.</p></div>}
     <Segments id="mode" value={s.mode} onChange={(mode) => sweep(() => flushSync(() => g.tune({ mode })))} options={[{ id: "light", label: "Light" }, { id: "dark", label: "Dark" }, { id: "auto", label: "Auto" }]} /></section>
     <h3>Style</h3><Segments value={s.skin} onChange={(skin) => sweep(() => flushSync(() => g.tune({ skin })))} options={[{ id: "auto", label: "Auto" }, { id: "material", label: "Material" }, { id: "glass", label: "Glass" }]} /><p className="muted">Auto uses Google's Material on Android and computers, and glass on iPhone and iPad.</p>

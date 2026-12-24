@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { STOPS, UNITS, questionsOf, stopsFor, type Stop, type Unit } from "../data/course";
 import { heartsNow, isPlus, nextStop, useGame } from "../store";
+import { isGentle } from "../tracks/gentle";
 import { useNav } from "../nav";
 import { confetti, play } from "../lib/juice";
 import { Pip, Skyline } from "../components/Pip";
@@ -68,7 +69,7 @@ export function Tower() {
 
 function begin(run: Parameters<ReturnType<typeof useNav.getState>["start"]>[0]) {
   const g = useGame.getState(), nav = useNav.getState();
-  if (!isPlus(g) && heartsNow(g).hearts <= 0) { play("heart"); nav.open({ hearts: true }); } else nav.start(run);
+  if (!isPlus(g) && !(run.mode === "lesson" && isGentle(run.id)) && heartsNow(g).hearts <= 0) { play("heart"); nav.open({ hearts: true }); } else nav.start(run);
 }
 const jump = (unit: number) => { play("growl"); begin({ mode: "boss", id: `${UNITS[unit - 1].id}boss`, skip: true }); };
 

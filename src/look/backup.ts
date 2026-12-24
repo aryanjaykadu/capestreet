@@ -2,7 +2,7 @@ import { levelOf } from "../data/items";
 import { dayKey, fresh } from "../store";
 
 /** A backup is one JSON file. Friends and chats are left out because they hold the private code other people use to reach you. */
-const KEYS = ["capestreet-v1", "capestreet-hero", "capestreet-trade", "capestreet-lab", "capestreet-play"] as const;
+const KEYS = ["capestreet-v1", "capestreet-hero", "capestreet-trade", "capestreet-lab", "capestreet-play", "capestreet-alpha", "capestreet-code", "capestreet-founder", "capestreet-day"] as const;
 type Key = (typeof KEYS)[number];
 type Saved = Partial<Record<Key, { state: Record<string, unknown>; version?: number }>>;
 export interface Backup { app: "cape-street"; made: number; saved: Saved; }
@@ -28,7 +28,7 @@ export function unpack(text: string): { backup: Backup; about: About } | null {
   for (const k of KEYS) {
     const s = raw.saved[k];
     if (!plain(s) || !plain(s.state) || !sound(s.state)) continue;
-    const state = k === "capestreet-v1" ? Object.fromEntries(Object.entries(s.state).filter(([f, v]) => f in base && kind(v) === kind(base[f]))) : s.state;
+    const state = k === "capestreet-v1" ? Object.fromEntries(Object.entries(s.state).filter(([f, v]) => Object.hasOwn(base, f) && kind(v) === kind(base[f]))) : s.state;
     saved[k] = { state, version: typeof s.version === "number" ? s.version : 0 };
   }
   const main = saved["capestreet-v1"]?.state as Partial<ReturnType<typeof fresh>> | undefined;

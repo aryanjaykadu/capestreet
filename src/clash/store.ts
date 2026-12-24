@@ -1,3 +1,4 @@
+import { kept } from "../lib/kept";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { HeroLook } from "../hero/types";
@@ -10,7 +11,7 @@ const A = ["Swift", "Bold", "Lucky", "Quiet", "Sharp", "Brave", "Cosmic", "Turbo
 /** Strangers see a made-up name and never the one on your profile. */
 export const madeUp = (r = Math.random) => `${A[Math.floor(r() * A.length)]} ${B[Math.floor(r() * B.length)]} ${10 + Math.floor(r() * 90)}`;
 const fresh = (): ClashState => ({ points: START, peak: START, games: 0, wins: 0, run: 0, bestRun: 0, season: seasonOf(), name: madeUp(), past: [], live: null, told: false });
-export const useClash = create<ClashState>()(persist(fresh, { name: "capestreet-clash" }));
+export const useClash = create<ClashState>()(persist(fresh, { name: "capestreet-clash", merge: kept }));
 
 /** Turns the page to a new season when the month has changed, and pays for the last one. */
 export function turnSeason(now = Date.now()): { prize: number; rank: string } | null {

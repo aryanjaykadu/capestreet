@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { Suspense, lazy, useMemo, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { STOPS } from "../data/course";
 
@@ -7,10 +7,9 @@ import { nextStop, useGame } from "../store";
 import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";
 import { Bar, Btn, glide, hueVars, pop } from "../components/ui";
-import { Back, Bolt, Book, Brain, Bulb, Case, Check, Joystick, Mic, Next, Search, Star, Target } from "../components/Icons";
+import { Back, Bolt, Book, Brain, Bulb, Check, Joystick, Mic, Next, Search, Star, Target } from "../components/Icons";
 import { FabMenu } from "../m3/kit";
 import { Glyph, SHAPE } from "./Glyph";
-import { Finder } from "./Finder";
 import { startLevel } from "./start";
 import { dueCount } from "../mind/review";
 import { Cast, type Who } from "../components/Cast";
@@ -19,8 +18,13 @@ import { Street, type Lot } from "../street/Street";
 import { Painted } from "../anime/Painted";
 import { Tower } from "./Tower";
 import { BellCard } from "../bell/BellCard";
+import { Day } from "../day/Day";
+import { useCardsToday } from "../feed/store";
+import { SponsorSlot } from "../ads/Sponsor";
 import { PathCards, PathPage } from "../paths/Paths";
 
+const FeedCard = lazy(() => import("../feed/FeedCard").then((m) => ({ default: m.FeedCard })));
+const Finder = lazy(() => import("./Finder").then((m) => ({ default: m.Finder })));
 type View = { at: "hub" } | { at: "tower" } | { at: "track"; id: string } | { at: "path"; id: string };
 let kept: View = { at: "hub" };
 
@@ -47,7 +51,7 @@ const QUICK = [
 ];
 
 function Hub({ go }: { go: (v: View) => void }) {
-  const g = useGame(), nav = useNav(), [find, setFind] = useState(false);
+  const g = useGame(), nav = useNav(), [find, setFind] = useState(false), cards = useCardsToday();
   const last = Object.keys(g.done).reverse().map(parseLevelId).find(Boolean);
   const skill = last?.skillId ?? TRACKS[0].skills[0].id, track = trackOf(skill)!;
   const lots = useMemo((): Lot[] => TRACKS.map((t) => {
@@ -56,22 +60,19 @@ function Hub({ go }: { go: (v: View) => void }) {
     const s = [...t.skills].sort((a, b) => +(b.id === mine) - +(a.id === mine)).find((x) => nextIn(x.id, x.levels, g.done) !== null) ?? t.skills[0], level = nextIn(s.id, s.levels, g.done) ?? 1;
     return { t, done: doneIn(t, g.done), total: totalIn(t), next: `${s.id}:${level}`, level };
   }), [g.done]);
-  const stop = nextStop(g.done, g.chests), due = dueCount(g, Date.now());
+  const stop = nextStop(g.done, g.chests), due = dueCount(g, Date.now()), fresh = Object.keys(g.done).length < 3, now = lots.find((l) => l.t.id === track.id) ?? lots[0];
   return (
     <>
       <Street lots={lots} start={track.id} onPlay={(l) => startLevel(l.next)} onEnter={(id) => go({ at: "track", id })} />
-      <div className="trio">
-        <button className="t1" onClick={() => { play("go"); if (due) nav.start({ mode: "practice" }); else nav.go("mind"); }}><Brain size={28} /><span><b>{due ? `Review ${due}` : "Memory"}</b><small>{due ? (due === 1 ? "skill fading" : "skills fading") : "Nothing fading yet"}</small></span></button>
-        <button className="t2" onClick={() => { play("nav"); nav.go("arcade"); }}><Joystick size={28} /><span><b>Play</b><small>32 games</small></span></button>
-        <button className="t3" onClick={() => { play("nav"); nav.open({ play: "cases" }); nav.go("arcade"); }}><Case size={28} /><span><b>Case files</b><small>Real collapses</small></span></button>
-      </div>
+      <Day next={now.next} cards={cards} onCards={() => nav.open({ feed: true })} />
+      <Suspense fallback={<div style={{ minHeight: 180 }} />}><FeedCard onOpen={() => nav.open({ feed: true })} /></Suspense>
 
-      <BellCard onOpen={() => nav.open({ bell: true })} />
-      <PathCards onOpen={(id) => go({ at: "path", id })} />
-      <Board />
+      {/* Newcomers get the street, today's plan and the courses. The rest joins in once they've found their feet. */}
+      {!fresh && <><BellCard onOpen={() => nav.open({ bell: true })} /><PathCards onOpen={(id) => go({ at: "path", id })} /><Board /></>}
+      <SponsorSlot place="learn" />
 
       <button className="search-bar ripple" onClick={() => { play("open"); setFind(true); }}><Search size={24} /><span>Search lessons, words and games</span></button>
-      <AnimatePresence>{find && <Finder onClose={() => setFind(false)} />}</AnimatePresence>
+      <Suspense fallback={null}><AnimatePresence>{find && <Finder onClose={() => setFind(false)} />}</AnimatePresence></Suspense>
       <FabMenu icon={<Bolt size={26} />} label="Quick play" items={QUICK} onPick={(id) => { if (id === "review") { if (due) nav.start({ mode: "practice" }); else nav.go("mind"); } else if (id === "daily") { nav.go("arcade"); nav.open({ play: "daily" }); } else if (id === "ask") nav.open({ ask: " " }); else if (id === "teach") { nav.go("mind"); nav.open({ teach: true }); } else if (id === "call") nav.open({ calls: true }); else setFind(true); }} />
 
       <section className="page" style={{ padding: 0 }}>
@@ -87,6 +88,7 @@ function Hub({ go }: { go: (v: View) => void }) {
 
       <h2 className="sect">Around the Street</h2>
       <section className="rows">
+        <Stop who="cat" title="Case files" line="Real collapses. Read the evidence, then make the call." onClick={() => { nav.open({ play: "cases" }); nav.go("arcade"); }} />
         <Stop who="vix" title="Role play" line="Bluff your way through a pitch, an interview or an earnings call. Find out what you really know." onClick={() => nav.go("act")} />
         <Stop who="grizz" title="The Tower" line={stop === -1 ? "You reached the top. Fight any boss again." : `The story mode. Climb seven floors and beat Grizz. Stop ${stop + 1} of ${STOPS.length}.`} onClick={() => go({ at: "tower" })} />
         <Stop who="hog" title="The Lab" line="Pull the levers yourself: options, compounding, risk and more, with every number live." onClick={() => nav.go("lab")} />

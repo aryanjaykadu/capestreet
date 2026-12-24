@@ -1,9 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ThemeProvider } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import Snackbar from "@mui/material/Snackbar";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { applyLook, muiTheme } from "./theme";
+import { applyLook } from "./theme";
+import { Toast, useMedia } from "./components/Sheet";
 import { Logo } from "./components/Mark";
 import { Loading } from "./m3/shapes";
 import { Hero } from "./hero/Hero";
@@ -21,7 +19,6 @@ import { Count, Sheet, glide, pop, useNow } from "./components/ui";
 import { MarginCall } from "./components/MarginCall";
 import { SideRail, Quests } from "./components/Rail";
 import { Learn } from "./screens/Learn";
-import { LessonScreen } from "./screens/Lesson";
 import { Safe } from "./components/Safe";
 
 import { Paywall } from "./screens/Paywall";
@@ -34,9 +31,13 @@ import { useSquad } from "./squad/store";
 import { dueCount } from "./mind/review";
 import { Badge } from "./m3/kit";
 import { AdLayer } from "./ads/Ad";
+import { SponsorSlot } from "./ads/Sponsor";
 import { Landing } from "./grown/Grown";
 import { wearSkin } from "./look/shell";
 
+/* The home page comes first. Lessons follow a moment later, so they're ready by the time anyone taps one. */
+const lesson = () => import("./screens/Lesson"), LessonScreen = lazy(() => lesson().then((m) => ({ default: m.LessonScreen })));
+if (typeof window !== "undefined") setTimeout(() => (window.requestIdleCallback ?? setTimeout)(() => void lesson().catch(() => {})), 900);
 const Arcade = lazy(() => import("./games/Arcade").then((m) => ({ default: m.Arcade })));
 const Trade = lazy(() => import("./trade/Trade").then((m) => ({ default: m.Trade })));
 const TradeWatch = lazy(() => import("./trade/Watch").then((m) => ({ default: m.Watch })));
@@ -47,6 +48,7 @@ const Mind = lazy(() => import("./mind/Mind").then((m) => ({ default: m.Mind }))
 const Ask = lazy(() => import("./ask/Ask").then((m) => ({ default: m.Ask })));
 const Teach = lazy(() => import("./mind/Teach").then((m) => ({ default: m.Teach })));
 const Place = lazy(() => import("./mind/Placement").then((m) => ({ default: m.Place })));
+const Feed = lazy(() => import("./feed/Feed").then((m) => ({ default: m.Feed })));
 const Bell = lazy(() => import("./bell/Bell").then((m) => ({ default: m.Bell })));
 const Calls = lazy(() => import("./calls/Calls").then((m) => ({ default: m.Calls })));
 const Act = lazy(() => import("./screens/Act").then((m) => ({ default: m.Act })));
@@ -80,9 +82,8 @@ function Street() {
   const s = useGame((g) => g.settings), who = useMe(), [shut, setShut] = useState(!!who?.key && !opened.has(who.id));
   const onboarded = useGame((g) => g.onboarded), kid = useGame((g) => g.kid);
   const nav = useNav();
-  const system = useMediaQuery("(prefers-color-scheme: dark)");
+  const system = useMedia("(prefers-color-scheme: dark)");
   const dark = s.mode === "dark" || (s.mode === "auto" && system);
-  const theme = useMemo(() => muiTheme(s.palette, dark, s.own), [s.palette, dark, s.own]);
   useMemo(() => { applyLook(s.palette, dark, s.own); wearSkin(s.skin); setJuice(s); }, [s, dark]);
 
   useEffect(() => { void getStatus().then((status) => nav.open({ status })); }, []);
@@ -107,7 +108,7 @@ function Street() {
 
   const Screen = { learn: Learn, arcade: Arcade, mind: Mind, trade: Trade, act: Act, lab: Lab, squad: kid ? Studio : Squad, hero: Studio, shop: Shop, me: Profile }[nav.tab];
   return (
-    <ThemeProvider theme={theme}>
+    <>
       <MotionConfig reducedMotion={s.calm ? "always" : "user"}>
         {who && shut ? <Locked who={who} onOpen={() => { opened.add(who.id); setShut(false); }} /> : !who || !onboarded ? <Welcome /> : (
           <>
@@ -125,8 +126,9 @@ function Street() {
             <nav className="tabbar" aria-label="Main">{(kid ? DOCK.map((t) => (t === "squad" ? "hero" : t)) : DOCK).map((t) => <NavBtn key={t} t={t} dock />)}</nav>
           </>
         )}
-        <AnimatePresence>{nav.run && <LessonScreen key={nav.run.n} run={nav.run} onExit={nav.end} onPaywall={() => nav.open({ paywall: true })} />}</AnimatePresence>
+        <Safe of={String(nav.run?.n)} onFail={(toast) => { nav.end(); nav.open({ toast }); }}><Suspense fallback={null}><AnimatePresence>{nav.run && <LessonScreen key={nav.run.n} run={nav.run} onExit={nav.end} onPaywall={() => nav.open({ paywall: true })} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.teach)} onFail={(toast) => nav.open({ teach: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.teach && onboarded && <Teach key="teach" first={nav.topic} onClose={() => { if (location.hash === "#teach") history.replaceState(null, "", "#mind"); nav.open({ teach: false, topic: "" }); }} />}</AnimatePresence></Suspense></Safe>
+        <Safe of={String(nav.feed)} onFail={(toast) => nav.open({ feed: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.feed && onboarded && <Feed key="feed" between={() => <SponsorSlot place="feed" />} onClose={() => { if (location.hash === "#scroll") history.replaceState(null, "", "#learn"); nav.open({ feed: false }); }} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.bell)} onFail={(toast) => nav.open({ bell: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.bell && onboarded && <Bell key="bell" onClose={() => { if (location.hash === "#bell") history.replaceState(null, "", "#learn"); nav.open({ bell: false }); }} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.calls)} onFail={(toast) => nav.open({ calls: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.calls && onboarded && <Calls key="calls" onClose={() => { if (location.hash === "#call") history.replaceState(null, "", "#learn"); nav.open({ calls: false }); }} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.place)} onFail={(toast) => nav.open({ place: "", toast })}><Suspense fallback={null}><AnimatePresence>{nav.place && onboarded && <Place key="place" trackId={nav.place} onClose={() => nav.open({ place: "" })} />}</AnimatePresence></Suspense></Safe>
@@ -141,9 +143,9 @@ function Street() {
         {onboarded && nav.tab !== "trade" && <Safe onFail={() => {}}><Suspense fallback={null}><TradeWatch /></Suspense></Safe>}
         {onboarded && !kid && <Safe onFail={() => {}}><Suspense fallback={null}><SquadService /></Suspense></Safe>}
         {onboarded && <Landing />}
-        <Snackbar open={!!nav.toast} autoHideDuration={3600} onClose={(_, why) => { if (why !== "clickaway") nav.open({ toast: "" }); }} anchorOrigin={{ vertical: "top", horizontal: "center" }}><div className="toast" role="status">{nav.toast}</div></Snackbar>
+        <Toast text={nav.toast} onDone={() => nav.open({ toast: "" })} />
       </MotionConfig>
-    </ThemeProvider>
+    </>
   );
 }
 

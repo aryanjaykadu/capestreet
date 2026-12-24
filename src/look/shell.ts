@@ -21,7 +21,7 @@ export function joinShell() {
   let was = "";
   const sync = () => {
     const g = useGame.getState(), n = useNav.getState(), lv = levelOf(g.xp), now = Date.now();
-    const v = { ready: g.onboarded, name: useHero.getState().name, level: lv.level, into: lv.into, need: lv.need, streak: streakNow(g), cheddar: g.cheddar, hearts: isPlus(g) ? -1 : heartsNow(g, now).hearts, due: dueCount(g, now), tab: n.tab, busy: !!n.run || n.teach || n.calls || n.bell || !!n.place || (!!n.play && n.play !== "cases"), dark: document.documentElement.style.colorScheme === "dark", settings: { volume: g.settings.volume, music: g.settings.music, haptics: g.settings.haptics, buzz: g.settings.buzz, calm: g.settings.calm, gut: g.settings.gut, goal: g.settings.goal, mode: g.settings.mode, lang: g.settings.lang } };
+    const v = { ready: g.onboarded, name: useHero.getState().name, level: lv.level, into: lv.into, need: lv.need, streak: streakNow(g), cheddar: g.cheddar, hearts: isPlus(g) ? -1 : heartsNow(g, now).hearts, due: dueCount(g, now), tab: n.tab, busy: !!n.run || n.teach || n.calls || n.bell || n.feed || !!n.place || (!!n.play && n.play !== "cases"), dark: document.documentElement.style.colorScheme === "dark", settings: { volume: g.settings.volume, music: g.settings.music, haptics: g.settings.haptics, buzz: g.settings.buzz, calm: g.settings.calm, gut: g.settings.gut, goal: g.settings.goal, mode: g.settings.mode, lang: g.settings.lang } };
     const s = JSON.stringify(v); if (s !== was) { was = s; tell("state", v); }
   };
   useGame.subscribe(sync); useNav.subscribe(sync); useHero.subscribe(sync); setInterval(sync, 5000); sync();

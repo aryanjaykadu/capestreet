@@ -4,6 +4,7 @@ import { Btn, glide } from "../components/ui";
 import { play } from "../lib/juice";
 import { feel } from "../lib/haptics";
 import { After, Board, Dock, Grip, Hud, path, scale, staged, tall, useDrag, useLoop, useRun, type GameProps, type Rounds } from "./kit";
+import { hit, slip } from "./heat";
 import { clamp, near } from "./logic";
 import { brokenBy, hashOf, lineScore, makeSlice, makeSlope, makeStatement, mined, type Block } from "./logic2";
 
@@ -13,12 +14,12 @@ export function Miner({ r, lv, brief, onEnd }: GameProps) {
   const zeros = lv > 9 && !brief ? 2 : 1, total = brief ? 3 : 4, rounds = brief ? 1 : 2, fresh = (prev: string): Block => { const [a, b] = r.mix(NAMES); return { from: a, to: b, amount: r.int(1, 90), prev, nonce: r.int(0, 900) }; };
   const [chain, setChain] = useState<Block[]>(() => [fresh("000000000000")]), [spin, setSpin] = useState(false), [guesses, setGuesses] = useState(0), [edit, setEdit] = useState<{ k: number; was: number } | null>(null), [picked, setPicked] = useState<boolean[]>([]), [shown, setShown] = useState(false), marks = useRef<number[]>([]), acc = useRef(0);
   const last = chain[chain.length - 1], done = mined(hashOf(last), zeros), all = chain.length === total && done;
-  const turn = (n: number) => { let b = last, k = 0; while (k < n && !mined(hashOf(b), zeros)) { b = { ...b, nonce: b.nonce + 1 }; k++; } if (!k) return; setChain([...chain.slice(0, -1), b]); setGuesses((g) => g + k); if (mined(hashOf(b), zeros)) { setSpin(false); play("coin"); feel("win"); } else play("tick"); };
+  const turn = (n: number) => { let b = last, k = 0; while (k < n && !mined(hashOf(b), zeros)) { b = { ...b, nonce: b.nonce + 1 }; k++; } if (!k) return; setChain([...chain.slice(0, -1), b]); setGuesses((g) => g + k); if (mined(hashOf(b), zeros)) { setSpin(false); play("coin"); feel("win"); hit(0.7); } else play("tick"); };
   useLoop((dt) => { acc.current += dt; const every = zeros > 1 ? 0.03 : 0.09; if (acc.current > every) { acc.current = 0; turn(zeros > 1 ? 3 : 1); } }, spin && !done);
   const next = () => { play("whoosh"); if (chain.length < total) setChain([...chain, fresh(hashOf(last))]); else tamper(); };
   const tamper = () => { const k = r.int(0, total - 1); let v = r.int(100, 900); if (v === chain[k].amount) v++; setEdit({ k, was: v }); setPicked(Array(total).fill(false)); setShown(false); play("growl"); };
   const right = edit ? brokenBy(edit.k, total) : [];
-  const check = () => { const ok = right.filter((x, i) => x === picked[i]).length / total; marks.current.push(ok); setShown(true); play(ok === 1 ? "right" : "wrong"); };
+  const check = () => { const ok = right.filter((x, i) => x === picked[i]).length / total; marks.current.push(ok); if (ok > 0.7) hit(ok); else slip(); setShown(true); play(ok === 1 ? "right" : "wrong"); };
   const go = () => { if (marks.current.length < rounds) { tamper(); return; } onEnd(0.25 + 0.75 * (marks.current.reduce((a, b) => a + b, 0) / marks.current.length), `It took ${guesses} guesses to mine ${total} blocks. Change one payment and that block's hash changes, so every later block points at something that no longer exists.`); };
   return (
     <Board>

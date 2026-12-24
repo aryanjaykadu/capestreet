@@ -11,12 +11,11 @@
     "test": "vitest run",
     "icons": "node scripts/icons/make.mjs && node scripts/icons/cash.mjs",
     "words": "node scripts/words.mjs",
+    "looks": "node scripts/looks.mjs",
     "ios": "npm run build && node scripts/ios.mjs",
     "android": "node scripts/android.mjs"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
     "@fontsource-variable/google-sans-flex": "^5.3.5",
     "@fontsource-variable/onest": "^5.3.2",
     "@fontsource/dela-gothic-one": "^5.3.1",
@@ -26,7 +25,6 @@
     "@mediapipe/tasks-vision": "^1.5.0",
     "@micropython/micropython-webassembly-pyscript": "^1.29.0-6",
     "@mlc-ai/web-llm": "^0.2.89",
-    "@mui/material": "^9.6.0",
     "@noble/secp256k1": "^3.3.0",
     "lightweight-charts": "^5.4.0",
     "motion": "^15.0.3",

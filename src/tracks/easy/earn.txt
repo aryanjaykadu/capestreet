@@ -1,0 +1,41 @@
+# earn.payslip
+> Your job pays you ₹20,000 a month. That's your gross pay. | big ₹20,000 gross
+> Some of it comes out first, for savings and tax. | split ₹20,000: Yours 18,000, Savings 1,800, Tax 200
+> What's left reaches your bank. That's your net pay. | bar Gross ₹20,000, Net ₹18,000
+? Your gross pay is ₹20,000 and ₹2,000 comes out. What reaches your bank? = ₹18,000 | ₹20,000 | ₹22,000 :: ₹20,000 − ₹2,000 = ₹18,000.
+? Part of your pay goes into a savings fund in your name. Is it lost? = No, it's kept for later | Yes, it's gone :: You just can't spend it this month.
+
+# earn.offer
+> Two jobs. One offers ₹6,00,000 a year, the other ₹7,00,000. | bar Job A ₹6,00,000, Job B ₹7,00,000
+> But part of job B is a bonus you may never get. | split ₹7,00,000: For sure 5,50,000, Maybe 1,50,000
+> So compare the part you can count on. | scale Job A ₹6,00,000 > Job B ₹5,50,000
+? One job promises ₹50,000 a month. Another says up to ₹60,000. Which amount can you count on? = The promised ₹50,000 | The ₹60,000 :: "Up to" can also mean a lot less.
+? A new city pays you more, but rent doubles. Are you better off? = Only if more is left after the bills | Yes, more pay is always better :: What's left over is what you can save or enjoy.
+
+# earn.raise
+> You fixed something that saves your team ten hours a week. | big 10 hours saved
+> Write it down. Proof beats just saying you work hard. | scale I work hard < I saved 10 hours
+> Then ask. ₹2,000 more a month adds up. | bar 1 year ₹24,000, 5 years ₹1,20,000
+? Which is the best reason to give when you ask for more pay? = Something good you did for the team | Your phone is old :: They're paying for your work, so show them the work.
+? You get ₹1,000 more every month. How much is that in a year? = ₹12,000 | ₹1,000 | ₹1,200 :: ₹1,000 × 12 = ₹12,000.
+
+# earn.free
+> You design a poster for someone and charge ₹2,000. | swap Your poster -> ₹2,000
+> It took 4 hours, plus 4 more for emails and fixes. | split 8 hours: Paid work 4, Unpaid work 4
+> So you really earned ₹250 an hour, not ₹500. | bar Looks like ₹500, Really ₹250
+? You're paid ₹1,000 for a job that took 5 hours in all. How much is that an hour? = ₹200 | ₹1,000 | ₹500 :: ₹1,000 ÷ 5 = ₹200.
+? When should you agree the price with a client? = Before you start | After you finish :: Once the work is done, it's much harder to argue about the price.
+
+# earn.side
+> You bake 10 cupcakes and sell them for ₹50 each. | swap 10 cupcakes -> ₹500
+> Flour, eggs and boxes cost you ₹300. | split ₹500: Costs 300, Yours 200
+> So you made ₹200. Sales aren't the same as profit. | big ₹200 profit
+? You sell ₹800 of drawings and spend ₹200 on paper and ink. What did you make? = ₹600 | ₹800 | ₹1,000 :: ₹800 − ₹200 = ₹600.
+? Each cupcake costs ₹30 to make, and you sell it for ₹25. What happens if you sell more? = You lose more | You make more :: You lose ₹5 on every single one.
+
+# earn.stock
+> Your company says you can buy its shares later at today's price, ₹10. | big Buy at ₹10, later
+> If a share grows to ₹100, you still pay ₹10. | bar Worth ₹100, You pay ₹10
+> If the company fails, that right is worth nothing. | swap Company fails -> Worth ₹0
+? You can buy a share for ₹10, and it's worth ₹60. How much do you gain? = ₹50 | ₹60 | ₹10 :: ₹60 − ₹10 = ₹50.
+? Your company shuts down with nothing left. What are its shares worth? = Nothing | The same as before :: A share is a piece of the company. If nothing is left, neither is your piece.

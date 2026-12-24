@@ -6,11 +6,11 @@ export type Tab = "learn" | "arcade" | "trade" | "act" | "lab" | "squad" | "hero
 export const TABS: Tab[] = ["learn", "arcade", "trade", "mind", "act", "lab", "squad", "hero", "shop", "me"];
 const first = (typeof location === "undefined" ? "" : location.hash.slice(1)) as Tab;
 interface Nav {
-  tab: Tab; from: number; run: (Run & { n: number }) | null; paywall: boolean; hearts: boolean; settings: boolean; quests: boolean; teach: boolean; /** The idea to teach first. */ topic: string; calls: boolean; /** Today's market lesson. */ bell: boolean; /** What to ask Pip first: a question, "mic" to start listening, or "" for closed. */ ask: string; /** Which part of Play to open: a game, a case, or "cases". */ play: string; /** The track being placed. */ place: string; toast: string; status: Status | null; forgeTopic: string;
-  go: (t: Tab) => void; start: (r: Run) => void; end: () => void; open: (p: Partial<Pick<Nav, "paywall" | "hearts" | "settings" | "quests" | "teach" | "topic" | "calls" | "bell" | "ask" | "play" | "place" | "toast" | "status" | "forgeTopic">>) => void;
+  tab: Tab; from: number; run: (Run & { n: number }) | null; paywall: boolean; hearts: boolean; settings: boolean; quests: boolean; teach: boolean; /** The idea to teach first. */ topic: string; calls: boolean; /** Today's market lesson. */ bell: boolean; /** Scroll to learn. */ feed: boolean; /** What to ask Pip first: a question, "mic" to start listening, or "" for closed. */ ask: string; /** Which part of Play to open: a game, a case, or "cases". */ play: string; /** The track being placed. */ place: string; toast: string; status: Status | null; forgeTopic: string;
+  go: (t: Tab) => void; start: (r: Run) => void; end: () => void; open: (p: Partial<Pick<Nav, "paywall" | "hearts" | "settings" | "quests" | "teach" | "topic" | "calls" | "bell" | "feed" | "ask" | "play" | "place" | "toast" | "status" | "forgeTopic">>) => void;
 }
 export const useNav = create<Nav>()((set) => ({
-  tab: TABS.includes(first) ? first : "learn", from: 0, run: null, paywall: false, hearts: false, settings: false, quests: false, teach: false, topic: "", calls: false, bell: false, ask: "", play: "", place: "", toast: "", status: null, forgeTopic: "",
+  tab: TABS.includes(first) ? first : "learn", from: 0, run: null, paywall: false, hearts: false, settings: false, quests: false, teach: false, topic: "", calls: false, bell: false, feed: false, ask: "", play: "", place: "", toast: "", status: null, forgeTopic: "",
   go: (tab) => { if (typeof history !== "undefined") history.replaceState(null, "", `#${tab}`); set((s) => ({ tab, from: Math.sign(TABS.indexOf(tab) - TABS.indexOf(s.tab)) })); },
   start: (r) => set({ run: { ...r, n: Date.now() } }),
   end: () => set({ run: null }),
@@ -23,6 +23,7 @@ export function followHash() {
   if (at === "review") { nav.go("mind"); if (!nav.run) nav.start({ mode: "practice" }); }
   else if (at === "call") { nav.go("learn"); nav.open({ calls: true }); }
   else if (at === "bell") { nav.go("learn"); nav.open({ bell: true }); }
+  else if (at === "scroll") { nav.go("learn"); nav.open({ feed: true }); }
   else if (at === "ask") { nav.go("mind"); nav.open({ ask: " " }); }
   else if (at === "ranked") { nav.go("arcade"); nav.open({ play: "clash" }); }
   else if (at === "teach") { nav.go("mind"); nav.open({ teach: true }); }
@@ -35,7 +36,7 @@ export function followHash() {
 export function goBack(): boolean {
   const shut = [...document.querySelectorAll<HTMLElement>("button[data-back]")].filter((b) => b.offsetParent !== null || getComputedStyle(b).position === "fixed").at(-1);
   if (shut) { shut.click(); return true; }
-  const box = document.querySelector('[role="dialog"], [role="menu"]'); if (box) { box.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); return true; }
+  const box = [...document.querySelectorAll('[role="dialog"], [role="menu"]')].at(-1); if (box) { box.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); return true; }
   const nav = useNav.getState(); if (nav.tab !== "learn") { nav.go("learn"); return true; }
   return false;
 }

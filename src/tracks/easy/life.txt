@@ -1,0 +1,41 @@
+# life.rent
+> To rent a home, you pay the owner some money every month. | bar May ₹10,000, June ₹10,000, July ₹10,000
+> The owner also holds a deposit and gives it back when you leave. | swap Pay ₹20,000 now -> Get it back later
+> Buying costs far more at the start. Stay for years and it can catch up. | swap Big cost on day one -> Spread over many years
+? You move out and the flat is in good shape. What happens to your deposit? = You get it back | The owner keeps it :: It was only ever held as a safety net.
+? You're moving to another city next year. Which usually costs less? = Renting for a year | Buying, then selling :: Buying has big one-time costs, and a year is too short to earn them back.
+
+# life.health
+> One stay in hospital can cost more than you've saved. | bar Saved ₹40,000, Hospital bill ₹90,000
+> So lots of people each pay a little into one big pot. | dots 40 40
+> When someone falls ill, the pot pays the bill. That's insurance. | dots 40 1
+? You pay for health insurance and stay well all year. Was it a waste? = No, it was there if you needed it | Yes, you should get it all back :: You paid to be safe, and the pot helped someone who fell ill.
+? The hospital bill is ₹50,000 and your policy covers all of it. Who pays the hospital? = The insurer | You :: That's what the policy is for.
+
+# life.cover
+> Four people live on one person's pay. | dots 4 1
+> If that person dies, the pay stops but the bills don't. | list Rent, Food, School fees
+> Life cover pays the family instead. | swap A little each month -> A big payout if the worst happens
+? Who needs life cover the most? = A parent whose pay feeds the family | A child with pocket money :: Cover replaces pay that other people live on.
+? You buy plain cover for 20 years and you're still alive at the end. What do you get back? = Nothing, and that's the deal | All of it, with interest :: You paid to keep your family safe. That's why it costs so little.
+
+# life.study
+> A course costs ₹3,00,000 and you've saved ₹1,00,000. | split ₹3,00,000: Saved 1,00,000, Still needed 2,00,000
+> A bank can lend you the rest. You pay it back once you're working. | list Study, Find work, Pay it back
+> Interest grows while you study, so you end up owing more. | bar Borrowed ₹2,00,000, 3 years later ₹2,60,000
+? You borrow for a course and pay nothing while you study. What does the loan do? = It grows | It stays the same | It disappears :: Interest builds up quietly the whole time.
+? Which kind of help never has to be paid back? = A scholarship | A study loan :: A scholarship is a gift. A loan is a promise.
+
+# life.car
+> A scooter costs ₹90,000. That's only the first bill. | big ₹90,000 to buy
+> Petrol, insurance and repairs keep coming. | list Petrol, Insurance, Repairs
+> And it's worth less as it gets older. | bar New ₹90,000, 2 years ₹70,000, 5 years ₹45,000
+? You buy a phone for ₹20,000 and sell it a year later. What will you probably get? = Less than ₹20,000 | More than ₹20,000 :: Phones lose value as they age and newer ones come out.
+? Which one costs you less in the end? = ₹12,000 today | 12 payments of ₹1,100 :: 12 × ₹1,100 = ₹13,200.
+
+# life.family
+> Your savings should reach the right people, even without you. | swap Your savings -> People you love
+> On a bank form, you name someone to receive them. That's a nominee. | big Nominee: Asha
+> A will goes further. It says who gets what. | split ₹100: Sister 50, Brother 50
+? What is a nominee? = The person the bank gives your money to if you die | The person who owns the bank :: You write their name on a form at the bank.
+? Nobody in your family knows about your savings account. What could happen? = The money could sit there for years | The bank brings it to their door :: Tell someone you trust that the account exists.

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { glide, hueVars, pop, IconBtn } from "../components/ui";
-import { Back, Cheddar, Finger, Lock, Mail, Next, Plus, Redo } from "../components/Icons";
+import { Back, Cheddar, Lock, Next, Plus, Redo } from "../components/Icons";
 import { burst } from "../components/Fx";
 import { Hero } from "../hero/Hero";
 import { useHero } from "../hero/store";
@@ -14,18 +14,26 @@ import { plot, useStage } from "../anime/useStage";
 import { hourOf, isNight, type World } from "../anime/world";
 import { TextField } from "../m3/kit";
 import { LanguageBtn } from "../i18n/Picker";
-import { begin, canLock, cleanName, goodEmail, lock, switchTo, unlock, useMe, usePeople, young, type Age, type Person } from "../people/people";
-import { cloudOn, checkCode, goTo, sendCode } from "../people/cloud";
-import { arrive, keepDraft } from "../people/arrive";
+import { begin, canLock, cleanHandle, cleanName, edit, lock, me as meNow, switchTo, unlock, useMe, usePeople, type Age, type Person } from "../people/people";
+import { bounced, dropNote, leaveCloud, note, type Session } from "../people/cloud";
+import { arrive, landed } from "../people/arrive";
+import { CodeForm } from "../people/Codes";
+import { WayList } from "../people/WayList";
+import { LOCAL, cloudOn, loadWays, markYoung, mayGoOnline, saidYoung, small } from "../people/ways";
 import { Legal, type Paper } from "../people/Legal";
 import { WANT, flight } from "./flight";
 import { GROW, RISE, YEARS, inr, invested, snacks } from "./grow";
 import "./welcome.css";
 
-type Step = "title" | "film" | "who" | "age" | "hero" | "save" | "email" | "code" | "fly" | "grow" | "window" | "pick";
+type Step = "title" | "film" | "who" | "age" | "ways" | "hero" | "save" | "phone" | "email" | "fly" | "grow" | "window" | "pick";
 /** Changing the language rebuilds the page, so the place someone had reached is kept out here. */
-let kept: Step | null = null, draft: { age?: Age; name: string; look: HeroLook } = { name: "", look: DEFAULT_LOOK };
-const LOCAL = typeof location !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let kept: Step | null = null, draft: { age?: Age; name: string; look: HeroLook; /** They've been through the hero page. */ picked?: boolean; /** They came to sign in, not to play as a guest. */ signing?: boolean; /** They want the device's own lock. */ lock?: boolean; /** The code form is standing in for a way that isn't switched on. */ dry?: boolean } = { name: "", look: DEFAULT_LOOK };
+/** Where the page opens. Someone who left to sign in and came back without finishing gets their choices back. */
+function opening(me: boolean, list: number): Step {
+  if (kept) return kept; if (me) return landed.bare ? "hero" : "fly"; if (landed.waiting) return "age";
+  const n = note(); if (n && !n.add && mayGoOnline(n.draft?.age, saidYoung())) { const d = n.draft!; draft = { age: d.age, name: d.name ?? "", look: d.look ?? DEFAULT_LOOK, picked: d.picked, signing: !d.picked }; dropNote(); void loadWays(); return (kept = d.picked ? "save" : "ways"); }
+  return list ? "who" : "title";
+}
 const AGES: [Age, string][] = [["u10", "Under 10"], ["10", "10 to 12"], ["13", "13 to 17"], ["18", "18 to 24"], ["25", "25 or older"]];
 
 /** Comic-book button: fat ink, hard shadow, and it really presses. */
@@ -35,7 +43,7 @@ export function Ink({ children, onClick, tone = "sun", type = "button", disabled
 
 /** The way in: a title screen, a short film, who you are, and a game that teaches the first two ideas. */
 export function Welcome() {
-  const list = usePeople((s) => s.list), me = useMe(), [step, setStep] = useState<Step>(() => kept ?? (me ? "fly" : list.length ? "who" : "title")), [look, setLook] = useState(me?.look ?? draft.look), [paper, setPaper] = useState<Paper | null>(null), [lit, setLit] = useState(0), [at, setAt] = useState(0), [count, setCount] = useState(0);
+  const list = usePeople((s) => s.list), me = useMe(), [step, setStep] = useState<Step>(() => opening(!!me, list.length)), [look, setLook] = useState(me?.look ?? draft.look), [paper, setPaper] = useState<Paper | null>(() => (location.hash === "#privacy" ? "privacy" : location.hash === "#terms" ? "terms" : null)), [can, setCan] = useState(false), [lit, setLit] = useState(0), [at, setAt] = useState(0), [count, setCount] = useState(0);
   const go = (s: Step) => { kept = s; setStep(s); }, panel = useRef<HTMLElement>(null), ride = useRef<ReturnType<typeof flight> | null>(null), root = useRef<HTMLDivElement>(null);
   const world = useMemo((): World => { const hour = hourOf(new Date()); return { hour, weather: "clear", crowd: 0.55, traffic: 0.5, balloons: !isNight(hour), aurora: isNight(hour), rainbow: false, fireworks: false, glow: 0, why: "" }; }, []);
   const lots = useMemo(() => TRACKS.map((t, i) => (i ? plot(t, 0, 1) : { ...plot(t, 0, 1), lit })), [lit]), city = step === "window" || step === "pick";
@@ -51,17 +59,27 @@ export function Welcome() {
   }, [step]);
   // Whatever the panel covers, the hero steps out from behind it.
   useEffect(() => { const fit = () => { const p = panel.current, s = stage.current; if (!s) return; const wide = innerWidth >= 900; if (!p) return step === "title" ? s.room(0, wide ? -innerWidth * 0.42 : 0) : s.room(step === "window" && !wide ? innerHeight * 0.3 : 0); s.room(wide ? 0 : Math.max(0, p.offsetHeight - 24), wide ? p.offsetWidth + 40 : 0); }, o = new ResizeObserver(fit); fit(); if (panel.current) o.observe(panel.current); addEventListener("resize", fit); return () => { o.disconnect(); removeEventListener("resize", fit); }; }, [step]);
-  useEffect(() => () => stopMusic(), []);
+  useEffect(() => { void canLock().then(setCan); return () => stopMusic(); }, []);
   useEffect(() => { stage.current?.focus(at); }, [at]);
 
   const wear = (l: HeroLook) => { draft.look = l; setLook(l); stage.current?.shake(0.5); play("pop"); };
-  const open = () => { play("go"); startMusic("street"); go("film"); };
-  const enter = (extra: Partial<Person> = {}) => { play("unlock"); begin({ name: draft.name.trim(), look: draft.look, age: draft.age, ...extra }); stage.current?.cheer(2); stage.current?.boom(3); go("fly"); };
+  const open = () => { play("go"); draft.signing = false; startMusic("street"); go("film"); }, signIn = () => { play("whoosh"); draft.signing = true; go("age"); };
+  const hooray = () => { play("unlock"); stage.current?.cheer(2); stage.current?.boom(3); go("fly"); };
+  const enter = () => { if (meNow()) { const name = draft.name.trim() || "Captain Compound"; edit({ name, handle: cleanHandle(name), look: draft.look }); useHero.setState({ name, look: draft.look }); landed.bare = false; } else { markYoung(false); begin({ name: draft.name.trim(), look: draft.look, age: draft.age, guest: true }); } hooray(); };
+  const locked = async () => { enter(); edit({ guest: false }); if (!(await lock())) useNav.getState().open({ toast: "The lock wasn't set up. You can add it later in Settings." }); };
+  /** Signed in with a code, or an older kind of link. If that brings a saved hero, the page reloads by itself. */
+  const inside = async (s: Session) => { const to = await arrive(s, s.via, { age: draft.age, picked: draft.picked, ...(draft.picked ? { name: draft.name.trim(), look: draft.look } : {}) }); if (to === "fresh") { if (landed.bare) { play("unlock"); go("hero"); } else hooray(); } else if (to === "stopped") go(draft.picked ? "save" : "hero"); };
+  const aged = (age: Age) => {
+    draft.age = age; play("pop"); stage.current?.cheer(1); if (small(age)) markYoung(); const s = landed.waiting; landed.waiting = null;
+    if (!mayGoOnline(age, saidYoung())) { if (s) void leaveCloud(s); return go("hero"); }
+    void loadWays(); if (s) return void inside(s).catch(() => go("ways")); go(draft.signing ? "ways" : "hero");
+  };
+  const online = cloudOn() || LOCAL, form = (w: "phone" | "email", dry: boolean) => { draft.dry = dry; go(w); }, carried = { age: draft.age, picked: draft.picked, ...(draft.picked ? { name: draft.name.trim(), look: draft.look } : {}) };
   const finish = (track: string, goal: number, place: boolean) => {
     const g = useGame.getState(), hero = useHero.getState(), nav = useNav.getState(), first = TRACKS.find((t) => t.id === track)!.skills[0].id; if (!hero.name.trim()) hero.rename("Captain Compound");
     kept = null; stopMusic(); g.set({ onboarded: true, why: track, fund: useHero.getState().name.slice(0, 16) }); g.tune({ goal }); play("go"); nav.go("learn"); if (place) setTimeout(() => nav.open({ place: track }), 500); else { confetti(1.2); setTimeout(() => nav.start({ mode: "lesson", id: `${first}:1` }), 600); }
   };
-  const back: Partial<Record<Step, Step>> = { age: list.length ? "who" : "title", hero: "age", save: "hero", email: list.length && !draft.age ? "who" : "save", code: "email" }, bare = step === "title" || step === "film" || step === "fly" || step === "window";
+  const from: Step = draft.picked ? "save" : "ways", back: Partial<Record<Step, Step>> = { age: list.length ? "who" : "title", ways: "age", ...(me ? {} : { hero: draft.signing && mayGoOnline(draft.age, saidYoung()) ? "ways" : "age" }), save: "hero", phone: from, email: from }, bare = step === "title" || step === "film" || step === "fly" || step === "window";
   return (
     <div className={`wel at-${step}`} ref={root}>
       <canvas ref={canvas} className="wel-stage" aria-hidden="true" />
@@ -69,7 +87,7 @@ export function Welcome() {
 
       {step === "title" && <motion.div className="wel-title" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <h1 className="logo-type" translate="no" aria-label="Cape Street"><motion.span initial={{ scale: 2.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={pop}>CAPE</motion.span><motion.span initial={{ scale: 2.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ ...pop, delay: 0.14 }}>STREET</motion.span></h1>
-        <div className="wel-tap"><p className="cap">Learn money by playing it</p><Ink onClick={open}>Tap to begin</Ink></div>
+        <div className="wel-tap"><p className="cap">Learn money by playing it</p><Ink onClick={open}>Play as guest</Ink>{(online || can) && <button className="wel-quiet" onClick={signIn}>{online ? "Sign in" : "Use face, fingerprint or PIN"}</button>}</div>
       </motion.div>}
       {step === "film" && <button className="wel-skip" aria-label="Skip the opening" onClick={() => stage.current?.skip()} />}
       {step === "fly" && <div className="wel-fly" aria-live="polite"><p className="cap">Drag to fly. Grab {WANT} coins and dodge the fees.</p><b className="wel-count num"><Cheddar size={26} />{count}/{WANT}</b></div>}
@@ -77,11 +95,14 @@ export function Welcome() {
 
       {!bare && <motion.section ref={panel} className="wel-panel" initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={glide}>
         <AnimatePresence mode="popLayout" initial={false}><motion.div key={step} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={glide}>
-          {step === "who" && <Who fresh={() => { play("whoosh"); go("age"); }} mail={() => go("email")} />}
-          {step === "age" && <div className="wel-in"><h2>How old are you?</h2><p>So Pip can explain things your way.</p><div className="wel-ages">{AGES.map(([id, label], i) => <motion.button key={id} className="ink ink-paper" initial={{ opacity: 0, y: 30, rotate: i % 2 ? 3 : -3 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ ...pop, delay: i * 0.05 }} onClick={() => { draft.age = id; play("pop"); stage.current?.cheer(1); go("hero"); }}>{label}</motion.button>)}</div></div>}
-          {step === "hero" && <Pick look={look} wear={wear} next={() => { play("whoosh"); go("save"); }} />}
-          {step === "save" && (young({ age: draft.age } as Person) ? <Grown ok={() => enter()} paper={setPaper} /> : <Save enter={enter} mail={() => go("email")} paper={setPaper} />)}
-          {(step === "email" || step === "code") && <Email step={step} go={go} />}
+          {step === "who" && <Who fresh={() => { play("whoosh"); draft.signing = false; go("age"); }} signIn={signIn} />}
+          {step === "age" && <div className="wel-in"><h2>How old are you?</h2><p>So Pip can explain things your way.</p><div className="wel-ages">{AGES.map(([id, label], i) => <motion.button key={id} className="ink ink-paper" initial={{ opacity: 0, y: 30, rotate: i % 2 ? 3 : -3 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ ...pop, delay: i * 0.05 }} onClick={() => aged(id)}>{label}</motion.button>)}</div></div>}
+          {step === "hero" && <Pick look={look} wear={wear} next={() => { draft.picked = true; if (me) return enter(); if (draft.lock) return void locked(); play("whoosh"); go("save"); }} />}
+          {step === "ways" && <div className="wel-in"><h2>{online ? "Welcome back" : "Lock your hero"}</h2><p>{online ? "Sign in and your hero follows you to any device. New here? This makes your account." : "Your hero stays on this device, and only you can open it."}</p><Ink onClick={() => { play("whoosh"); draft.signing = draft.lock = false; go("hero"); }}>Play as guest</Ink>
+            <span className="si-or">or</span><WayList onForm={form} draft={carried} start={why()} lock={can ? () => { draft.lock = true; go("hero"); } : undefined} /><Fine paper={setPaper} /></div>}
+          {step === "save" && (small(draft.age) ? <Grown ok={enter} paper={setPaper} /> : <div className="wel-in"><h2>Keep your hero safe</h2><p>Your hero is saved on this device. You can sign in now or later.</p><Ink onClick={enter}>Play as guest</Ink>
+            {((online && mayGoOnline(draft.age, saidYoung())) || can) && <><span className="si-or">or</span>{online && mayGoOnline(draft.age, saidYoung()) ? <WayList onForm={form} draft={carried} start={why()} lock={can ? () => void locked() : undefined} /> : <Ink tone="paper" onClick={() => void locked()}>Face, fingerprint or PIN</Ink>}</>}<Fine paper={setPaper} /></div>)}
+          {(step === "phone" || step === "email") && <CodeForm key={step} by={step} dry={draft.dry} Big={Ink} done={(s) => inside(s).catch((e) => { bounced.why = ""; throw e; })} />}
           {step === "grow" && <Grow spin={(h) => stage.current?.setHour(h)} base={world.hour} next={() => { play("whoosh"); go("window"); }} />}
           {step === "pick" && <First at={at} set={(i) => { setAt((i + TRACKS.length) % TRACKS.length); play("whoosh"); }} done={finish} />}
         </motion.div></AnimatePresence>
@@ -92,13 +113,13 @@ export function Welcome() {
 }
 
 /** Who's playing? Like picking a save file. */
-function Who({ fresh, mail }: { fresh: () => void; mail: () => void }) {
-  const list = usePeople((s) => s.list), [bad, setBad] = useState("");
+function Who({ fresh, signIn }: { fresh: () => void; signIn: () => void }) {
+  const list = usePeople((s) => s.list), [bad, setBad] = useState(why);
   const pick = async (p: Person) => { play("pop"); if (!(await unlock(p))) { play("wrong"); setBad("That didn't unlock it. Try again."); return; } if (!switchTo(p.id)) setBad("This device is out of room, so nothing was changed."); };
   return <div className="wel-in"><h2>Who's playing?</h2>
     <div className="faces">{[...list].sort((a, b) => b.last - a.last).map((p, i) => <motion.button key={p.id} initial={{ opacity: 0, y: 24, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ ...pop, delay: i * 0.05 }} onClick={() => void pick(p)}><span style={{ background: p.look.bg }}><Hero look={p.look} size={92} bust still /></span><b translate="no">{p.name}</b>{p.key && <i><Lock size={14} /></i>}</motion.button>)}
       <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={fresh}><span className="face-new"><Plus size={34} /></span><b>New hero</b></motion.button></div>
-    {bad && <p className="wel-bad" role="alert">{bad}</p>}{cloudOn() && <Ink tone="paper" onClick={mail}><Mail size={22} /> Sign in with email</Ink>}</div>;
+    {bad && <p className="wel-bad" role="alert">{bad}</p>}{(cloudOn() || LOCAL) && <Ink tone="bare" onClick={signIn}>Sign in to another account</Ink>}</div>;
 }
 
 function Pick({ look, wear, next }: { look: HeroLook; wear: (l: HeroLook) => void; next: () => void }) {
@@ -109,32 +130,13 @@ function Pick({ look, wear, next }: { look: HeroLook; wear: (l: HeroLook) => voi
     <Ink type="submit">{name.trim() ? "Suit up" : "Call me Captain Compound"}</Ink><p className="muted">You can change everything later, or turn a photo of you into a hero.</p></form>;
 }
 
-const Apple = () => <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.700 12.700c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.800-.8-3-.8c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7 2-1.100 2.800-2.200c.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-.9-2.500-3.900ZM14.500 5.900c.6-.8 1.100-1.900 1-2.900-.9 0-2.100.6-2.700 1.400-.6.7-1.100 1.800-1 2.800 1 .1 2-.5 2.700-1.300Z" /></svg>;
-const Google = () => <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M22 12.200c0-.7-.1-1.400-.2-2H12v3.900h5.600a4.800 4.800 0 0 1-2.100 3.100v2.600h3.400c2-1.800 3.100-4.500 3.100-7.600Z" /><path fill="#34A853" d="M12 22.300c2.800 0 5.200-.9 6.900-2.500l-3.400-2.600c-.9.600-2.100 1-3.500 1-2.700 0-5-1.800-5.800-4.300H2.700v2.700a10.300 10.300 0 0 0 9.300 5.700Z" /><path fill="#FBBC05" d="M6.200 13.900a6.200 6.200 0 0 1 0-3.900V7.300H2.700a10.300 10.300 0 0 0 0 9.300Z" /><path fill="#EA4335" d="M12 5.700c1.500 0 2.900.5 4 1.600l3-3A10.300 10.300 0 0 0 2.700 7.300L6.200 10C7 7.500 9.300 5.700 12 5.700Z" /></svg>;
-
-function Save({ enter, mail, paper }: { enter: (p?: Partial<Person>) => void; mail: () => void; paper: (p: Paper) => void }) {
-  const [can, setCan] = useState(false), [note, setNote] = useState(""), [busy, setBusy] = useState(false); useEffect(() => { void canLock().then(setCan); }, []);
-  // On a developer's own computer the buttons show before the keys are in, so the layout can be seen. Visitors never get a button that does nothing.
-  const cloud = cloudOn() || LOCAL, out = (who: "google" | "apple") => { play("tap"); if (!cloudOn()) { setNote("Google, Apple and email switch on once the Supabase address and public key are in .env. See the README."); return; } keepDraft({ name: draft.name, look: draft.look, age: draft.age }); goTo(who); };
-  const key = async () => { setBusy(true); enter(); if (!(await lock())) useNav.getState().open({ toast: "The lock wasn't set up. You can add it later in Settings." }); setBusy(false); };
-  return <div className="wel-in"><h2>Keep your hero safe</h2><p>So your streak and your street are here when you come back.</p>
-    {cloud && <><Ink tone="paper" onClick={() => out("google")}><Google /> Continue with Google</Ink><div className="wel-two"><Ink tone="paper" onClick={() => out("apple")}><Apple /> Apple</Ink><Ink tone="paper" onClick={() => { if (cloudOn()) mail(); else out("google"); }}><Mail size={22} /> Email</Ink></div></>}
-    {can && <Ink tone="paper" disabled={busy} onClick={() => void key()}><Finger size={22} /> Face, fingerprint or PIN</Ink>}
-    <Ink onClick={() => enter()}>Keep it on this device</Ink>{note && <p className="wel-bad" role="alert">{note}</p>}
-    <p className="muted">By going on you accept the <button className="wel-link" onClick={() => paper("terms")}>terms</button> and <button className="wel-link" onClick={() => paper("privacy")}>privacy notes</button>.</p></div>;
-}
+/** Why the last sign-in didn't finish, said once. */
+const why = () => { const w = bounced.why; setTimeout(() => { bounced.why = ""; }, 0); return w; };
+const Fine = ({ paper }: { paper: (p: Paper) => void }) => <p className="muted">By going on you accept the <button className="wel-link" onClick={() => paper("terms")}>terms</button> and <button className="wel-link" onClick={() => paper("privacy")}>privacy notes</button>.</p>;
 /** Under-13s can play straight away, with a grown-up in the loop and nothing leaving the device. */
 function Grown({ ok, paper }: { ok: () => void; paper: (p: Paper) => void }) {
   return <div className="wel-in"><h2>Show this to a grown-up</h2><ul className="wel-list"><li>No ads, no buying and no chat</li><li>No account and no email</li><li>Everything stays on this device</li></ul><Ink onClick={ok}>A grown-up says yes</Ink><p className="muted">Grown-ups can read the <button className="wel-link" onClick={() => paper("terms")}>terms</button> and <button className="wel-link" onClick={() => paper("privacy")}>privacy notes</button>.</p></div>;
 }
-function Email({ go, step }: { go: (s: Step) => void; step: Step }) {
-  const [email, setEmail] = useState(""), [code, setCode] = useState(""), [busy, setBusy] = useState(false), [bad, setBad] = useState("");
-  const run = async (f: () => Promise<void>) => { setBusy(true); setBad(""); try { await f(); } catch (e) { play("wrong"); setBad((e as Error).message); } setBusy(false); };
-  return step === "email"
-    ? <form className="wel-in" onSubmit={(e) => { e.preventDefault(); if (!goodEmail(email)) return setBad("That doesn't look like an email address."); void run(async () => { await sendCode(email); go("code"); }); }}><h2>What's your email?</h2><p>We'll send a six-digit code. There's no password.</p><TextField label="Email" type="email" value={email} onChange={setEmail} auto="email" error={bad || undefined} focus /><Ink type="submit" disabled={busy}>{busy ? "Sending" : "Send me a code"}</Ink></form>
-    : <form className="wel-in" onSubmit={(e) => { e.preventDefault(); void run(async () => { await arrive(await checkCode(email, code), "email", { ...draft, name: draft.name || undefined }); go("fly"); }); }}><h2>Check your inbox</h2><p>Type the code we sent to {email || "you"}.</p><TextField label="Code" type="tel" value={code} onChange={(v) => setCode(v.replace(/\D/g, "").slice(0, 6))} auto="one-time-code" error={bad || undefined} focus /><Ink type="submit" disabled={busy || code.length < 6}>{busy ? "Checking" : "Sign in"}</Ink></form>;
-}
-
 /** Hold the button and thirty years go by, with the sun racing overhead. */
 function Grow({ spin, base, next }: { spin: (h: number | null) => void; base: number; next: () => void }) {
   const [year, setYear] = useState(0), [on, setOn] = useState(false), y = useRef(0), raf = useRef(0), over = year >= YEARS;

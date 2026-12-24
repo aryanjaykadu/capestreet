@@ -2,14 +2,15 @@ import { create } from "zustand";
 import { useGame } from "../store";
 import { useHero } from "../hero/store";
 import { DEFAULT_LOOK, type HeroLook } from "../hero/types";
+import type { Way } from "./ways";
 
 /** Everyone who uses this device. Each person has their own progress, hero, trades and friends, kept in a box while someone else plays. */
 export type Age = "u10" | "10" | "13" | "18" | "25";
-export interface Person { /** The band they picked on the way in. People who joined before we asked have none, and had already said they were 13 or older. */ age?: Age; id: string; name: string; handle: string; bio: string; banner: number; look: HeroLook; made: number; last: number; guest?: boolean; email?: string; via: "device" | "email" | "google" | "apple"; /** The passkey that locks this profile. */ key?: string; }
+export interface Person { /** The band they picked on the way in. People who joined before we asked have none, and had already said they were 13 or older. */ age?: Age; id: string; name: string; handle: string; bio: string; banner: number; look: HeroLook; made: number; last: number; guest?: boolean; email?: string; /** The last digits only, such as "ending 3210". */ phone?: string; /** The online account this profile belongs to. */ cloud?: string; via: "device" | Way; /** The passkey that locks this profile. */ key?: string; }
 interface People { now: string; list: Person[]; }
-export const PARTS = ["capestreet-v1", "capestreet-hero", "capestreet-trade", "capestreet-lab", "capestreet-squad", "capestreet-play", "capestreet-ask", "capestreet-clash", "capestreet-alpha", "capestreet-code", "capestreet-founder", "capestreet-bell"] as const;
+export const PARTS = ["capestreet-v1", "capestreet-hero", "capestreet-trade", "capestreet-lab", "capestreet-squad", "capestreet-play", "capestreet-ask", "capestreet-clash", "capestreet-alpha", "capestreet-code", "capestreet-founder", "capestreet-bell", "capestreet-day", "capestreet-feed", "capestreet-companies"] as const;
 const HOME = "capestreet-people", box = (id: string) => `capestreet-box-${id}`;
-type Disk = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+export type Disk = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 export const cleanHandle = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9_.]/g, "").slice(0, 18);
 export const cleanName = (s: string) => s.replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trimStart().slice(0, 22);
@@ -69,9 +70,9 @@ export function edit(p: Partial<Person>) {
   usePeople.setState({ list }); if (p.name) useHero.getState().rename(p.name);
 }
 export const newPerson = (p: Partial<Person>): Person => { const now = Date.now(), name = cleanName(p.name ?? "") || "Captain Compound"; return { id: `p${now.toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`, name, handle: cleanHandle(p.handle || name) || "captain", bio: "", banner: Math.floor(Math.random() * 6), look: DEFAULT_LOOK, made: now, last: now, via: "device", ...p, ...(p.name ? { name } : {}) }; };
-/** Starts a new person right here, with no reload, because nobody is signed in yet. */
+/** Starts a new person right here, with no reload, because nobody is signed in yet. If the device has no room to put someone else's progress away, nothing changes. */
 export function begin(p: Partial<Person>): Person {
-  const one = newPerson(p); const { lang } = useGame.getState().settings; add(localStorage, one); useGame.getState().reset(); useGame.getState().tune({ lang }); useGame.getState().set({ kid: young(one) }); useHero.setState({ name: one.name, look: one.look, owned: [] }); usePeople.setState(read(localStorage)); return one;
+  const one = newPerson(p); const { lang } = useGame.getState().settings, was = me(); if (was && !change(localStorage, "", Date.now())) return was; add(localStorage, one); useGame.getState().reset(); useGame.getState().tune({ lang }); useGame.getState().set({ kid: young(one) }); useHero.setState({ name: one.name, look: one.look, owned: [] }); usePeople.setState(read(localStorage)); return one;
 }
 
 /* ---- Locking a profile with Face ID, a fingerprint or the device's PIN ---- */

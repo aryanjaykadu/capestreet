@@ -1,7 +1,9 @@
 import { RANGES, chart, evenOut, okSymbol, parseBars, reply, type RangeId } from "./_lib/market.js";
+import { busy } from "./_lib/http.js";
 
 /** GET /api/history?symbol=NVDA&range=1y */
 export async function GET(req: Request) {
+  const stop = busy(req, "history", 1500); if (stop) return stop;
   const p = new URL(req.url).searchParams;
   const symbol = (p.get("symbol") ?? "").toUpperCase(), range = (p.get("range") ?? "1y") as RangeId;
   if (!okSymbol(symbol) || !Object.hasOwn(RANGES, range)) return reply({ error: "Unknown symbol or range." }, 400);

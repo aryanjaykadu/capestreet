@@ -8,13 +8,14 @@ import { buzz, isCalm, play } from "../lib/juice";
 import "./games.css";
 import "./action.css";
 import { mean } from "./logic";
+import { hit, pace, slip } from "./heat";
 
 /** Every game gets the same three things and gives back a score from 0 to 1 with one sentence about why. */
 export interface GameProps { r: Rng; lv: number; /** One short round inside a lesson. */ brief: boolean; tag: string; /** The full skill, when played inside a lesson. */ skill?: string; onEnd: (score: number, note: string) => void; }
 
 export const cash = (n: number, d = 0) => `${n < 0 ? "−" : ""}$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 /** How tall a drawing can be so the whole game fits one screen. `rest` is what everything else needs, in pixels. */
-export const tall = (rest: number, brief: boolean, min = 230, max = 420) => { const w = Math.min(520, innerWidth - 32); return Math.round(Math.max(min, Math.min(max, ((innerHeight - rest - (brief ? 90 : 0)) * 360) / w))); };
+export const tall = (rest: number, brief: boolean, min = 230, max = 420) => { const w = Math.min(520, innerWidth - 32); return Math.round(Math.max(min, Math.min(max, ((innerHeight - rest - (brief ? 90 : 84)) * 360) / w))); };
 export const path = (p: [number, number][]) => (p.length ? "M" + p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L") : "");
 export const scale = (a: number, b: number, c: number, d: number) => (v: number) => c + ((v - a) / (b - a || 1)) * (d - c);
 
@@ -48,7 +49,7 @@ export function useLoop(step: (dt: number) => void, on: boolean) {
   useEffect(() => {
     if (!on) return;
     let id = 0, last = performance.now();
-    const tick = (t: number) => { const dt = Math.min(0.1, (t - last) / 1000); last = t; if (!document.hidden) f.current(dt); id = requestAnimationFrame(tick); };
+    const tick = (t: number) => { const dt = Math.min(0.1, (t - last) / 1000); last = t; if (!document.hidden) f.current(dt * pace()); id = requestAnimationFrame(tick); };
     id = requestAnimationFrame(tick); return () => cancelAnimationFrame(id);
   }, [on]);
 }
@@ -65,7 +66,7 @@ export function useRounds(total: number, onEnd: GameProps["onEnd"]) {
   const [i, setI] = useState(0), marks = useRef<number[]>([]), [last, setLast] = useState<{ s: number; note: string } | null>(null);
   return {
     i, total, last,
-    mark: (s: number, note: string) => { marks.current.push(s); setLast({ s, note }); play(s >= 0.6 ? "right" : "wrong"); buzz(s >= 0.6 ? 14 : [30, 40, 30]); },
+    mark: (s: number, note: string) => { marks.current.push(s); setLast({ s, note }); if (s >= 0.6) hit(s); else slip(); play(s >= 0.6 ? "right" : "wrong"); buzz(s >= 0.6 ? 14 : [30, 40, 30]); },
     next: () => { play("tap"); if (i + 1 >= total) onEnd(mean(marks.current), last?.note ?? ""); else { setLast(null); setI(i + 1); } },
     pips: () => <div className="gm-pips" aria-label={`Round ${Math.min(total, i + 1)} of ${total}`}>{Array.from({ length: total }, (_, k) => <i key={k} className={marks.current[k] === undefined ? (k === i ? "now" : "") : marks.current[k] >= 0.6 ? "ok" : "no"} />)}</div>,
   };

@@ -52,7 +52,7 @@ const HINT = (f: Fmt) => (f.d === 0 ? (f.pre === "$" ? "Nearest dollar." : f.pre
 /** A numeric question. `wrong` holds the answers real beginner mistakes lead to. */
 export function ask(r: Rng, lv: number, q: string, a: number, wrong: number[], f: Fmt, why: string, mode?: "num" | "pick"): Exercise {
   const right = +a.toFixed(f.d), unit = 10 ** -f.d, exact = Math.abs(right - a) < 1e-7;
-  const typed = mode ? mode === "num" : r.n() < Math.min(0.5, 0.08 + lv * 0.025);
+  const typed = mode ? mode === "num" : r.n() < Math.min(0.5, 0.08 + lv * 0.025) && lv > 5;
   if (typed && right > 0 && String(right).length <= 8) return { t: "num", q: exact ? q : `${q} ${HINT(f)}`, a: right, tol: exact ? unit * 0.05 : Math.max(unit * 1.01, right * 0.003), pre: f.pre, post: f.post, why };
   const out: number[] = [], apart = Math.max(unit * 0.9, exact ? 0 : Math.abs(right) * 0.012);
   const add = (v: number) => { const x = +v.toFixed(f.d); if (out.length < 3 && Number.isFinite(x) && [right, ...out].every((y) => Math.abs(y - x) > apart)) out.push(x); };

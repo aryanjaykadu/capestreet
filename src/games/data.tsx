@@ -4,6 +4,7 @@ import { Btn, glide } from "../components/ui";
 import { Slider } from "../m3/Slider";
 import { buzz, isCalm, play } from "../lib/juice";
 import { After, Board, Dock, Grip, Hud, cash, path, scale, staged, tall, useDrag, type GameProps, type Rounds } from "./kit";
+import { cool, hit } from "./heat";
 import { bond, clamp, cloud, corr, flagged, kelly, order } from "./logic";
 import type { Rng } from "../tracks/kit";
 
@@ -35,11 +36,12 @@ function CrowdRound({ r, lv, g }: GameProps & { g: Rounds }) {
 }
 
 /* ---- Read the cloud: guess the link, or drag the line ---- */
-const PAIRS: [string, string][] = [["Your stock", "The market"], ["Oil price", "Airline shares"], ["Fund A", "Fund B"], ["Rates", "Bond prices"], ["Gold", "Shares"], ["Bank A", "Bank B"]];
+/** Two things people compare, and how they really tend to move, so the dots never teach the wrong lesson. */
+export const PAIRS: [a: string, b: string, low: number, high: number][] = [["Your stock", "The market", 0.2, 1], ["Oil price", "Airline shares", -0.7, -0.3], ["Fund A", "Fund B", -0.5, 1], ["Rates", "Bond prices", -1, -0.7], ["Gold", "Shares", -0.3, 0.2], ["Bank A", "Bank B", 0.6, 1]];
 export const Cloud = staged(CloudRound, 3, 6);
 function CloudRound({ r, lv, tag, brief, g }: GameProps & { g: Rounds }) {
   const H = useMemo(() => tall(400, brief, 250, 380), []), line = tag === "beta" || tag === "hedging";
-  const q = useMemo(() => { const rho = line ? 0.82 : r.of([-0.9, -0.7, -0.5, -0.3, 0, 0.2, 0.4, 0.6, 0.8, 0.95]), pts = cloud(r, lv > 10 ? 46 : 70, rho), beta = line ? r.of([0.4, 0.7, 1, 1.3, 1.7, 2]) : 1; return { rho, beta, pair: PAIRS[(g.i + r.int(0, 5)) % 6], pts: pts.map(([x, y]) => [x, line ? beta * x + (y - rho * x) * 0.9 : y] as [number, number]) }; }, []);
+  const q = useMemo(() => { const pair = PAIRS[(g.i + r.int(0, 5)) % 6], rho = line ? 0.82 : r.of([-0.9, -0.7, -0.5, -0.3, 0, 0.2, 0.4, 0.6, 0.8, 0.95].filter((x) => x >= pair[2] && x <= pair[3])), pts = cloud(r, lv > 10 ? 46 : 70, rho), beta = line ? r.of([0.4, 0.7, 1, 1.3, 1.7, 2]) : 1; return { rho, beta, pair, pts: pts.map(([x, y]) => [x, line ? beta * x + (y - rho * x) * 0.9 : y] as [number, number]) }; }, []);
   const [guess, setGuess] = useState(line ? 0.2 : 0), done = !!g.last, X = scale(-3, 3, 14, 346), Y = scale(line ? -5 : -3, line ? 5 : 3, H - 14, 14), real = corr(q.pts), IY = scale(H - 14, 14, -5, 5);
   const drag = useDrag((x, y) => { const dx = (x - 180) / (332 / 6); if (Math.abs(dx) > 0.35) setGuess(Math.round(clamp(IY(y) / dx, -1, 3) * 10) / 10); }, () => play("tick"), line && !done);
   const check = () => { const err = Math.abs(guess - (line ? q.beta : real)); g.mark(clamp(1 - (err - (line ? 0.12 : 0.1)) / (line ? 0.6 : 0.5)), line ? `Beta is ${q.beta.toFixed(1)}. When the market moves 1%, this stock tends to move about ${q.beta.toFixed(1)}%. ${q.beta > 1.1 ? "It swings harder than the crowd." : q.beta < 0.9 ? "It's calmer than the crowd." : "It moves with the crowd."}` : `Correlation is ${real.toFixed(2)}. ${Math.abs(real) < 0.25 ? "No real link, so holding both genuinely spreads your risk." : real > 0 ? "They tend to rise and fall together, so owning both protects you less than it seems." : "When one falls the other tends to rise. That's what a hedge looks like."}`); };
@@ -63,7 +65,7 @@ export function Stakes({ r, lv, brief, onEnd }: GameProps) {
   const [bet, setBet] = useState(25), [run, setRun] = useState<{ you: number[]; bets: number[] }>({ you: [100], bets: [] }), [spin, setSpin] = useState(0), i = run.bets.length, over = i >= q.n || run.you[i] < 1;
   const line = (f: number) => q.flips.slice(0, i).reduce((a, win) => [...a, a[a.length - 1] * (win ? 1 + f * q.odds : 1 - f)], [100]);
   const rivals = [["Careful", line(0.02), "var(--mute)"], ["All in", line(0.9), "var(--down)"]] as const, X = scale(0, q.n, 10, 350), Y = scale(0, 3.6, H - 14, 14), log = (v: number) => clamp(Math.log10(Math.max(1, v)), 0, 3.6);
-  const flip = (n: number) => { setRun((s) => { let { you, bets } = s; for (let k = 0; k < n && bets.length < q.n && you[you.length - 1] >= 1; k++) { const win = q.flips[bets.length], last = you[you.length - 1]; you = [...you, last * (win ? 1 + (bet / 100) * q.odds : 1 - bet / 100)]; bets = [...bets, bet]; } return { you, bets }; }); setSpin(spin + 1); play(q.flips[Math.min(q.n - 1, i + n - 1)] ? "coin" : "wrong"); buzz(8); };
+  const flip = (n: number) => { setRun((s) => { let { you, bets } = s; for (let k = 0; k < n && bets.length < q.n && you[you.length - 1] >= 1; k++) { const win = q.flips[bets.length], last = you[you.length - 1]; you = [...you, last * (win ? 1 + (bet / 100) * q.odds : 1 - bet / 100)]; bets = [...bets, bet]; } return { you, bets }; }); setSpin(spin + 1); for (let k = 0; k < n && i + k < q.n; k++) if (q.flips[i + k]) hit(0.3); else cool(); play(q.flips[Math.min(q.n - 1, i + n - 1)] ? "coin" : "wrong"); buzz(8); };
   const end = () => { const avg = run.bets.reduce((a, b) => a + b, 0) / run.bets.length / 100, bust = run.you[run.you.length - 1] < 1; onEnd(bust ? 0 : clamp(1.15 - Math.abs(avg - q.best) / Math.max(0.12, q.best) * 0.9), `${bust ? "Bust. " : `You ended with ${cash(run.you[run.you.length - 1])}. `}You bet ${Math.round(avg * 100)}% a flip on average. The Kelly amount for a ${q.p * 100}% coin paying ${q.odds} to 1 is ${Math.round(q.best * 100)}%. Bet far above it and even a winning coin ruins you. Most professionals bet half of Kelly or less.`); };
   const won = i > 0 && q.flips[i - 1];
   return (

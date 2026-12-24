@@ -2,16 +2,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { growth } from "../components/Fly";
 import { AnimatePresence, motion } from "motion/react";
 import { UNITS, questionsOf, unitOf, type Exercise, type Hue } from "../data/course";
-import { parseLevelId, trackOf } from "../tracks";
+import { LEVELS_PER_SKILL, parseLevelId, trackOf } from "../tracks";
+import { startLevel } from "./start";
+import { SponsorSlot } from "../ads/Sponsor";
 import { SURE, whenIs, type Answered, type Sure } from "../mind/engine";
 import { dealReview, findLesson, keyName, keyOf } from "../mind/review";
 import { BADGES, titleFor } from "../data/items";
 import { heartsNow, isPlus, useGame, type FinishResult, type MistakeRef } from "../store";
-import { ExerciseView, answerText, givenText, grade, isReady, promptOf, shuffle, type Answer } from "../components/Exercises";
+import { ExerciseView, answerText, givenText, grade, isReady, promptOf, shuffle, stepsOf, type Answer } from "../components/Exercises";
+import { guide, nudge } from "../tracks/guide";
+import { isGentle } from "../tracks/gentle";
+import { PrimeCard } from "../components/Prime";
 import { Pip, type Mood } from "../components/Pip";
 import { Cast } from "../components/Cast";
 import { Bar, Btn, Count, IconBtn, Sheet, hueVars, pop } from "../components/ui";
-import { Bolt, Brain, Cheddar, Close, Heart, Star, Streak } from "../components/Icons";
+import { Bolt, Brain, Bulb, Cheddar, Close, Heart, Star, Streak } from "../components/Icons";
 import { MarginCall } from "../components/MarginCall";
 import { AskPip } from "../components/AskPip";
 import { EnglishBtn } from "../i18n/Picker";
@@ -32,7 +37,7 @@ function deal(run: Run): { title: string; hue: Hue; cards: Card[] } {
   const card = (ex: Exercise, i: number, ref?: MistakeRef): Card => ({ ex, key: i, ref });
   if (run.mode === "lesson") {
     const l = findLesson(run.id)!;
-    return { title: l.title, hue: hueOf(run.id), cards: l.ex.map((ex, i) => card(ex, i, { lesson: l.id, i })) };
+    return { title: l.title, hue: hueOf(run.id), cards: guide(l).map(({ ex, i }, k) => card(ex, k, i === null ? undefined : { lesson: l.id, i })) };
   }
   if (run.mode === "forged") {
     const l = g.forged.find((f) => f.id === run.id)!;
@@ -47,6 +52,10 @@ function deal(run: Run): { title: string; hue: Hue; cards: Card[] } {
 }
 
 const YAY = ["Nice fill!", "Green candle!", "That's alpha.", "Textbook.", "Clean entry.", "Sharp."];
+/** Can this be tried again without the second go giving it away? */
+const secondChance = (e: Exercise, out: number[]) => (e.t === "pick" ? e.opts.length - out.length > 2 : e.t === "num" || e.t === "slide" || e.t === "build" || e.t === "tap" || e.t === "formula");
+/** Which way to go from a wrong number. */
+const aim = (e: Exercise, v: Answer) => (e.t === "num" ? (Number(v) > e.a ? "A bit less than that." : "A bit more than that.") : e.t === "slide" && typeof v === "number" ? (v > e.a ? "Too far. Slide back a little." : "Keep sliding to the right.") : "");
 const NAY = ["Not quite.", "Red candle.", "Slipped.", "Close, but no."];
 
 export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () => void; onPaywall: () => void }) {
@@ -69,28 +78,38 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
   /** First tries, for the memory engine. */
   const tries = useRef<Answered[]>([]);
   const [sure, setSure] = useState<Sure | null>(null);
-  /** The very first lesson stays simple. After that, each answer asks how sure you are. */
-  const gut = useRef(run.mode !== "boss" && useGame.getState().settings.gut && Object.keys(useGame.getState().done).length > 0).current;
+  /** Early levels stay simple. After that, each answer asks how sure you are. */
+  const gentle = run.mode === "lesson" && isGentle(run.id);
+  const gut = useRef(run.mode !== "boss" && !gentle && useGame.getState().settings.gut && Object.keys(useGame.getState().done).length > 5).current;
+  /** Taps into a picture story, and the help used on this question. */
+  const [step, setStep] = useState(0), [tried, setTried] = useState(false), [out, setOut] = useState<number[]>([]), [tip, setTip] = useState("");
   const say = useRef("");
 
   const game = useGame(), look = useHero((h) => h.look);
   const plus = isPlus(game);
   const hearts = heartsNow(game).hearts;
-  const risky = run.mode === "lesson" || run.mode === "boss";
+  const risky = (run.mode === "lesson" && !gentle) || run.mode === "boss";
   const boss = run.mode === "boss";
   const card = queue[at];
   const ex = card?.ex;
 
-  const submit = useCallback((v: Answer, felt?: Sure) => {
+  const submit = useCallback((v: Answer, sureness?: Sure) => {
     if (!ex || ex.t === "teach") return;
-    const good = grade(ex, v);
-    setOk(good); setSure(felt ?? null);
-    if (!card.retry && !(ex.t === "code" && !good)) { stat.current.asked++; if (card.ref) tries.current.push({ key: keyOf(card.ref.lesson), right: good, sure: felt }); }
+    const good = grade(ex, v), first = !card.retry && !tried, felt = tip || out.length ? 0 : sureness;
+    if (first && !(ex.t === "code" && !good)) { stat.current.asked++; if (card.ref) tries.current.push({ key: keyOf(card.ref.lesson), right: good, sure: felt }); }
+    if (!good && first && !boss && secondChance(ex, out)) {
+      // One slip isn't the end. Rule that answer out, give a nudge and let them try again.
+      setTried(true); setCombo(0); setTip([aim(ex, v), nudge(ex, card.ref?.lesson)].filter(Boolean).join(" ") || "One of the others is right.");
+      if (ex.t === "pick") setOut((o) => [...o, v as number]);
+      if (ex.t !== "slide" && ex.t !== "formula") setValue(null);
+      play("drop"); buzz("off"); return;
+    }
+    setOk(good); setSure(sureness ?? null);
     if (good) {
       const c = combo + 1;
       setCombo(c); setCleared((n) => n + 1);
       stat.current.best = Math.max(stat.current.best, c);
-      if (!card.retry) stat.current.right++;
+      if (first) stat.current.right++;
       if (card.ref) game.fixed(card.ref);
       if (boss) { const crit = c >= 3; const dmg = crit ? 20 : 13; setHp((h) => Math.max(0, h - dmg)); setHit({ n: Date.now(), dmg, crit }); }
       say.current = YAY[Math.floor(Math.random() * YAY.length)];
@@ -105,7 +124,14 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
       say.current = NAY[Math.floor(Math.random() * NAY.length)];
       play(boss ? "growl" : "wrong"); shake();
     }
-  }, [ex, card, combo, boss, risky, game]);
+  }, [ex, card, combo, boss, risky, game, tried, tip, out]);
+  const clean = () => { setValue(null); setOk(null); setHit(null); setSure(null); setStep(0); setTried(false); setOut([]); setTip(""); };
+  /** Help without giving it away: a nudge when there is one, or fewer answers to choose from. */
+  const help = () => {
+    if (!ex) return; play("star"); buzz(8);
+    const t = nudge(ex, card.ref?.lesson); if (t) { setTip(t); return; }
+    if (ex.t === "pick") { const wrong = ex.opts.map((_, i) => i).filter((i) => i !== ex.a && !out.includes(i)), cut = shuffle(wrong).slice(0, Math.max(1, wrong.length - 1)); setOut([...out, ...cut]); if (cut.includes(value as number)) setValue(null); setTip("It isn't the crossed-out ones."); }
+  };
 
   const finish = () => {
     const { right, asked, best } = stat.current;
@@ -124,14 +150,15 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
     if (!ex) return;
     if (ok === false && risky && !plus && heartsNow(useGame.getState()).hearts <= 0) { setBroke(true); play("heart"); return; }
     if ((boss && hp <= 0) || at + 1 >= queue.length) return finish();
-    setAt(at + 1); setValue(null); setOk(null); setHit(null); setSure(null);
+    setAt(at + 1); clean();
   }, [ex, ok, at, queue, hp, plus]);
 
   const ready = !!ex && isReady(ex, ex.t === "slide" && value === null ? ex.start : value) && !(ex.t === "slide" && value === null);
   const asksSure = gut && !!ex && ex.t !== "teach" && ex.t !== "swipe" && ex.t !== "match" && ex.t !== "play" && ex.t !== "code" && ex.t !== "formula" && !card.retry;
   const primary = () => {
     if (!ex) return;
-    if (ex.t === "teach" || ok !== null) { if (ex.t === "teach") play("tap"); next(); }
+    if (ex.t === "teach" && step + 1 < stepsOf(ex)) { play("flip"); buzz(6); setStep(step + 1); }
+    else if (ex.t === "teach" || ok !== null) { if (ex.t === "teach") play("tap"); next(); }
     else if (ready) submit(value, asksSure ? 1 : undefined);
   };
   useEffect(() => {
@@ -143,7 +170,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
   });
   useEffect(() => { document.body.classList.add("locked"); return () => document.body.classList.remove("locked"); }, []);
 
-  if (result) return <Results result={result} run={run} title={title} right={stat.current.right} asked={stat.current.asked} tries={tries.current} hue={hue} onDone={onExit} />;
+  if (result) return <Results result={result} run={run} title={title} right={stat.current.right} asked={stat.current.asked} tries={tries.current} hue={hue} onDone={(next) => { onExit(); if (next) startLevel(next); }} />;
   if (!ex) return null;
 
   const hands = ex.t === "play" || ex.t === "code", auto = ex.t === "swipe" || ex.t === "match" || hands, playing = hands && ok === null, note = value && typeof value === "object" && "note" in value ? value.note : "";
@@ -156,13 +183,14 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
           ? <div className="boss-hp"><span>Grizz</span><Bar big value={hp / 100} color="var(--down)" label="Grizz's health" /></div>
           : <Bar big value={(cleared + queue.slice(0, at).filter((c) => c.ex.t === "teach").length) / Math.max(1, total + cards.filter((c) => c.ex.t === "teach").length)} color="var(--h)" label="Lesson progress" />}
         <EnglishBtn />
+        {gentle && <span className="hearts safe">Safe level</span>}
         {risky && <motion.span key={hearts} className="hearts" initial={{ scale: 1.45 }} animate={{ scale: 1 }} transition={pop}><Heart size={26} /><b className="num">{plus ? "∞" : hearts}</b></motion.span>}
       </header>
 
       <main className="lesson-main">
         <AnimatePresence mode="wait">
           <motion.section key={card.key} className={`ex ex-${ex.t}`} initial={{ x: 70, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -70, opacity: 0 }} transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}>
-            {ex.t === "teach" ? (
+            {ex.t === "teach" && ex.prime ? <PrimeCard p={ex.prime} title={ex.title} step={step} /> : ex.t === "teach" ? (
               <div className="teach">
                 <Pip mood="idle" size={150} />
                 <motion.div className="teach-card" initial={{ scale: 0.92, y: 18 }} animate={{ scale: 1, y: 0 }} transition={pop}>
@@ -178,7 +206,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
                     : <div className="ask-hero"><Hero look={look} size={112} bust mood={mood} /></div>}
                   <h1>{card.retry && <em>Once more</em>}{hands && <em>Now try it</em>}{ex.t === "swipe" ? (ex.l === "Myth" ? "Myth or legit?" : "Swipe your answer") : ex.t === "match" ? "Match the pairs" : ex.q}</h1>
                 </div>
-                <ExerciseView ex={ex} value={value} ok={ok} locked={ok !== null} set={(v, go) => { setValue(v); if (go) submit(v); }} />
+                <ExerciseView ex={ex} value={value} ok={ok} locked={ok !== null} out={out} set={(v, go) => { setValue(v); if (go) submit(v); }} />
               </>
             )}
           </motion.section>
@@ -200,14 +228,16 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
               </motion.div>
             )}
           </AnimatePresence>
-          {ok === null && asksSure ? (
+          {ok === null && tip && <motion.div className="lesson-tip" aria-live="polite" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={pop}><Pip bust size={48} mood={tried ? "think" : "happy"} gaze={false} /><div>{tried && <b>Not quite. Have another go.</b>}<p>{tip}</p></div></motion.div>}
+          {ok === null && !tip && !boss && !hands && ex.t !== "teach" && ex.t !== "match" && (ex.t !== "pick" || ex.opts.length > 2) && <div className="lesson-help"><button onClick={help}><Bulb size={20} /> Give me a hint</button></div>}
+          {ok === null && asksSure && !tried ? (
             <div className="gut" role="group" aria-label="How sure are you?">
               <p>{ready ? "How sure are you?" : "Pick your answer, then say how sure you are"}</p>
               <div>{SURE.map((x) => <button key={x.id} className={`gut-${x.id}`} disabled={!ready} onClick={() => { buzz(8); submit(value, x.id); }}>{x.label}</button>)}</div>
             </div>
           ) : (ok !== null || !auto) && (
             <Btn full quiet tone={ok === null ? "hue" : ok ? "good" : "bad"} disabled={ok === null && ex.t !== "teach" && !ready} onClick={primary}>
-              {ex.t === "teach" ? "Got it" : ok === null ? "Check" : boss && hp <= 0 ? "Finish him" : "Continue"}
+              {ex.t === "teach" ? (step + 1 < stepsOf(ex) ? (ex.prime?.k === "watch" && !step ? "Show me" : "Next") : ex.prime?.k === "watch" ? "My turn" : "Got it") : ok === null ? "Check" : boss && hp <= 0 ? "Finish him" : "Continue"}
             </Btn>
           )}
           {auto && ok === null && <p className="foot-hint">{ex.t === "swipe" ? "Drag the card, or use the buttons" : "Tap one on each side"}</p>}
@@ -217,7 +247,7 @@ export function LessonScreen({ run, onExit, onPaywall }: { run: Run; onExit: () 
       <Sheet open={leaving} onClose={() => setLeaving(false)}>
         <div className="center-sheet"><Pip mood="sad" size={130} /><h2>Leave this one?</h2><p>You'll lose your progress in “{title}”.</p><Btn full onClick={() => setLeaving(false)}>Keep going</Btn><Btn full tone="ghost" onClick={onExit}>Leave</Btn></div>
       </Sheet>
-      <MarginCall open={broke} inLesson onClose={onExit} onPaywall={onPaywall} onFixed={() => { setBroke(false); setAt((a) => a + 1); setValue(null); setOk(null); setHit(null); setSure(null); }} />
+      <MarginCall open={broke} inLesson onClose={onExit} onPaywall={onPaywall} onFixed={() => { setBroke(false); setAt((a) => a + 1); clean(); }} />
       <AskPip open={asking} onClose={() => setAsking(false)} kind="why"
         context={JSON.stringify({ topic: title, question: promptOf(ex), options: ex.t === "pick" ? ex.opts : undefined, learner_answer: givenText(ex, value), correct_answer: answerText(ex) || "(matching)", learner_was_right: ok, textbook_explanation: ex.t === "teach" ? "" : ex.why, recent_mistakes: game.mistakes.slice(0, 5).flatMap((m) => { const e = findLesson(m.lesson, m.seed)?.ex[m.i]; return e ? [promptOf(e)] : []; }) })}
         opener={ok ? "Take me one level deeper on this." : "Why was my answer wrong?"} />
@@ -236,13 +266,13 @@ function memoryNotes(tries: Answered[]): string[] {
   return out;
 }
 
-function Results({ result: r, run, title, right, asked, tries, hue, onDone }: { result: FinishResult; run: Run; title: string; right: number; asked: number; tries: Answered[]; hue: Hue; onDone: () => void }) {
+function Results({ result: r, run, title, right, asked, tries, hue, onDone }: { result: FinishResult; run: Run; title: string; right: number; asked: number; tries: Answered[]; hue: Hue; onDone: (next?: string) => void }) {
   const notes = useMemo(() => memoryNotes(tries), []);
-  const [page, setPage] = useState<"score" | "level">("score"), look = useHero((h) => h.look);
+  const [page, setPage] = useState<"score" | "level">("score"), look = useHero((h) => h.look), at = run.mode === "lesson" ? parseLevelId(run.id) : null, next = at && at.level < LEVELS_PER_SKILL ? `${at.skillId}:${at.level + 1}` : "", then = useRef("");
   const perfect = right === asked;
   useEffect(() => { play("win"); confetti(perfect ? 1.3 : 0.8); burst(innerWidth / 2, innerHeight * 0.3, perfect ? "FLAWLESS!" : "CLEARED!", 2); const t = setTimeout(() => play("coin"), 900); return () => clearTimeout(t); }, []);
-  const go = () => { if (page === "score" && r.levelUp) { setPage("level"); play("level"); confetti(1.4); } else onDone(); };
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); go(); } }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); });
+  const go = () => { if (page === "score" && r.levelUp) { setPage("level"); play("level"); confetti(1.4); } else onDone(then.current); }, on = () => { then.current = next; go(); };
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); if (next && page === "score") on(); else go(); } }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); });
   const badges = BADGES.filter((b) => r.badges.includes(b.id));
   return (
     <motion.div className="results" style={hueVars(hue)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ y: "100%" }}>
@@ -263,6 +293,7 @@ function Results({ result: r, run, title, right, asked, tries, hue, onDone }: { 
               {r.heart && <motion.span initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}><Heart size={24} /> You earned a heart back</motion.span>}
               {badges.map((b, i) => <motion.span key={b.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 + i * 0.1 }}><Star size={22} color="var(--accent)" /> New badge: {b.name}</motion.span>)}
             </div>
+            <SponsorSlot place="results" />
           </motion.div>
         ) : (
           <motion.div key="l" className="results-in level-up" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={pop}>
@@ -272,7 +303,7 @@ function Results({ result: r, run, title, right, asked, tries, hue, onDone }: { 
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="results-foot"><Btn full tone="hue" onClick={go}>Continue</Btn></div>
+      <div className="results-foot">{next && page === "score" ? <><Btn full tone="hue" onClick={on}>Next level</Btn><Btn full tone="ghost" onClick={go}>That's enough for now</Btn></> : <Btn full tone="hue" onClick={go}>Continue</Btn>}</div>
     </motion.div>
   );
 }

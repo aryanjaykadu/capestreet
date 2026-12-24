@@ -1,0 +1,43 @@
+Picture stories for Alpha school. The format is explained at the top of ../easy.txt.
+
+# alphas.signal
+> Give every company a score, like a teacher marking tests. | bar Nova 8, River 5, Peak 2
+> Buy the high scores. Bet against the low ones, which pays if they fall. | list Buy Nova, Skip River, Bet against Peak
+> The rule that hands out the scores is called a signal. | swap One rule -> A score for everyone
+? What does a signal give you? = A score for every company | Tomorrow's exact price :: It puts companies in order. It doesn't have to know the future price.
+? You bet against a company and its price falls. What happens? = You make money | You lose money :: That's what betting against something means.
+
+# alphas.rank
+> Four friends jump. One has springs in their shoes. | bar Ana 2, Ben 3, Cy 4, Dev 40
+> So give places instead, from 0 for last to 1 for first. | bar Ana 0, Ben 0.33, Cy 0.67, Dev 1
+> Dev still wins, but one wild jump can't drown out everyone else. | big Order stays, size goes
+? Scores are 2, 5 and 900. What does the 900 get when you rank them? = First place, and that's all | 900 times more than the others :: Ranking keeps the order and forgets the size.
+? What does ranking throw away? = How far apart the scores are | Who came first :: First is first, by a hair or by a mile.
+
+# alphas.time
+> Is a plant growing? You need to know how tall it was before. | bar Last week 10cm, Today 14cm
+> One day tells you little. The average of many days is calmer. | line duo
+> Remember a few days and you're quick but jumpy. Remember many and you're slow but calm. | list Few days: quick, Many days: calm
+? A share was $10 last week and is $12 now. How much did it change? = $2 | $12 | $22 :: $12 − $10 = $2.
+? Which is fooled more easily by one odd day? = A 2-day average | A 50-day average :: One day is half of the first and a tiny part of the second.
+
+# alphas.cost
+> Swap one share for another and you pay a little, every time. | swap Old share -> New share
+> At $1 a swap, once a month costs $12 a year. Every trading day costs $250. | bar Monthly $12, Daily $250
+> So change your mind slowly, and only when it's worth the cost. | scale Cost < Gain
+? Two rules earn the same. One trades daily, the other monthly. Which keeps more? = The monthly one | The daily one :: It pays the cost fewer times.
+? A swap should earn $1 but costs $2. Is it worth it? = No | Yes :: You'd end up $1 worse off.
+
+# alphas.test
+> You practise on old tests. Then you sit a new one, and only that one counts. | swap Old tests -> The real exam
+> Trading rules need an exam too. So hide one year, and check it last. | split 4 years: Practice 3, Hidden 1
+> Try 20 silly rules and about one will look clever by luck. | dots 20 1
+? Why hide some of the data? = To check the rule honestly | To save space :: A rule can learn old answers by heart. New days show whether it really works.
+? You try 20 silly rules and one looks great. What is it probably? = Luck | Genius :: Twenty tries give luck twenty chances.
+
+# alphas.mix
+> One friend knows about price. Another knows about quality. Ask them both. | list Price, Quality, Both
+> Two rules that win on different days make a smoother ride together. | line mirror
+> Two rules that always agree are really just one rule. | line pair
+? Which second rule helps you most? = One that wins on other days | A copy of the first :: It helps on the days when the first one struggles.
+? Your rule buys only banks. What are you really betting on? = Banks | Every company :: If banks fall, so do you. Compare banks with banks to take that bet out.

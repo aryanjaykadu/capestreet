@@ -1,6 +1,8 @@
 import { build, type Built } from "./ops";
 import type { Node } from "./lang";
 import { practiceMarket } from "./market";
+import { BEAT, FIX, LESS, SAY } from "./more";
+import { reportOf } from "./runs";
 import { checks, correlation, simulate, type Report } from "./sim";
 
 /** Twelve steps from a first guess to a small fund. Each one adds a single habit real researchers have. */
@@ -10,7 +12,7 @@ const calls = (n: Node, f: (name: string) => boolean): boolean => (n.t === "call
 const uses = (n: Node, id: string): boolean => (n.t === "id" ? n.name.toLowerCase() === id : n.t === "call" ? n.args.some((a) => uses(a, id)) : n.t === "bin" ? uses(n.a, id) || uses(n.b, id) : n.t === "un" ? uses(n.a, id) : n.t === "if" ? uses(n.c, id) || uses(n.a, id) || uses(n.b, id) : false);
 const need = (v: number, min: number, what: string) => (v >= min ? true : `${what} is ${v.toFixed(2)}. Get it to ${min}.`) as string | true;
 let fallen: number[] | null = null;
-const likeLosers = (r: Report) => { fallen ??= simulate(practiceMarket(), build("-returns").run(practiceMarket())).daily; return correlation(fallen, r.daily); };
+const likeLosers = (r: Report) => { fallen ??= reportOf("-returns").daily; return correlation(fallen, r.daily); };
 
 export const MISSIONS: Mission[] = [
   { id: "a1", name: "Bet on the bounce", skill: "quant.strategy", goal: "Right now this buys what went up today. Flip it, so it buys what fell.", learn: "One minus sign turned a chaser into a bargain hunter. It still loses, because it swaps almost everything every day and pays a fee each time.", start: "returns", hint: "Put a minus in front.", answer: "-returns", keys: ["-", "returns"], pass: ({ report }) => (likeLosers(report) > 0.8 ? true : "It should give high scores to companies that fell today.") },
@@ -26,5 +28,16 @@ export const MISSIONS: Mission[] = [
   { id: "a11", name: "Something new", skill: "quant.corr", goal: "Save a signal, then find another good one that's less than half like it.", learn: "Ten copies of one idea are still one idea. Funds pay for the one nobody else has.", start: "", hint: "If you saved value, try momentum with delay( ).", answer: "decay(rank(delay(close, 20) / delay(close, 120)) + rank(-ts_mean(returns, 5)), 5)", keys: ["rank(", "delay(", "decay("], pass: ({ report }, mine) => { if (!mine.length) return "Save a signal first, so there's something to compare with."; const same = Math.max(...mine.map((m) => correlation(m, report.daily))); return same > 0.5 ? `It's ${Math.round(same * 100)}% like one you saved.` : need(report.train.sharpe, 1.25, "Sharpe"); } },
   { id: "a12", name: "Your own fund", skill: "quant.strategy", goal: "Put your ideas into one signal with a Sharpe of 2.5, and 1.5 in the unseen year.", learn: "You just did a quant researcher's job: idea, test, doubt, combine. The rest is repetition.", start: "", hint: "Value, profit and momentum, each ranked, added up, then sector_neutral( ).", answer: "sector_neutral(rank(value) + rank(profit) + rank(delay(close, 20) / delay(close, 120)))", keys: ["sector_neutral(", "rank(", "+", "value", "profit", "delay("], pass: ({ report }) => { const a = need(report.train.sharpe, 2.5, "Sharpe"); return a === true ? need(report.exam.sharpe, 1.5, "The unseen year's Sharpe") : a; } },
 ];
-export const missionById = (id: string) => MISSIONS.find((m) => m.id === id);
+/** Every mission, in rows. The path is the twelve above. The other rows can be started at any time. */
+export interface MissionSet { id: "path" | "fix" | "say" | "less" | "beat"; name: string; line: string; list: Mission[]; }
+export const SETS: MissionSet[] = [
+  { id: "path", name: "The path", line: "From a first guess to a small fund.", list: MISSIONS },
+  { id: "fix", name: "Fix it", line: "Someone wrote these in a hurry.", list: FIX },
+  { id: "say", name: "Say it in code", line: "A sentence goes in, a line comes out.", list: SAY },
+  { id: "less", name: "Trade less", line: "Good ideas, terrible costs.", list: LESS },
+  { id: "beat", name: "Beat a rival", line: "In the year nobody has seen.", list: BEAT },
+];
+export const ALL_MISSIONS = SETS.flatMap((s) => s.list);
+export const missionById = (id: string) => ALL_MISSIONS.find((m) => m.id === id);
+export const setOf = (id: string) => SETS.find((s) => s.list.some((m) => m.id === id))!;
 export function attempt(src: string): Tried { const built = build(src), p = practiceMarket(); return { src, built, report: simulate(p, built.run(p)) }; }

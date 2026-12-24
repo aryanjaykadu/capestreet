@@ -11,6 +11,7 @@ import { LISTINGS, listing, search, sectorsOf, short, type Kind, type Listing } 
 import { curOf, useFeed, useLiveFeed, useTrade } from "./store";
 import { Flash, Mono, Row, Spark, openStock, useDesk } from "./parts";
 import { treemap } from "./treemap";
+import { SponsorSlot } from "../ads/Sponsor";
 
 type Region = "in" | "us" | "world" | "fund" | "crypto" | "fx" | "goods";
 const REGIONS: { id: Region; label: string; kind: Kind; idx: string[]; all: string; many: string }[] = [
@@ -39,6 +40,7 @@ export function Markets() {
           {(id === "in" || id === "us" || id === "crypto") && <Heat key={id} list={list} many={r.many} />}
           {id === "fx" && <Exchange />}
           {(id === "in" || id === "us") && <Movers list={list} />}
+          <SponsorSlot place="trade" />
           <All key={`all${id}`} list={list} title={r.all} />
         </>}
       <p className="tr-foot">{id === "crypto" ? "Prices stream live from Coinbase." : "Prices come from Yahoo Finance and refresh every 15 seconds. Some exchanges send theirs a few minutes late."} Practice money only. Nothing here is advice.</p>

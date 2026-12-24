@@ -8,6 +8,8 @@ import { Floor } from "../screens/Floor";
 import { cash, change, currency, gain, tone } from "./format";
 import { heldSyms, refresh, useAccount, useLiveFeed, useTrade } from "./store";
 import { AccountSheet, OpenForm } from "./Accounts";
+import { Companies } from "./Companies";
+import { CompareSheet } from "./Compare";
 import { Find, Markets } from "./Market";
 import { Portfolio, useToday } from "./Portfolio";
 import { PlanSheet } from "./Plan";
@@ -25,11 +27,11 @@ export function Trade() {
   return (
     <div className="tr-root">
       {!acc ? <div className="page tr-page"><header className="page-head"><div><h1>Trade the real market</h1><p>Practice money, real prices from India, the US and beyond.</p></div></header><section className="card"><OpenForm /></section></div>
-        : room !== "sim" && room !== "folio" && <Top acc={acc} cur={cur} marks={marks} value={value} />}
-      <Segments value={room} onChange={(r: Room) => useDesk.setState({ room: r })} label="Trade" options={[{ id: "markets", label: "Markets" }, { id: "watch", label: "Following" }, ...(acc ? [{ id: "folio" as const, label: "Portfolio" }] : []), { id: "sim", label: "Simulator" }]} />
-      <motion.div key={room} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={pop}>{room === "markets" ? <PullToRefresh onRefresh={refresh}><Markets /></PullToRefresh> : room === "watch" ? <Following /> : room === "folio" ? <><Portfolio /></> : <Floor />}</motion.div>
+        : room !== "sim" && room !== "folio" && room !== "names" && <Top acc={acc} cur={cur} marks={marks} value={value} />}
+      <Segments value={room} onChange={(r: Room) => useDesk.setState({ room: r })} label="Trade" options={[{ id: "markets", label: "Markets" }, { id: "names", label: "Companies" }, { id: "watch", label: "Following" }, ...(acc ? [{ id: "folio" as const, label: "Portfolio" }] : []), { id: "sim", label: "Simulator" }]} />
+      <motion.div key={room} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={pop}>{room === "markets" ? <PullToRefresh onRefresh={refresh}><Markets /></PullToRefresh> : room === "names" ? <Companies /> : room === "watch" ? <Following /> : room === "folio" ? <><Portfolio /></> : <Floor />}</motion.div>
       {room === "folio" && acc && <div className="tr-manage"><Btn tone="white" onClick={() => useDesk.setState({ accounts: true })}>Accounts and settings</Btn></div>}
-      <StockLayer /><Find /><Ticket /><PlanSheet /><AccountSheet />
+      <StockLayer /><CompareSheet /><Find /><Ticket /><PlanSheet /><AccountSheet />
     </div>);
 }
 

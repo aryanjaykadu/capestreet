@@ -1,3 +1,4 @@
+import { kept } from "./lib/kept";
 import { PERKS, endOf, type Cape } from "./data/capes";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -341,7 +342,7 @@ export const useGame = create<Data & Actions>()(
         reset: () => set(fresh()),
       };
     },
-    { name: "capestreet-v1", merge: (saved, now) => { const v = (saved ?? {}) as Partial<typeof now>, isActs = (x: unknown): x is ActRecord[] => Array.isArray(x) && x.length > 0 && typeof x[0] === "object" && x[0] !== null && "bluff" in x[0] && "scene" in x[0]; /* Role-play scenes were saved under another name once. */ return { ...now, ...v, acts: v.acts ?? Object.values(v).find(isActs) ?? [], ai: { ...now.ai, ...v.ai }, settings: { ...now.settings, ...v.settings } }; } },
+    { name: "capestreet-v1", merge: (saved, now) => { const v = kept(saved, now) as Partial<typeof now>, isActs = (x: unknown): x is ActRecord[] => Array.isArray(x) && x.length > 0 && typeof x[0] === "object" && x[0] !== null && "bluff" in x[0] && "scene" in x[0]; /* Role-play scenes were saved under another name once. */ return { ...now, ...v, acts: v.acts ?? Object.values(v).find(isActs) ?? [], ai: { ...now.ai, ...v.ai }, settings: { ...now.settings, ...v.settings } }; } },
   ),
 );
 

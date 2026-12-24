@@ -1,3 +1,4 @@
+import { mendDays, newest, suspicious, unsplit, type Point } from "../../src/trade/glance.js";
 /** Reads delayed stock, ETF, index and currency prices from Yahoo's chart endpoint. No key needed. */
 export const RANGES = { "1d": "5m", "5d": "15m", "1mo": "60m", "6mo": "1d", "1y": "1d", "5y": "1wk" } as const;
 export type RangeId = keyof typeof RANGES;
@@ -97,6 +98,50 @@ export async function findEvents(symbol: string): Promise<ApiEvent[]> {
   const res = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1y&interval=1d&events=div%2Csplit`, { ...HEAD, signal: AbortSignal.timeout(7000) });
   if (!res.ok) throw new Error(`Price source answered ${res.status}`);
   return parseEvents(((await res.json()) as { chart?: { result?: { events?: YahooEvents }[] } }).chart?.result?.[0]?.events);
+}
+
+/* ---- Many prices over a longer stretch, for the company list ---- */
+/** What to ask for, and how long an answer stays good: minutes for days, hours for years. */
+export const SPANS = { "5d": { interval: "15m", keep: 300_000 }, "1mo": { interval: "1d", keep: 900_000 }, "6mo": { interval: "1d", keep: 3_600_000 }, "1y": { interval: "1d", keep: 7_200_000 }, "5y": { interval: "1d", keep: 21_600_000 } } as const;
+/** Two coins go by another name at this source. The plain name is a different coin there. */
+const ALIAS: Record<string, string> = { "SUI-USD": "SUI20947-USD", "UNI-USD": "UNI7083-USD" };
+export interface Closes { currency: string; /** One close a day, oldest first. */ days: Point[]; /** Every price that came back, for drawing. */ line: Point[]; }
+const KNOWN = /^\^|=|-USD$/;
+
+/** Turns one answer into daily closes. The source often leaves the newest day empty, so its latest price is put there. */
+export function parseCloses(r: YahooChart & { meta: { gmtoffset?: number } }, short: boolean, splits: { at: number; n: number }[] = []): Closes {
+  const m = r.meta, close = r.indicators.quote[0]?.close ?? [], pts = (r.timestamp ?? []).flatMap((t, i): Point[] => { const c = close[i]; return c ? [[t, c]] : []; });
+  if (short && pts.length && m.chartPreviousClose) pts.unshift([pts[0][0] - 86_400, m.chartPreviousClose]);
+  const line = unsplit(pts, splits), price = m.regularMarketPrice ?? 0, at = m.regularMarketTime ?? 0, end = line[line.length - 1];
+  if (!short) { const days = newest(line, price, at); return { currency: m.currency ?? "USD", days, line: days }; }
+  const days = new Map<number, Point>(), off = m.gmtoffset ?? 0; for (const x of line) days.set(Math.floor((x[0] + off) / 86_400), x);
+  if (price && end && at >= end[0]) { days.set(Math.floor((at + off) / 86_400), [at, price]); line[line.length - 1] = [at, price]; }
+  return { currency: m.currency ?? "USD", days: [...days.values()], line };
+}
+
+const kept = new Map<string, { at: number; v: Closes | null }>();
+/** Closes for many symbols, twenty to a request. `shaky` means some couldn't be asked about, so the answer shouldn't be kept for long. */
+export async function closes(symbols: string[], range: keyof typeof SPANS): Promise<{ got: Map<string, Closes>; shaky: boolean }> {
+  const now = Date.now(), { interval, keep } = SPANS[range], key = (s: string) => `${s}|${range}`, need = symbols.filter((s) => now - (kept.get(key(s))?.at ?? 0) > keep), packs = Array.from({ length: Math.ceil(need.length / 20) }, (_, i) => need.slice(i * 20, i * 20 + 20));
+  let shaky = false; if (kept.size > 2000) kept.clear();
+  await Promise.all(packs.map(async (p) => {
+    const res = await fetch(`https://query1.finance.yahoo.com/v7/finance/spark?symbols=${p.map((s) => encodeURIComponent(ALIAS[s] ?? s)).join(",")}&range=${range}&interval=${interval}`, { ...HEAD, signal: AbortSignal.timeout(12_000) }).catch(() => null);
+    const j = res?.ok ? ((await res.json().catch(() => null)) as { spark?: { result?: { symbol: string; response?: YahooChart[] }[] } } | null) : null, rows = j?.spark?.result; if (!rows) { shaky = true; return; }
+    const by = new Map(rows.map((x) => [x.symbol, x.response?.[0]]));
+    await Promise.all(p.map(async (s) => {
+      const r = by.get(ALIAS[s] ?? s); let v = r ? parseCloses(r, range === "5d") : null;
+      if (v) v = { ...v, days: mendDays(s, v.days), line: mendDays(s, v.line) };
+      // These prices come without split dates, so a share with a huge step in it is looked up by itself. If that fails, it's left out rather than shown as a crash.
+      if (r && v && !KNOWN.test(s) && suspicious(v.days)) {
+        const e = await chart(s, range, range === "5d" || range === "1mo" ? "1d" : "3mo", 21_600_000).catch(() => undefined); if (!e) { shaky = true; return; }
+        const splits = Object.values(e.events?.splits ?? {}).map((x) => ({ at: x.date, n: x.numerator / x.denominator })).sort((a, b) => a.at - b.at);
+        if (splits.length) { v = parseCloses(r, range === "5d", splits); v = { ...v, days: mendDays(s, v.days), line: mendDays(s, v.line) }; }
+      }
+      kept.set(key(s), { at: now, v: v && v.days.length > 1 ? v : null });
+    }));
+  }));
+  // An older answer is still true for its own dates, so it fills in for up to a day.
+  return { got: new Map(symbols.flatMap((s) => { const h = kept.get(key(s)); return h?.v && now - h.at < 86_400_000 ? [[s, h.v] as const] : []; })), shaky };
 }
 
 export const reply = (data: unknown, status = 200, maxAge = 0) =>

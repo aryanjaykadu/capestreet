@@ -10,7 +10,7 @@ import { change, freshness, money } from "./format";
 import { listing, sectorOf, short, type Listing } from "./symbols";
 import { useFeed, useTrade } from "./store";
 
-export type Room = "markets" | "watch" | "folio" | "sim";
+export type Room = "markets" | "names" | "watch" | "folio" | "sim";
 /** What's open on the Trade tab. Not saved, so a reload always starts clean. */
 export const useDesk = create<{ room: Room; stock: string; ticket: { sym: string; side: Side } | null; plan: string; find: boolean; accounts: boolean }>()(() => ({ room: "markets", stock: "", ticket: null, plan: "", find: false, accounts: false }));
 export const openStock = (stock: string) => { play("tap"); buzz(6); useDesk.setState({ stock, find: false }); };
@@ -22,7 +22,7 @@ export function Flash({ v, children }: { v: number; children: ReactNode }) {
   return <span key={n.current} className={`tr-flash ${dir.current}`}>{children}</span>;
 }
 export function Badge({ q }: { q: Quote }) { const stream = useFeed((f) => f.stream), x = freshness(q, stream); return <span className={`tr-badge ${x.tone}`} title={x.detail}><i />{x.label}</span>; }
-export function Spark({ q, w = 72, h = 28 }: { q: Quote; w?: number; h?: number }) {
+export function Spark({ q, w = 72, h = 28 }: { q: Pick<Quote, "spark" | "price" | "prevClose" | "changePct">; w?: number; h?: number }) {
   const p = [...(q.spark ?? []), q.price], lo = Math.min(...p, q.prevClose), hi = Math.max(...p, q.prevClose), y = (v: number) => h - 3 - ((v - lo) / (hi - lo || 1)) * (h - 6);
   if (p.length < 3) return <span className="tr-spark" style={{ width: w }} />;
   return <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className={`tr-spark ${q.changePct >= 0 ? "tr-up" : "tr-down"}`} aria-hidden="true"><path d={`M0 ${y(q.prevClose)}H${w}`} stroke="var(--line)" strokeWidth="1.500" strokeDasharray="2 4" /><path d={"M" + p.map((v, i) => `${((i / (p.length - 1)) * (w - 3) + 1.5).toFixed(1)} ${y(v).toFixed(1)}`).join("L")} fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" /></svg>;

@@ -1,3 +1,4 @@
+import { kept } from "../lib/kept";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Chat, Emoji, Profile, ShareCard } from "./protocol";
@@ -23,7 +24,7 @@ export const useSquad = create<Saved & Live>()(persist((): Saved & Live => ({
   code: makeCode(), used: false, friends: {}, chats: {}, unread: {}, incoming: {}, outgoing: {}, blocked: {}, lastWord: "",
   net: "off", online: {}, typing: {}, open: null, service: false, duel: null, room: null, share: null, adding: "", tab: "friends",
 }), {
-  name: "capestreet-squad",
+  name: "capestreet-squad", merge: kept,
   partialize: ({ code, used, friends, chats, unread, incoming, outgoing, blocked, lastWord }) => ({ code, used, friends, chats, unread, incoming, outgoing, blocked, lastWord }) as Saved & Live,
 }));
 // A brand new code has to survive the first reload, even if nothing else changes.

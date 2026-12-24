@@ -13,6 +13,9 @@ import { convert, dayGain, isDay, keyOf, type Side } from "./engine";
 import { brief, cash, change, freshness, gain, minor, money, qty, tone } from "./format";
 import { LISTINGS, isFx, isGoods, isIndia, listing, regionOf, sectorOf, short, tradable, unitOf } from "./symbols";
 import { useAccount, useFeed, useLiveFeed, useTrade } from "./store";
+import { partedOf } from "./glance";
+import { Quick } from "./Quick";
+import { useShelf } from "./shelf";
 import { Badge, Flash, Mono, Row, StarBtn, useDesk } from "./parts";
 
 export function StockLayer() {
@@ -27,10 +30,12 @@ function Stock({ s }: { s: string }) {
   const it = listing(s), peers = useMemo(() => (it?.g ? LISTINGS.filter((l) => l.k === it.k && l.g === it.g && l.s !== s).slice(0, 5) : []), [s]);
   useLiveFeed([s, ...peers.map((p) => p.s)]);
   const [bell, setBell] = useState(false), alerts = useTrade((t) => t.alerts).filter((a) => a.sym === s), orders = acc?.orders.filter((o) => o.sym === s) ?? [], plans = acc?.plans?.filter((p) => p.sym === s) ?? [], cancel = useTrade((t) => t.cancel), unplan = useTrade((t) => t.unplan);
-  useEffect(() => { document.body.classList.add("locked"); const k = (e: KeyboardEvent) => { const d = useDesk.getState(); if (e.key === "Escape" && !d.ticket && !d.plan && !d.find && !bell) close(); }; addEventListener("keydown", k); return () => { removeEventListener("keydown", k); document.body.classList.remove("locked"); }; }, [bell]);
+  useEffect(() => { document.body.classList.add("locked"); const k = (e: KeyboardEvent) => { const d = useDesk.getState(); if (e.key === "Escape" && !d.ticket && !d.plan && !d.find && !bell && !useShelf.getState().compare) close(); }; addEventListener("keydown", k); return () => { removeEventListener("keydown", k); document.body.classList.remove("locked"); }; }, [bell]);
   const name = it?.n ?? q?.name ?? short(s), index = s.startsWith("^"), rate = q ? convert(1, q.currency, cur, per) : null, mine = [keyOf({ sym: s }), keyOf({ sym: s, day: true })].filter((k) => acc?.pos[k]);
   const lines = useMemo(() => [...(rate ? mine.map((k) => ({ price: acc!.pos[k].avg / rate, label: isDay(k) ? "Same-day cost" : "Your cost", tone: "avg" as const })) : []), ...orders.filter((o) => o.at).map((o) => ({ price: o.local ? o.at! : o.at! / (rate ?? 1), label: o.pair ? (o.type === "limit" ? "Target" : "Stop") : `${o.side === "buy" ? "Buy" : "Sell"} ${o.type}`, tone: o.side }))], [acc?.pos, acc?.orders, s, rate && +rate.toPrecision(3)]);
   const trade = (side: Side) => useDesk.setState({ ticket: { sym: s, side } }), move = q ? q.price - q.prevClose : 0, buyFee = q && acc?.fees ? charges(s, "buy", 1e5, false, minor(q.currency)[0] !== cur) : [];
+  // After a spin-off, the past year's high belongs to a bigger company.
+  const torn = (partedOf(s)?.at ?? 0) * 1000 > Date.now() - 366 * 86_400_000;
   const short_ = mine.length > 0 && mine.every((k) => acc!.pos[k].qty < 0);
   return (
     <motion.div className="tr-stock" role="dialog" aria-modal="true" aria-label={name} {...grow}>
@@ -49,8 +54,9 @@ function Stock({ s }: { s: string }) {
           {(orders.length > 0 || plans.length > 0) && <section className="card tr-list"><h2>Waiting</h2><div className="tr-rows">
             {orders.map((o) => <div key={o.id} className="tr-row"><span className="tr-id"><b>{o.pair ? (o.type === "limit" ? "Target" : "Stop") : `${o.side === "buy" ? "Buy" : "Sell"} ${qty(o.qty)}`}</b><small>{o.type === "market" ? "Fills when the market opens" : `${o.pair ? `${o.side === "sell" ? "Sells" : "Buys"} ${qty(o.qty)} at` : `${o.type === "limit" ? "Limit" : "Stop"} at`} ${money(o.at!, o.local && q ? q.currency : cur)}`}</small></span><button className="tr-add" onClick={() => { play("tap"); cancel(o.id); }}>Cancel</button></div>)}
             {plans.map((p) => <div key={p.id} className="tr-row"><span className="tr-id"><b>{cash(p.amount, cur, 0)} every {p.every}</b><small>Next on {new Date(p.next).toLocaleDateString([], { day: "numeric", month: "long" })}. {p.made} so far</small></span><button className="tr-add" onClick={() => { play("tap"); unplan(p.id); }}>Stop</button></div>)}</div></section>}
-          {q && (q.lo || q.ylo) && <section className="card tr-ranges2">{q.lo && q.hi ? <Range label={q.live ? "Last 24 hours" : "Today"} lo={q.lo} hi={q.hi} at={q.price} cur={q.currency} index={index} /> : null}{q.ylo && q.yhi ? <Range label="Past year" lo={q.ylo} hi={q.yhi} at={q.price} cur={q.currency} index={index} /> : null}</section>}
-          {q && <section className="card"><div className="tr-four"><Fact label={q.live ? "24 hours ago" : "Last close"}>{money(q.prevClose, q.currency, index)}</Fact>{q.vol ? <><Fact label={`${q.live ? "Coins" : "Shares"} traded`}>{brief(q.vol, q.currency, false)}</Fact>{!index && <Fact label="Money traded">{brief(q.price * q.vol, q.currency)}</Fact>}</> : null}{minor(q.currency)[0] !== cur && rate && !index ? <Fact label={`In ${cur}`}>{money(q.price * rate, cur)}</Fact> : null}{q.yhi && !index ? <Fact label="Below its high">{Math.max(0, (1 - q.price / q.yhi) * 100).toFixed(1)}%</Fact> : null}</div></section>}
+          <Quick s={s} name={name} q={q} peers={peers.map((p) => p.s)} />
+          {q && (q.lo || q.ylo) && <section className="card tr-ranges2">{q.lo && q.hi ? <Range label={q.live ? "Last 24 hours" : "Today"} lo={q.lo} hi={q.hi} at={q.price} cur={q.currency} index={index} /> : null}{q.ylo && q.yhi && !torn ? <Range label="Past year" lo={q.ylo} hi={q.yhi} at={q.price} cur={q.currency} index={index} /> : null}</section>}
+          {q && <section className="card"><div className="tr-four"><Fact label={q.live ? "24 hours ago" : "Last close"}>{money(q.prevClose, q.currency, index)}</Fact>{q.vol ? <><Fact label={`${q.live ? "Coins" : "Shares"} traded`}>{brief(q.vol, q.currency, false)}</Fact>{!index && <Fact label="Money traded">{brief(q.price * q.vol, q.currency)}</Fact>}</> : null}{minor(q.currency)[0] !== cur && rate && !index ? <Fact label={`In ${cur}`}>{money(q.price * rate, cur)}</Fact> : null}{q.yhi && !index && !torn ? <Fact label="Below its high">{Math.max(0, (1 - q.price / q.yhi) * 100).toFixed(1)}%</Fact> : null}</div></section>}
           {tradable(s) && !isFx(s) && !isGoods(s) && <section className="tr-sip"><div><h2>Buy a little, often</h2><p>Put in the same amount every week or month, whatever the price is doing.</p></div><Btn small tone="blue" onClick={() => useDesk.setState({ plan: s })}>Set it up</Btn></section>}
           <Explain s={s} fees={buyFee.length > 0} />
           {peers.length > 0 && <section className="card tr-list"><h2>{it?.k === "ETF" ? `More funds from ${it.g === "US" ? "the US" : it.g}` : `More in ${it?.g?.toLowerCase().replace(/^us$/, "US").replace(/^uk$/, "the UK").replace(/^asia$/, "Asia").replace(/^europe$/, "Europe")}`}</h2><div className="tr-rows">{peers.map((p) => <Row key={p.s} s={p.s} l={p} />)}</div></section>}

@@ -1,0 +1,114 @@
+name: Advertise on Cape Street
+description: Ask for an ad space in the app.
+title: "Ad space: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for thinking of us. **This form is public.** Please leave out prices, phone numbers, email addresses and anything private. We'll reply here.
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+      description: Up to 32 characters. It's always shown on the ad.
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Web address the ad should open
+      description: It has to start with https://
+      placeholder: https://www.example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: What is it for?
+      options:
+        - Books and magazines
+        - Courses and schools
+        - Apps and software
+        - Events
+        - Jobs and internships
+        - Shops and everyday things
+        - Charities and public information
+        - Bank accounts and cards
+        - Brokers and trading apps
+        - Mutual funds and ETFs
+        - Insurance
+        - Licensed lenders
+        - Crypto exchanges
+    validations:
+      required: true
+  - type: dropdown
+    id: places
+    attributes:
+      label: Where would you like it?
+      multiple: true
+      options:
+        - Learn
+        - After a level
+        - Play
+        - Trade
+        - Feed
+        - Reward video
+    validations:
+      required: true
+  - type: input
+    id: headline
+    attributes:
+      label: Headline
+      description: Up to 60 characters.
+    validations:
+      required: true
+  - type: textarea
+    id: lines
+    attributes:
+      label: One or two short lines
+      description: Up to 90 characters each.
+    validations:
+      required: true
+  - type: input
+    id: button
+    attributes:
+      label: Words on the button
+      description: Up to 24 characters.
+      placeholder: Visit the site
+  - type: input
+    id: colours
+    attributes:
+      label: Your two colours
+      description: The background, then the words on it.
+      placeholder: "#1F4E46 and #FFFFFF"
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture
+      description: Drop a square picture here if you have one. Keep the main thing in the middle.
+  - type: input
+    id: countries
+    attributes:
+      label: Countries
+      placeholder: India, or everywhere
+  - type: input
+    id: dates
+    attributes:
+      label: First and last day
+      placeholder: 10 January to 9 February 2027
+    validations:
+      required: true
+  - type: textarea
+    id: legal
+    attributes:
+      label: Financial products only
+      description: The warning the law asks for, word for word, plus your registration number and who issued it. We look it up before anything runs.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: The rules
+      options:
+        - label: This ad isn't for betting, real-money games, "guaranteed" returns, tips or signals, unlicensed lending, or a crypto presale, and it isn't aimed at children.
+          required: true
+        - label: I'm allowed to book ads for this company, and to use the words and pictures here.
+          required: true

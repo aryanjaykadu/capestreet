@@ -36,8 +36,12 @@ In finance, being wrong costs less than being wrong and certain. So before you s
 - **A way in worth watching.** A short film, your age, your hero, then a 30-second game that teaches inflation and compounding before you've read a word.
 - **Ask Pip.** Tap and ask any money question out loud, in English or Hindi. Pip answers out loud, the words light up as he says them, and he keeps listening for your next question.
 - **The Bell.** Every day the real market becomes a new 90-second lesson: how big today's move is against the past year, which share moved most, and what it would have done to you.
-- **Learn.** You fly down a street where every building is a course and every window is a level. Twelve courses, 96 skills and 1,920 levels: money, money in India, stocks, charts, options, company accounts, quant, economy, risk, crypto, startups and money psychology. Questions are generated from templates and the answers are worked out in code, not by a language model. Every lesson ends with a game you play with your hands. The Tower is a story mode with seven bosses.
-- **Play.** Thirty-two mini games, each built around one idea: fly through the right answer, slice your spending, mine a block and catch the forger, stack a leverage tower, buy on the beat, find the lie in a balance sheet. A new challenge every day.
+- **Learn.** You fly down a street where every building is a course and every window is a level. Sixteen courses, 120 skills and 2,400 levels: money, money in India, stocks, charts, options, company accounts, quant, economy, risk, crypto, startups and money psychology. Questions are generated from templates and the answers are worked out in code, not by a language model. Every lesson ends with a game you play with your hands. The Tower is a story mode with seven bosses.
+- **Easy to start.** Every topic opens with a tiny picture story in plain words. New words are explained before a question uses them, and one sum is worked through before you try your own. Every question has a hint and most give you a second go, and the first three levels of a topic never cost a heart.
+- **Scroll to learn.** Fourteen kinds of quick card in a feed you swipe, picked from what you are learning and forgetting. It stops you after a good session.
+- **Companies.** A list of over 300 names with one time setting, from five days to five years, that sets the change, the chart, the history and a plain-words analysis.
+- **Type school.** 47 drills take you from typing one word to writing your own trading signal, with daily puzzles and rivals.
+- **Play.** Thirty-seven mini games with 20 levels each, live points, combos, boosts and a rival to beat on every level, each built around one idea: fly through the right answer, slice your spending, mine a block and catch the forger, stack a leverage tower, buy on the beat, find the lie in a balance sheet. A new challenge every day.
 - **Case files.** Six real collapses, from Barings and Enron to Satyam and Silicon Valley Bank. Read the evidence, stake your reputation on a decision, then find out what happened.
 - **Trade.** Paper trading in 16 currencies, with 152 Indian companies, US and world shares, funds, crypto, currencies, gold and oil, and a search that covers every exchange the price source knows.
   - Prices stream in as trades happen, with a regular check behind them.
@@ -55,6 +59,9 @@ In finance, being wrong costs less than being wrong and certain. So before you s
 - **Role play.** Pitch a stock to a bear, survive a quant interview or defend a trade to the risk desk. A coach on your device quotes your weak line back to you, moves the bluff meter and sends you to the level that fixes it.
 - **Squad.** Add a friend with a code. Your heroes chat, share trades and fight quiz duels, browser to browser.
 - **Capes.** Learning is free. Red Cape, Gold Cape and Cosmic Cape take the limits off, with a 7-day Gold trial that needs no card. Stripe Checkout switches on once a key is set.
+- **Sign in your way.** Guest first. Google, Apple, Microsoft, phone, email and more switch on when you set them up. See [`docs/logins.md`](docs/logins.md).
+- **Ads, clearly marked.** Companies can book a few spaces. No tracking, and none for under-13s or members. See [`docs/advertising.md`](docs/advertising.md).
+- **Locked down.** Strict browser rules, checked messages and limits on every server route. See [`docs/security.md`](docs/security.md).
 - **Safe for children.** Under 13 there are no ads, no buying, no chat and no online account, and hearts never run out. A grown-up can set a daily time limit and decide whether Pip may listen.
 
 ## Where the AI is
@@ -112,6 +119,7 @@ Everything works without these. Each one switches on when you set it.
 | --- | --- |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Cloud accounts and sync. Run [`cloud/schema.sql`](cloud/schema.sql) once in the Supabase SQL editor. |
 | `VITE_ADSENSE_CLIENT` | Google's rewarded ads for web games, in place of Cape Street's own. |
+| `VITE_ADSENSE_SLOT` | A Google display ad in spaces no company has booked. |
 | `STRIPE_SECRET_KEY` | Payments. |
 
 ## Deploy

@@ -9,7 +9,8 @@ export type CurveId =
 export type Candle = [open: number, high: number, low: number, close: number];
 
 export type Exercise =
-  | { t: "teach"; title: string; body: string; big?: string }
+  /** Something to read. `prime` makes it a picture story, a set of new words or a worked example instead of plain text. */
+  | { t: "teach"; title: string; body: string; big?: string; prime?: Prime }
   | { t: "pick"; q: string; opts: string[]; a: number; why: string }
   | { t: "swipe"; card: string; l?: string; r?: string; a: "l" | "r"; why: string }
   | { t: "slide"; q: string; curve: CurveId; min: number; max: number; step: number; start: number; a: number; tol: number; why: string }
@@ -24,7 +25,13 @@ export type Exercise =
   /** A hands-on game. Always the last card of a level, so older saved mistakes still point at the right question. */
   | { t: "play"; game: GameId; skill: string; level: number; seed: number; q: string; why: string };
 
-export type Hue = "pink" | "blue" | "butter" | "magenta" | "mint" | "lilac" | "navy" | "ember" | "violet" | "lime" | "teal" | "plum";
+/** The gentle cards that come before a question. They step forward one tap at a time. */
+export type Prime =
+  | { k: "show"; steps: [text: string, pic: string][] }
+  | { k: "words"; words: [word: string, means: string][] }
+  | { k: "watch"; q: string; lines: string[]; a: string };
+
+export type Hue = "pink" | "blue" | "butter" | "magenta" | "mint" | "lilac" | "navy" | "ember" | "violet" | "lime" | "teal" | "plum" | "coral" | "sky" | "moss" | "rose";
 
 export interface Lesson { id: string; title: string; ex: Exercise[]; }
 export interface Unit { id: string; title: string; line: string; hue: Hue; key: string[]; lessons: Lesson[]; }

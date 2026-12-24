@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Btn, glide, pop } from "../components/ui";
 import { Slider } from "../m3/Slider";
 import { buzz, isCalm, play } from "../lib/juice";
+import { hit as score, slip } from "./heat";
 import { After, Board, Dock, Grip, Hud, cash, path, scale, staged, tall, useDrag, useLoop, useRun, type GameProps, type Rounds } from "./kit";
 import { avalanche, clamp, clearAll, makePile, makePour, near, payQuarter, pour, snowball, type Debt, type PileMode } from "./logic";
 
@@ -61,7 +62,7 @@ export function Paycheck({ r, brief, onEnd }: GameProps) {
     const [what, cost] = shocks[m], short = Math.max(0, 10 - jar.rent), pot = have.safe + jar.safe, paid = Math.min(pot, cost + short), card = cost + short - paid;
     const owed = Math.max(0, have.debt - jar.debt) * 1.06 + card;
     setHave({ safe: pot - paid, debt: owed, grow: have.grow * 1.01 + jar.grow, joy: clamp(have.joy + (jar.fun >= 2 ? 1 : jar.fun === 1 ? 0 : -1.5), 0, 5), late: have.late + (short ? 1 : 0) });
-    setNews({ what, bad: card > 0, line: cost + short === 0 ? "Everything you set aside stays yours." : card > 0 ? `${short ? "Rent came up short too. " : ""}Your rainy day jar covered ${paid}. The other ${card} went on the card at 6% a month.` : `The rainy day jar covered all ${cost + short}. No new debt.` }); play(card > 0 ? "wrong" : "right");
+    setNews({ what, bad: card > 0, line: cost + short === 0 ? "Everything you set aside stays yours." : card > 0 ? `${short ? "Rent came up short too. " : ""}Your rainy day jar covered ${paid}. The other ${card} went on the card at 6% a month.` : `The rainy day jar covered all ${cost + short}. No new debt.` }); if (card > 0) slip(); else score(1); play(card > 0 ? "wrong" : "right");
   };
   const next = () => { setNews(null); setJar({ rent: 0, safe: 0, debt: 0, grow: 0, fun: 0 }); if (m + 1 < months) setM(m + 1); else {
     const s = clamp(0.3 * clamp(1 - have.debt / 12) + 0.25 * clamp(have.safe / 6) + 0.2 * clamp(have.grow / (months * 1.5)) + 0.15 * (have.joy / 5) + 0.1 * (have.late ? 0 : 1) + 0.16);
@@ -82,7 +83,7 @@ export function Paycheck({ r, brief, onEnd }: GameProps) {
 export function Avalanche({ r, brief, onEnd }: GameProps) {
   const start = useMemo<Debt[]>(() => { const x = r.mix([{ name: "Credit card", owed: r.int(12, 20) * 100, rate: 36 }, { name: "Student loan", owed: r.int(22, 32) * 100, rate: 8 }, { name: "Phone plan", owed: r.int(4, 7) * 100, rate: 14 }, { name: "Car loan", owed: r.int(18, 26) * 100, rate: 11 }]); return brief ? [...x.filter((d) => d.rate === 36), ...x.filter((d) => d.rate !== 36).slice(0, 2)].sort((a, b) => a.owed - b.owed) : x; }, []);
   const extra = brief ? 900 : 1000, best = useMemo(() => clearAll(start, extra, avalanche), []), ball = useMemo(() => clearAll(start, extra, snowball), []), [d, setD] = useState(start), [paid, setPaid] = useState(0), [q, setQ] = useState(0), [hit, setHit] = useState(-1), clear = d.every((x) => x.owed <= 0.5), top = Math.max(...start.map((x) => x.owed)) * 1.05;
-  const pay = (i: number) => { if (d[i].owed <= 0.5) return; const s = payQuarter(d, extra, i); setD(s.debts); setPaid(paid + s.interest); setQ(q + 1); setHit(i); play(s.debts[i].owed <= 0.5 ? "pow" : "coin"); buzz(s.debts[i].owed <= 0.5 ? [10, 20, 40] : 10); };
+  const pay = (i: number) => { if (d[i].owed <= 0.5) return; const s = payQuarter(d, extra, i); setD(s.debts); setPaid(paid + s.interest); setQ(q + 1); setHit(i); if (s.debts[i].owed <= 0.5) score(1); play(s.debts[i].owed <= 0.5 ? "pow" : "coin"); buzz(s.debts[i].owed <= 0.5 ? [10, 20, 40] : 10); };
   return (
     <Board>
       <Hud items={[["Interest so far", cash(paid), "down"], ["Still owed", cash(d.reduce((n, x) => n + x.owed, 0))], ["Months", q * 3]]} />
@@ -100,7 +101,7 @@ const ITEMS: [string, "own" | "owe" | "no", string][] = [["Cash in the bank", "o
 export function Books({ r, lv, brief, onEnd }: GameProps) {
   const n = brief ? 6 : 12, q = useMemo(() => { const x = r.mix(ITEMS.filter(([, s]) => lv > 6 || s !== "no")).slice(0, n); if (!x.some((i) => i[1] === "own")) x[0] = ITEMS[0]; return x.map(([name, side, why]) => ({ name, side, why, v: r.int(2, 12) * (side === "own" ? 10 : 5) })); }, []), secs = Math.max(3, 6 - lv * 0.12);
   const [i, setI] = useState(0), [on, setOn] = useState(false), [pan, setPan] = useState({ own: 0, owe: 0 }), [ok, setOk] = useState(0), [say, setSay] = useState(""), [fall, setFall] = useState(0), [equity, setEquity] = useState(0), clock = useRef(0), x = q[i], sorted = i >= n, need = Math.max(0, pan.own - pan.owe), done = useRef(false);
-  const put = (side: "own" | "owe" | "no" | "") => { if (!x || !on) return; const good = side === x.side; setSay(good ? "" : `${x.name}: ${x.why || (x.side === "own" ? "the company owns it." : x.side === "owe" ? "the company owes it." : "not on this sheet.")}`); if (good) setOk(ok + 1); play(good ? "coin" : "wrong"); buzz(good ? 8 : [20, 30, 20]); if (x.side !== "no") { const s = x.side; setPan((p) => ({ ...p, [s]: p[s] + x.v })); } clock.current = 0; setFall(0); setI(i + 1); };
+  const put = (side: "own" | "owe" | "no" | "") => { if (!x || !on) return; const good = side === x.side; setSay(good ? "" : `${x.name}: ${x.why || (x.side === "own" ? "the company owns it." : x.side === "owe" ? "the company owes it." : "not on this sheet.")}`); if (good) { setOk(ok + 1); score(1); } else slip(); play(good ? "coin" : "wrong"); buzz(good ? 8 : [20, 30, 20]); if (x.side !== "no") { const s = x.side; setPan((p) => ({ ...p, [s]: p[s] + x.v })); } clock.current = 0; setFall(0); setI(i + 1); };
   useLoop((dt) => { clock.current += dt / secs; setFall(clock.current); if (clock.current >= 1) put(""); }, on && !sorted);
   const tilt = clamp((pan.owe + (sorted ? equity : 0) - pan.own) / 160, -1, 1) * 9, big = Math.max(40, Math.ceil((need * 1.6) / 10) * 10);
   const end = () => { if (done.current) return; done.current = true; const off = Math.abs(equity - need) / Math.max(10, need); onEnd(clamp((ok / n) * 0.75 + (off < 0.03 ? 0.25 : off < 0.2 ? 0.12 : 0)), `${ok} of ${n} on the right side. The company owns ${cash(pan.own)}k and owes ${cash(pan.owe)}k, so ${cash(need)}k belongs to its owners. That's equity, and it's why the two sides always balance.`); };

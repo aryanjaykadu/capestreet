@@ -1,0 +1,675 @@
+Every topic starts here: three tiny pictures, then two easy questions.
+> sentence | picture        ? question = right answer | wrong | wrong :: why
+Pictures: bar, pie, line, swap, split, scale, dots, candle, big, list. See Pic.tsx.
+
+# money.inflation
+> Last year a burger cost $5. This year it costs $6. | bar Last year $5, This year $6
+> The burger didn't change. Your money just buys less of it. | swap $30 was 6 burgers -> $30 is 5 burgers
+> Prices creeping up like this is called inflation. | line up
+? You keep $100 in a drawer while prices go up. What happens? = It buys less than before | It buys more than before | Nothing changes :: The note still says $100, but everything around it costs more.
+? Your pocket money stays the same and snacks cost more. Can you buy as many? = No, fewer | Yes, just as many :: Same money, higher prices, fewer snacks.
+
+# money.compound
+> You put $100 in the bank. In a year it earns $10. | bar Start $100, Year 1 $110
+> Next year you earn on $110, not $100. So you get $11. | bar Start $100, Year 1 $110, Year 2 $121
+> Your earnings start earning too. That's compounding. | line curve
+? In year two, what earns money? = The $100 and the $10 it made | Only the first $100 :: That's why the second year earns a bit more than the first.
+? Two people save the same amount each month. Who ends up with more? = The one who starts at 20 | The one who starts at 40 :: Time does the heavy lifting, and twenty extra years is huge.
+
+# money.debt
+> You buy shoes for $100 on a credit card and don't pay it back. | big You owe $100
+> Every month the card adds a little extra, called interest. | bar Now $100, 1 year $127, 2 years $161
+> The longer you wait, the more those shoes cost. | line curve
+? What's the cheapest way to use a credit card? = Pay all of it back each month | Pay a little each month | Never look at the bill :: Pay it all on time and most cards charge no interest.
+? What does interest do when you owe money? = It makes the debt bigger | It makes the debt smaller :: It's the price of borrowing, and it keeps adding up.
+
+# money.budget
+> Your pay lands, and money starts leaking out right away. | split $1,000: Rent 500, Food 300, Fun 200
+> So move some savings out first, on payday. | split $1,000: Save 100, Rent 500, Food 250, Fun 150
+> Then spend the rest without worry. That's a budget. | big Save first, then spend
+? When is the best time to save? = The day you get paid | At the end of the month :: At the end of the month there's usually nothing left.
+? A friend earns $1,000 and spends $1,000. How much do they save? = Nothing | $1,000 :: Saving is what you don't spend.
+
+# money.index
+> Picking the one winning company is really hard. | dots 20 1
+> An index fund buys a small piece of all of them. | dots 20 20
+> You don't have to guess the winner. You already own it. | line up
+? What does an index fund own? = A little of every company on a list | One company it really likes :: It's like buying the whole fruit basket, not one apple.
+? One company in your index fund fails. What do you lose? = A small part | Everything :: It was only one of many.
+
+# money.fees
+> A fund turns your $100 into $107 in a year. | bar Start $100, Year end $107
+> But the fund keeps $2 of that for itself. That's a fee. | split $7: You keep 5, Fee 2
+> Do that for 30 years and the gap is huge. | bar No fee $761, With fee $432
+? Two funds do exactly the same thing. Which one do you want? = The one with the lower fee | The one with the higher fee :: Every dollar of fee is a dollar you don't keep.
+? Will someone send you a bill for a fund's fee? = No, it's taken quietly | Yes, every month :: That's why you have to go and look for it.
+
+# money.tax
+> You buy a share for $100. It goes up to $150. | bar Bought $100, Now $150
+> You haven't sold it, so usually there's no tax yet. | big No sale, no tax yet
+> Sell it, and the government takes a slice of the $50 gain. | split $50: You 40, Tax 10
+? What is usually taxed when you sell a share? = Only the profit | The whole price :: You already had the first $100. Only the gain is new.
+? Your share went up, but you didn't sell. Do you owe tax today? = Usually not | Yes, on all of it :: In many countries the tax waits until you sell.
+
+# money.retire
+> One day you'll stop working, but you'll still need to eat. | swap Pay from work -> Pay from savings
+> So you build a pile of money while you work. | line curve
+> Then you live on a small slice each year, and the rest keeps growing. | pie 1/25
+? What is a retirement pile for? = Paying you when you stop working | Showing off :: You're paying your future self.
+? What happens if you take out too much each year? = The pile runs out early | The pile grows faster :: A small slice can last for decades. A big one can't.
+
+# money.loans
+> You borrow $1,000 and pay some of it back every month. | big You owe $1,000
+> Each payment has two parts: interest, and the loan itself. | split $100: Interest 60, Loan 40
+> As you owe less, the interest part shrinks. | split $100: Interest 10, Loan 90
+? At the start of a loan, why is so much of each payment interest? = You still owe a lot | The bank made a mistake :: Interest is charged on what you still owe.
+? You pay extra off your loan early. What happens? = You pay less interest | You pay more interest :: When you owe less, there's less to charge you on.
+
+# money.behave
+> Finding $10 feels nice. Losing $10 feels awful. | scale Finding $10 < Losing $10
+> Losses hurt about twice as much. It's just how brains work. | bar Joy 1, Hurt 2
+> That feeling can push us into bad money choices. | line crash
+? Prices drop and you feel panic. What's a smart first move? = Stop and check your plan | Sell everything right now :: The feeling is real. It just isn't a plan.
+? Why do people hold on to a losing share for too long? = Selling makes the loss feel real | Losing shares always recover :: Nobody likes admitting a loss, so they wait.
+
+# stocks.basics
+> Picture a company as a pizza. | pie 8/8
+> A share is one slice. Buy it and you own a bit of the company. | pie 1/8
+> To price the whole pizza, multiply one slice by all the slices. | swap 8 slices at $2 -> $16 pizza
+? You buy one share of a toy company. What do you own? = A small piece of the company | A toy | A loan to the company :: You're a part owner now, even if your part is tiny.
+? A company has 10 shares at $5 each. What's the whole company worth? = $50 | $5 | $15 :: 10 slices × $5 = $50.
+
+# stocks.orders
+> Every share has two prices: what buyers offer and what sellers want. | bar Buyers offer $99, Sellers want $101
+> The gap between them is called the spread. | big $2 gap
+> Buy right now and you pay the seller's price, the higher one. | swap You buy now -> You pay $101
+? You want to buy right now. Which price do you pay? = What sellers want | What buyers offer :: To get it now, you accept the seller's price.
+? Which gap is better for you? = A small one | A big one :: The gap is a cost you pay every time you trade.
+
+# stocks.statements
+> A lemonade stand sells $100 of lemonade. | big $100 comes in
+> Lemons and cups cost $60. What's left is profit. | split $100: Costs 60, Profit 40
+> Companies write this down too, just with bigger numbers. | list Money in, Money out, What's left
+? A shop sells $200 and spends $150. What's the profit? = $50 | $200 | $350 :: $200 in, $150 out, $50 left.
+? Can a shop with big sales still lose money? = Yes, if its costs are bigger | No, never :: Sales aren't profit. Costs come out first.
+
+# stocks.pe
+> Two shops each earn $10 a year. | bar Shop A $10, Shop B $10
+> Shop A costs $100. Shop B costs $300. | bar Shop A $100, Shop B $300
+> Price divided by yearly earnings is the P/E. A has 10, B has 30. | bar Shop A 10, Shop B 30
+? Both shops earn the same. Which is cheaper for what it earns? = Shop A, at 10 | Shop B, at 30 :: You pay $10 for each $1 it earns, not $30.
+? A P/E of 20 means you pay how much for $1 of yearly earnings? = $20 | $1 | $2 :: The price is 20 times what it earns in a year.
+
+# stocks.dcf
+> $100 today, or $100 in ten years? Take it today. | scale $100 later < $100 now
+> Money you have today can grow while you wait. | bar Today $100, In a year $110
+> So money that comes later is worth a bit less now. | swap $110 next year -> $100 today
+? Which is worth more? = $100 today | $100 in five years :: Today's $100 has five years to grow.
+? The longer you must wait for some money, what is it worth today? = Less | More :: Waiting has a cost, so far-away money is worth less now.
+
+# stocks.cape
+> One great year can make a company look cheap. | bar Year 1 3, Year 2 3, Year 3 9
+> So look at ten years together, not just one. | line wave
+> Price divided by the ten-year average is called CAPE. | big Price ÷ 10-year average
+? Why average ten years? = One odd year can fool you | It makes the number bigger :: Good years and bad years even out.
+? The CAPE is very high. What does that hint? = Shares look pricey | Shares will crash tomorrow :: It's a clue about price. It can't tell you when.
+
+# stocks.dividends
+> Some companies share their profit with the owners, in cash. | split $10: Kept 6, Paid out 4
+> Say you own a $50 share that pays you $2 a year. | bar Share $50, Paid to you $2
+> $2 out of $50 is 4%. That's called the dividend yield. | pie 1/25
+? What is a dividend? = Cash paid to owners | A fee you pay | A kind of loan :: It's your slice of the profit, paid out.
+? A $100 share pays $5 a year. What's the yield? = 5% | 50% | 20% :: You get $5 for every $100.
+
+# stocks.candles
+> A candle squeezes one whole day of prices into one shape. | candle 28 96 5 74
+> Green means the price ended higher than it started. | candle 20 90 8 78
+> Red means it ended lower than it started. | candle 78 92 10 20
+? You see a green candle. What happened that day? = The price went up | The price went down :: It ended above where it started.
+? The thin lines show the highest and lowest price. What does the thick part show? = Where the day started and ended | How many people traded :: Traders call those the open and the close.
+
+# stocks.short
+> You borrow a friend's game and sell it for $50. | swap Borrowed game -> $50 cash
+> The price drops. You buy it back for $30 and return it. | bar Sold for $50, Bought for $30
+> You keep $20. Betting on a fall like this is called shorting. | big You keep $20
+? When does a short seller win? = When the price falls | When the price rises :: Sell high first, then buy back lower.
+? The price goes up instead. What happens to them? = They lose money | They win money :: They must buy it back for more than they sold it for.
+
+# stocks.beta
+> Ten eggs in one basket. One trip and they're all gone. | dots 10 10
+> Use ten baskets, and one fall costs you one egg. | dots 10 1
+> Owning many different companies works the same way. | line up
+? Which is safer? = Owning 30 companies | Owning 1 company :: One can fail. Thirty rarely fail together.
+? What can still hurt you when you own many shares? = The whole market falling | One company failing :: When everything drops, everything you own drops too.
+
+# options.calls
+> You find a bike for $100, but payday is next week. | big Bike: $100
+> You pay the shop $5 to hold that price for you. | swap Pay $5 now -> Buy at $100 later
+> If the bike jumps to $150, you still pay $100. That deal is a call. | bar Others pay $150, You pay $100
+? You paid $5 to hold the price. The bike drops to $60. What do you do? = Walk away and lose $5 | Buy it for $100 anyway :: You have the right to buy, not a duty.
+? When is a call worth the most? = When the price shoots up | When the price crashes :: You get to buy cheap what others pay more for.
+
+# options.puts
+> You own a $1,000 phone. You pay $20 to insure it. | swap Pay $20 -> Phone insured
+> The phone breaks. You still get $1,000. | bar Broken phone $100, You still get $1,000
+> A put does that for a share. It holds the price you can sell at. | line put
+? When does a put help you? = When the price falls | When the price rises :: It's insurance against a drop.
+? You buy a put and the price never falls. What have you lost? = Only what the put cost | Everything you own :: Just like insurance you didn't end up needing.
+
+# options.value
+> You may buy at $50. The share costs $60. That's worth $10 right now. | bar You pay $50, Real price $60
+> If the share costs $40, your right is worth nothing today. | bar You pay $50, Real price $40
+> But there's still time left, so people pay a little for hope. | split $12: Worth now 10, Hope 2
+? You may buy at $50 and the share is $55. What's that worth right now? = $5 | $50 | Nothing :: $55 − $50 = $5.
+? Two calls are the same, but one lasts longer. Which costs more? = The longer one | The shorter one :: More time means more chances for a big move.
+
+# options.parity
+> Two lunch boxes hold exactly the same food. | scale Box A = Box B
+> So they should cost the same. If not, buy the cheap one and sell the other. | bar Box A $5, Box B $6
+> Calls, puts and shares can be packed into matching boxes too. | scale Call + cash = Put + share
+? Two things always pay out exactly the same. What should their prices be? = The same | Different :: If they differ, someone takes the free money until they match.
+? One box costs $5 and its twin sells for $6. What do traders do? = Buy at $5, sell at $6 | Nothing :: That $1 is free, so it doesn't last long.
+
+# options.greeks
+> The share goes up $1. How much does your option move? | swap Share +$1 -> Option +$0.50
+> That number has a name: delta. Here it's 0.50. | big Delta 0.50
+> Each Greek letter answers one "what if". | list Price moves, Time passes, Nerves rise
+? Delta is 0.50 and the share rises $2. What does the option gain? = About $1 | About $2 | Nothing :: 0.50 × $2 = $1.
+? Every day an option has less time left. What does that do to its price? = It nibbles it away | It adds to it :: Less time means fewer chances. Traders call this theta.
+
+# options.iv
+> Rain insurance costs more when the sky looks dark. | bar Clear sky $5, Dark sky $20
+> Options cost more when people expect big moves. | bar Calm week $5, Nervous week $20
+> That expected wobble is called implied volatility. | line wild
+? People expect a wild week. What happens to option prices? = They go up | They go down :: Big moves make options more useful, so they cost more.
+? The scary news passes and nothing happens. What do option prices do? = They drop | They jump :: The worry is gone, and so is its price.
+
+# options.spreads
+> You buy a call for $5, but that feels pricey. | big You pay $5
+> So you also sell a call, further up, and get $3. | split $5: Paid by the sale 3, Paid by you 2
+> Now you pay only $2, but your win has a ceiling. | line capped
+? Why sell the second call? = It makes the trade cheaper | It makes wins endless :: The cash you get helps pay for the first one.
+? What do you give up in return? = The really big wins | Nothing at all :: Above that second price, someone else gets the gains.
+
+# options.hedge
+> You own a share worth $100 and want some extra income. | big You own 1 share
+> You sell someone the right to buy it at $110. | swap Promise to sell at $110 -> Get $3 today
+> If it never gets there, you keep the share and the $3. | big You keep both
+? The price stays flat. What do you have? = The share and $3 extra | Nothing :: Nobody used the right, so you keep both.
+? The price flies to $200. What happens? = You sell at $110 and miss the rest | You sell at $200 :: You were paid $3 to give that up.
+
+# options.pricing
+> What's a fair price for a maybe? Look at how often it happens. | dots 10 5
+> Half the time you win $10, half the time nothing. That's worth $5. | bar Win $10, Lose $0, Fair $5
+> Option models do this with thousands of possible futures. | line fan
+? You win $10 half the time and nothing the rest. What's a fair price? = $5 | $10 | $1 :: Half of $10 is $5.
+? Which part do people have to guess? = How much the price will jump around | Today's share price :: You can look up today's price. Nobody knows tomorrow's wobble.
+
+# options.risk
+> One option usually covers 100 shares. | swap $2 on screen -> $200 to pay
+> Guess wrong and it can end up worth nothing. | swap $200 paid -> $0 left
+> So only use money you could lose completely. | big Small bets only
+? An option shows a price of $2. What does one contract usually cost? = $200 | $2 | $20 :: $2 × 100 shares.
+? How much should you put into one option trade? = A small amount you can lose | All your savings :: It can go to zero, and quickly.
+
+# quant.ev
+> Flip a coin. Heads pays you $10, tails pays nothing. | swap Heads -> $10
+> Play many times and you average $5 a flip. | bar Heads $10, Tails $0, Average $5
+> That average is called the expected value. | big Worth $5 a flip
+? This game costs $4 a flip. Is it a good deal over many flips? = Yes | No :: It's worth $5 on average and costs only $4.
+? The same game now costs $7 a flip. And now? = A bad deal | A good deal :: You'd pay $7 for something worth $5.
+
+# quant.prob
+> A die has 6 sides. One of them is a six. | dots 6 1
+> So the chance of rolling a six is 1 in 6. | pie 1/6
+> Two sixes in a row? 1 in 6, then 1 in 6 again. That's 1 in 36. | dots 36 1
+? What's the chance a coin lands on heads? = 1 in 2 | 1 in 6 | Always :: Two sides, and one of them is heads.
+? Which is rarer? = Two heads in a row | One head :: 1 in 2, then 1 in 2 again, makes 1 in 4.
+
+# quant.bayes
+> You hear hooves outside. Is it a horse or a zebra? | scale Zebra < Horse
+> There are far more horses around, so bet on the horse. | dots 40 1
+> Start with what's common. Then let clues change your mind. | swap First guess + clue -> Better guess
+? An illness hits 1 person in 1,000. A shaky test says you have it. What now? = Take another test | Assume the worst :: Shaky tests go wrong far more often than rare things happen.
+? You find new evidence. What should your guess do? = Move a bit | Never change :: That's the whole idea. Update as you learn.
+
+# quant.stats
+> Five friends have $1 to $5. The average is $3. | bar Ana $1, Ben $2, Cy $3, Dev $4, Eve $5
+> A millionaire walks in. Now the average is huge. | bar Before $3, After $166,669
+> The person in the middle barely changed. That's the median. | swap Middle was $3 -> Middle is $3.50
+? One very rich person joins a group. What jumps? = The average | The middle value :: One giant number drags the average up.
+? You want to know what a normal person earns. What's better? = The middle value | The average :: The middle ignores the extremes.
+
+# quant.sharpe
+> Two rides both end at $112. | bar Smooth ride $112, Scary ride $112
+> Same finish, very different trip. | line duo
+> The Sharpe ratio scores the reward for each bit of bumpiness. | big Reward ÷ bumps
+? Two funds earn the same. Which one scores better? = The smoother one | The bumpier one :: You got the same reward with less stress.
+? A fund wins big but swings wildly. Is it surely the best? = No, check the swings | Yes, biggest is best :: Big swings can scare you out, or wipe you out.
+
+# quant.corr
+> Hot days sell ice cream and sunglasses. They move together. | line pair
+> Umbrellas sell when sunglasses don't. They move opposite. | line mirror
+> Correlation is a score for this, from −1 to +1. | list −1 opposite, 0 no link, +1 together
+? Two shares always rise and fall together. What's their score near? = +1 | 0 | −1 :: Moving together is +1.
+? You want one thing to help when another falls. How should they move? = Opposite | Together :: Then one's bad day is the other's good day.
+
+# quant.kelly
+> You have a coin that wins 6 times in 10. Great! | dots 10 6
+> Bet everything each time, and one loss leaves you with zero. | line crash
+> Bet a small part each time, and you survive to win. | line up
+? You have a winning coin. How much do you bet each time? = A small part | Everything | Nothing, ever :: Even a great coin loses sometimes.
+? What must you avoid above all? = Losing everything | Losing one flip :: At zero, you can't play any more.
+
+# quant.mm
+> A stall buys old cards at $9 and sells them at $10. | bar Buys at $9, Sells at $10
+> It earns $1 a card without guessing anything. | big +$1 each time
+> Market makers do this with shares, all day long. | swap Buy at $9.99 -> Sell at $10.00
+? How does the stall make money? = From the gap between its prices | By guessing the future :: Buy a bit lower, sell a bit higher, repeat.
+? What's the danger for the stall? = The cards it holds lose value | Too many customers :: If prices drop, it's stuck with a pile of cards.
+
+# quant.strategy
+> You invent a rule: buy when it rains. | big Buy when it rains
+> You test it on old prices. It looks amazing! | line up
+> But does it really work, or did you just get lucky? | big Try it on new days
+? How do you check a rule properly? = Test it on prices it has never seen | Test it on the same old prices :: Anything can fit the past if you try long enough.
+? You try 100 silly rules and one looks great. Why? = Probably luck | It must be magic :: Try enough of them and one will look good by chance.
+
+# quant.infer
+> You flip a coin 4 times and get 3 heads. Is it a trick coin? | dots 4 3
+> It could easily be luck. Flip it 1,000 times to be sure. | big 1,000 flips
+> The more you count, the less luck matters. | line settle
+? A trader wins 3 trades in a row. Are they good? = Too soon to tell | Definitely :: Three wins happen by luck all the time.
+? What would make you more sure? = More data | A louder voice :: Luck fades as you count more.
+
+# economy.bonds
+> You lend a friend $100. They give you $5 a year as thanks. | swap You lend $100 -> $5 a year
+> After some years you get the $100 back too. | bar Each year $5, Last year $105
+> A bond is the same, but you lend to a government or a company. | big A bond is a loan
+? You buy a bond. What have you done? = Lent money | Bought part of a company :: A share makes you an owner. A bond makes you a lender.
+? What do you get back at the end? = The money you lent | Nothing :: Plus the yearly thank-you along the way.
+
+# economy.duration
+> Your bond pays 5%. New ones start paying 7%. | bar Yours 5%, New ones 7%
+> Nobody wants yours at full price now, so its price falls. | swap Rates go up -> Bond prices go down
+> The longer it lasts, the harder it falls. | bar 2-year bond −4%, 30-year bond −25%
+? Rates go up. What happens to old bonds? = Their price falls | Their price rises :: New ones pay more, so the old ones look worse.
+? Which bond falls more when rates rise? = One lasting 30 years | One lasting 2 years :: You're stuck with the lower payment for longer.
+
+# economy.curve
+> Lend for 3 months and you get a little. Lend for 10 years and you want more. | bar 3 months 3%, 10 years 5%
+> Draw that, and you get a line that slopes up. | line up
+> Sometimes it flips over. People see that as a warning. | line down
+? Why do long loans usually pay more? = You wait longer and risk more | Long loans are easier :: More can go wrong in ten years.
+? The line slopes down instead of up. What do many people expect? = A slowdown | A boom :: They think rates will be cut later because business gets worse.
+
+# economy.central
+> A country's central bank sets the price of borrowing. | big One lever: the rate
+> Prices rising too fast? It makes loans dearer, so people spend less. | swap Rate up -> Spending down
+> Is the economy asleep? It makes loans cheaper. | swap Rate down -> Spending up
+? Prices are rising too fast. What does the central bank do? = Raises rates | Cuts rates :: Dearer loans cool spending down.
+? Rates go down. What happens to new home loans? = They get cheaper | They get dearer :: Borrowing costs less, so more people borrow.
+
+# economy.cpi
+> Fill a basket with rent, food and bus tickets. It costs $100. | split $100: Rent 50, Food 30, Bus 20
+> A year later the same basket costs $104. | bar Last year $100, This year $104
+> So prices rose 4%. That's the inflation rate. | big Up 4%
+? The same basket goes from $100 to $103. What's inflation? = 3% | 103% | 30% :: It costs $3 more for every $100.
+? Inflation falls from 6% to 3%. What do prices do? = Still rise, just slower | Fall :: Slowing down isn't going backwards.
+
+# economy.gdp
+> Add up everything a country makes and sells in a year. | list Goods, Services, Buildings
+> That total is called GDP. | big GDP = all of it
+> When it shrinks for a while, people call it a recession. | line dip
+? What does GDP measure? = Everything a country produces | How happy people are :: It counts goods and services, not smiles.
+? In a recession, what usually happens to jobs? = Some people lose them | Everyone gets a raise :: When less is bought, fewer workers are needed.
+
+# economy.fx
+> A toy in America costs $10. What's that in rupees? | swap $1 -> ₹85
+> At ₹85 for each dollar, it costs ₹850. | swap $10 toy -> ₹850
+> That rate moves every day, so the toy's price moves too. | line wave
+? A dollar goes from ₹80 to ₹90. What happens to a $10 toy? = It costs more rupees | It costs fewer rupees :: ₹900 instead of ₹800.
+? Your currency gets stronger. What gets cheaper? = Holidays abroad | Nothing :: Your money buys more of theirs.
+
+# economy.credit
+> A friend who always pays you back asks for a loan. | swap Reliable friend -> You ask 4%
+> A friend who often forgets asks too. You'd want more. | bar Reliable 4%, Forgetful 12%
+> Lenders do this with companies and countries. | big Riskier means dearer
+? Who pays the highest interest? = The borrower most likely not to pay | The safest borrower :: Lenders want extra for extra risk.
+? A bond offers a huge 20% a year. What should you think? = It's probably risky | It's free money :: Very high pay is usually a warning.
+
+# economy.crises
+> Prices go up. Everyone rushes in, so they go up even more. | line curve
+> Then some people sell, others panic, and it all falls. | line bubble
+> This has happened for hundreds of years. | big Same story, new names
+? Everyone says prices can only go up. What does that often mean? = Be careful | Put everything in :: That feeling is common near the top.
+? Why do people pull money from a shaky bank all at once? = They fear being last | They're bored :: When everyone runs together, even an OK bank can break.
+
+# economy.commod
+> A farmer fears wheat will get cheap. A baker fears it'll get dear. | scale Farmer = Baker
+> So today they agree on a price for next summer. | swap Agree on $5 now -> Trade in summer
+> That deal is called a futures contract. | big Price fixed today
+? Why would a farmer agree on a price early? = To be safe from a fall | Just for fun :: Now the farmer knows what the crop will earn.
+? Wheat ends up at $8, but the deal says $5. Who is happier? = The baker | The farmer :: The baker pays $5 for wheat that costs $8.
+
+# risk.sizing
+> You have $1,000. You decide one trade may lose $10 at most. | split $1,000: Safe 990, At risk 10
+> You buy at $20 and will give up at $18. That risks $2 a share. | bar Buy at $20, Give up at $18
+> $10 ÷ $2 = 5 shares. The size comes from the risk. | big 5 shares
+? What do you decide first? = How much you can lose | How much you want to win :: The loss is the part you control.
+? You can lose $20 and each share risks $4. How many shares? = 5 | 20 | 80 :: $20 ÷ $4 = 5.
+
+# risk.drawdown
+> Your $100 falls to $50. You lost half. | bar Before $100, After $50
+> To get back to $100 it must double. That's a gain of 100%. | swap Lose 50% -> Need 100%
+> Big falls are much harder to climb out of. | bar After −10% 11%, After −50% 100%
+? You lose half your money. What gain gets you back? = 100% | 50% | 25% :: $50 has to double to reach $100.
+? Which is easier to recover from? = A 10% fall | A 50% fall :: After a 10% fall you need about 11% to get back.
+
+# risk.var
+> Look at 100 ordinary days. Most of them are fine. | dots 100 0
+> On about 5 of them you lose more than $10. | dots 100 5
+> So you can say: on 95 days in 100, I lose less than $10. | big 95 in 100
+? On 95 days in 100 you lose less than $10. What about the other 5? = You could lose a lot more | You can't lose more :: The number says how often, not how bad.
+? Is this number a promise? = No, it's an estimate | Yes :: It comes from the past, and the future can be worse.
+
+# risk.leverage
+> You have $100 and borrow $400. Now you play with $500. | split $500: Yours 100, Borrowed 400
+> Prices rise 10%. That's $50 on your own $100. Wow! | bar Before $100, After $150
+> Prices fall 20%. Your own $100 is completely gone. | bar Before $100, After $0
+? You play with 5 times your money and prices fall 20%. What's left of yours? = Nothing | $80 out of $100 | Half :: 20% × 5 = 100% of your own money.
+? Does borrowing make you right more often? = No | Yes :: It only makes wins and losses bigger.
+
+# risk.bitcoin
+> Bitcoin is digital money that no bank runs. | big No boss
+> There will never be more than 21 million coins. | big 21 million, ever
+> Its price can jump or crash in a single day. | line wild
+? Who can print extra bitcoin? = Nobody | A bank | The government :: The limit is written into the code.
+? Is bitcoin's price steady? = No, it swings a lot | Yes, like a savings account :: Only use money you could stand to lose.
+
+# risk.crypto
+> A vending machine: coin in, snack out. No shopkeeper needed. | swap Coin in -> Snack out
+> A smart contract is a vending machine made of code. | swap Rule met -> Money moves
+> If the code has a bug, nobody can easily undo it. | big No undo button
+? What runs a smart contract? = Code | A person at a desk :: Once the rule is met, it just happens.
+? The code has a mistake and your money leaves. Can a bank fix it? = No, there's no bank | Yes, easily :: That's why people check the code so carefully.
+
+# risk.exec
+> The app says trading is free. Look closer. | big Free?
+> You buy at $101 but could only sell at $99. That gap costs $2. | bar You pay $101, You'd get $99
+> Trade a lot and small costs eat your gains. | line down
+? A trade has no fee. Is it free? = No, there's still the gap | Yes :: You buy a bit high and sell a bit low.
+? Who usually pays more in costs? = Someone who trades every day | Someone who trades once a year :: Every trade pays the gap again.
+
+# risk.hedging
+> An ice cream shop loses money when it rains. | swap Rain -> Bad day
+> So it sells umbrellas too. Now rain helps a bit. | line mirror
+> Owning something that wins when you lose is called a hedge. | scale Ice cream = Umbrellas
+? Why sell umbrellas as well? = To soften the bad days | To win even more on sunny days :: When one loses, the other gains.
+? What does a hedge usually cost you? = Some of your best days | Nothing at all :: Safety has a price.
+
+# risk.scams
+> "Double your money in a week. Guaranteed!" | swap $100 -> $200, promised
+> Nobody can promise that, so it's a lie. | big Big + certain = lie
+> They'll rush you, so you don't stop to think. | big Slow down
+? Someone promises big gains with no risk. What is it? = A scam | A lucky chance :: Big and certain never come together.
+? They say "only today, hurry!" What do you do? = Stop and ask someone you trust | Send the money fast :: Real offers are still there tomorrow.
+
+# risk.plan
+> Before a long trip, you decide where to go and when to turn back. | big Plan first
+> Trading is the same. Write it down before you buy. | list Why, How much, When to stop
+> Then, when you feel scared or excited, follow the paper. | big Follow the plan
+? When should you decide where to give up? = Before you buy | When you're losing :: In the middle of a loss, nobody thinks clearly.
+? You just lost and want to win it back fast. What now? = Take a break | Bet double :: Angry trades are usually the worst ones.
+
+# india.sip
+> You put in ₹500 every month, on the same date. | bar Jan ₹500, Feb ₹500, Mar ₹500
+> When the price is low you get more units. When it's high, fewer. | bar At ₹10 50 units, At ₹20 25 units
+> You never have to guess the right day. That's a SIP. | line wave
+? The price falls this month. What does your ₹500 do? = Buys more units | Buys fewer units :: A lower price means more units for the same money.
+? What's the best thing about a SIP? = It happens by itself | It can never lose money :: A habit beats a guess. It can still go down for a while.
+
+# india.tax
+> Tax works like buckets. The first one is free. | list No tax, Small tax, Bigger tax
+> Your money fills them one by one. | split 100%: No tax 40, Small tax 40, Bigger tax 20
+> A higher slab only touches the extra money in it. | big Only the extra pays more
+? You earn ₹1 more and enter a higher slab. What gets the higher rate? = Just that ₹1 | Everything you earned :: The money below stays in its old bucket.
+? Someone says no to a raise because of a higher slab. Is that smart? = No, they'd still take home more | Yes :: Only the new part is taxed at the higher rate.
+
+# india.safe
+> You give the bank ₹1,000 and promise to leave it for a year. | swap ₹1,000 -> Locked for a year
+> The bank pays you a fixed extra for waiting. | bar Now ₹1,000, In a year ₹1,070
+> That's a fixed deposit. Safe, but slow. | line up
+? Why does a fixed deposit pay more than a normal account? = You promise to wait | The bank likes you :: The bank can use your money for longer.
+? Prices rise 6% and your deposit pays 7%. What did you really gain? = About 1% | 7% | 13% :: 7% − 6% = 1%.
+
+# india.pay
+> To get money on UPI, you do nothing. It just arrives. | swap Friend sends -> You receive
+> Your PIN does one thing only. It sends money out. | swap Type PIN -> Money leaves
+> So "enter your PIN to get a prize" is always a trick. | big PIN = pay
+? Someone wants to pay you and asks for your PIN. What is it? = A scam | Normal :: You never need a PIN to receive money.
+? A caller says your account closes in 10 minutes. What do you do? = Hang up and call the bank yourself | Do what they say :: Rushing you is how the trick works.
+
+# india.ipo
+> A company sells shares to everyone for the first time. | swap Private company -> Anyone can buy
+> That first sale is called an IPO. | big First sale
+> Your shares sit in a demat account, like a locker. | big Demat = share locker
+? What is an IPO? = A company's first share sale to everyone | A bank loan :: IPO is short for initial public offering.
+? Does every IPO go up? = No, some fall | Yes, always :: Excitement isn't a promise.
+
+# india.markets
+> The Nifty is a scoreboard for 50 big companies. | dots 50 50
+> When most of the big ones rise, the Nifty rises. | line up
+> Bigger companies move the score more. | bar Giant 10, Smaller 1
+? The Nifty went up today. What does that mean? = Big companies mostly rose | Every share rose :: Some can still fall on a good day.
+? How many companies are in the Nifty 50? = 50 | 500 | 5 :: It's in the name.
+
+# charts.trend
+> Like stairs: each top and each dip is higher than the last. | line stairs
+> That's an uptrend. Stairs going down are a downtrend. | line stairsdown
+> It never goes straight. Small dips are normal. | line stairs
+? Each dip stops higher than the one before. What is it? = An uptrend | A downtrend :: Higher dips mean buyers step in sooner.
+? There's one small dip in an uptrend. Is it over? = Not from that alone | Yes, for sure :: Watch for a dip that goes below the last one.
+
+# charts.levels
+> A ball bounces on the floor. Prices can do that too. | line floor
+> A price where falls keep stopping is called support. | line floor
+> A price where rises keep stopping is resistance, like a ceiling. | line ceiling
+? The price fell to $100 three times and bounced each time. What is $100? = A floor, called support | A ceiling, called resistance :: Buyers keep showing up there.
+? Can a floor break? = Yes | Never :: It's a habit, not a wall.
+
+# charts.average
+> Daily prices jump around. It's hard to see the direction. | line wild
+> Average the last few days, and the line gets smooth. | line duo
+> That's a moving average. It's calm, but always a little late. | big Smooth, but late
+? Why use a moving average? = To see the direction clearly | To know tomorrow's price :: It smooths out the noise. It can't see ahead.
+? The last three prices are $2, $4 and $6. What's the average? = $4 | $6 | $12 :: $12 ÷ 3 = $4.
+
+# charts.momentum
+> Push a swing, and it keeps going for a while. | line up
+> RSI scores how strong the recent push was, from 0 to 100. | bar Weak 20, Strong 80
+> Above 70 is a strong run. Below 30 is a hard fall. | list Below 30, In between, Above 70
+? RSI is 85. What does that tell you? = It has risen hard lately | It must crash now :: Strong runs can stay strong for weeks.
+? RSI is 20. What happened lately? = It fell a lot | It rose a lot :: A low score means falls have been winning.
+
+# charts.volume
+> One person says a film is good. Maybe. | dots 40 1
+> Thousands of people say it. Now you listen. | dots 40 40
+> Volume counts the shares traded. More means the move matters more. | bar Quiet day 10, Busy day 80
+? The price jumps on a very quiet day. How much do you trust it? = Not much | Completely :: Maybe one single order moved it.
+? What does volume count? = Shares traded | How loud it is :: More trades mean more people behind the move.
+
+# charts.proof
+> You spot a pattern that worked 3 times. Exciting! | dots 3 3
+> But count the times it failed as well. | dots 20 10
+> Right half the time is just a coin flip. | big 10 out of 20
+? A pattern worked 10 times out of 20. Is it useful? = No, that's a coin flip | Yes, it's great :: You'd do just as well by guessing.
+? What should you compare a trading idea with? = Just buying and holding | Nothing :: If doing nothing wins, do nothing.
+
+# accounts.income
+> Start with all the money customers paid. | big $100 of sales
+> Take away making the things, then rent and wages. | split $100: Making it 50, Running it 30, Profit 20
+> What's left at the bottom is profit. | big $20 left
+? What comes first on an income statement? = Sales | Profit :: You start with what came in.
+? Sales are $100 and costs are $90. What's the profit? = $10 | $90 | $190 :: $100 − $90 = $10.
+
+# accounts.balance
+> You buy a $100 bike with $60 of your own and $40 from mum. | split $100: Yours 60, Owed to mum 40
+> The bike is what you have. The rest shows who paid for it. | scale Bike $100 = $60 + $40
+> Both sides always match. That's a balance sheet. | big Have = owe + own
+? A shop has things worth $500 and owes $200. How much is the owner's? = $300 | $500 | $700 :: $500 − $200 = $300.
+? A company borrows $50 and keeps the cash. What happened? = It has $50 more and owes $50 more | It got $50 richer :: Both sides grow by the same amount.
+
+# accounts.cash
+> You sell $100 of cakes, but the cafe pays you next month. | big Sold: $100
+> On paper you made money. In your pocket there's nothing yet. | bar Sales $100, In your pocket $0
+> That's why people check cash, not just profit. | big Cash pays the bills
+? You made a sale but haven't been paid. Can you buy flour with it? = Not yet | Yes :: A sale on paper doesn't buy flour.
+? Can a company that makes a profit run out of cash? = Yes | No :: If customers pay late, the bills still arrive.
+
+# accounts.margins
+> You sell a cup for $10. It cost you $6. | split $10: Cost 6, You keep 4
+> You keep $4 of every $10. That's 40%. | pie 4/10
+> The share you keep is called the margin. | big 40% margin
+? Shop A keeps $4 of every $10. Shop B keeps $1. Which is stronger? = Shop A | Shop B :: It has more room when costs rise.
+? You sell something for $20 that cost $15. What's the margin? = 25% | 5% | 75% :: You keep $5 out of $20, and that's a quarter.
+
+# accounts.returns
+> Two stands each earn $10. | bar Stand A $10, Stand B $10
+> A needed $50 to start. B needed $200. | bar Stand A $50, Stand B $200
+> So A earns 20% on its money, and B only 5%. | bar Stand A 20%, Stand B 5%
+? Which stand uses its money better? = A, at 20% | B, at 5% :: It makes the same profit from much less money.
+? You put in $100 and earn $10. What's the return? = 10% | 100% | 1% :: $10 ÷ $100 = 10%.
+
+# accounts.flags
+> A company says sales are way up. But where's the cash? | bar Sales 100, Cash in 20
+> That's odd. Maybe some of those sales aren't real. | big Hmm...
+> When numbers disagree, ask why. That's a red flag. | list Sales up, Cash down, Ask why
+? Sales double, but no cash arrives. What do you do? = Ask questions | Celebrate :: Real sales turn into cash sooner or later.
+? The person who checks the accounts quits suddenly. What kind of sign is it? = A warning | A good one :: They may have seen something they didn't like.
+
+# crypto.chain
+> A class keeps a notebook of who paid whom. | big One notebook
+> Everyone has a copy, so nobody can secretly change a page. | dots 20 20
+> A blockchain is that notebook, kept by thousands of computers. | list Page 1, Page 2, Page 3
+? Someone changes their own copy. What happens? = All the other copies disagree | The cheat works :: You'd have to fool most of them at once.
+? What is a block? = A page of payments | A coin :: The pages are linked in order, like a chain.
+
+# crypto.keys
+> Your address is like a letterbox. Anyone can drop coins in. | swap Anyone -> Your address
+> Your private key is what opens it. | big Key = the coins
+> Lose it and the coins are gone. Share it and they're stolen. | list Never lose it, Never share it
+? Someone asks for your private key to "help" you. What do you do? = Never give it | Send it quickly :: Whoever has the key has the coins.
+? Can you share your address? = Yes, to get paid | No, never :: It only lets people send you coins.
+
+# crypto.supply
+> New bitcoins come out bit by bit, like toys from a machine. | line up
+> About every four years, the machine gives half as many. | bar 2016 12.5, 2020 6.25, 2024 3.125
+> That's called the halving. | big Half as many
+? What happens at a halving? = Fewer new coins appear | Your coins are cut in half :: Your coins stay the same. Only the new ones slow down.
+? Why do some people care about it? = Rare things can be worth more | The coins get shinier :: They can be, but only if people still want them.
+
+# crypto.stable
+> Most coins jump around. A stablecoin tries to stay at $1. | line flat
+> It works if there's a real dollar behind every coin. | scale 1 coin = $1
+> If people stop believing that, the price can break. | line crash
+? What is a stablecoin for? = Holding a steady price | Getting rich fast :: It's meant to be boring.
+? What should you check before trusting one? = What's behind it | Its logo :: No real dollars, no real promise.
+
+# crypto.defi
+> Every move on a busy network costs a toll. | big Toll: $2
+> The toll is the same for $10 or $10,000. | bar Of $10 20%, Of $10,000 0.02%
+> When it's crowded, the toll goes up. | bar Quiet $2, Busy $20
+? You want to send $5 and the toll is $2. Good idea? = No, that's a big slice | Yes :: You'd lose 40% of it to the toll.
+? When is the toll highest? = When lots of people use it | Always at night :: Everyone is bidding for the same space.
+
+# crypto.tokens
+> A coin costs one cent. Cheap, right? | big $0.01
+> But there are 100 billion of them. Together that's $1 billion. | swap 100 billion coins -> $1 billion
+> Look at the whole pie, not one crumb. | pie 1/40
+? A coin costs 1 cent. Is it cheap? = You can't tell from that | Yes :: Check how many coins there are first.
+? Lots of new coins are about to come out. What often happens to the price? = It gets pushed down | It goes up :: More coins, but the same number of buyers.
+
+# startups.unit
+> You sell a cap for $10, but it costs you $12. | bar You get $10, You spend $12
+> Each cap loses $2. Selling more just loses more. | bar 1 cap $2, 10 caps $20
+> Fix one sale first. Then grow. | big One good sale
+? You lose $1 on every sale. What happens if you sell a million? = You lose $1 million | You make it back :: A bad sale times a million is still bad.
+? It costs $5 to win a customer who brings you $20. Good? = Yes | No :: You spend $5 and get $20.
+
+# startups.runway
+> You have $100, and it shrinks by $20 every month. | bar Now $100, 1 $80, 2 $60, 3 $40, 4 $20, 5 $0
+> $100 ÷ $20 = 5 months until it's gone. | big 5 months
+> That countdown is called runway, like a plane's. | line down
+? You have $60 and it shrinks by $10 a month. How long do you have? = 6 months | 10 months | 60 months :: $60 ÷ $10 = 6.
+? What makes your runway longer? = Spending less | Spending more :: Earning more works too.
+
+# startups.value
+> Your company is worth $8. An investor adds $2. | split $10: Already there 8, New money 2
+> Now it's worth $10, and they own 2 of the 10. | pie 2/10
+> Before the money it's $8. After the money it's $10. | bar Before $8, After $10
+? A company worth $4 takes in $1. What is it worth right after? = $5 | $4 | $3 :: The new cash is inside it now.
+? The investor put in $1 of that $5. How much do they own? = 20% | 1% | 50% :: 1 out of 5 is 20%.
+
+# startups.dilute
+> You own the whole pizza: 8 slices out of 8. | pie 8/8
+> Two new slices are made for an investor. Now there are 10. | pie 8/10
+> You still have 8 slices, but that's 80% of the pizza. | swap 8 of 8 -> 8 of 10
+? New shares are made for an investor. Do you lose any of yours? = No, but your part gets smaller | Yes, they're taken :: Same slices, bigger pizza.
+? Is owning a smaller part always bad? = Not if the pizza grew a lot | Yes, always :: 80% of something big beats 100% of something tiny.
+
+# startups.terms
+> An investor puts in $5. Later the company sells for $8. | bar Put in $5, Sold for $8
+> The rules say the investor gets their $5 back first. | split $8: Investor 5, You 3
+> So read the rules, not just the price. | big Read the rules
+? It sells for only $5, and the investor is first in line for $5. What do you get? = Nothing | $5 | $2 :: They take their $5 and nothing is left.
+? What matters in a deal? = The price and the rules | Only the price :: A great price with bad rules can leave you with nothing.
+
+# startups.growth
+> 100 customers pay you every month. | dots 100 0
+> Each month 10 of them leave. That's called churn. | dots 100 10
+> Filling a bucket with a hole in it is hard work. | bar Joined 12, Left 10
+? You gain 10 customers and lose 10. Did you grow? = No | Yes :: The bucket fills and leaks at the same speed.
+? What should you fix first? = Why people leave | The logo :: Keeping a customer usually costs less than finding a new one.
+
+# mindset.loss
+> Heads you win $10, tails you lose $10. Want to play? | scale Win $10 = Lose $10
+> Most people say no. Losing just feels bigger. | scale Win $10 < Lose $10
+> Know this about yourself, and you'll choose better. | big Feelings aren't facts
+? Why do people avoid a fair bet? = Losing hurts more than winning feels good | They can't count :: It's normal. Nearly everyone feels it.
+? A share you own fell. What matters now? = What it might do next | What you paid for it :: The share doesn't know what you paid.
+
+# mindset.anchor
+> A shirt says "was $100, now $50". It feels like a bargain. | bar Was $100, Now $50
+> But maybe it was only ever worth $40. | bar Now $50, Worth $40
+> The first number you see sticks in your head. That's an anchor. | big First number sticks
+? How do you judge a price fairly? = Look at what others charge | Trust the crossed-out price :: The old price is there to pull you.
+? A share fell from $100 to $50. Is it cheap? = You can't tell from that | Yes, it's half price :: Maybe it was never worth $100.
+
+# mindset.sure
+> Ask ten drivers. Most say they're better than average. | dots 10 8
+> We often feel surer than we should. | bar Feels like 90%, Really is 70%
+> So ask one good question before you act. | big How could I be wrong?
+? You feel completely sure about a share. What's smart? = Look for reasons you're wrong | Bet everything :: Being sure is a feeling, not proof.
+? You were right once. Does that make you an expert? = No | Yes :: Once can be luck.
+
+# mindset.herd
+> There's a long queue, so it must be good. Right? | dots 40 30
+> Sometimes people queue just because others do. | dots 40 40
+> In markets, the crowd is often biggest right at the top. | line bubble
+? Everyone at school is buying the same coin. What do you do? = Check it yourself first | Buy it fast :: Popular isn't the same as good.
+? When does buying feel hardest? = When everyone is scared | When everyone is happy :: And prices are often lower then.
+
+# mindset.sunk
+> You paid $10 for a film and it's awful. Stay or go? | big The $10 is gone
+> It's gone either way. Only your next hour counts. | swap Stay: a bad hour -> Go: a free hour
+> Keeping a bad share because of what you paid is the same mistake. | line down
+? The film is awful. What should decide if you stay? = If you'd enjoy the rest | The $10 you paid :: Suffering won't bring the $10 back.
+? Which question helps with a share you already own? = Would I buy it today? | What did I pay for it? :: If the answer is no, think about letting it go.
+
+# mindset.habits
+> Cake now, or feeling good later? Now usually wins. | scale Later < Now
+> So don't count on willpower. Make it automatic. | swap Payday -> Savings move alone
+> Small things you do every week beat big plans. | line curve
+? What's the easiest way to save every month? = Set it to happen by itself | Decide again each month :: No decision means no excuse.
+? You want a new phone right now. What helps? = Waiting a few days | Buying before you change your mind :: Many wants fade on their own.

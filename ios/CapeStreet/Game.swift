@@ -117,13 +117,13 @@ extension Game: WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
         if action.shouldPerformDownload { return decisionHandler(.download) }
         guard let url = action.request.url, let scheme = url.scheme else { return decisionHandler(.cancel) }
         if [Files.scheme, "blob", "about", "data"].contains(scheme) { return decisionHandler(.allow) }
-        // Everything outside the app opens in Safari.
-        UIApplication.shared.open(url)
+        // Everything outside the app opens in Safari or Mail. No other kind of link gets out.
+        if ["https", "http", "mailto"].contains(scheme.lowercased()) { UIApplication.shared.open(url) }
         decisionHandler(.cancel)
     }
 
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-        if let url = action.request.url, url.scheme?.hasPrefix("http") == true { UIApplication.shared.open(url) }
+        if let url = action.request.url, ["https", "http"].contains(url.scheme?.lowercased() ?? "") { UIApplication.shared.open(url) }
         return nil
     }
 

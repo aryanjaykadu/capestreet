@@ -1,3 +1,5 @@
+import { mend, type Glance, type Period, type Point } from "./glance";
+
 /** Real prices. Crypto comes straight from Coinbase, everything else from Yahoo through our own API. */
 export interface Quote {
   symbol: string; name: string; price: number; prevClose: number; changePct: number; currency: string; at: number; source: string;
@@ -69,7 +71,7 @@ const cache = new Map<string, { at: number; bars: Promise<PriceBar[]> }>();
 export function getHistory(symbol: string, range: Range): Promise<PriceBar[]> {
   const s = symbol.toUpperCase(), key = `${s}|${range}`, hit = cache.get(key);
   if (hit && Date.now() - hit.at < (range === "1d" ? 30_000 : 300_000)) return hit.bars;
-  const bars = (isCrypto(s) ? cryptoHistory(s, range) : get(`/api/history?symbol=${encodeURIComponent(s)}&range=${range}`).then((r) => r.bars as PriceBar[])).catch(() => { cache.delete(key); return []; });
+  const bars = (isCrypto(s) ? cryptoHistory(s, range) : get(`/api/history?symbol=${encodeURIComponent(s)}&range=${range}`).then((r) => mend(s, r.bars as PriceBar[]))).catch(() => { cache.delete(key); return []; });
   cache.set(key, { at: Date.now(), bars });
   return bars;
 }
@@ -80,6 +82,17 @@ async function cryptoHistory(s: string, range: Range) {
   const rows = await Promise.all(parts.map(([a, b]) => get(`${CB}/products/${s}/candles?granularity=${step}&start=${new Date(a).toISOString()}&end=${new Date(b).toISOString()}`) as Promise<number[][]>));
   const bars = [...new Map(parseCandles(rows.flat()).map((b) => [b.t, b])).values()];
   return range === "5y" ? weekly(bars) : bars;
+}
+
+/** Sums for up to forty names over one period. */
+export const getGlances = (symbols: string[], period: Period): Promise<{ glances: Glance[]; missing: string[] }> => get(`/api/glance?symbols=${encodeURIComponent(symbols.join(","))}&range=${period}`);
+export interface Closes { symbol: string; currency: string; days: Point[]; }
+const closes = new Map<string, { at: number; v: Promise<Closes[]> }>();
+/** Five years of daily closes for up to five names. One answer covers every period, so switching is instant. */
+export function getCloses(symbols: string[]): Promise<Closes[]> {
+  const key = symbols.join(","), hit = closes.get(key); if (hit && Date.now() - hit.at < 600_000) return hit.v;
+  const v = get(`/api/glance?symbols=${encodeURIComponent(key)}&range=5y&full=1`).then((r) => r.glances as Closes[]); v.catch(() => closes.delete(key));
+  if (closes.size > 40) closes.clear(); closes.set(key, { at: Date.now(), v }); return v;
 }
 
 export interface Tick { symbol: string; price: number; at: number; }
