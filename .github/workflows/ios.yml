@@ -29,6 +29,6 @@ jobs:
           mkdir -p shots; sleep 20; xcrun simctl io "$ID" screenshot shots/open.png; sleep 15; xcrun simctl io "$ID" screenshot shots/later.png
           # Building isn't enough. The app has to stay open, and if it doesn't, the crash report says why.
           if ! xcrun simctl spawn "$ID" launchctl list | grep -q app.capestreet.ios; then echo "::error::The app closed by itself"; find ~/Library/Logs/DiagnosticReports -name "CapeStreet*" -newer build/build.log -exec head -c 6000 {} \; 2>/dev/null; exit 1; fi
-      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: iphone, path: "shots", if-no-files-found: ignore }
