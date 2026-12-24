@@ -19,6 +19,8 @@ const TEXT: Record<Paper, { title: string; parts: [string, string][] }> = {
     ["Practice money", "Trading here uses pretend money and can't be cashed out. Cheddar and hearts have no value outside the app."],
     ["Prices can be late or wrong", "Don't use the numbers here to make real trades."],
     ["Age", "Anyone can play. If you're under 13, a grown-up has to say yes first, and there are no ads, purchases, chat or online accounts. If you're under 18, check with a parent before buying anything."],
+    ["Who owns it", "© 2026 Cape Street. All rights reserved. The lessons, games, art, characters as drawn here, sounds, code and name belong to its maker. You can play, and share screenshots, videos and links. You can't copy it, sell it, put it online yourself, build another product from it, or use it to train AI without written permission."],
+    ["Other people's work", "Some parts are open source and belong to the people who made them. Settings, then About, lists them all with their licences."],
     ["Be decent", "Don't use chat to hurt, trick or harass anyone."],
     ["Your progress", "It lives on your device, so clearing your browser clears it. Save a backup in Settings."],
   ] },

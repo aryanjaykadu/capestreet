@@ -104,8 +104,9 @@ function Learning() {
 
 function About() {
   const g = useGame(), [paper, setPaper] = useState<Paper | null>(null), [sure, setSure] = useState(false);
-  return <><List><Item label="Privacy notes" end={Go} onClick={() => setPaper("privacy")} /><Item label="Terms" end={Go} onClick={() => setPaper("terms")} /><Item label="Made with open source" line="Google Material, React, Transformers.js, FSRS and more" /></List>
+  return <><List><Item label="Privacy notes" end={Go} onClick={() => setPaper("privacy")} /><Item label="Terms" end={Go} onClick={() => setPaper("terms")} /><Item label="Made with open source" line="Google Material, React, Transformers.js, FSRS and more" end={Go} onClick={() => window.open("https://capestreet.vercel.app/licences.txt", "_blank", "noopener")} /></List>
     <p className="muted">Cape Street teaches ideas, not what to buy. Nothing here is financial advice.</p>
+    <p className="muted" translate="no">© 2026 Cape Street. All rights reserved.</p>
     {sure ? <section className="lang-deep"><h3>Start again from zero?</h3><p>This erases your levels, coins and hats, and keeps your profile. It can't be undone.</p><div className="two"><Btn full tone="bad" onClick={() => { g.reset(); setSure(false); useNav.getState().open({ settings: false }); useNav.getState().go("learn"); }}>Erase it all</Btn><Btn full tone="white" onClick={() => setSure(false)}>Keep it</Btn></div></section> : <Btn small tone="ghost" onClick={() => setSure(true)}>Reset progress</Btn>}
     <Legal paper={paper} onClose={() => setPaper(null)} /></>;
 }

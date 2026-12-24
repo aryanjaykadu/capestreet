@@ -265,3 +265,6 @@ svg { display: block; flex: none; } ::selection { background: var(--pc); color: 
 .cape-row small b { display: block; font-size: 18px; line-height: 1.15; }
 .py-stages .al-path { flex-wrap: wrap; overflow: visible; }
 .tr-split { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 14px; background: var(--card); font-size: 15px; line-height: 1.35; }
+
+/* Shown only when someone has put a copy of the site somewhere else. */
+.copied { position: fixed; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); z-index: 9999; padding: 14px 18px; border-radius: 18px; background: #1a1230; color: #fff; font-weight: 700; text-align: center; }

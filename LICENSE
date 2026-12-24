@@ -1,0 +1,44 @@
+Copyright (c) 2026 aryanjaykadu, maker of Cape Street. All rights reserved.
+
+This is not open source software. The code can be read here so that hackathon
+judges and players can see how it works. Being able to read it does not give
+you permission to use it.
+
+1. What is protected
+   Everything original in Cape Street: the source code, lessons, questions,
+   stories, games, drawings, characters as drawn here, animations, sounds,
+   screens, translations, the Cape Judge model as trained for this app, and the
+   "Cape Street" name and logo.
+
+2. What you may do
+   - Play Cape Street at its official address and in its official apps.
+   - Read this code and run it privately to judge or review it.
+   - Share screenshots, videos and links, as long as you say what they show.
+   - Anything the law allows without permission, and what GitHub's terms allow
+     for public repositories.
+
+3. What you may not do without written permission from the owner
+   - Copy, publish, sell, rent or give away the app or any part of it.
+   - Change it or build another product from its code, lessons or art.
+   - Put a copy online or in an app store, under any name.
+   - Use its content to train or test an AI model.
+   - Remove or change copyright notices.
+   - Use the Cape Street name or logo in a way that suggests you are Cape Street
+     or that it supports you.
+
+4. Rights already given
+   Nothing here takes away rights given to a hackathon, its organisers or its
+   judges by the rules the project was entered under.
+
+5. Other people's work
+   Parts made by others stay under their own licences and belong to their
+   owners. They are listed, with their licences, in public/licences.txt. The
+   classic characters in Legends come from stories that are out of copyright.
+   Only the drawings and words made for Cape Street are claimed here.
+
+6. No warranty
+   Cape Street is provided as it is, without a warranty of any kind, as far as
+   the law allows. The owner is not liable for loss caused by using it.
+
+To ask for permission, open an issue at
+https://github.com/aryanjaykadu/capestreet

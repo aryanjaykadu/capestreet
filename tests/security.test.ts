@@ -5,6 +5,7 @@ import { unpack } from "../src/look/backup";
 import { readWire } from "../src/squad/protocol";
 import { paint } from "../src/code/CodeBox";
 import { kept } from "../src/lib/kept";
+import { isHome } from "../src/look/home";
 
 const site = JSON.parse(readFileSync("vercel.json", "utf8")) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
 const head = (k: string) => site.headers[0].headers.find((h) => h.key === k)?.value ?? "";
@@ -79,5 +80,18 @@ describe("damaged saves", () => {
     expect(kept({ friends: "x", list: 3, xp: "NaN", name: "b", maybe: { a: 1 }, go: 7, extra: 1 }, start)).toEqual({ ...start, name: "b", maybe: { a: 1 }, extra: 1 });
     for (const bad of [null, undefined, 7, "x", []]) expect(kept(bad, start)).toBe(start);
     expect(({} as { bad?: number }).bad).toBeUndefined(); expect(kept(JSON.parse('{"__proto__":{"bad":1}}'), start)).toEqual(start);
+  });
+});
+
+describe("ownership", () => {
+  it("knows its own addresses from a copy", () => {
+    const at = (u: string, own?: string) => { const { protocol, hostname } = new URL(u); return isHome({ protocol, hostname }, own); };
+    for (const u of ["https://capestreet.vercel.app", "https://capestreet-git-main-x.vercel.app", "http://localhost:5173", "http://192.168.1.4:5173", "cape://localhost/index.html"]) expect(at(u), u).toBe(true);
+    for (const u of ["https://capestreet.vercel.app.evil.test", "https://mycapestreet.vercel.app", "https://cape-street.test", "https://10.evil.test"]) expect(at(u), u).toBe(false);
+    expect(at("https://www.capestreet.in", "capestreet.in")).toBe(true); expect(at("https://notcapestreet.in", "capestreet.in")).toBe(false);
+  });
+  it("says who owns it, and credits every package the app uses", () => {
+    expect(readFileSync("LICENSE", "utf8")).toMatch(/All rights reserved/); const notes = readFileSync("public/licences.txt", "utf8"), pkg = JSON.parse(readFileSync("package.json", "utf8")); expect(pkg.license).toBe("UNLICENSED");
+    for (const [name] of Object.entries(pkg.dependencies)) expect(notes, `run npm run notices to add ${name}`).toContain(`${name} `);
   });
 });

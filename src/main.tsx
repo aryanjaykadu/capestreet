@@ -29,6 +29,7 @@ import { installShapes } from "./m3/shapes";
 import { installTouch } from "./m3/touch";
 import { warmUp } from "./lib/juice";
 import { letRest } from "./look/rest";
+import { markCopies } from "./look/home";
 import { installTooltips } from "./m3/kit";
 
 watchInstall();
@@ -37,6 +38,7 @@ installShapes();
 installTouch();
 installTooltips();
 letRest();
+markCopies();
 // Records the sound effects once the first screen has settled.
 setTimeout(() => (window.requestIdleCallback ?? setTimeout)(() => { if (useGame.getState().settings.volume > 0) warmUp(); }), 1800);
 

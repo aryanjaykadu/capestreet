@@ -148,3 +148,7 @@ Import the repo into [Vercel](https://vercel.com/new). That's all.
 ## Stack
 
 React, TypeScript, Vite, Google's Material 3 Expressive (`@material/web`), Material UI, Motion, Zustand, WebGL, WebLLM, Transformers.js, ONNX Runtime, ts-fsrs, MediaPipe, Lightweight Charts, Trystero, Nostr relays, MicroPython and Vercel Functions. All characters, icons, sounds and music are made in code. Built with Claude Code running Claude Opus 5.6 with parallel agents.
+
+## Copyright
+
+© 2026 aryanjaykadu. All rights reserved. This isn't open source: you can read the code, but you can't copy it, reuse it or build from it without written permission. See [`LICENSE`](LICENSE). Parts made by others keep their own licences, listed in [`public/licences.txt`](public/licences.txt).

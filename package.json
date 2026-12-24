@@ -1,6 +1,7 @@
 {
   "name": "capestreet",
   "private": true,
+  "license": "UNLICENSED",
   "version": "1.0.0",
   "type": "module",
   "description": "Suit up for Wall Street. Learn finance, trade live markets with practice money, and stop bluffing.",
@@ -12,6 +13,7 @@
     "icons": "node scripts/icons/make.mjs && node scripts/icons/cash.mjs",
     "words": "node scripts/words.mjs",
     "looks": "node scripts/looks.mjs",
+    "notices": "node scripts/notices.mjs",
     "ios": "npm run build && node scripts/ios.mjs",
     "android": "node scripts/android.mjs"
   },
