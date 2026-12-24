@@ -10,9 +10,9 @@ import { change, freshness, money } from "./format";
 import { listing, sectorOf, short, type Listing } from "./symbols";
 import { useFeed, useTrade } from "./store";
 
-export type Room = "markets" | "names" | "watch" | "folio" | "sim";
+export type Room = "live" | "markets" | "names" | "watch" | "folio" | "sim";
 /** What's open on the Trade tab. Not saved, so a reload always starts clean. */
-export const useDesk = create<{ room: Room; stock: string; ticket: { sym: string; side: Side } | null; plan: string; find: boolean; accounts: boolean }>()(() => ({ room: "markets", stock: "", ticket: null, plan: "", find: false, accounts: false }));
+export const useDesk = create<{ room: Room; stock: string; ticket: { sym: string; side: Side } | null; plan: string; find: boolean; accounts: boolean }>()(() => ({ room: "live", stock: "", ticket: null, plan: "", find: false, accounts: false }));
 export const openStock = (stock: string) => { play("tap"); buzz(6); useDesk.setState({ stock, find: false }); };
 
 /** Tints a number for a moment when the real price moves. */

@@ -19,3 +19,4 @@
 @media (max-width: 480px) { .prime-say p { font-size: 20px; padding: 16px 18px; } .prime-pic { min-height: 232px; padding: 16px 12px; } .pic-chip { font-size: 17px; padding: 10px 13px; } .prime { gap: 14px; } }
 @media (max-height: 700px) { .prime { gap: 10px; } .prime-pic { min-height: 200px; padding: 12px; } .pic-bars > div { grid-template-rows: 26px 100px auto; } .prime-say { min-height: 84px; } .prime-say p { font-size: 19px; padding: 13px 17px; } }
 @media (prefers-reduced-motion: reduce) { .pic * { transition: none; } }
+.prime-film { display: grid; justify-items: center; }

@@ -65,7 +65,7 @@ export function guide(l: Lesson): Step[] {
   const p = parseLevelId(l.id), own: Step[] = l.ex.map((ex, i) => ({ ex, i }));
   if (!p) {
     const skill = STORY[l.id]; if (!skill) return own;
-    const out: Step[] = [prime(SKILLS.get(skill)!.name, { k: "show", steps: EASY[skill].steps }), ...warm(skill)];
+    const out: Step[] = [prime(SKILLS.get(skill)!.name, { k: "show", steps: EASY[skill].steps, skill }), ...warm(skill)];
     for (const s of own) { if (s.ex.t === "match") out.push(prime("New words", { k: "words", words: s.ex.pairs })); out.push(s); }
     return out;
   }
@@ -76,7 +76,7 @@ export function guide(l: Lesson): Step[] {
     const ask = own.filter((s) => s.ex.t !== "teach" && s.ex.t !== "play" && s.ex.t !== "code" && s.ex.t !== "formula"), cost = (s: Step) => wordsIn(skill, ease(s.ex, 3, known, skill)).length + (s.ex.t === "match" ? 2 : 0) + (s.ex.t === "num" || s.ex.t === "slide" ? 1 : 0);
     const easy = [...ask].sort((a, b) => cost(a) - cost(b) || a.i! - b.i!), first = easy.find((s) => sum(s.ex)), keep = new Set([...(first ? [first] : []), ...easy.filter((s) => s !== first)].slice(0, level === 1 ? 3 : 5));
     mine = own.filter((s) => keep.has(s) || !ask.includes(s)).filter((s) => level > 1 || s.ex.t !== "teach");
-    if (level === 1) out.push(prime(SKILLS.get(skill)!.name, { k: "show", steps: EASY[skill].steps }), ...warm(skill));
+    if (level === 1) out.push(prime(SKILLS.get(skill)!.name, { k: "show", steps: EASY[skill].steps, skill }), ...warm(skill));
   }
   let shown = false;
   for (const s of mine) {

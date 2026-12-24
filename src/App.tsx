@@ -49,6 +49,8 @@ const Ask = lazy(() => import("./ask/Ask").then((m) => ({ default: m.Ask })));
 const Teach = lazy(() => import("./mind/Teach").then((m) => ({ default: m.Teach })));
 const Place = lazy(() => import("./mind/Placement").then((m) => ({ default: m.Place })));
 const Feed = lazy(() => import("./feed/Feed").then((m) => ({ default: m.Feed })));
+const GraphGym = lazy(() => import("./sharp/GraphGym").then((m) => ({ default: m.GraphGym }))), FocusGym = lazy(() => import("./sharp/FocusGym").then((m) => ({ default: m.FocusGym }))), CodePath = lazy(() => import("./code/path/CodePath").then((m) => ({ default: m.CodePath })));
+const CalmClock = lazy(() => import("./sharp/timer").then((m) => ({ default: m.CalmClock })));
 const Bell = lazy(() => import("./bell/Bell").then((m) => ({ default: m.Bell })));
 const Calls = lazy(() => import("./calls/Calls").then((m) => ({ default: m.Calls })));
 const Act = lazy(() => import("./screens/Act").then((m) => ({ default: m.Act })));
@@ -128,6 +130,7 @@ function Street() {
         )}
         <Safe of={String(nav.run?.n)} onFail={(toast) => { nav.end(); nav.open({ toast }); }}><Suspense fallback={null}><AnimatePresence>{nav.run && <LessonScreen key={nav.run.n} run={nav.run} onExit={nav.end} onPaywall={() => nav.open({ paywall: true })} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.teach)} onFail={(toast) => nav.open({ teach: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.teach && onboarded && <Teach key="teach" first={nav.topic} onClose={() => { if (location.hash === "#teach") history.replaceState(null, "", "#mind"); nav.open({ teach: false, topic: "" }); }} />}</AnimatePresence></Suspense></Safe>
+        <Safe of={nav.gym} onFail={(toast) => nav.open({ gym: "", toast })}><Suspense fallback={null}><AnimatePresence>{onboarded && nav.gym === "graphs" && <GraphGym key="graphs" onClose={() => nav.open({ gym: "" })} />}{onboarded && nav.gym === "focus" && <FocusGym key="focus" onClose={() => nav.open({ gym: "" })} />}{onboarded && nav.gym === "code" && <CodePath key="code" onClose={() => nav.open({ gym: "" })} />}</AnimatePresence>{onboarded && <CalmClock onOpen={() => nav.open({ gym: "focus" })} />}</Suspense></Safe>
         <Safe of={String(nav.feed)} onFail={(toast) => nav.open({ feed: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.feed && onboarded && <Feed key="feed" between={() => <SponsorSlot place="feed" />} onClose={() => { if (location.hash === "#scroll") history.replaceState(null, "", "#learn"); nav.open({ feed: false }); }} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.bell)} onFail={(toast) => nav.open({ bell: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.bell && onboarded && <Bell key="bell" onClose={() => { if (location.hash === "#bell") history.replaceState(null, "", "#learn"); nav.open({ bell: false }); }} />}</AnimatePresence></Suspense></Safe>
         <Safe of={String(nav.calls)} onFail={(toast) => nav.open({ calls: false, toast })}><Suspense fallback={null}><AnimatePresence>{nav.calls && onboarded && <Calls key="calls" onClose={() => { if (location.hash === "#call") history.replaceState(null, "", "#learn"); nav.open({ calls: false }); }} />}</AnimatePresence></Suspense></Safe>

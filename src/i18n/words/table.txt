@@ -819,3 +819,174 @@ Review 10 skills|10 स्किल दोहराओ|10 skills dohrao|Repasar 
 Open today's chest|आज का खज़ाना खोलो|Aaj ka khazana kholo|Abrir el cofre de hoy
 Next level|अगला लेवल|Agla level|Siguiente nivel
 That's enough for now|अभी के लिए बस|Abhi ke liye bas|Suficiente por ahora
+Crash Night|क्रैश नाइट|Crash Night|Noche del crash
+A market that only moves when people buy and sell. Get out before the crash.|ऐसा बाज़ार जो सिर्फ लोगों के खरीदने-बेचने से हिलता है। क्रैश से पहले निकल जाओ।|Aisa market jo sirf logon ke khareedne-bechne se hilta hai. Crash se pehle nikal jao.|Un mercado que solo se mueve cuando la gente compra y vende. Sal antes del crash.
+On right now|अभी चल रहा है|Abhi chal raha hai|Ahora mismo
+Play your first round|पहला राउंड खेलो|Pehla round khelo|Juega tu primera ronda
+Play a round|एक राउंड खेलो|Ek round khelo|Jugar una ronda
+Sunday night|रविवार की रात|Sunday ki raat|Domingo por la noche
+Join everyone|सबके साथ खेलो|Sabke saath khelo|Únete a todos
+Add it to my calendar|कैलेंडर में जोड़ो|Calendar mein jodo|Añadir a mi calendario
+Play with your class or friends|क्लास या दोस्तों के साथ खेलो|Class ya doston ke saath khelo|Juega con tu clase o amigos
+Everyone types the same word. It works for a group chat or a full classroom.|सब एक ही शब्द लिखें। ग्रुप चैट हो या पूरी क्लास, दोनों में चलता है।|Sab ek hi word likhein. Group chat ho ya poori class, dono mein chalta hai.|Todos escriben la misma palabra. Sirve para un chat de grupo o una clase entera.
+Room word|रूम का शब्द|Room word|Palabra de la sala
+Lend out your Shadow|अपनी परछाई उधार दो|Apni Shadow udhaar do|Presta tu Sombra
+Your Shadow|तुम्हारी परछाई|Tumhari Shadow|Tu Sombra
+Start for everyone|सबके लिए शुरू करो|Sabke liye shuru karo|Empezar para todos
+Invite people|लोगों को बुलाओ|Logon ko bulao|Invitar gente
+You have|तुम्हारे पास|Tumhare paas|Tienes
+Price|कीमत|Price|Precio
+Get out now|अभी निकलो|Abhi niklo|Salir ya
+The bell can ring any time|घंटी कभी भी बज सकती है|Bell kabhi bhi baj sakti hai|La campana puede sonar en cualquier momento
+What really happened|असल में क्या हुआ|Asal mein kya hua|Lo que pasó de verdad
+Next moment|अगला पल|Agla moment|Siguiente momento
+Share the ride|यह सफर शेयर करो|Yeh ride share karo|Comparte el viaje
+Go again|फिर से|Phir se|Otra vez
+Back to the room|रूम में वापस|Room mein wapas|Volver a la sala
+Python for money|पैसों के लिए Python|Paison ke liye Python|Python para el dinero
+Never coded? Start here. You'll write a small backtest by the end.|कभी कोड नहीं लिखा? यहाँ से शुरू करें। अंत तक आप एक छोटा बैकटेस्ट लिखेंगे।|Kabhi code nahi likha? Yahan se shuru karo. End tak aap ek chhota backtest likhoge.|¿Nunca has programado? Empieza aquí. Al final escribirás un pequeño backtest.
+Write your first line|अपनी पहली लाइन लिखें|Apni pehli line likho|Escribe tu primera línea
+Guess what it prints|अंदाज़ा लगाएँ, क्या छपेगा|Guess karo kya print hoga|Adivina qué imprime
+Fix the bug|गलती ठीक करें|Bug theek karo|Arregla el error
+Put it in order|सही क्रम में लगाएँ|Sahi order mein lagao|Ponlo en orden
+Fill the gap|खाली जगह भरें|Khaali jagah bharo|Rellena el hueco
+Change a number|एक संख्या बदलें|Ek number badlo|Cambia un número
+Walk through it|एक-एक कदम चलें|Ek ek step chalo|Recórrelo paso a paso
+Write it yourself|खुद लिखें|Khud likho|Escríbelo tú
+Run it|चलाएँ|Run karo|Ejecutar
+That's my answer|यही मेरा जवाब है|Yahi mera answer hai|Esa es mi respuesta
+Hint|संकेत|Hint|Pista
+Watch it run|चलते हुए देखें|Chalte hue dekho|Míralo funcionar
+Hide the steps|कदम छिपाएँ|Steps chhupao|Ocultar los pasos
+Start this step again|यह कदम फिर से शुरू करें|Yeh step phir se shuru karo|Empezar este paso de nuevo
+Back to the map|नक्शे पर वापस|Map par wapas|Volver al mapa
+From the start|शुरू से|Shuru se|Desde el principio
+It printed|इसने छापा|Isne print kiya|Imprimió
+What Python said|Python ने क्या कहा|Python ne kya kaha|Lo que dijo Python
+Use this|इसे इस्तेमाल करें|Yeh use karo|Usar esto
+That's right|सही है|Sahi hai|Correcto
+Undo|वापस लें|Undo|Deshacer
+First lines|पहली लाइनें|Pehli lines|Primeras líneas
+Numbers and names|संख्याएँ और नाम|Numbers aur naam|Números y nombres
+Lists of prices|दामों की सूची|Prices ki list|Listas de precios
+Loops|लूप|Loops|Bucles
+Functions|फ़ंक्शन|Functions|Funciones
+Averages|औसत|Average|Promedios
+Returns|रिटर्न|Returns|Rendimientos
+Reading data|डेटा पढ़ना|Data padhna|Leer datos
+A small backtest|एक छोटा बैकटेस्ट|Ek chhota backtest|Un pequeño backtest
+Board|बोर्ड|Board|Tabla
+Find friends|दोस्त ढूँढो|Dost dhoondho|Buscar amigos
+My friends|मेरे दोस्त|Mere dost|Mis amigos
+Streak|स्ट्रीक|Streak|Racha
+All time|अब तक|Ab tak|Desde siempre
+Online now|अभी ऑनलाइन|Abhi online|En línea ahora
+Here now|अभी यहाँ|Abhi yahan|Aquí ahora
+Join the world board|वर्ल्ड बोर्ड में शामिल हो|World board mein aao|Unirse a la tabla mundial
+Leave the world board|वर्ल्ड बोर्ड छोड़ो|World board chhodo|Salir de la tabla mundial
+Nobody else is here right now|अभी यहाँ कोई और नहीं है|Abhi yahan koi aur nahi hai|No hay nadie más ahora
+Hide this player|इस खिलाड़ी को छिपाओ|Is player ko chhupao|Ocultar a este jugador
+Show fewer|कम दिखाओ|Kam dikhao|Mostrar menos
+A heart|एक दिल|Ek heart|Un corazón
+Cheer them on|हौसला बढ़ाओ|Hausla badhao|Anímale
+Nice streak!|बढ़िया स्ट्रीक!|Badhiya streak!|¡Buena racha!
+Great work today!|आज बढ़िया काम किया!|Aaj badhiya kaam kiya!|¡Buen trabajo hoy!
+Come learn with me today|आज मेरे साथ सीखो|Aaj mere saath seekho|Ven a aprender conmigo hoy
+Catch me if you can!|पकड़ सको तो पकड़ो!|Pakad sako to pakdo!|¡Atrápame si puedes!
+Tap to open|खोलने के लिए टैप करो|Kholne ke liye tap karo|Toca para abrir
+Open it|खोलो|Kholo|Ábrelo
+Next gift|अगला तोहफ़ा|Agla gift|Siguiente regalo
+Say thanks|शुक्रिया कहो|Thanks bolo|Dar las gracias
+Look for friends|नए दोस्त ढूँढो|Naye dost dhoondho|Buscar nuevos amigos
+Start looking|ढूँढना शुरू करो|Dhoondhna shuru karo|Empezar a buscar
+Looking right now|अभी ढूँढ रहे हैं|Abhi dhoondh rahe hain|Buscando ahora
+They want to be friends|ये दोस्त बनना चाहते हैं|Ye dost banna chahte hain|Quieren ser tus amigos
+Say yes|हाँ कहो|Haan bolo|Decir que sí
+Hide for now|अभी के लिए छिपाओ|Abhi ke liye chhupao|Ocultar por ahora
+Hide for good|हमेशा के लिए छिपाओ|Hamesha ke liye chhupao|Ocultar para siempre
+Languages you speak, up to 3|तुम्हारी भाषाएँ, 3 तक|Tumhari bhashayein, 3 tak|Idiomas que hablas, hasta 3
+Part of the world|दुनिया का हिस्सा|Duniya ka hissa|Parte del mundo
+What you're learning|तुम क्या सीख रहे हो|Tum kya seekh rahe ho|Lo que estás aprendiendo
+Don't show|मत दिखाओ|Mat dikhao|No mostrar
+Back to friends|दोस्तों पर वापस|Doston par wapas|Volver a amigos
+Blocked and hidden players|ब्लॉक किए और छिपे खिलाड़ी|Block kiye aur chhupe players|Jugadores bloqueados y ocultos
+Show again|फिर दिखाओ|Phir dikhao|Mostrar otra vez
+Graph gym|ग्राफ़ जिम|Graph gym|Gimnasio de gráficos
+Focus gym|ध्यान जिम|Focus gym|Gimnasio de atención
+Levels|स्तर|Levels|Niveles
+Your chart skills|चार्ट पढ़ने की आपकी समझ|Aapki chart skills|Tus habilidades con gráficos
+Harder mix|कठिन मिश्रण|Harder mix|Mezcla más difícil
+Not tried yet|अभी आज़माया नहीं|Abhi try nahi kiya|Aún sin probar
+Too early to say|अभी कहना जल्दी होगा|Abhi kehna jaldi hoga|Es pronto para saberlo
+Needs practice|अभ्यास चाहिए|Practice chahiye|Necesita práctica
+Getting there|सुधार हो रहा है|Sudhar ho raha hai|Vas mejorando
+Strong|मज़बूत|Strong|Fuerte
+Read a value|मान पढ़ें|Value padho|Lee un valor
+Say what you see|जो दिखे वही कहें|Jo dikhe wahi bolo|Di lo que ves
+Biggest fall|सबसे बड़ी गिरावट|Sabse badi giravat|La mayor caída
+Same numbers|वही संख्याएँ|Same numbers|Los mismos números
+Fix the axis|अक्ष ठीक करें|Axis theek karo|Arregla el eje
+Average or typical|औसत या आम|Average ya typical|Promedio o típico
+Spot the cheat|धोखा पकड़ें|Cheat pakdo|Descubre la trampa
+Build a candle|कैंडल बनाएँ|Candle banao|Construye una vela
+How unsure?|कितना अनिश्चित?|Kitna unsure?|¿Cuánta duda hay?
+Linked or caused|जुड़ा है या वजह है|Linked ya caused|Relación o causa
+Two kinds of scale|दो तरह के पैमाने|Do tarah ke scale|Dos tipos de escala
+Next step|अगला कदम|Next step|Siguiente paso
+Back a step|एक कदम पीछे|Ek step peeche|Un paso atrás
+Show me how|कैसे करें, दिखाएँ|Karke dikhao|Muéstrame cómo
+Show the answer|जवाब दिखाएँ|Answer dikhao|Ver la respuesta
+Got it this time|इस बार सही|Is baar sahi|Esta vez sí
+Here's how it works|यह ऐसे काम करता है|Yeh aise kaam karta hai|Así funciona
+An honest range|एक ईमानदार दायरा|Ek honest range|Un rango honesto
+Too wide to be useful|इतना चौड़ा कि काम का नहीं|Itna wide ki kaam ka nahi|Demasiado amplio para servir
+Too sure of yourself|ज़रूरत से ज़्यादा भरोसा|Zyada hi sure|Demasiada seguridad
+Show the numbers as a table|संख्याएँ तालिका में दिखाएँ|Numbers table mein dikhao|Ver los números en una tabla
+Dollar scale|डॉलर पैमाना|Dollar scale|Escala en dólares
+Percent scale|प्रतिशत पैमाना|Percent scale|Escala en porcentaje
+Back to the gym|जिम पर वापस|Gym par wapas|Volver al gimnasio
+Today's three minutes|आज के तीन मिनट|Aaj ke teen minute|Los tres minutos de hoy
+Today's set is done|आज का सेट पूरा हुआ|Aaj ka set ho gaya|La serie de hoy está hecha
+Start today's set|आज का सेट शुरू करें|Aaj ka set shuru karo|Empezar la serie de hoy
+Play it again for practice|अभ्यास के लिए फिर खेलें|Practice ke liye phir khelo|Jugar otra vez para practicar
+No clocks|घड़ी बंद|No clocks|Sin relojes
+Pick one|एक चुनें|Ek chuno|Elige uno
+Changed digit|बदला हुआ अंक|Badla hua digit|Dígito cambiado
+Running total|चलता जोड़|Running total|Suma continua
+Quiet number|शांत संख्या|Quiet number|El número discreto
+Real or fake|असली या नकली|Asli ya nakli|Real o falso
+Rule breaker|नियम तोड़ने वाला|Rule breaker|El que rompe la regla
+Read it once|एक बार पढ़ें|Ek baar padho|Léelo una vez
+Calm timer|शांत टाइमर|Calm timer|Temporizador tranquilo
+Looks real|असली लगता है|Asli lagta hai|Parece real
+Leave it alone|इसे छोड़ दें|Isse chhod do|Déjalo
+Next number|अगली संख्या|Next number|Siguiente número
+Next prices|अगले दाम|Next prices|Siguientes precios
+What's the total?|कुल कितना हुआ?|Total kitna hua?|¿Cuál es el total?
+I've read it|मैंने पढ़ लिया|Maine padh liya|Ya lo leí
+I'm ready|मैं तैयार हूँ|Main ready hoon|Todo listo
+That's your set|आपका सेट पूरा हुआ|Aapka set ho gaya|Serie terminada
+Play these again|इन्हें फिर खेलें|Inhe phir khelo|Jugar estos otra vez
+One thing at a time|एक बार में एक काम|Ek time par ek kaam|Una cosa a la vez
+Go to a lesson|पाठ पर जाएँ|Lesson par jao|Ir a una lección
+Start with a lesson|पाठ के साथ शुरू करें|Lesson ke saath shuru karo|Empezar con una lección
+Just start the timer|सिर्फ़ टाइमर शुरू करें|Bas timer shuru karo|Solo iniciar el temporizador
+Stop the timer|टाइमर रोकें|Timer roko|Parar el temporizador
+Time's up|समय पूरा|Time khatam|Se acabó el tiempo
+Live|लाइव|Live|En vivo
+The market is open|बाज़ार खुला है|Market khula hai|El mercado está abierto
+The market is closed|बाज़ार बंद है|Market band hai|El mercado está cerrado
+Right now, in plain words|अभी क्या चल रहा है, आसान शब्दों में|Abhi kya chal raha hai, aasaan shabdon mein|Ahora mismo, en palabras sencillas
+The last day, in plain words|पिछला दिन, आसान शब्दों में|Pichhla din, aasaan shabdon mein|El último día, en palabras sencillas
+Just moved|अभी हिले|Abhi hile|Acaban de moverse
+Who's up and who's down|कौन ऊपर, कौन नीचे|Kaun upar, kaun neeche|Quién sube y quién baja
+News, with help reading it|खबरें, समझने में मदद के साथ|News, samajhne mein madad ke saath|Noticias, con ayuda para leerlas
+My companies|मेरी कंपनियाँ|Meri companies|Mis empresas
+Skip opinions|राय हटाओ|Opinions hatao|Sin opiniones
+Official|सरकारी|Official|Oficial
+Opinion|राय|Opinion|Opinión
+What it usually means|आम तौर पर इसका मतलब|Aam taur par iska matlab|Lo que suele significar
+Ask yourself|खुद से पूछो|Khud se poochho|Pregúntate
+In the news|खबरों में|News mein|En las noticias
+Show more|और दिखाओ|Aur dikhao|Ver más
+Open a practice account|प्रैक्टिस खाता खोलो|Practice account kholo|Abrir una cuenta de práctica

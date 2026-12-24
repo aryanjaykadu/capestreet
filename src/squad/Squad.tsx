@@ -6,11 +6,15 @@ import { useHero } from "../hero/store";
 import { useNav } from "../nav";
 import { buzz, play } from "../lib/juice";
 import { Shield, Streak } from "../components/Icons";
-import { Btn, Segments, Sheet, pop, hueVars } from "../components/ui";
+import { Board } from "../board/Board";
+import { Look } from "../board/Find";
+import { GiftIcon, GiftSheet, GiftShelf } from "../board/Gifts";
+import { ago as since } from "../board/score";
+import { Btn, IconBtn, Segments, Sheet, pop, hueVars } from "../components/ui";
 import { readCode } from "./protocol";
 import { accept, addFriend, cancelAsk, challenge, decline, sendMessage, start, unblock } from "./net";
-import { useSquad } from "./store";
-import { Copy, Face, MyFace, Plus, Share, Swords, Tilt, inviteLink } from "./bits";
+import { omit, useSquad, type SquadTab } from "./store";
+import { Back, Copy, Face, MyFace, Plus, Share, Swords, Tilt, inviteLink } from "./bits";
 import { Bot } from "./Duel";
 import { ChatLayer, RichCard } from "./Chat";
 import { RoomTab } from "./Room";
@@ -20,13 +24,14 @@ export { SquadService } from "./SquadService";
 export { shareToSquad } from "./net";
 
 const toast = (t: string) => useNav.getState().open({ toast: t });
-const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60_000); return m < 2 ? "Here a moment ago" : m < 60 ? `Here ${m} min ago` : m < 1440 ? `Here ${Math.round(m / 60)} h ago` : `Here ${Math.round(m / 1440)} d ago`; };
+const ago = (t: number) => `Here ${since(t)}`;
 
 export function Squad() {
   const s = useSquad();
-  const [blocked, setBlocked] = useState(false);
+  const [blocked, setBlocked] = useState(false), [gift, setGift] = useState<string | null>(null);
   useEffect(() => { void start(); }, []);
   const friends = Object.values(s.friends).sort((a, b) => Number(!!s.online[b.card.code]) - Number(!!s.online[a.card.code]) || b.seen - a.seen);
+  const unread = Object.values(s.unread).some((n) => n > 0);
   const live = friends.filter((f) => s.online[f.card.code]).length;
   const pick = (code: string) => {
     if (s.share) { sendMessage(code, { kind: "card", text: "", card: s.share }); useSquad.setState({ share: null }); play("sent"); }
@@ -34,26 +39,29 @@ export function Squad() {
   };
   return (
     <div className="page sq">
-      <header className="page-head"><div><h1>Squad</h1><p>{friends.length ? `${live} of ${friends.length} online` : "Chat with friends and duel them on finance questions."}</p></div>
+      <header className="page-head"><div><h1>Squad</h1><p>{friends.length ? `${live} of ${friends.length} online` : "Climb the board, chat, send gifts and duel."}</p></div>
         <span className={`sq-net ${s.net}`} role="status"><i />{s.net === "on" ? "Connected" : s.net === "failed" ? "No connection" : "Connecting"}</span></header>
       {s.net === "failed" && <section className="card sq-row"><p className="sq-grow">Couldn't start the connection. Check your internet and try again.</p><Btn small onClick={() => void start()}>Try again</Btn></section>}
-      <Segments id="squad" value={s.tab} onChange={(tab) => useSquad.setState({ tab })} options={[{ id: "friends", label: "Friends" }, { id: "room", label: "Squad room" }]} />
-      {s.tab === "room" ? <RoomTab /> : <div className={`sq-cols ${friends.length || Object.keys(s.incoming).length ? "" : "empty"}`}>
-        <div className="sq-col">
+      <Segments<SquadTab> id="squad" label="Friends sections" value={s.tab === "room" ? "friends" : s.tab} onChange={(tab) => useSquad.setState({ tab })} options={[{ id: "board", label: "Board" }, { id: "friends", label: unread ? <>Friends<i className="bd-dot" role="img" aria-label="New messages" /></> : "Friends" }, { id: "find", label: "Find friends" }]} />
+      {s.tab !== "room" && <><GiftShelf /><Requests /></>}
+      {s.tab === "board" ? <Board onFind={() => useSquad.setState({ tab: "find" })} /> : s.tab === "room" ? <><div className="sq-row"><IconBtn label="Back to friends" onClick={() => useSquad.setState({ tab: "friends" })}><Back /></IconBtn><h2>Squad room</h2></div><RoomTab /></> : s.tab === "friends" ? <>
           <AnimatePresence>{s.share && <motion.section key="share" className="card sq-sharing" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}><h2>Pick a friend to send this to</h2><RichCard c={s.share} /><Btn small tone="ghost" onClick={() => useSquad.setState({ share: null })}>Don't send it</Btn></motion.section>}</AnimatePresence>
-          <Requests />
+          {!friends.length && <section className="card bd-alone"><h2>No friends here yet</h2><p className="muted">Send someone your code, or add theirs. Then you can chat, duel and send gifts.</p><Btn full onClick={() => useSquad.setState({ tab: "find" })}>Find friends</Btn></section>}
           {friends.length > 0 && <section className="card sq-friends"><h2>Your squad</h2><ul>{friends.map((f) => {
             const c = f.card, on = !!s.online[c.code], n = s.unread[c.code] ?? 0;
             return <motion.li key={c.code} layout transition={pop}><button className="sq-friend" onClick={() => { play("tap"); pick(c.code); }}><span className={`sq-ava ${on ? "on" : ""}`}><Face look={c.look} size={58} mood={s.typing[c.code] ? "think" : "idle"} /></span><span className="sq-grow"><b>{c.name}</b><small>{s.typing[c.code] ? "Typing" : on ? "Online now" : ago(f.seen)}</small><small className="sq-stats">Level {c.level}<Streak size={14} /> {c.streak}</small></span>{n > 0 && <motion.i className="sq-badge num" initial={{ scale: 0 }} animate={{ scale: 1 }} aria-label={`${n} unread`}>{n}</motion.i>}</button>
-              <Btn small tone={on ? "accent" : "white"} disabled={!on} label={on ? `Duel ${c.name}` : `${c.name} is offline`} onClick={() => challenge(c.code)}><Swords size={18} /> Duel</Btn></motion.li>;
+              <Btn small tone={on ? "accent" : "white"} disabled={!on} label={on ? `Duel ${c.name}` : `${c.name} is offline`} onClick={() => challenge(c.code)}><Swords size={18} /><span className="bd-word">Duel</span></Btn><IconBtn label={`Send ${c.name} a gift or a cheer`} onClick={() => setGift(c.code)}><GiftIcon /></IconBtn></motion.li>;
           })}</ul></section>}
+          <section className="card sq-row"><div className="sq-grow"><h2>Squad room</h2><p className="muted">{s.room ? `You're in ${s.room.word}.` : "Pick a word. Everyone who types it lands in the same room."}</p></div><Btn small tone="white" onClick={() => useSquad.setState({ tab: "room" })}>{s.room ? "Go back in" : "Open"}</Btn></section>
           <section className="card sq-bot"><Bot size={76} /><div className="sq-grow"><h2>Practice duel</h2><p className="muted">Seven questions against a bot, for a smaller reward. It isn't a person.</p></div><Btn small tone="white" onClick={() => { play("tap"); challenge("bot"); }}>Practice</Btn></section>
-        </div>
-        <div className="sq-col"><InviteCard empty={!friends.length} /><AddCard />
-          <p className="sq-privacy"><Shield size={20} /><span>Messages go straight from your device to your friend's, and we keep no copy. Your browsers can see each other's network address, so only add people you know. {Object.keys(s.blocked).length > 0 && <button onClick={() => setBlocked(true)}>Blocked players</button>}</span></p></div>
+        <GiftSheet code={gift} onClose={() => setGift(null)} />
+      </> : <div className="sq-cols">
+        <div className="sq-col"><AddCard /><Look /></div>
+        <div className="sq-col"><InviteCard empty={!friends.length} />
+          <p className="sq-privacy"><Shield size={20} /><span>Messages go straight from your device to your friend's, and we keep no copy. Your browsers can see each other's network address, so only add people you trust. {Object.keys(s.blocked).length + Object.keys(s.hidden).length > 0 && <button onClick={() => setBlocked(true)}>Blocked and hidden players</button>}</span></p></div>
       </div>}
       <ChatLayer />
-      <Sheet open={blocked} onClose={() => setBlocked(false)} title="Blocked players">{Object.entries(s.blocked).map(([code, name]) => <div className="sq-row" key={code}><b className="sq-grow">{name}</b><Btn small tone="white" onClick={() => unblock(code)}>Unblock</Btn></div>)}{!Object.keys(s.blocked).length && <p className="muted">Nobody is blocked.</p>}</Sheet>
+      <Sheet open={blocked} onClose={() => setBlocked(false)} title="Blocked and hidden players">{Object.entries(s.blocked).map(([code, name]) => <div className="sq-row" key={code}><b className="sq-grow">{name}</b><Btn small tone="white" onClick={() => unblock(code)}>Unblock</Btn></div>)}{Object.keys(s.hidden).map((n) => <div className="sq-row" key={n}><b className="sq-grow" translate="no">{n}</b><Btn small tone="white" label={`Show ${n} again`} onClick={() => useSquad.setState((q) => ({ hidden: omit(q.hidden, n) }))}>Show again</Btn></div>)}{!Object.keys(s.blocked).length && !Object.keys(s.hidden).length && <p className="muted">Nobody is blocked or hidden.</p>}</Sheet>
     </div>
   );
 }

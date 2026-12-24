@@ -1,3 +1,4 @@
+import { NewsFor } from "../live/Live";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { growth } from "../components/Fly";
 import { createPortal } from "react-dom";
@@ -58,6 +59,7 @@ function Stock({ s }: { s: string }) {
           {q && (q.lo || q.ylo) && <section className="card tr-ranges2">{q.lo && q.hi ? <Range label={q.live ? "Last 24 hours" : "Today"} lo={q.lo} hi={q.hi} at={q.price} cur={q.currency} index={index} /> : null}{q.ylo && q.yhi && !torn ? <Range label="Past year" lo={q.ylo} hi={q.yhi} at={q.price} cur={q.currency} index={index} /> : null}</section>}
           {q && <section className="card"><div className="tr-four"><Fact label={q.live ? "24 hours ago" : "Last close"}>{money(q.prevClose, q.currency, index)}</Fact>{q.vol ? <><Fact label={`${q.live ? "Coins" : "Shares"} traded`}>{brief(q.vol, q.currency, false)}</Fact>{!index && <Fact label="Money traded">{brief(q.price * q.vol, q.currency)}</Fact>}</> : null}{minor(q.currency)[0] !== cur && rate && !index ? <Fact label={`In ${cur}`}>{money(q.price * rate, cur)}</Fact> : null}{q.yhi && !index && !torn ? <Fact label="Below its high">{Math.max(0, (1 - q.price / q.yhi) * 100).toFixed(1)}%</Fact> : null}</div></section>}
           {tradable(s) && !isFx(s) && !isGoods(s) && <section className="tr-sip"><div><h2>Buy a little, often</h2><p>Put in the same amount every week or month, whatever the price is doing.</p></div><Btn small tone="blue" onClick={() => useDesk.setState({ plan: s })}>Set it up</Btn></section>}
+          <NewsFor s={s} />
           <Explain s={s} fees={buyFee.length > 0} />
           {peers.length > 0 && <section className="card tr-list"><h2>{it?.k === "ETF" ? `More funds from ${it.g === "US" ? "the US" : it.g}` : `More in ${it?.g?.toLowerCase().replace(/^us$/, "US").replace(/^uk$/, "the UK").replace(/^asia$/, "Asia").replace(/^europe$/, "Europe")}`}</h2><div className="tr-rows">{peers.map((p) => <Row key={p.s} s={p.s} l={p} />)}</div></section>}
         </div>

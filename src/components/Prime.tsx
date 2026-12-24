@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Prime } from "../data/course";
 import { play } from "../lib/juice";
@@ -8,6 +9,7 @@ import { Pip } from "./Pip";
 import { Speaker } from "./Icons";
 import { glide, pop } from "./ui";
 import "./prime.css";
+const FilmButton = lazy(() => import("../film/Shelf").then((m) => ({ default: m.FilmButton })));
 
 /** A gentle card: a picture story, new words, or a sum worked through. `step` counts the taps so far. */
 export function PrimeCard({ p, title, step }: { p: Prime; title: string; step: number }) {
@@ -20,6 +22,7 @@ export function PrimeCard({ p, title, step }: { p: Prime; title: string; step: n
         <div className="prime-pic"><AnimatePresence mode="wait"><motion.div key={step} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.16 }}><Pic is={pic} /></motion.div></AnimatePresence></div>
         <div className="prime-say"><Pip bust size={62} mood={step ? "happy" : "idle"} /><motion.p key={step} initial={{ opacity: 0, scale: 0.9, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={pop}>{text}</motion.p></div>
         <div className="prime-foot"><div className="prime-dots" role="img" aria-label={`Picture ${step + 1} of ${p.steps.length}`}>{p.steps.map((_, i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>{speaks("en") && <button className="prime-ear" aria-label="Read it to me" onClick={() => { play("tap"); talk(text, "en", { end: () => {} }); }}><Speaker size={22} /></button>}</div>
+        {p.skill && step === p.steps.length - 1 && <div className="prime-film"><Suspense fallback={null}><FilmButton skill={p.skill} /></Suspense></div>}
       </div>);
   }
   if (p.k === "words") return (

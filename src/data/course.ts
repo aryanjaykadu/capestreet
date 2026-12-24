@@ -27,7 +27,7 @@ export type Exercise =
 
 /** The gentle cards that come before a question. They step forward one tap at a time. */
 export type Prime =
-  | { k: "show"; steps: [text: string, pic: string][] }
+  | { k: "show"; steps: [text: string, pic: string][]; /** The topic, so its film can be offered. */ skill?: string }
   | { k: "words"; words: [word: string, means: string][] }
   | { k: "watch"; q: string; lines: string[]; a: string };
 

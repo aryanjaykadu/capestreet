@@ -1,6 +1,8 @@
 /** The rules of the wire. Everything a friend's browser sends goes through here before the app sees it. */
 import { cleanLook, type HeroLook } from "../hero/types";
 import { LESSONS } from "../data/course";
+import { readDay, type DayStat } from "../board/score";
+import { readGift, type Gift } from "../board/gift";
 
 export const LIMITS = { text: 600, name: 24, title: 60, line: 120, requests: 20, friends: 40, history: 200, room: 12 };
 export const EMOJI = ["👍", "😂", "🔥", "🚀", "💎", "😮"] as const;
@@ -26,7 +28,7 @@ export const makeSecret = () => Array.from(crypto.getRandomValues(new Uint8Array
 export const readWord = (s: string) => { const w = s.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 20); return w.length >= 4 ? w : null; };
 
 /* ---- shapes ---- */
-export interface Profile { code: string; name: string; look: HeroLook; level: number; xp: number; streak: number; }
+export interface Profile { code: string; name: string; look: HeroLook; level: number; xp: number; streak: number; /** Today's and this week's XP. Older versions of the app neither send nor mind it. */ day?: DayStat; }
 export interface ShareCard { type: "trade" | "badge" | "level"; title: string; line: string; tone: "up" | "down" | "none"; }
 export interface WireMsg { id: string; kind: "text" | "sticker" | "card"; text: string; mood?: Mood; card?: ShareCard; at: number; }
 export interface Chat extends WireMsg { mine: boolean; delivered: boolean; reacts: { me?: Emoji; them?: Emoji }; }
@@ -34,7 +36,8 @@ export type Wire =
   | { t: "hello"; card: Profile } | { t: "msg"; m: WireMsg } | { t: "ack"; ids: string[] } | { t: "react"; id: string; emoji: Emoji | "" } | { t: "typing"; on: boolean } | { t: "bye" }
   | { t: "duel"; op: "invite"; id: string; seed: string; pool: number } | { t: "duel"; op: "accept" | "decline" | "quit"; id: string }
   | { t: "duel"; op: "progress"; id: string; marks: (0 | 1)[]; score: number }
-  | { t: "req"; card: Profile } | { t: "ok"; card: Profile; secret: string } | { t: "no" }
+  | { t: "gift"; g: Gift }
+  | { t: "req"; card: Profile; /** Shows that the owner of this code already said yes. */ proof?: string } | { t: "ok"; card: Profile; secret: string } | { t: "no" }
   | { t: "say"; id: string; text: string } | { t: "emote"; emoji: Emoji };
 
 /* ---- reading ---- */
@@ -49,7 +52,8 @@ export const readLook = (v: unknown): HeroLook => cleanLook(v);
 export function readProfile(v: unknown): Profile | null {
   const o = obj(v), code = o && typeof o.code === "string" ? readCode(o.code) : null;
   if (!o || !code) return null;
-  return { code, name: cleanText(o.name, LIMITS.name) || "New hero", look: readLook(o.look), level: int(o.level, 1, 999), xp: int(o.xp, 0, 1e7), streak: int(o.streak, 0, 9999) };
+  const xp = int(o.xp, 0, 1e7), day = readDay(o.day, xp);
+  return { code, name: cleanText(o.name, LIMITS.name) || "New hero", look: readLook(o.look), level: int(o.level, 1, 999), xp, streak: int(o.streak, 0, 9999), ...(day ? { day } : {}) };
 }
 function readCard(v: unknown): ShareCard | null {
   const o = obj(v); if (!o || !["trade", "badge", "level"].includes(o.type as string)) return null;
@@ -68,7 +72,9 @@ const isEmoji = (v: unknown): v is Emoji => EMOJI.includes(v as Emoji);
 export function readWire(v: unknown): Wire | null {
   const o = obj(v); if (!o) return null;
   switch (o.t) {
-    case "hello": case "req": { const card = readProfile(o.card); return card && { t: o.t, card }; }
+    case "hello": { const card = readProfile(o.card); return card && { t: "hello", card }; }
+    case "req": { const card = readProfile(o.card); return card && { t: "req", card, ...(typeof o.proof === "string" && /^[0-9a-f]{64}$/.test(o.proof) ? { proof: o.proof } : {}) }; }
+    case "gift": { const g = readGift(o.g); return g && { t: "gift", g }; }
     case "ok": { const card = readProfile(o.card); return card && typeof o.secret === "string" && /^[0-9A-Z]{32}$/.test(o.secret) ? { t: "ok", card, secret: o.secret } : null; }
     case "no": case "bye": return { t: o.t };
     case "msg": { const m = readMsg(o.m); return m && { t: "msg", m }; }

@@ -14,6 +14,9 @@ import { Arena } from "./Arena";
 import { AlphaLab } from "../alpha/AlphaLab";
 import { CodeLab } from "../code/CodeLab";
 import { Founder } from "../founder/Founder";
+import { SharpCard } from "../sharp/SharpCard";
+import { FilmShelf } from "../film/Shelf";
+import { useNav } from "../nav";
 import "./lab.css";
 
 const S = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -46,13 +49,15 @@ export function Lab() {
         </motion.div>
       ) : (
         <motion.div key="hub" className="page lab" {...move}>
-          <header className="page-head"><div><h1>Lab</h1><p>Write code, run companies and break things safely.</p></div><div className="lab-count" aria-label={`${done} of ${SIMS.length} done today`}><b className="num">{done}/{SIMS.length}</b><small>today</small></div></header>
+          <header className="page-head"><div><h1>Lab</h1><p>Train your skills, run companies and break things safely.</p></div><div className="lab-count" aria-label={`${done} of ${SIMS.length} done today`}><b className="num">{done}/{SIMS.length}</b><small>today</small></div></header>
+          <SharpCard onGraphs={() => useNav.getState().open({ gym: "graphs" })} onFocus={() => useNav.getState().open({ gym: "focus" })} />
           <div className="lab-hub">{SIMS.map((s) => (
             <motion.button key={s.id} className={`lab-tile ${s.tone}`} whileHover={{ y: -4 }} whileTap={{ scale: 0.97 }} onClick={() => go(s.id)}>
               <svg className="lab-art" viewBox="0 0 120 78" aria-hidden="true">{s.art}</svg>
               <span className="lab-tile-text"><b>{s.name}</b><small>{s.say}</small></span>
               <span className="lab-tags"><i>{s.tag}</i>{high[s.id] && <i>{high[s.id]}</i>}{paid[s.id] === dayKey() && <i className="ok"><Check size={13} /> Done</i>}</span>
             </motion.button>))}</div>
+          <FilmShelf />
           <p className="muted center">Finish a simulator to earn XP and cheddar, once a day each. For learning only, not advice.</p>
         </motion.div>)}
     </AnimatePresence>

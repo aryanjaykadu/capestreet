@@ -8,7 +8,7 @@ import type { Way } from "./ways";
 export type Age = "u10" | "10" | "13" | "18" | "25";
 export interface Person { /** The band they picked on the way in. People who joined before we asked have none, and had already said they were 13 or older. */ age?: Age; id: string; name: string; handle: string; bio: string; banner: number; look: HeroLook; made: number; last: number; guest?: boolean; email?: string; /** The last digits only, such as "ending 3210". */ phone?: string; /** The online account this profile belongs to. */ cloud?: string; via: "device" | Way; /** The passkey that locks this profile. */ key?: string; }
 interface People { now: string; list: Person[]; }
-export const PARTS = ["capestreet-v1", "capestreet-hero", "capestreet-trade", "capestreet-lab", "capestreet-squad", "capestreet-play", "capestreet-ask", "capestreet-clash", "capestreet-alpha", "capestreet-code", "capestreet-founder", "capestreet-bell", "capestreet-day", "capestreet-feed", "capestreet-companies"] as const;
+export const PARTS = ["capestreet-v1", "capestreet-hero", "capestreet-trade", "capestreet-lab", "capestreet-squad", "capestreet-play", "capestreet-ask", "capestreet-clash", "capestreet-crash", "capestreet-sharp", "capestreet-alpha", "capestreet-code", "capestreet-founder", "capestreet-bell", "capestreet-day", "capestreet-feed", "capestreet-companies"] as const;
 const HOME = "capestreet-people", box = (id: string) => `capestreet-box-${id}`;
 export type Disk = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 

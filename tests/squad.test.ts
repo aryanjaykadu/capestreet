@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_LOOK } from "../src/hero/types";
+import { dayKey } from "../src/store";
 import { POOL, ROUNDS, ROUND_MS, addMessage, duelQuestions, makeCode, makeId, makeSecret, markDelivered, outbox, outcome, points, readCode, readLook, readMsg, readWire, readWord, type Chat } from "../src/squad/protocol";
 
 const profile = (over = {}) => ({ code: "CAPE-7K2P-9QXM", name: "Nova", look: DEFAULT_LOOK, level: 3, xp: 200, streak: 2, ...over });
@@ -32,6 +33,15 @@ describe("incoming messages", () => {
   it("only lets known hero settings through", () => {
     const l = readLook({ ...DEFAULT_LOOK, skin: "url(https://evil.test)", hairStyle: "a\"><script>", headW: 99, extra: "none", nasty: 1 }) as unknown as Record<string, unknown>;
     expect(l.skin).toBe(DEFAULT_LOOK.skin); expect(l.hairStyle).toBe(DEFAULT_LOOK.hairStyle); expect(l.headW).toBe(1); expect("nasty" in l).toBe(false);
+  });
+  it("reads profiles from older and newer versions of the app", () => {
+    const old = readWire({ t: "hello", card: profile() }) as { card: { day?: unknown } }; expect(old.card.day).toBeUndefined(); expect(old).toMatchObject({ card: { xp: 200, streak: 2 } });
+    const d = dayKey(); expect(readWire({ t: "hello", card: profile({ day: { d, today: 30, week: 90 }, later: 1 }) })).toMatchObject({ card: { day: { d, today: 30, week: 90 } } });
+    expect(readWire({ t: "hello", card: profile({ day: "junk" }) })).toMatchObject({ card: { xp: 200 } });
+  });
+  it("reads gifts, and drops a proof that isn't one", () => {
+    expect(readWire({ t: "gift", g: { id: makeId(), kind: "cheddar", n: 10, at: 1 } })).toMatchObject({ t: "gift", g: { n: 10 } }); expect(readWire({ t: "gift", g: { id: makeId(), kind: "cheddar", n: 5000, at: 1 } })).toBeNull();
+    expect(readWire({ t: "req", card: profile(), proof: "a".repeat(64) })).toMatchObject({ proof: "a".repeat(64) }); expect(readWire({ t: "req", card: profile(), proof: "nope" })).not.toHaveProperty("proof");
   });
   it("caps a duel score at what the marks allow", () => {
     expect(readWire({ t: "duel", op: "progress", id: makeId(), marks: [1, 0, 1], score: 99999 })).toMatchObject({ score: 400 });

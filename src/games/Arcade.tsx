@@ -16,6 +16,8 @@ import { Carousel } from "../m3/kit";
 import { CASES, caseById } from "./cases/data";
 import { CaseFile, openCase } from "./cases/CaseFile";
 import { Clash, ClashCard } from "../clash/Clash";
+import { Crash } from "../crash/Crash";
+import { CrashCard } from "../crash/Card";
 import { SponsorSlot } from "../ads/Sponsor";
 import "./games.css";
 
@@ -29,6 +31,7 @@ export function Arcade() {
   return (
     <div className="page arcade">
       <header className="page-head"><div><h1>Play</h1><p>{LEVELS} levels in every game, and a rival on each one.</p></div><div className="star-sum"><Star size={24} /><b className="num">{total}</b><small>stars</small></div></header>
+      <CrashCard onOpen={() => { play("go"); nav.open({ play: "crash" }); }} />
       <ClashCard onOpen={() => { play("go"); nav.open({ play: "clash" }); }} />
       <section className="daily" style={artVars(day.game.hue)}>
         <div><small>{done === undefined ? "Double pay today" : "Today's challenge"}</small><h2>{day.game.name}</h2><p>{done === undefined ? day.game.line : `You scored ${Math.round(done * 100)}. A new one lands at midnight.`}</p><Btn onClick={() => go(day.game.id, day.seed)}>{done === undefined ? "Take it on" : "Play it again"}</Btn></div>
@@ -45,7 +48,7 @@ export function Arcade() {
             <GameArt id={g.id} /><span><h3>{g.name}</h3><p>{g.learn}</p>{s.best[g.id] !== undefined && <i className="tile-lv num">Level {openTo(s, g.id)}</i>}</span>
           </motion.button>))}</AnimatePresence>
       </motion.div>
-      {createPortal(<AnimatePresence>{nav.play === "clash" && <Clash key="clash" onClose={() => nav.open({ play: "" })} />}{open && <Stage key={open.id} id={open.id} seed={seed} onClose={() => { setSeed(undefined); nav.open({ play: "" }); }} />}{file && <CaseFile key={file.id} c={file} onClose={() => nav.open({ play: "" })} />}</AnimatePresence>, document.body)}
+      {createPortal(<AnimatePresence>{nav.play === "crash" && <Crash key="crash" onClose={() => nav.open({ play: "" })} />}{nav.play === "clash" && <Clash key="clash" onClose={() => nav.open({ play: "" })} />}{open && <Stage key={open.id} id={open.id} seed={seed} onClose={() => { setSeed(undefined); nav.open({ play: "" }); }} />}{file && <CaseFile key={file.id} c={file} onClose={() => nav.open({ play: "" })} />}</AnimatePresence>, document.body)}
     </div>
   );
 }

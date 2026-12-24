@@ -9,7 +9,7 @@ import { TABS, useNav, type Tab } from "../nav";
 import { useGame } from "../store";
 import { hueVars } from "../components/ui";
 import { growth } from "../components/Fly";
-import { Back, Book, Case, Close, Gear, Joystick, Next } from "../components/Icons";
+import { Back, Book, Case, Close, Gear, Joystick, Next, People } from "../components/Icons";
 import { play } from "../lib/juice";
 import { startLevel } from "./start";
 import { Glyph } from "./Glyph";
@@ -27,6 +27,7 @@ export function Finder({ onClose }: { onClose: () => void }) {
     ...GAMES.map((g) => ({ id: g.id, label: g.name, line: `Game. ${g.learn}`, icon: <Joystick size={22} />, hue: g.hue, words: `${g.name} ${g.learn} game`, go: () => { nav.go("arcade"); nav.open({ play: g.id }); } })),
     ...CASES.map((c) => ({ id: c.id, label: c.title, line: `Case file, ${c.year}. ${c.place}`, icon: <Case size={22} />, hue: c.hue, words: `${c.title} ${c.place} ${c.year} case`, go: () => { nav.go("arcade"); openCase(c.id); } })),
     ...(Object.entries(PLACES) as [Tab, [string, string]][]).filter(([t]) => TABS.includes(t)).map(([t, [a, b]]) => ({ id: `tab-${t}`, label: a, line: b, icon: <Next size={22} />, words: `${a} ${b}`, go: () => nav.go(t) })),
+    { id: "crash", label: "Crash Night", line: "A market that only moves when people buy and sell", icon: <People size={22} />, words: "crash night bubble market multiplayer shadow sunday class live", go: () => { nav.go("arcade"); nav.open({ play: "crash" }); } },
     { id: "settings", label: "Settings", line: "Language, sound, haptics, colours and backup", icon: <Gear size={22} />, words: "settings language sound haptics colours dark mode backup icon", go: () => nav.open({ settings: true }) },
     ...IDEAS.map((i) => ({ id: `idea-${i.id}`, label: i.term, line: `${i.meaning}. In ${SKILL_NAMES[i.skillId]}.`, icon: <Book size={22} />, hue: trackOf(i.skillId)?.hue, words: `${i.term} ${i.meaning}`, go: () => startLevel(`${i.skillId}:${level(i.skillId)}`) })),
   ], []);
