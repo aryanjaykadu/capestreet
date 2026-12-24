@@ -4,6 +4,8 @@ updates:
     directory: /
     schedule: { interval: weekly }
     open-pull-requests-limit: 3
+    # Big version jumps are done by hand. TypeScript stays on 5.
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
     groups: { small: { update-types: [minor, patch] } }
   - package-ecosystem: github-actions
     directory: /

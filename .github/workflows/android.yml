@@ -1,6 +1,6 @@
 name: Android app
 on:
-  push: { paths: ["android/**", ".github/workflows/android.yml"] }
+  push: { branches: [main], paths: ["android/**", ".github/workflows/android.yml"] }
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: "android-${{ github.ref }}", cancel-in-progress: true }

@@ -1,6 +1,6 @@
 name: iPhone app
 on:
-  push: { paths: ["ios/**", "src/**", "package.json", ".github/workflows/ios.yml"] }
+  push: { branches: [main], paths: ["ios/**", "src/**", "package.json", ".github/workflows/ios.yml"] }
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: "ios-${{ github.ref }}", cancel-in-progress: true }
@@ -26,7 +26,9 @@ jobs:
           xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
           xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/CapeStreet.app
           xcrun simctl launch "$ID" app.capestreet.ios
-          mkdir -p shots; sleep 20; xcrun simctl io "$ID" screenshot shots/open.png; sleep 15; xcrun simctl io "$ID" screenshot shots/later.png
+          # The simulator is slow here, so the last picture is taken three minutes in. Two blank ones in a row mean the page is stuck.
+          mkdir -p shots; for t in 30 60 90; do sleep $t; xcrun simctl io "$ID" screenshot "shots/after-$t.png"; done
+          xcrun simctl spawn "$ID" log show --last 6m --style compact --predicate 'process == "CapeStreet" OR process CONTAINS "WebContent"' 2>/dev/null | grep -iE "error|exception|terminat|jetsam" | tail -60 > shots/log.txt || true
           # Building isn't enough. The app has to stay open, and if it doesn't, the crash report says why.
           if ! xcrun simctl spawn "$ID" launchctl list | grep -q app.capestreet.ios; then echo "::error::The app closed by itself"; find ~/Library/Logs/DiagnosticReports -name "CapeStreet*" -newer build/build.log -exec head -c 6000 {} \; 2>/dev/null; exit 1; fi
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
